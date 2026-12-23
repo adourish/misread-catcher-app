@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misread Catcher: the research behind it</title>
+<meta name="description" content="What research says about misreading words without noticing, what goes against our idea, and every source we used.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../styleguide.css">
+<script>if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "paper-light";</script>
+<style>
+  body { margin: 0; }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; line-height: 1.6; }
+  h1 { font-size: calc(var(--sg-scale-xl) * 1rem); } h2 { font-size: calc(var(--sg-scale-lg) * 1rem); margin-top: 32px; }
+  h3 { font-size: 1.05rem; margin-top: 22px; } li { margin-bottom: 6px; overflow-wrap: anywhere; }
+  a { color: var(--cyan-ink); } a.ref { text-decoration: none; font-weight: var(--sg-weight-bold); }
+  li:target { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 4px; }
+</style>
+</head>
+<body class="sg-page">
+<main>
+<p><a href="../">Back to Misread Catcher</a></p>
+<h1>Misread Catcher: the research behind it</h1>
+<p>What we learned from other people's studies, and what it changed in the tool. The numbers in [brackets] lead to the list at the end.</p>
+<p><b>How we worked</b></p>
+<ul>
+<li>We searched free indexes of research papers and kept a log of each search.</li>
+<li>AI agents did the searching and the reading, and wrote these summaries. A person has not checked each one, so follow the links before relying on them.</li>
+<li>For each source we wrote down how much of it was read.</li>
+<li>This page uses only papers read in full, unless it says otherwise.</li>
+<li>We kept the findings that go against us. They have their own part below.</li>
+</ul>
+<h2>The short version</h2>
+<ol>
+<li>People do misread a word as a look-alike that also fits the sentence, and they often miss mistakes in small words.</li>
+<li>Nearly all of that comes from readers <b>without</b> dyslexia.</li>
+<li>We found no study of adults with dyslexia misreading a correct word silently <b>without noticing</b>. That is the gap.</li>
+<li>We found no proof that marking such words helps. There are reasons to doubt it. So we have to test it.</li>
+</ol>
+<h2>What we learned, and what we did about it</h2>
+<h3>People misread look-alikes</h3>
+<ul>
+<li><b>Learning disabilities.</b> Reading aloud, 20 college students with learning disabilities misread 1,058 words. 20 others misread 137. Most of the misread words looked like the real word <a class="ref" href="#s1" aria-label="source 1">[1]</a>. The study does not say how many of the slips still made sense.</li>
+<li><b>Swaps of two letters</b> ("trail" and "trial"). Students reading aloud said the other word 3.5 times in 100. Others, reading silently, noticed it 6.6 times in 100. The authors say more may have gone <b>unnoticed</b> <a class="ref" href="#s2" aria-label="source 2">[2]</a>.</li>
+<li><b>Rarer words turn into commoner ones.</b> For words one letter apart, students reading aloud said the commoner word 6 times in 100, and the reverse about once. They were told to read without pausing, to bring out slips <a class="ref" href="#s3" aria-label="source 3">[3]</a>.</li>
+<li><b>Children with dyslexia</b> read words as look-alikes more often than others of their age <a class="ref" href="#s4" aria-label="source 4">[4]</a>.</li>
+</ul>
+<p><b>What we did:</b> the tool marks words by their look-alikes. The setting "Catch more" also marks some words with two letters that can swap.</p>
+<p><b>Careful:</b> most of our words are not like the ones in these studies. "Unsafe" and "safe" differ by a whole word part. We found no study that measures how often those are misread.</p>
+<h3>People miss small words</h3>
+<ul>
+<li>In long articles, the middle reader noticed only 1 of 9 mistakes planted in small words <a class="ref" href="#s5" aria-label="source 5">[5]</a>.</li>
+<li>A repeated "the" was missed 54 times in 100, a repeated noun only 10 <a class="ref" href="#s6" aria-label="source 6">[6]</a>.</li>
+<li>Only the very commonest words are missed that often: 25 to 58 times in 100, against 8 to 14 for all others <a class="ref" href="#s7" aria-label="source 7">[7]</a>.</li>
+<li>Common three-word phrases can hide mistakes <a class="ref" href="#s8" aria-label="source 8">[8]</a>.</li>
+</ul>
+<p><b>What we did:</b> "not" is marked in most sentences ("Catch more" marks every one), and its box says "easy to skip". Of the words we mark, it is the only one common enough for this evidence. For "cannot" and "unsafe" the evidence is weaker.</p>
+<p><b>Careful:</b> in these studies the mistake was in the text. In ours the text is right and the reader slips.</p>
+<h3>The eyes don't give it away</h3>
+<p>When readers missed a repeated "the" or two swapped words, no change was found in how their eyes moved <a class="ref" href="#s9" aria-label="source 9">[9]</a>. Slowing down at a look-alike may mean that two words are competing, not that one was misread <a class="ref" href="#s10" aria-label="source 10">[10]</a>.</p>
+<p><b>What we did:</b> we don't rely on eye tracking to show whether the tool works.</p>
+<h3>The closest study</h3>
+<p>25 Hebrew-speaking students with dyslexia and 27 without were asked if the last word of a sentence fitted. Some of the last words were look-alikes of the right word <a class="ref" href="#s11" aria-label="source 11">[11]</a>. It differs from our case: the printed word was wrong, readers were told to check it, and words went by at a fixed, fast pace.</p>
+<p><b>What it tells us:</b> look-alikes cost the readers with dyslexia only a little. Sound-alikes were much harder for them.</p>
+<h2>What goes against us</h2>
+<ul>
+<li><b>Look-alikes may cost little.</b> See the closest study <a class="ref" href="#s11" aria-label="source 11">[11]</a>. Real silent misreads may be rare.</li>
+<li><b>A mark may not be enough.</b> In a few chosen exam questions, strong students still seem to miss a "NOT" that is already stressed <a class="ref" href="#s12" aria-label="source 12">[12]</a>.</li>
+<li><b>Marks could do harm.</b> They could draw the eye away from the words that are not marked. This is our own worry, and we plan to measure it.</li>
+<li><b>Marking has a mixed record.</b> Marking look-alike drug names helped in most laboratory studies. A large hospital study found no drop in errors, but nobody knows how fully those hospitals used the marks <a class="ref" href="#s13" aria-label="source 13">[13]</a>.</li>
+<li><b>Text that makes sense may protect readers.</b> Students with dyslexia made 3.8 mistakes in a normal text and 12.8 in a meaningless one. The meaningless one also used rarer words, so this is not clear proof <a class="ref" href="#s14" aria-label="source 14">[14]</a>.</li>
+</ul>
+<p><b>What we did:</b> we make no promise that marks prevent misreading. The tool starts on the setting with fewer marks.</p>
+<h2>Keywords in bold (extension 1.2)</h2>
+<p>People often skim for keywords: what to do, when, how much and who. Version 1.2 can show those in bold.</p>
+<ul>
+<li><b>The evidence is weak.</b> In one small study, readers with dyslexia understood more with the main ideas in bold: 100 in 100, against 77 <a class="ref" href="#s15" aria-label="source 15">[15]</a>. There were only 3 questions for each text, so it was too easy to measure much.</li>
+<li>The rules that pick our keywords are our own, and nobody has tested whether they help.</li>
+</ul>
+<h2>The gap we want to fill</h2>
+<p>Three things are missing from the studies we found:</p>
+<ol>
+<li>adults <b>with dyslexia</b></li>
+<li>reading a <b>correct</b> word silently as a look-alike that also fits</li>
+<li><b>not noticing</b>, when nobody asked them to check</li>
+</ol>
+<p>We also found no tool that marks such words. We have not yet searched everywhere: Google Scholar and a full check of the Chrome store are still to do.</p>
+<p>We are planning a reading test. If it shows that the marks don't help, we will say so.</p>
+<h2>How good are the marks?</h2>
+<p><b>No person has checked them yet, only AI judges, and they did not agree.</b></p>
+<ul>
+<li>One AI judge, which also wrote the rule, called about 7 in 10 marks useful. Most of its pages were about health or came from the government.</li>
+<li>Two stricter AI judges, on other pages, agreed on only 13 of 80. Most of their pages came from an encyclopedia.</li>
+<li>We also searched for more pairs of look-alike words by computer. It found 647, but few of their marks were useful, so the tool leaves them out.</li>
+</ul>
+<h2>Sources used on this page</h2>
+<ol>
+<li id="s1">Warde, B. A. (2005). Reading Miscues of College Students with and without Learning Disabilities. <i>Journal of College Reading and Learning</i>, 36(1), 21-36. <a href="https://doi.org/10.1080/10790195.2005.10850178" rel="noopener">https://doi.org/10.1080/10790195.2005.10850178</a></li>
+<li id="s2">Johnson, R. L., Koch, C., &amp; Wootten, M. (2023). Keep clam and carry on: Misperceptions of transposed-letter neighbours. <i>Quarterly Journal of Experimental Psychology</i>, 77(7), 1363-1374. <a href="https://doi.org/10.1177/17470218231196409" rel="noopener">https://doi.org/10.1177/17470218231196409</a></li>
+<li id="s3">Gregg, J., &amp; Inhoff, A. W. (2016). Misperception of orthographic neighbors during silent and oral reading. <i>Journal of Experimental Psychology: Human Perception and Performance</i>, 42(6), 799-820. <a href="https://doi.org/10.1037/xhp0000193" rel="noopener">https://doi.org/10.1037/xhp0000193</a></li>
+<li id="s4">De Rom, M., &amp; Van Reybroeck, M. (2024). Guessing errors made by children with dyslexia in word and text reading. <i>Frontiers in Psychology</i>, 15. <a href="https://doi.org/10.3389/fpsyg.2024.1195696" rel="noopener">https://doi.org/10.3389/fpsyg.2024.1195696</a></li>
+<li id="s5">Staub, A., Chen, A., Peck, E., &amp; Taylor, N. (2024). Estimating the rate of failure to notice function word errors in natural reading. <i>Psychonomic Bulletin &amp; Review</i>, 32, 847-854. <a href="https://doi.org/10.3758/s13423-024-02586-1" rel="noopener">https://doi.org/10.3758/s13423-024-02586-1</a></li>
+<li id="s6">Staub, A., Dodge, S., &amp; Cohen, A. L. (2018). Failure to detect function word repetitions and omissions in reading. <i>Psychonomic Bulletin &amp; Review</i>, 26(1), 340-346. <a href="https://doi.org/10.3758/s13423-018-1492-z" rel="noopener">https://doi.org/10.3758/s13423-018-1492-z</a></li>
+<li id="s7">Bentley, K., &amp; Staub, A. (2026). Which Word Repetitions Do Readers Fail to Notice? Exploring Effects of Word Length, Word Class, Predictability, and Frequency. <i>Quarterly Journal of Experimental Psychology</i>. <a href="https://doi.org/10.1177/17470218261473201" rel="noopener">https://doi.org/10.1177/17470218261473201</a></li>
+<li id="s8">Huang, K.-J., &amp; Staub, A. (2026). Word Trigram Frequency Predicts Failure to Detect Word Transpositions. <i>Open Mind</i>, 10, 884-907. <a href="https://doi.org/10.1162/opmi.a.362" rel="noopener">https://doi.org/10.1162/opmi.a.362</a></li>
+<li id="s9">Huang, K.-J., &amp; Staub, A. (2021). Why do readers fail to notice word transpositions, omissions, and repetitions? <i>Language and Linguistics Compass</i>. <a href="https://doi.org/10.1111/lnc3.12434" rel="noopener">https://doi.org/10.1111/lnc3.12434</a></li>
+<li id="s10">Harris, J. A., Rich, S., &amp; Rigby, I. A. (2021). Contextual constraint and lexical competition: Revisiting biased misperception during reading. <i>Journal of Experimental Psychology: Human Perception and Performance</i>, 47(1), 81-102. <a href="https://doi.org/10.1037/xhp0000878" rel="noopener">https://doi.org/10.1037/xhp0000878</a> (read as the authors' own copy)</li>
+<li id="s11">Bechler-Sivan, I., Menashe, S., &amp; Shaul, S. (2025). Phonological, orthographic, and semantic processing during sentence reading in adults with dyslexia. <i>International Journal of Psychophysiology</i>, 214, 113209. <a href="https://doi.org/10.1016/j.ijpsycho.2025.113209" rel="noopener">https://doi.org/10.1016/j.ijpsycho.2025.113209</a></li>
+<li id="s12">Chiavaroli, N. (2017). Negatively-Worded Multiple Choice Questions: An Avoidable Threat to Validity. <i>Practical Assessment, Research &amp; Evaluation</i>, 22(3). <a href="https://doi.org/10.7275/ca7y-mm27" rel="noopener">https://doi.org/10.7275/ca7y-mm27</a></li>
+<li id="s13">Larmené-Beld, K. H. M., Alting, E. K., &amp; Taxis, K. (2018). A systematic literature review on strategies to avoid look-alike errors of labels. <i>European Journal of Clinical Pharmacology</i>, 74(8), 985-993. <a href="https://doi.org/10.1007/s00228-018-2471-z" rel="noopener">https://doi.org/10.1007/s00228-018-2471-z</a></li>
+<li id="s14">Premeti, A., Isel, F., &amp; Bucci, M. P. (2025). Eye Movements of French Dyslexic Adults While Reading Texts: Evidence of Word Length, Lexical Frequency, Consistency and Grammatical Category. <i>Brain Sciences</i>, 15(7), 693. <a href="https://doi.org/10.3390/brainsci15070693" rel="noopener">https://doi.org/10.3390/brainsci15070693</a></li>
+<li id="s15">Rello, L., Saggion, H., &amp; Baeza-Yates, R. (2014). Keyword Highlighting Improves Comprehension for People with Dyslexia. <i>PITR Workshop</i>, 30-37. <a href="https://doi.org/10.3115/v1/W14-1204" rel="noopener">https://doi.org/10.3115/v1/W14-1204</a></li>
+</ol>
+<h2>Other papers we looked at</h2>
+<p>These helped us, but this page doesn't rest on them.</p>
+<h3>Read in full</h3>
+<ul>
+<li>Levy, R., Bicknell, K., Slattery, T., &amp; Rayner, K. (2009). Eye movement evidence that readers maintain and act on uncertainty about past linguistic input. <i>PNAS</i>, 106(50), 21086-21090. <a href="https://doi.org/10.1073/pnas.0907664106" rel="noopener">https://doi.org/10.1073/pnas.0907664106</a></li>
+<li>Hosseinpour, M., Llana, B., Suhail, Y., Khadka, K., &amp; Wallace, S. (2026). Breaking Word Barriers: Predicting Word-Level Reading Difficulty in People with and without Dyslexia. <i>ASSETS 2026</i>, 1-11. <a href="https://doi.org/10.1145/3797867.3829002" rel="noopener">https://doi.org/10.1145/3797867.3829002</a></li>
+<li>Klender, S., Ferriby, A., &amp; Notebaert, A. (2019). Differences in Item Statistics between Positively and Negatively Worded Stems on Histology Examinations. <i>HAPS Educator</i>, 23(3) (free copy: ERIC EJ1239131)</li>
+<li>Pedler, J., &amp; Mitton, R. (2010). A Large List of Confusion Sets for Spellchecking Assessed Against a Corpus of Real-word Errors. <i>Proceedings of LREC 2010</i>, 755-762. <a href="https://aclanthology.org/L10-1077/" rel="noopener">https://aclanthology.org/L10-1077/</a></li>
+</ul>
+<h3>Read in part</h3>
+<ul>
+<li>Baeza-Yates, R., &amp; Rello, L. The Impact of Misspellings on Reading Comprehension for People with Dyslexia. Authors' copy, 2017 meeting: <a href="https://www.changedyslexia.org/publications/" rel="noopener">https://www.changedyslexia.org/publications/</a> (published version not found yet)</li>
+<li>Jozipović, M., Đurenec, M., Lenček, M., &amp; Zrinjski, M. (2025). Reading aloud in a language with transparent orthography: characteristics of adults with dyslexia. <i>Hrvatska revija za rehabilitacijska istraživanja</i>, 61(2), 116-140. <a href="https://doi.org/10.31299/hrri.61.2.7" rel="noopener">https://doi.org/10.31299/hrri.61.2.7</a></li>
+<li>Schotter, E. R., Leinenger, M., &amp; von der Malsburg, T. (2018). When your mind skips what your eyes fixate. <i>Psychonomic Bulletin &amp; Review</i>, 25, 1884-1890. <a href="https://doi.org/10.3758/s13423-017-1356-y" rel="noopener">https://doi.org/10.3758/s13423-017-1356-y</a></li>
+<li>Fujita, H. (2026). Reassessing cumulative self-paced reading (SPR). <i>Behavior Research Methods</i>, 58, 192. <a href="https://doi.org/10.3758/s13428-026-03044-7" rel="noopener">https://doi.org/10.3758/s13428-026-03044-7</a></li>
+<li>Davis, T. C., Wolf, M. S., Bass, P. F., et al. (2006). Low Literacy Impairs Comprehension of Prescription Drug Warning Labels. <i>Journal of General Internal Medicine</i>, 21(8), 847-851. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1831578" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC1831578</a></li>
+<li>Serrano-Carot, M., Angele, B., Xu, H., &amp; Vasilev, M. R. (2026). Webcams can be used to study eye movements during reading. <i>Behavior Research Methods</i>, 58(12), 331. <a href="https://doi.org/10.3758/s13428-026-03199-3" rel="noopener">https://doi.org/10.3758/s13428-026-03199-3</a></li>
+<li>Jayes, L. T., Fitzsimmons, G., Weal, M. J., Kaakinen, J. K., &amp; Drieghe, D. (2022). The impact of hyperlinks, skim reading and perceived importance when reading on the Web. <i>PLOS ONE</i>, 17(2), e0263669. <a href="https://doi.org/10.1371/journal.pone.0263669" rel="noopener">https://doi.org/10.1371/journal.pone.0263669</a></li>
+<li>Wu, Y., Luo, C., Wang, Z., Xie, H., Huang, Y., &amp; Su, Y. (2023). A further specification of the effects of font emphasis on reading comprehension. <i>Memory &amp; Cognition</i>, 52, 225-239. <a href="https://doi.org/10.3758/s13421-023-01457-9" rel="noopener">https://doi.org/10.3758/s13421-023-01457-9</a></li>
+<li>Staub, A., Wolf, N., &amp; Dillon, B. W. (2026). Agreement Errors Disrupt Eye Movements in Reading Only When They Are Detected. <i>Open Mind</i>, 10, 1118-1156. <a href="https://doi.org/10.1162/opmi.a.374" rel="noopener">https://doi.org/10.1162/opmi.a.374</a></li>
+<li>Bohan, J. (2008). <i>Depth of processing and semantic anomalies</i>. PhD thesis, University of Glasgow. <a href="https://theses.gla.ac.uk/127/" rel="noopener">https://theses.gla.ac.uk/127/</a></li>
+</ul>
+<h3>Summary only</h3>
+<ul>
+<li>Slattery, T. J. (2009). Word misperception, the neighbor frequency effect, and the role of sentence context. <i>Journal of Experimental Psychology: Human Perception and Performance</i>, 35(6), 1969-1975. <a href="https://doi.org/10.1037/a0016894" rel="noopener">https://doi.org/10.1037/a0016894</a></li>
+<li>Pedersen, H. F., Fusaroli, R., Lauridsen, L. L., &amp; Parrila, R. (2016). Reading Processes of University Students with Dyslexia. <i>Dyslexia</i>, 22(4), 305-321. <a href="https://doi.org/10.1002/dys.1542" rel="noopener">https://doi.org/10.1002/dys.1542</a></li>
+<li>Islam, A., &amp; Inkpen, D. (2009). Real-word spelling correction using Google Web 1T 3-grams. <i>EMNLP 2009</i>, 1241. <a href="https://doi.org/10.3115/1699648.1699670" rel="noopener">https://doi.org/10.3115/1699648.1699670</a></li>
+<li>Berton, R., Kolasinska, A., Gaggi, O., Palazzi, C. E., &amp; Quadrio, G. (2020). A Chrome extension to help people with dyslexia. <i>AVI 2020</i>, 1-5. <a href="https://doi.org/10.1145/3399715.3399843" rel="noopener">https://doi.org/10.1145/3399715.3399843</a></li>
+<li>Burgers, C., Beukeboom, C. J., Sparks, L., &amp; Diepeveen, V. (2015). How (not) to inform patients about drug use. <i>Pharmacoepidemiology and Drug Safety</i>, 24(2), 137-143. <a href="https://doi.org/10.1002/pds.3679" rel="noopener">https://doi.org/10.1002/pds.3679</a></li>
+<li>Dodson, S. (2016). <i>Effects of field dependence-independence and passive highlights on comprehension</i>. Thesis. <a href="https://doi.org/10.14288/1.0300056" rel="noopener">https://doi.org/10.14288/1.0300056</a></li>
+<li>Price-Mohr, R. M., &amp; Price, C. B. (2024). Increasing inter-word spacing reduces migration errors and improves reading comprehension in students with dyslexia. <i>Dyslexia</i>, 30(4), e1787. <a href="https://doi.org/10.1002/dys.1787" rel="noopener">https://doi.org/10.1002/dys.1787</a></li>
+</ul>
+</main>
+</body>
+</html>

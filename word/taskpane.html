@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misread Catcher</title>
+<!-- Office.js, Microsoft's library that lets a side panel read the document. It must load from Microsoft's own address
+     (Microsoft's rule for add-ins). That library also makes its own
+     usage-report calls to Microsoft (seen on the live page). The add-in's own code makes no network calls. -->
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<link rel="stylesheet" href="lib/styleguide.css">
+<style>
+  body { margin: 0; }
+  main { padding: 12px 14px 20px; }
+  h1 { font-size: calc(var(--sg-scale-lg) * 1rem); margin: 0 0 4px; }
+  .help { color: var(--dim); font-size: calc(var(--sg-scale-sm) * 1rem); margin: 8px 0 0; }
+  fieldset { border: 0; padding: 0; margin: 10px 0 0; }
+  legend { font-weight: var(--sg-weight-heavy); margin-bottom: 2px; }
+  fieldset label { display: flex; gap: 8px; align-items: baseline; min-height: var(--sg-press, 44px); padding: 4px 0; cursor: pointer; }
+  fieldset label small { display: block; color: var(--dim); }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+  #count { margin: 10px 0 6px; font-weight: var(--sg-weight-bold); }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li + li { border-top: 1px solid var(--line); }
+  .mark { display: block; width: 100%; text-align: left; font: inherit; color: var(--ink); background: none; border: 0;
+          padding: 8px 4px; min-height: var(--sg-touch); cursor: pointer; border-radius: var(--sg-radius-small); }
+  .mark:hover { background: color-mix(in srgb, var(--cyan) 10%, transparent); }
+  .mark[aria-current="true"] { box-shadow: inset 3px 0 0 var(--cyan); background: color-mix(in srgb, var(--cyan) 14%, transparent); }
+  .mark .where { display: block; }
+  .mark .word { background: rgba(var(--cyan-rgb), .22); border-bottom: 2px dashed var(--cyan); font-weight: var(--sg-weight-bold); }
+  .mark .tip { display: block; color: var(--dim); font-size: calc(var(--sg-scale-sm) * 1rem); }
+  .sample { background: rgba(var(--cyan-rgb), .22); border-bottom: 2px dashed var(--cyan); }
+  .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  :focus-visible { outline: var(--sg-outline-focus) solid var(--cyan); outline-offset: var(--sg-focus-offset); }
+</style>
+</head>
+<body class="sg-page">
+<main>
+  <h1>Misread Catcher</h1>
+  <p class="help">Lists words in this document that a reader could take for a look-alike that turns the sentence round,
+    such as "unsafe" read as "safe". Choose a word to go to it.</p>
+  <fieldset id="levels">
+    <legend>How many to list</legend>
+    <!-- rows made from lib/levels.js, the same list as the browser extension -->
+  </fieldset>
+  <div class="bar">
+    <button class="sg-btn main" id="check" type="button">Check the document</button>
+    <button class="sg-btn second" id="prev" type="button" disabled>Previous</button>
+    <button class="sg-btn second" id="next" type="button" disabled>Next</button>
+  </div>
+  <p id="count" role="status" aria-live="polite">Not checked yet.</p>
+  <ol id="list" aria-label="Words to read with care"></ol>
+  <p class="help">Your document is never changed: nothing is underlined, coloured or saved into it. Choosing a word only
+    moves the cursor to it. If you edit the document, press Check the document again.</p>
+  <p class="help">It reads the main text, tables and lists. It does not read headers, footers, footnotes or text boxes.</p>
+  <p class="help">Misread Catcher doesn't send or save your document's words. Microsoft's own add-in library, which every
+    Word add-in must use, contacts Microsoft when it loads. The word list is credited in the project's TABLES-LICENCE.md (Wikibooks and
+    Tatoeba, CC BY-SA 4.0).</p>
+  <div class="say" id="say" role="status" aria-live="polite"></div>
+</main>
+<script src="lib/levels.js"></script>
+<script src="lib/word-finder.js"></script>
+<script src="lib/turn-words.js"></script>
+<script src="lib/swap-finder.js"></script>
+<script src="lib/swap-words.js"></script>
+<script src="core.js"></script>
+<script src="taskpane.js"></script>
+</body>
+</html>

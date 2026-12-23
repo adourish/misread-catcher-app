@@ -1,0 +1,29 @@
+/* The mark, the same as in the reading test: a light cyan tint and a dashed underline, so it never relies on colour
+   alone. This cyan (#128a99) stands out at least 4 to 1 against both white and black, so it shows on light and dark
+   pages. The word being looked at from the keyboard gets a stronger tint and a solid underline. */
+::highlight(misread-catcher) {
+  background-color: rgba(18, 138, 153, .22);
+  text-decoration: underline dashed #128a99 2px;
+}
+/* The words beside a careful word that belong to it: "do" and "use" in "do not use". */
+::highlight(misread-catcher-beside) {
+  background-color: rgba(18, 138, 153, .22);
+  text-decoration: underline dashed #128a99 2px;
+}
+/* The style with no tint: the dashed underline alone. */
+::highlight(misread-catcher-line) {
+  text-decoration: underline dashed #128a99 2px;
+}
+/* Bold, drawn over the words. A highlight can't change the letters' weight, so each letter is drawn again a hair to
+   each side. The words take no more room, so nothing on the page moves. */
+::highlight(misread-catcher-bold) {
+  text-shadow: .022em 0 0 currentColor, -.022em 0 0 currentColor;
+}
+/* Keywords in the style with no bold, and in PDFs: a paler tint and no underline. */
+::highlight(misread-catcher-key) {
+  background-color: rgba(18, 138, 153, .12);
+}
+::highlight(misread-catcher-focus) {
+  background-color: rgba(18, 138, 153, .45);
+  text-decoration: underline solid #128a99 3px;
+}

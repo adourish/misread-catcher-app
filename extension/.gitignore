@@ -1,0 +1,6 @@
+# Made by make.py from the finder and its word list (shared under CC BY-SA 4.0, see TABLES-LICENCE.md at the top of
+# the repository). Made again for each build, so not kept in git.
+lib/
+
+# The store zip, made by package.py.
+dist/

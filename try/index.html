@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misread Catcher: try it</title>
+<script>/* Follow the device's dark or light setting. */ if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "paper-light";</script>
+<link rel="stylesheet" href="styleguide.css">
+<style>
+  body { margin: 0; }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: calc(var(--sg-scale-xl) * 1rem); margin: 0 0 8px; }
+  h2 { font-size: calc(var(--sg-scale-lg) * 1rem); margin: 0 0 12px; }
+  p, li { max-width: 820px; }
+  .check-offer { box-sizing: border-box; margin: 16px 0; padding: 16px; }
+  .check-offer h2 { margin-bottom: 6px; }
+  .check-offer p { margin: 0 0 12px; }
+  .check-offer .sg-btn { min-height: var(--sg-press); }
+  .steps { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 20px; }
+  .steps .sg-chip { min-height: var(--sg-press); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+  .row .sg-btn, .answers .sg-btn { min-height: var(--sg-press); }
+  .sg-chips .sg-chip { min-height: var(--sg-press); }
+  textarea { min-height: 9em; resize: vertical; }
+  .sg-field textarea.short { min-height: 4em; }
+  .dim { color: var(--dim); }
+  .out, .msg { line-height: 1.7; padding: 16px; margin: 16px 0; background: var(--panel); white-space: pre-wrap; overflow-wrap: anywhere;
+    border: var(--sg-outline-normal) solid var(--line); border-radius: var(--sg-radius-card); }
+  .msg { font-size: 1.25rem; white-space: normal; }
+  /* The mark: a dashed underline (the shape) and a light cyan tint (the colour), so it never relies on colour alone. */
+  .mc-mark { background: rgba(var(--cyan-rgb), .22); border-bottom: 3px dashed var(--cyan-ink); padding: 0 2px; border-radius: 3px; }
+  .legend { color: var(--dim); display: flex; gap: 6px 16px; flex-wrap: wrap; margin: 0 0 8px; }
+  .marked-list { padding-left: 1.2em; }
+  footer { color: var(--dim); font-size: calc(var(--sg-scale-sm) * 1rem); max-width: 720px; margin: 0 auto; padding: 0 16px 32px; }
+  footer a, main > p a { color: var(--cyan-ink); }
+  .q { font-size: 1.15rem; font-weight: var(--sg-weight-heavy); margin: 0 0 14px; }
+  .answers { display: flex; flex-direction: column; gap: 10px; max-width: 480px; }
+  .answers .sg-btn { justify-content: flex-start; text-align: left; }
+  .step-count { color: var(--dim); font-weight: var(--sg-weight-bold); margin: 0 0 8px; }
+  .results li { margin-bottom: 6px; }
+  .send-choice { margin: 0 0 18px; }
+  .send-choice p { margin: 6px 0 0; color: var(--dim); }
+  .sg-note { margin: 12px 0; }
+  .sg-note.problem::before { content: "Problem: "; font-weight: var(--sg-weight-bold); color: var(--magenta-ink); }
+  .sg-note.problem { border-color: var(--magenta); border-style: dashed; }
+  .sg-toast { bottom: 16px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body class="sg-page">
+<main>
+  <h1>Misread Catcher: try it</h1>
+  <p>Some words are easy to misread without noticing, because the wrong word still makes sense: "unsafe" read as
+    "safe", or "untidy" read as "tidy". The misread catcher marks those words, so you look twice.
+    <a href="research/">The research behind it</a></p>
+  <div class="sg-note"><b>This is not a dyslexia test.</b> Everyone misreads words sometimes. The word check only
+    shows which kinds of words caught you out today.</div>
+
+  <!-- The word check, on offer as soon as the page opens. #word-check in the address goes straight to it. -->
+  <div class="sg-card check-offer" id="check-offer">
+    <h2>Which words catch you out?</h2>
+    <p>Read 10 short messages and answer a question about each. It takes about 2 minutes. Your answers stay on this
+      device.</p>
+    <button class="sg-btn" id="check-open" type="button">Try the word check</button>
+  </div>
+
+  <nav class="steps" aria-label="Steps">
+    <button class="sg-chip" type="button" data-view="try" aria-pressed="true">1. Try the marks</button>
+    <button class="sg-chip" type="button" data-view="check" aria-pressed="false">2. Word check</button>
+    <button class="sg-chip" type="button" data-view="send" aria-pressed="false">3. Send feedback</button>
+  </nav>
+
+  <!-- 1. Try the marks on your own text -->
+  <section id="view-try">
+    <h2>Try the marks on your own text</h2>
+    <p class="dim">Your text stays on this device. It is never sent anywhere, and it is never put in your feedback.</p>
+    <div class="sg-field">
+      <label for="text">Your text</label>
+      <textarea id="text" placeholder="Paste or type some text, such as an email or a letter." spellcheck="false"></textarea>
+    </div>
+    <div class="sg-field">
+      <span class="name" id="setting-name">How many marks</span>
+      <div class="sg-chips" role="group" aria-labelledby="setting-name" id="settings">
+        <button class="sg-chip" type="button" data-setting="more" aria-pressed="true">Fewer marks</button>
+        <button class="sg-chip" type="button" data-setting="every" aria-pressed="false">Catch more</button>
+      </div>
+      <span class="help">Fewer marks: only where the other word would also fit the sentence. Catch more: every word that
+        could be read as its opposite, and some with two letters swapped, such as "trail" and "trial".</span>
+    </div>
+    <div class="row">
+      <button class="sg-btn main" id="mark" type="button">Mark my text</button>
+      <button class="sg-btn" id="example" type="button">Use an example</button>
+    </div>
+    <div class="sg-loading" id="loading" role="status" hidden>Loading the word list...</div>
+    <div class="sg-note problem" id="mark-problem" role="alert" hidden></div>
+    <div id="result" hidden>
+      <p id="result-count" role="status"></p>
+      <div class="out" id="out"></div>
+      <p class="legend" id="legend"><span><span class="mc-mark">Like this</span>: a word that could be read as its opposite, or is easy to skip</span></p>
+      <ul class="marked-list" id="marked-list"></ul>
+    </div>
+  </section>
+
+  <!-- 2. The word check -->
+  <section id="view-check" hidden>
+    <div id="check-start">
+      <h2>A short word check</h2>
+      <ul>
+        <li>You read 10 short messages, one at a time, at your normal speed.</li>
+        <li>Press <b>Done reading</b> after reading it once. The message goes away and you answer one question.</li>
+        <li>It takes about 2 minutes. Your answers stay on this device.</li>
+      </ul>
+      <div class="row"><button class="sg-btn main" id="check-go" type="button">Start the word check</button></div>
+    </div>
+    <div id="check-read" hidden>
+      <p class="step-count" id="read-count"></p>
+      <div class="msg" id="msg"></div>
+      <div class="row"><button class="sg-btn main" id="done-reading" type="button">Done reading</button></div>
+    </div>
+    <div id="check-ask" hidden>
+      <p class="step-count" id="ask-count"></p>
+      <p class="q" id="q"></p>
+      <div class="answers" id="answers"></div>
+    </div>
+    <div id="check-end" hidden>
+      <h2>Your word check</h2>
+      <ul class="results" id="results"></ul>
+      <div class="sg-note">This is not a score and not a diagnosis. Ten messages are far too few to say anything about
+        your reading. It shows which kinds of words to look at twice.</div>
+      <details>
+        <summary>See each message</summary>
+        <ul class="results" id="review"></ul>
+      </details>
+      <div class="row">
+        <button class="sg-btn main" id="to-send" type="button">Send feedback</button>
+        <button class="sg-btn" id="check-again" type="button">Do the word check again</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Feedback -->
+  <section id="view-send" hidden>
+    <h2>Send feedback (if you like)</h2>
+    <p>Only these totals are sent, with what you type below. Not your text, not your name, and not which answers you
+      gave.</p>
+    <ul class="results" id="send-totals"></ul>
+    <div class="sg-field">
+      <label for="helped">What helped?</label>
+      <textarea id="helped" class="short" maxlength="1200"></textarea>
+    </div>
+    <div class="sg-field">
+      <label for="in-the-way">What got in the way?</label>
+      <textarea id="in-the-way" class="short" maxlength="1200"></textarea>
+      <span class="help">Please don't put your name, email address or anything about your health here.</span>
+    </div>
+    <div class="send-choice">
+      <button class="sg-btn main" id="send-form" type="button">Send with a Google form</button>
+      <p>Opens a form with your answers filled in. You can check and change them, then press Submit. No account or
+        sign-in needed. Only the project team sees the answers.</p>
+    </div>
+    <div class="send-choice" id="github-choice">
+      <button class="sg-btn" id="send-github" type="button">Send as a GitHub issue</button>
+      <p>For people with a GitHub account. The issue is public and shows your GitHub name. You see it before posting.</p>
+    </div>
+    <div class="send-choice">
+      <button class="sg-btn" id="send-copy" type="button">Copy my results</button>
+      <p>Copies the same totals, to paste wherever you like.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  The word list is picked from words counted in the text of <a href="https://www.wikibooks.org/">Wikibooks</a> and
+  <a href="https://tatoeba.org">Tatoeba</a>, with thanks to their writers. The list is shared under
+  <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0</a>
+  (<a href="data/TABLES-LICENCE.md">where they come from</a>). The page and the program are under the MIT licence.
+</footer>
+<div class="sg-toast" id="toast" role="status" hidden></div>
+<script src="finder.js"></script>
+<script src="swap-finder.js"></script>
+<script src="checks.js"></script>
+<script src="settings.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

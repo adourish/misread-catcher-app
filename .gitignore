@@ -1,0 +1,11 @@
+corpus/
+sample/
+tables/
+sample-fresh/
+sample-check/
+sample-miss/
+sample-three/
+sample-orders/
+sample-v1/
+__pycache__/
+sample-looks/

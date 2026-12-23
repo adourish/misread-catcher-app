@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Misread Catcher",
+  "short_name": "Misread Catcher",
+  "version": "1.2.1",
+  "description": "Marks words you could misread without noticing, plus key details like dates. Made with dyslexia in mind. Nothing is collected.",
+  "minimum_chrome_version": "105",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "lib/word-finder.js",
+        "lib/turn-words.js",
+        "lib/swap-finder.js",
+        "lib/swap-words.js",
+        "lib/keywords.js",
+        "levels.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "css": [
+        "marks.css"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "Misread Catcher",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "commands": {
+    "next-mark": {
+      "suggested_key": {
+        "default": "Alt+Shift+N"
+      },
+      "description": "Go to the next marked word and show its look-alike"
+    },
+    "previous-mark": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Go to the previous marked word"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

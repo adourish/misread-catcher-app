@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The Word add-in's manifest: tells Word the panel's name, where its page is, and what it may do.
+     Permissions are ReadDocument: Word itself refuses any change to the document from this add-in.
+     Every address is the public site's word/ folder (https, so no certificate is needed). The add-in only works once
+     those files are published there, which needs the maker's yes. -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>6b1270c1-66f7-4107-8228-5373bf5dd757</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Misread Catcher project</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Misread Catcher"/>
+  <Description DefaultValue="Lists words a reader could take for a look-alike that turns the sentence round. Never changes the document."/>
+  <IconUrl DefaultValue="https://adourish.github.io/misread-catcher/word/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://adourish.github.io/misread-catcher/word/assets/icon-64.png"/>
+  <SupportUrl DefaultValue="https://adourish.github.io/misread-catcher/"/>
+  <AppDomains>
+    <AppDomain>https://adourish.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.3">
+      <Set Name="WordApi" MinVersion="1.3"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://adourish.github.io/misread-catcher/word/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="Site.Url"/>
+          </GetStarted>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="MisreadCatcher.Group">
+                <Label resid="Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16"/>
+                  <bt:Image size="32" resid="Icon.32"/>
+                  <bt:Image size="80" resid="Icon.80"/>
+                </Icon>
+                <Control xsi:type="Button" id="MisreadCatcher.Open">
+                  <Label resid="Button.Label"/>
+                  <Supertip>
+                    <Title resid="Button.Label"/>
+                    <Description resid="Button.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16"/>
+                    <bt:Image size="32" resid="Icon.32"/>
+                    <bt:Image size="80" resid="Icon.80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>MisreadCatcher.Pane</TaskpaneId>
+                    <SourceLocation resid="Pane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://adourish.github.io/misread-catcher/word/assets/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="https://adourish.github.io/misread-catcher/word/assets/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="https://adourish.github.io/misread-catcher/word/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Pane.Url" DefaultValue="https://adourish.github.io/misread-catcher/word/taskpane.html"/>
+        <bt:Url id="Site.Url" DefaultValue="https://adourish.github.io/misread-catcher/"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Group.Label" DefaultValue="Misread Catcher"/>
+        <bt:String id="Button.Label" DefaultValue="Check words"/>
+        <bt:String id="GetStarted.Title" DefaultValue="Misread Catcher is ready"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Button.Tip" DefaultValue="List words a reader could misread without noticing. Your document is never changed."/>
+        <bt:String id="GetStarted.Description" DefaultValue="On the Home tab, choose Check words to open the panel."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

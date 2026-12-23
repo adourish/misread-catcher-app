@@ -1,0 +1,28 @@
+/* The PDF reader's own layout. Colours and parts come from styleguide.css; the page itself is always shown on white,
+   as it was made. */
+html, body { height: 100%; overflow: hidden; }
+body { margin: 0; display: flex; flex-direction: column; }
+[hidden] { display: none !important; }
+#bar { flex-wrap: wrap; row-gap: 6px; }
+#bar h1 { flex: 1 1 14rem; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.group { display: inline-flex; align-items: center; gap: 6px; font-weight: var(--sg-weight-bold); white-space: nowrap; }
+.tools svg, #find svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+a.sg-btn { text-decoration: none; }
+#page { width: 3.2em; font: inherit; text-align: right; color: var(--ink); background: var(--panel); border: 2px solid var(--line); border-radius: var(--sg-radius-field); padding: 4px 6px; min-height: var(--sg-press); box-sizing: border-box; }
+#size { min-width: 3.2em; text-align: center; }
+#find { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 12px; border-bottom: 1px solid var(--line); font-weight: var(--sg-weight-bold); }
+#find .sg-search { width: min(20rem, 100%); }
+#note { margin: 8px 12px; }
+#place { position: relative; flex: 1; min-height: 0; overflow: auto; }
+#start { max-width: 34rem; margin: 12vh auto 0; padding: 0 20px; text-align: center; }
+#start p { line-height: 1.6; }
+#place.drop { outline: 3px dashed var(--cyan); outline-offset: -8px; }
+#scroller { position: absolute; inset: 0; overflow: auto; }
+.pdfViewer .page { margin: 10px auto; border: 0; box-shadow: 0 1px 6px rgba(0, 0, 0, .4); }
+/* PDF.js has a moving picture for a page still being drawn; it isn't shipped, and a blank page is calmer. */
+.pdfViewer .page.loadingIcon::after { background: none !important; }
+/* Found words get an outline as well as a colour, so a match and a mark never look the same. */
+.textLayer .highlight { background-color: rgba(255, 212, 0, .3); outline: 2px solid rgba(120, 95, 0, .75); border-radius: 2px; }
+.textLayer .highlight.selected { background-color: rgba(255, 212, 0, .55); outline: 3px solid #000; }
+@media (max-width: 700px) { #bar { position: static; } #size { display: none; } }

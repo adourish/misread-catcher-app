@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper-light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misread Catcher: privacy</title>
+<link rel="stylesheet" href="styleguide.css">
+<style>
+  main { max-width: 720px; margin: 0 auto; padding: 24px 18px 48px; }
+  h1 { font-size: calc(var(--sg-scale-hero) * 1rem); margin: 0 0 6px; }
+  h2 { font-size: calc(var(--sg-scale-xl) * 1rem); margin: 28px 0 8px; }
+  li { margin: 4px 0; }
+  .dim { color: var(--dim); }
+</style>
+<script>
+  // Follow the device: dark or light.
+  if (matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "midnight";
+</script>
+</head>
+<body class="sg-page">
+<main>
+  <h1>Misread Catcher: privacy</h1>
+  <p class="dim">For the Misread Catcher browser extension. Last changed 2026-12-23.</p>
+
+  <div class="sg-note done"><b>In short:</b> Misread Catcher collects nothing and sends nothing. It has no account,
+    no tracking, no adverts and no connection to any server. It keeps only your settings, in your own browser.</div>
+
+  <h2>What it does with the pages you read</h2>
+  <ul>
+    <li>To mark words and list keywords, it reads the text of the page you are on, inside your browser, on your computer.</li>
+    <li>That text is never saved, copied anywhere, or sent anywhere. When you leave the page, it's gone.</li>
+    <li>It doesn't change the page: the marks are drawn on top of it.</li>
+    <li>It skips text you are typing, editable boxes and code.</li>
+    <li>The "At a glance" list is made from the page when you open it, and isn't kept.</li>
+    <li>When you open a PDF with marks, the PDF is read the same way, in your browser, and isn't sent anywhere.</li>
+  </ul>
+
+  <h2>What it stores</h2>
+  <p>Only your settings, in your browser's own storage for extensions (<code>chrome.storage.local</code>):</p>
+  <ul>
+    <li>whether marks are on or off;</li>
+    <li>how many words to mark: "Fewer marks" or "Catch more";</li>
+    <li>how marks look: "Bold and tint", "Bold" or "Tint";</li>
+    <li>whether keywords are shown;</li>
+    <li>the names of sites where you turned marks off (for example <code>example.com</code>).</li>
+  </ul>
+  <p>These stay on this computer, in this browser. They aren't synced to your account or sent anywhere. Removing the
+    extension removes them.</p>
+
+  <h2>What it never does</h2>
+  <ul>
+    <li>No personal details, browsing history, page addresses or text are collected.</li>
+    <li>No analytics, cookies, adverts or tracking.</li>
+    <li>Nothing is sold or shared, because nothing is collected.</li>
+    <li>No code is loaded from the internet: everything it runs comes in the extension itself.</li>
+  </ul>
+
+  <h2>Permissions it asks for</h2>
+  <ul>
+    <li><b>Read the pages you visit:</b> needed to find words to mark and keywords. The text stays in your browser.</li>
+    <li><b>Storage:</b> to remember the settings above.</li>
+  </ul>
+
+  <h2>Links to our web pages</h2>
+  <p>The settings window has links to a 2-minute word check and to the research behind the tool. Nothing opens unless you
+    press it, and the extension passes nothing on. In the word check, your answers stay on your device unless you choose to send feedback.</p>
+
+  <h2>Changes and questions</h2>
+  <p>Changed on 2026-12-23, for version 1.2.1: two more settings are kept, the mark style and whether keywords are
+    shown. Still nothing is collected or sent.</p>
+  <p>If this ever changes, this page will say so first, with the date, before a new version does anything different.
+    Questions can be asked through the "Support" tab on the extension's store page.</p>
+</main>
+</body>
+</html>

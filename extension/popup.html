@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Misread Catcher</title>
+<link rel="stylesheet" href="styleguide.css">
+<style>
+  body { margin: 0; width: 320px; }
+  main { padding: 12px 14px 14px; }
+  h1 { font-size: calc(var(--sg-scale-lg) * 1rem); margin: 0 0 4px; }
+  .now { color: var(--dim); margin: 0 0 12px; }
+  .pdf { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+  [hidden] { display: none !important; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: var(--sg-press); }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row span { font-weight: var(--sg-weight-bold); }
+  fieldset { border: 0; padding: 0; margin: 12px 0 0; }
+  legend { font-weight: var(--sg-weight-heavy); margin-bottom: 4px; }
+  fieldset label { display: flex; gap: 8px; align-items: baseline; min-height: var(--sg-press); padding: 4px 0; cursor: pointer; }
+  fieldset label small { display: block; color: var(--dim); }
+  .help { color: var(--dim); font-size: calc(var(--sg-scale-sm) * 1rem); margin: 12px 0 0; }
+  kbd { font: inherit; font-weight: var(--sg-weight-bold); }
+  .sample { background: rgba(18, 138, 153, .22); border-bottom: 2px dashed #128a99; }
+  #glance h2 { font-size: 1rem; margin: 0 0 4px; }
+  #glance h3 { font-size: calc(var(--sg-scale-sm) * 1rem); margin: 8px 0 4px; }
+  #glance div { display: flex; flex-wrap: wrap; gap: 6px; }
+  #glance button { max-width: 100%; text-align: start; white-space: normal; }
+  #glance { margin: 0 0 12px; }
+</style>
+</head>
+<body class="sg-page">
+<main>
+  <h1>Misread Catcher</h1>
+  <p class="now" id="now" role="status">Looking at this page...</p>
+  <section id="glance" aria-label="At a glance" hidden></section>
+  <p class="pdf"><button class="sg-btn main" id="pdf-open" type="button" hidden>Open with marks</button>
+    <button class="sg-btn" id="pdf-choose" type="button">Choose a PDF file</button></p>
+  <div class="row"><span id="all-name">Mark words</span><button class="sg-btn" id="all" type="button" aria-pressed="true" aria-labelledby="all-name all">On</button></div>
+  <div class="row" id="site-row"><span id="site-name">On this site</span><button class="sg-btn" id="site" type="button" aria-pressed="true" aria-labelledby="site-name site">On</button></div>
+  <div class="row"><span id="keys-name">Show keywords</span><button class="sg-btn" id="keys" type="button" aria-pressed="true" aria-labelledby="keys-name keys">On</button></div>
+  <fieldset id="styles">
+    <legend>Mark style</legend>
+    <!-- rows made from levels.js -->
+  </fieldset>
+  <fieldset id="levels">
+    <legend>How many to mark</legend>
+    <!-- rows made from levels.js -->
+  </fieldset>
+  <p class="help">A marked word looks like <span class="sample">this</span>. Point at it or tap it to see what it could be
+    read as. From the keyboard: <kbd>Alt+Shift+N</kbd> for the next marked word, <kbd>Alt+Shift+P</kbd> for the one before.</p>
+  <p class="help">Keywords are what to do, when, how much and who. They are found by simple rules, so some are missed. PDFs always use the tint.</p>
+  <p class="help">It marks words whose look-alike turns the sentence round, such as "unsafe" read as "safe".</p>
+  <p class="help">Nothing is sent anywhere. Settings stay in this browser.</p>
+  <p class="help"><a id="word-check" href="https://adourish.github.io/misread-catcher/#word-check" target="_blank" rel="noopener">Try the 2-minute word check</a><br>
+    <a id="research" href="https://adourish.github.io/misread-catcher/research/" target="_blank" rel="noopener">The research behind it</a></p>
+</main>
+<script src="levels.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
