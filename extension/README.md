@@ -4,8 +4,7 @@ Marks words on web pages that a reader might misread without noticing, where the
 round ("unsafe" read as "safe", "cannot" read as "can"). Point at a mark, tap it, or use the keyboard to see what it
 could be read as.
 
-**Status:** version 1.1.0 was sent to the Chrome Web Store for review on 23 December 2026, not yet to Edge's store.
-Version 1.2.1 is ready to follow it.
+**Status:** version 1.2.1 was sent to the Chrome Web Store for review on 23 December 2026, not yet to Edge's store.
 Nothing is uploaded without the maker: the store
 text, privacy page, pictures and the maker's steps are in `store/` (`store/PUBLISH.md`). `package.py` makes the
 zip, and `tools/check_all.py` runs every check in Chrome and Edge.

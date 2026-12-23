@@ -59,8 +59,8 @@ We looked for earlier studies before trusting the idea, and kept the ones that g
 
 ## Where things stand (December 2026)
 
-- **Browser extension** (Chrome and Edge): 1.1.0 was sent to the Chrome Web Store for review on 23 December 2026.
-- **Extension 1.2.1**, with keywords in bold for skimming: ready to follow it into the store.
+- **Browser extension** (Chrome and Edge): 1.2.1, with keywords in bold for skimming, was sent to the Chrome Web
+  Store for review on 23 December 2026.
 - **[Try-it page](https://adourish.github.io/misread-catcher/):** public. Paste your own text and see the marks, or try the
   [2-minute word check](https://adourish.github.io/misread-catcher/#word-check).
 - **Word side panel:** built, not yet tried in Word itself.
