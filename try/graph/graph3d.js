@@ -39,6 +39,7 @@
     "rests-on":             { c: "cyan",    dash: [], w: 1.8,     say: "rests on" },
     "goes-against-feature": { c: "magenta", dash: [7, 5], w: 1.8, say: "is why we left out" },
     "uses-data":            { c: "yellow",  dash: [8, 4], w: 1.4, say: "reuses the data of" },
+    "same-data":            { c: "yellow",  dash: [2, 3], w: 2,   say: "counted as one study with" },
     "has-data":             { c: "yellow",  dash: [8, 4], w: 1.4, say: "has its data in" },
     "described-in":         { c: "yellow",  dash: [8, 4], w: 1.2, say: "is described in", quiet: true },
     "could-test":           { c: "cyan",    dash: [8, 4], w: 1.4, say: "could test" },
@@ -342,7 +343,8 @@
     if (chosen) sel.links.forEach(function (e) { var o = other(e, sel); if (o.P) linkWords(e, sel.P, o.P, false); });
     // a link's words go at the first free spot along its line, else nearby, else are left off
     function linkWords(e, a, b, must) {
-      var text = LINK[e.rel].say + (e.md.strength ? ", " + e.md.strength : ""), w = size(text, 12) - 2;
+      var model = function (n) { return n.kind === "finding" && n.links.some(function (l) { return l.rel === "studied-in" && l.a === n && l.b.m.participant === "AI model"; }); };
+      var text = LINK[e.rel].say + (e.md.strength ? ", " + e.md.strength : "") + (["supports", "goes-against", "fails-to-repeat", "narrows"].indexOf(e.rel) >= 0 && model(e.a) !== model(e.b) ? ", model vs people" : ""), w = size(text, 12) - 2;
       var spots = [.5, .6, .4, .7, .3, .8].map(function (f) { return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f }; });
       var at = spots.filter(function (q) { return q.x > w / 2 + 2 && q.x < W - w / 2 - 2 && q.y > 12 && q.y < H - 12 && free(q.x, q.y, w, 20); })[0] || spot(spots[0].x, spots[0].y, w, 20, must);
       if (!at) return;

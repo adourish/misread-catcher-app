@@ -9,12 +9,12 @@
   var ends = [null, null], chains = [], chainOn = -1, cmp = [], matches = null;
   var WORD = { paper: "Paper", finding: "Finding", concept: "Subject", method: "Method", people: "Group of people", measure: "Measure", gap: "Nothing found yet", feature: "Our feature", idea: "Idea to test (ours, not tested)", analysis: "Our analysis (not peer reviewed)", dataset: "Dataset", group: "Topic" };
   var FF = ["supports", "goes-against", "fails-to-repeat", "narrows"];   // links from one finding to another: the strongest kind of chain
-  var ORDER = FF.concat(["in-paper", "about", "measures", "studied-in", "uses-method", "rests-on", "goes-against-feature", "tests-idea", "has-data", "uses-data", "described-in", "could-test", "idea-from", "idea-fills", "cites", "gap-in"]);
+  var ORDER = FF.concat(["in-paper", "about", "measures", "studied-in", "uses-method", "rests-on", "goes-against-feature", "same-data", "tests-idea", "has-data", "uses-data", "described-in", "could-test", "idea-from", "idea-fills", "cites", "gap-in"]);
   var OUT = { "supports": "Supports", "goes-against": "Goes against", "fails-to-repeat": "Fails to repeat", "narrows": "Narrows", "cites": "Cites", "in-paper": "In the paper",
-    "uses-method": "Method", "studied-in": "Who took part", "about": "About", "measures": "What was measured", "gap-in": "A gap in", "rests-on": "Rests on", "goes-against-feature": "Left out because of", "idea-from": "Draws on", "idea-from:for": "Findings for it", "idea-from:against": "Findings against it", "idea-from:background": "Background", "idea-fills": "Would fill the gap", "tests-idea": "The idea it tests", "uses-data": "Reuses the data of", "has-data": "Its own data", "described-in": "Described in", "could-test": "Ideas of ours it could test" };
+    "uses-method": "Method", "studied-in": "Who took part", "about": "About", "measures": "What was measured", "gap-in": "A gap in", "rests-on": "Rests on", "goes-against-feature": "Left out because of", "idea-from": "Draws on", "idea-from:for": "Findings for it", "idea-from:against": "Findings against it", "idea-from:background": "Background", "idea-fills": "Would fill the gap", "tests-idea": "The idea it tests", "uses-data": "Reuses the data of", "has-data": "Its own data", "described-in": "Described in", "could-test": "Ideas of ours it could test", "same-data": "Counted as one study with" };
   var IN = { "supports": "Supported by", "goes-against": "Findings that go against it", "fails-to-repeat": "Findings that failed to repeat it", "narrows": "Narrowed by", "cites": "Cited by",
     "in-paper": "Findings in this paper", "uses-method": "Findings that use it", "studied-in": "Findings from these people", "about": "Findings about it", "measures": "Findings that measure it",
-    "gap-in": "Gaps we found here", "rests-on": "Our features that rest on it", "goes-against-feature": "Our features left out because of it", "idea-from": "Ideas to test (ours, not tested) that draw on it", "idea-fills": "Ideas to test (ours, not tested) that would fill it", "tests-idea": "Our analyses that test it", "uses-data": "Studies and analyses that reuse it", "has-data": "The study whose own data it is", "described-in": "Datasets it describes", "could-test": "Datasets that could test it" };
+    "gap-in": "Gaps we found here", "rests-on": "Our features that rest on it", "goes-against-feature": "Our features left out because of it", "idea-from": "Ideas to test (ours, not tested) that draw on it", "idea-fills": "Ideas to test (ours, not tested) that would fill it", "tests-idea": "Our analyses that test it", "uses-data": "Studies and analyses that reuse it", "has-data": "The study whose own data it is", "described-in": "Datasets it describes", "could-test": "Datasets that could test it", "same-data": "Counted as one study with" };
   var READ = { full: "Read in full", part: "Read in part", summary: "Only the summary was read", none: "Not read by us: found through who cites whom" };
   var CHECKED = { agent: "checked by a second AI agent", person: "checked by a person", no: "not checked yet" };
   var CHECK = { agent: "Checked against the paper by a second AI agent", person: "Checked against the paper by a person", no: "Not checked yet" };
@@ -36,8 +36,14 @@
     return small ? el("span", {}, [b, el("span", { "class": "small", text: " " + small })]) : b;
   }
   function linksOf(n, rel, out) { return n.links.filter(function (e) { return e.rel === rel && (out == null || (e.a === n) === out); }).map(function (e) { return other(e, n); }); }
+  function isModel(n) { return n.kind === "finding" && linksOf(n, "studied-in", true).some(function (g) { return g.m.participant === "AI model"; }); }   // a finding about AI models, never people
+  function sameData(e) {   // a link between findings from two papers that report one experiment: not two studies agreeing
+    if (FF.indexOf(e.rel) < 0) return false; var p = paperOf(e.a), q = paperOf(e.b);
+    return !!(p && q && p !== q && p.links.some(function (l) { return l.rel === "same-data" && other(l, p) === q; }));
+  }
+  function crosses(e) { return FF.indexOf(e.rel) >= 0 && isModel(e.a) !== isModel(e.b); }   // a link between a model finding and a people finding
   function paperOf(f) { return linksOf(f, "in-paper", true)[0] || null; }
-  function say(e) { return G3.LINK[e.rel].say + (e.md.strength ? " (" + e.md.strength + ")" : ""); }
+  function say(e) { return G3.LINK[e.rel].say + (e.md.strength ? " (" + e.md.strength + ")" : "") + (crosses(e) ? " (model vs people)" : "") + (sameData(e) ? " (we count these two reports as one study)" : ""); }
 
   /* ---------- choosing: the one place the views meet ---------- */
   function choose(x) {
@@ -112,7 +118,8 @@
     }
     if (x.kind === "finding" || x.kind === "analysis") {
       if (paper) row("Paper", go(paper, paper.label));
-      row("The numbers", m.numbers); row("Who took part", [m.who, m.n && m.who && String(m.who).indexOf(String(m.n)) < 0 ? "(" + m.n + " people)" : ""].filter(Boolean).join(" "));
+      if (isModel(x)) d.appendChild(el("p", { "class": "small", text: "This finding is about AI models, not people. It is never counted as a study with people." }));
+      row("The numbers", m.numbers); if (isModel(x)) row("What was tested", "AI models (not people)" + (m.models && m.models.length ? ": " + m.models.join(", ") : "")); else row("Who took part", [m.who, m.n && m.who && String(m.who).indexOf(String(m.n)) < 0 ? "(" + m.n + " people)" : ""].filter(Boolean).join(" "));
       row("Language", m.language); row("How it was done", m.design); row("Limits", m.limits);
       row("Where in the paper", [m.section, m.page ? "page " + m.page : ""].filter(Boolean).join(", "));
       if (m.sectionUrl && m.sectionLink !== "none") row("Link", el("a", { href: m.sectionUrl, rel: "noopener", text: { anchor: "Open the paper at this section", text: "Open the paper near these words", page: "Open a free copy at this page" }[m.sectionLink] || "Open the paper" }));
@@ -142,7 +149,12 @@
       if (m.url) row("Where it is", el("a", { href: m.url, rel: "noopener", text: "Open the dataset's page" }));
       row("How to get it", { open: "open to everyone", "after sign-up": "after signing up", "on request": "by asking the authors" }[m.access] || m.access);
       row("Licence", m.licence); row("What the authors ask", m.terms);
-      row("What is in it", (m.contents || []).join(", ")); row("Who", [m.groups, m.n ? "(" + m.n + " people)" : ""].filter(Boolean).join(" ")); row("Language", m.language); row("Size", m.dataSize);
+      row("What is in it", (m.contents || []).join(", "));
+      row("Shortest looks in the files", m.shortestFixation); row("Skipped words", m.skipping); row("Questions on understanding", m.comprehension);
+      if (m.describedIn && m.describedIn.length) row("Papers that describe it", el("ul", { "class": "links" }, m.describedIn.map(function (p) {
+        var doi = p.doi && /^10\./.test(p.doi) ? p.doi : null;
+        return el("li", {}, [p.cite || "", doi ? el("span", { "class": "why" }, [el("a", { href: "https://doi.org/" + doi, rel: "noopener", text: "doi " + doi })]) : p.doi ? el("span", { "class": "why", text: p.doi }) : null]);
+      }))); row("Who", [m.groups, m.n ? "(" + m.n + " people)" : ""].filter(Boolean).join(" ")); row("Language", m.language); row("Size", m.dataSize);
       row("How far we looked", m.opened === "files" ? "we looked inside the files" : m.opened === "page only" ? "we read only its page, not the files" : m.opened);
       row("Checked", [CHECKED[m.checked] ? CHECKED[m.checked].replace(/^./, function (c) { return c.toUpperCase(); }) : "", m.checkNote].filter(Boolean).join(". "));
       d.appendChild(el("p", { "class": "small", text: "This page describes the dataset and links to it. None of its data is copied here." }));
@@ -159,6 +171,9 @@
       d.appendChild(el("h3", { text: (out ? OUT[head] || OUT[rel] : IN[rel]) || rel }));
       d.appendChild(el("ul", { "class": "links" }, groups[k].slice(0, 40).map(function (e) {
         var o = other(e, x), md = e.md, bits = [];
+        if (crosses(e)) bits.push("model vs people");
+        if ((sameData(e) || e.rel === "same-data") && md.reason !== SAME) bits.push(SAME);
+        if (md.which) bits.push(md.which);
         if (md.strength) bits.push("strength: " + md.strength);
         if (md.source) bits.push(md.source === "ours" ? "our reading" : "the authors' claim");
         if (md.cannotShow) bits.push("cannot show: " + md.cannotShow);
@@ -198,12 +213,13 @@
   //    most, so at most two other links, and at most 4 steps);
   // 0: not a connection: anything through one of our ideas, a shared group of people or method, a gap, a paper both cite,
   //    or a longer way round.
-  var LOOSE = ["uses-method", "studied-in", "gap-in", "idea-from", "idea-fills", "tests-idea", "cites", "has-data", "uses-data", "described-in", "could-test"];   // sharing a dataset is not a connection either
+  var SAME = "The two reports describe the same readers, pages, set-up and scores. We have not confirmed that they share data. To be safe we count them as one study.";
+  var LOOSE = ["uses-method", "studied-in", "gap-in", "idea-from", "idea-fills", "tests-idea", "cites", "has-data", "uses-data", "described-in", "could-test", "same-data"];   // sharing a dataset is not a connection either
   var COST = { "supports": 1, "goes-against": 1, "narrows": 1, "fails-to-repeat": 1, "idea-from": 12, "cites": 4, "in-paper": 4, "about": 5, "measures": 6, "uses-method": 30, "studied-in": 30, "gap-in": 30 };
   function cost(e) { return COST[e.rel] || 9; }
   function grade(c) {
     var es = c.edges;
-    if (es.some(function (e) { return LOOSE.indexOf(e.rel) >= 0; }) || es.filter(function (e) { return FF.indexOf(e.rel) < 0; }).length > 2 || es.length > 4) return 0;
+    if (es.some(function (e) { return LOOSE.indexOf(e.rel) >= 0 || sameData(e); }) || es.filter(function (e) { return FF.indexOf(e.rel) < 0; }).length > 2 || es.length > 4) return 0;
     return es.every(function (e) { return FF.indexOf(e.rel) >= 0; }) ? 1 : 2;
   }
   function shortest(a, b, banN, banE) {   // the cheapest chain from a to b, avoiding some boxes and links (Dijkstra)
@@ -245,8 +261,9 @@
   function kindOf(c) {   // what the chain says, in words
     var g = grade(c), via = c.nodes.slice(1, -1).filter(function (n) { return n.kind !== "finding"; });
     var name = function (n) { return (n.kind === "paper" ? "the paper “" : n.kind === "idea" ? "our untested idea “" : "the shared " + kindWord(n) + " “") + n.label + "”"; };
-    if (g === 1) return "Findings that bear on each other";
+    if (g === 1) return "Findings that bear on each other" + (c.edges.some(crosses) ? " (one side is AI models, not people)" : "");
     if (g === 2) return "Same topic or measure: worth comparing, but no one has linked them" + (via.length ? " (through " + via.map(name).join(", then ") + ")" : "");
+    if (c.edges.some(function (e) { return e.rel === "same-data" || sameData(e); })) return "Not a connection: two reports we count as one study";
     if (c.edges.some(function (e) { return e.rel === "idea-from" || e.rel === "idea-fills" || e.rel === "tests-idea"; })) return "Not a connection: only through our untested idea";
     return "Not a connection" + (via.length ? ": only through " + via.map(name).join(", then ") : "") + (c.edges.length > 4 ? ", a long way round" : "");
   }
@@ -303,7 +320,7 @@
     if (cmp.length < 2) return;
     var rows = [["Finding", function (f) { return go(f); }], ["Paper", function (f) { var p = paperOf(f); return p ? p.label : ""; }], ["In one sentence", "text"], ["The numbers", "numbers"],
       ["What was measured", function (f) { return f.links.filter(function (e) { return e.rel === "measures" && e.a === f; }).map(function (e) { return e.b.label + (e.md.valueText ? ": " + e.md.valueText : "") + (e.md.group ? " (" + e.md.group + ")" : ""); }).join("; "); }],
-      ["Who took part", "who"], ["How many people", "n"], ["Language", "language"], ["How it was done", "design"], ["Limits", "limits"],
+      ["Who took part", "who"], ["How many people", function (f) { return isModel(f) ? "none: AI models" + (f.m.models && f.m.models.length ? " (" + f.m.models.join(", ") + ")" : "") : f.m.n; }], ["Language", "language"], ["How it was done", "design"], ["Limits", "limits"],
       ["How strong (our judgement)", "strength"], ["Checked", function (f) { return CHECK[f.m.checked] || ""; }], ["Where in the paper", function (f) { return [f.m.section, f.m.page ? "page " + f.m.page : ""].filter(Boolean).join(", "); }]];
     var t = el("table", { "class": "cmp" }, [el("caption", { "class": "small", text: "Each column is one finding." }),
       el("tbody", {}, rows.map(function (r) {
@@ -315,12 +332,12 @@
   /* ---------- the gaps grid: topics against groups of people ---------- */
   function gaps() {
     var box = $("gapgrid"); box.textContent = "";
-    var topics = G.filter(function (g) { return !g.extra && g.findings; }), people = N.filter(function (n) { return n.kind === "people"; });
+    var topics = G.filter(function (g) { return !g.extra && g.findings; }), people = N.filter(function (n) { return n.kind === "people" && n.m.participant !== "AI model"; });   // AI models are not a group of people
     if (!people.length || !topics.length) { box.appendChild(el("p", { "class": "small", text: "Not enough data for the grid yet." })); return; }
     var head = el("tr", {}, [el("th", { scope: "col", text: "Topic" })].concat(people.map(function (p) { return el("th", { scope: "col", text: p.label }); })));
     var body = topics.map(function (t) {
       return el("tr", {}, [el("th", { scope: "row", text: t.label })].concat(people.map(function (p) {
-        var hits = t.items.filter(function (f) { return f.kind === "finding" && linksOf(f, "studied-in", true).indexOf(p) >= 0; });
+        var hits = t.items.filter(function (f) { return f.kind === "finding" && !isModel(f) && linksOf(f, "studied-in", true).indexOf(p) >= 0; });
         if (!hits.length) return el("td", { "class": "none" }, [el("span", { text: "none found" })]);
         return el("td", {}, [el("button", { type: "button", "class": "go", on: function () { setFilters({ topic: t.id, people: p.id }); } }, [hits.length + (hits.length === 1 ? " finding" : " findings")])]);
       })));
@@ -422,7 +439,7 @@
       if (f.from && !(m.year >= +f.from)) return false;
       if (f.to && !(m.year <= +f.to)) return false;
       if (f.strength && m.strength !== f.strength) return false;
-      if (f.nmin && !(m.n >= +f.nmin)) return false;
+      if (f.nmin && (isModel(x) || !(m.n >= +f.nmin))) return false;
       if (f.read && (!p || p.m.read !== f.read)) return false;
       return true;
     });
@@ -576,7 +593,7 @@
       byId[n.id] = n;
       var linked = n.links.map(function (e) { return other(e, n); }).filter(function (o) { return o.kind !== "finding" && o.kind !== "paper"; }).map(function (o) { return o.label; });
       var m = n.m, p = n.kind === "finding" ? paperOf(n) : null;
-      hay.set(n, [n.label, m.text, m.groups, m.terms, m.licence, m.dataNote, m.toTest, m.guess, m.needs, m.readNote, m.numbers, m.who, m.n, m.language, m.design, m.limits, m.section, m.checkNote, m.authors, m.year, m.title, m.venue, m.via, p && p.label, n.g && n.g.label, word(n)].concat(linked).filter(function (v) { return v != null && v !== ""; }).join(" ").toLowerCase());
+      hay.set(n, [n.label, m.text, m.shortestFixation, m.skipping, m.comprehension, m.groups, m.terms, m.licence, m.dataNote, m.toTest, m.guess, m.needs, m.readNote, m.numbers, m.who, m.n, m.language, m.design, m.limits, m.section, m.checkNote, m.authors, m.year, m.title, m.venue, m.via, p && p.label, n.g && n.g.label, word(n)].concat(linked).filter(function (v) { return v != null && v !== ""; }).join(" ").toLowerCase());
     });
     G.forEach(function (g) { byId[g.id] = g; hay.set(g, (g.label + " topic").toLowerCase()); });
     fill(); list(); gaps(); trust(); restore(); render();

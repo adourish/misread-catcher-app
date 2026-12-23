@@ -28,12 +28,12 @@ Every box has `label` (short, 3 to 8 words) and, in `metadata`, `type` and `text
 | `finding` | `f-<key>-<n>` (`f-bentley2026-1`) | see below |
 | `method` | `m-<slug>` (`m-eye-tracking`) | none |
 | `measure` | `ms-<slug>` (`ms-reading-time`) | none: `label` is what was measured in plain words, `text` one sentence on how |
-| `people` | `g-<slug>` (`g-adults-dyslexia`) | `condition` (`dyslexia`, `adhd`, `both`, `none` or `unknown`), `age` (`children`, `teens`, `adults` or `mixed`) |
+| `people` | `g-<slug>` (`g-adults-dyslexia`) | `participant` (`people`, or `AI model` for `g-ai-models`, "AI models (not people)"), `condition` (`dyslexia`, `adhd`, `both`, `none`, `unknown` or `not a person`), `age` (`children`, `teens`, `adults`, `mixed` or `not a person`) |
 | `concept` | `c-<slug>` (`c-function-words`) | `topic`: the topic box it sits in ("Look-alike words"); about 10 to 15 topic names in the whole file, several concepts to a topic |
 | `gap` | `gap-<slug>` | `concept`, `people`, `measure`: the ids of the boxes it is a gap in (any may be missing); `text` is worded "We found no finding on ..." |
 | `feature` | `x-<slug>` (`x-not-tip`) | `status` (`built`, `planned` or `left out`) |
 | `analysis` | `a-<slug>` | a result we worked out ourselves from open data, never shown as a study finding: `label` (8 words at most), `text`, the finding fields (`numbers`, `n`, `who`, `language`, `design`, `limits`, `strength`, `strengthBy` `"ours"`, `checked`, `checkNote`), and `status` (`"our analysis, not peer reviewed"`), `dataset` (`{"name", "url", "licence", "cite"}`), `plan` (a link to the plan in the public repository, adourish/misread-catcher-app) and `planDate` (written before the data was opened), `planSaved` (one sentence on where and when the plan was first saved, and so how far an outsider can check the time), `changes` (a list of `{"what", "when"}`, `when` being `"written before the data was opened"` or `"written after the numbers were seen"`; empty if none), `redone` (`matched`, `differed` or `not yet`: a second agent redid it from scratch), `code` (a link to the program in the public repository). No numbers go in until the result has held up |
-| `dataset` | `d-<slug>` | the data behind studies, never a finding, and never the data itself: `label` (8 words at most), `text` (one plain sentence on what it is), `url`, `licence` (in the dataset's own words), `access` (`open`, `after sign-up` or `on request`), `contents` (a list from `per person`, `per word`, `per fixation`, `per answer`, `per sentence`, `questionnaires`, `tests`), `n`, `groups` (text: "22 adults with dyslexia, 35 without"), `language`, `dataSize` (text: "about 2 GB"; not `size`, which the notes graph profile keeps as a number), `terms` (what the authors ask), `opened` (`files` if we looked inside the files, `page only` if not), `checked` and `checkNote`. Only public or on-request data gets a box |
+| `dataset` | `d-<slug>` | the data behind studies, never a finding, and never the data itself: `label` (8 words at most), `text` (one plain sentence on what it is), `url`, `licence` (in the dataset's own words), `access` (`open`, `after sign-up` or `on request`), `contents` (a list from `per person`, `per word`, `per fixation`, `per answer`, `per sentence`, `questionnaires`, `tests`), `n`, `groups` (text: "22 adults with dyslexia, 35 without"), `language`, `dataSize` (text: "about 2 GB"; not `size`, which the notes graph profile keeps as a number), `terms` (what the authors ask), `shortestFixation` (text: the shortest looks kept in the files), `skipping` (text: whether skipped words are marked), `comprehension` (text: the questions on understanding), `describedIn` (a list of `{"cite", "doi"}`, the papers that describe it, read or not), `opened` (`files` if we looked inside the files, `page only` if not), `checked` and `checkNote`. Only public or on-request data gets a box |
 | `idea` | `i-<slug>` | an idea of ours to test, never a result: `label` (8 words at most), `text` (the idea, reworded in our words), `status` (`"ours, not tested"`), `verdict` (`holds` or `reworded`, after a check), `novelty` (`looks new`, `partly known` or `known`), `toTest` (one sentence), `guess` (our guess, or empty), `needs` (what a test needs, or empty), `checked` and `checkNote`, `doc` (a link to the ideas file) |
 
 A paper's `read` says how much of it we read: `full`, `part`, `summary`, or `none` (found only through OpenAlex, a free
@@ -62,6 +62,7 @@ A finding's fields:
 | `design`, `limits` | how the study was set up, and its limits, in words |
 | `strength`, `strengthBy` | how strong the evidence is (`strong`, `some`, `weak` or `none`), and `"ours"`: the strength is our call, not the authors' |
 | `year` | copied from the paper, for the filters |
+| `models` | for a finding about AI models only: the models tested, as a list (`["GPT-4o", "Llama 3 8B"]`); `n` is then null, since it counts people, and `who` says the same in words |
 | `checked`, `checkNote` | who checked it against the paper (`agent`, `person` or `no`), and one line on what they found ("numbers match Table 2") |
 
 ## Links (`edges`)
@@ -85,6 +86,7 @@ reading), on finding-to-finding links `checked` (`agent`, `person` or `no`), and
 | `gap-in` | gap to concept, people or measure |
 | `idea-from` | idea to finding; metadata `role` (`for`, `against` or `background`), `reason` (one sentence), `source` (`ours`), `checked` |
 | `idea-fills` | idea to gap, where an idea matches a gap |
+| `same-data` | paper to paper: both report one experiment; metadata `reason`, `which` ("Fitzsimmons 2020 Experiment 1 and Jayes 2022 Experiment 2"; never "=", as we have not confirmed they are the same), `source` (`ours`), `checked`, `checkNote`. The two count as one study. The page says: "The two reports describe the same readers, pages, set-up and scores. We have not confirmed that they share data. To be safe we count them as one study." A link between their findings is marked "(we count these two reports as one study)" and never counts as two studies agreeing, and a chain through it is not a connection |
 | `has-data` | paper to dataset: the study's own data |
 | `uses-data` | paper or analysis to dataset: a study or analysis of ours that reused it |
 | `described-in` | dataset to the paper that describes it (it may be a paper we have not read) |
@@ -106,6 +108,9 @@ and `checked`).
 - The gaps grid is concept against group of people, counting findings that have both. An empty cell means we found
   nothing, not that nothing exists.
 - The "read in full" filter uses the paper's `read`.
+- Findings about AI models (`studied-in` a box with `participant` `AI model`) never count as people: the gaps grid and
+  the people filter leave them out, the comparison shows the models, and a link between a model finding and a people
+  finding reads "(model vs people)", never as a repeat with people. Its `reason` must say one side is a model.
 - Datasets have their own box behind a switch that is off at the start. Sharing a dataset is not a connection between
   findings: such chains are listed apart, like a shared group of people.
 - Our analyses are always shown as "Our analysis (not peer reviewed)", in their own box behind a switch that is off at
