@@ -55,6 +55,9 @@ We looked for earlier studies before trusting the idea, and kept the ones that g
 
 - **[Public research page](https://adourish.github.io/misread-catcher/research/):** the same research, for anyone to read.
 - **[A map of the research](https://adourish.github.io/misread-catcher/map/):** how each feature connects to the studies, flat or in 3D.
+- **[The research graph](https://adourish.github.io/misread-catcher/graph/):** search 292 findings from 47 papers, see how they
+  connect and where nothing was found, and download the data. The file: [research/graph.json](research/graph.json) (CC BY 4.0).
+- **[Ideas to test](https://adourish.github.io/misread-catcher/ideas/):** questions for reading researchers.
 - **[What the research says](docs/research.md):** what we learned, what it changed in the tool, and every source.
 - **[How we built it](docs/how-we-built-it.md):** what we tried, what failed, and the numbers.
 
@@ -75,6 +78,8 @@ We looked for earlier studies before trusting the idea, and kept the ones that g
 - `extension/`: the browser extension, with its PDF reader ([more](extension/README.md))
 - `try/`: the try-it page
 - `word/`: the Word side panel ([more](word/README.md))
+- `research/`: the data of the research graph, what its fields mean, and our ideas to test
+- `skills/`: [skills for AI assistants](skills/README.md): search the research, check a text, read a paper
 - `test/`: checks for the word finder
 - `tools/`: scripts that check the finder, count marks and build the word lists
 - `lib-tables/`, `small-tables/`: word tables used by an earlier version of the finder
@@ -82,4 +87,5 @@ We looked for earlier studies before trusting the idea, and kept the ones that g
 ## Licence
 
 The program is under the [MIT licence](LICENSE). The word lists and tables are shared under Creative Commons
-Attribution-ShareAlike 4.0, with thanks to the writers of Wikibooks and Tatoeba ([details](TABLES-LICENCE.md)).
+Attribution-ShareAlike 4.0, with thanks to the writers of Wikibooks and Tatoeba ([details](TABLES-LICENCE.md)). The research graph
+(`research/graph.json`) is under Creative Commons Attribution 4.0: use it freely, and give credit.

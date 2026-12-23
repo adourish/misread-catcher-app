@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misread Catcher: the research graph</title>
+<meta name="description" content="Every finding from the papers behind Misread Catcher, how they connect, and where nobody has looked yet.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../styleguide.css">
+<script>if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "paper-light";</script>
+<style>
+  body { margin: 0; }
+  main { max-width: 1400px; margin: 0 auto; padding: 20px 16px 48px; line-height: 1.6; }
+  .intro { max-width: 760px; }
+  h1 { font-size: calc(var(--sg-scale-xl) * 1rem); line-height: 1.25; }
+  h2 { font-size: calc(var(--sg-scale-lg) * 1rem); line-height: 1.3; }
+  a { color: var(--cyan-ink); }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 12px 0 8px; }
+  .bar .sg-chip, .bar .sg-btn { min-height: var(--sg-press); }
+  .small { color: var(--dim-on); font-size: calc(var(--sg-scale-sm) * 1rem); }
+  .search { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; max-width: 640px; }
+  .search input { flex: 1 1 220px; min-height: var(--sg-press); font: inherit; padding: 6px 12px; color: var(--ink); background: var(--panel); border: var(--sg-outline-normal) solid var(--line); border-radius: 10px; }
+  .search input:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  #results { list-style: none; padding: 0; margin: 4px 0 12px; max-width: 760px; }
+  #results li { margin: 2px 0; }
+  .layout { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr) 360px; } #detail { position: sticky; top: 12px; align-self: start; max-height: calc(100vh - 24px); overflow: auto; } }
+  #g3wrap { position: relative; min-width: 0; }
+  #g3:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+  #g3 { display: block; border-radius: var(--sg-radius-card); background: var(--night); border: var(--sg-outline-normal) solid var(--line); touch-action: none; cursor: grab; }
+  body:not(.mode-3d) #g3wrap, body:not(.mode-3d) .only3d { display: none; }
+  body:not(.mode-flat) #flat { display: none; }
+  body:not(.mode-list) #list { display: none; }
+  #detail { background: var(--panel); border: var(--sg-outline-normal) solid var(--line); border-radius: var(--sg-radius-card); padding: 14px 16px; min-height: 120px; }
+  #detail h2 { margin: 0 0 4px; font-size: 1.2rem; }
+  .kind { margin: 0 0 8px; font-weight: var(--sg-weight-bold); font-size: calc(var(--sg-scale-sm) * 1rem); color: var(--dim-on); }
+  dl { margin: 8px 0; } dt { font-weight: var(--sg-weight-bold); font-size: calc(var(--sg-scale-sm) * 1rem); color: var(--dim-on); } dd { margin: 0 0 8px; overflow-wrap: anywhere; }
+  #detail h3 { font-size: 1rem; margin: 14px 0 4px; }
+  ul.links { padding-left: 0; list-style: none; margin: 0; } ul.links li { margin: 0 0 8px; }
+  .why { display: block; color: var(--dim-on); font-size: calc(var(--sg-scale-sm) * 1rem); }
+  .go { font: inherit; font-weight: var(--sg-weight-bold); color: var(--cyan-ink); background: none; border: 0; padding: 4px 0; text-decoration: underline; cursor: pointer; text-align: left; min-height: 32px; }
+  .go[aria-current="true"] { color: var(--ink); text-decoration: none; outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 4px; padding: 4px 6px; }
+  .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .card { background: var(--panel); border: var(--sg-outline-normal) solid var(--line); border-radius: var(--sg-radius-card); padding: 12px 14px; }
+  .card.on { border-color: var(--cyan); border-width: 3px; }
+  .card h3 { margin: 0 0 2px; font-size: 1.05rem; }
+  .card ul { list-style: none; padding: 0; margin: 6px 0 0; }
+  .topicbtn { font: inherit; font-weight: var(--sg-weight-bold); font-size: 1.05rem; color: var(--ink); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-height: 44px; width: 100%; }
+  .topicbtn:focus-visible, .go:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  #topiclist { margin-top: 10px; }
+  #topiclist ol { padding-left: 22px; margin: 4px 0; }
+  #list h3 { margin: 18px 0 4px; font-size: 1.05rem; }
+  #list ul { list-style: none; padding-left: 0; margin: 0; }
+  .note { max-width: 760px; }
+  #gaps, #downloads { max-width: none; }
+  .filters { margin: 4px 0 8px; } .filters summary { min-height: var(--sg-press); list-style: none; display: inline-flex; align-items: center; gap: 8px; } .filters summary::-webkit-details-marker { display: none; }
+  .fgrid { display: grid; gap: 10px 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin: 10px 0; max-width: 1000px; }
+  .fgrid label { display: flex; flex-direction: column; font-size: calc(var(--sg-scale-sm) * 1rem); color: var(--dim-on); font-weight: var(--sg-weight-bold); }
+  .fgrid select, .fgrid input, #scope { font: inherit; min-height: var(--sg-press); color: var(--ink); background: var(--panel); border: var(--sg-outline-normal) solid var(--line); border-radius: 10px; padding: 4px 8px; max-width: 100%; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } .acts .sg-btn, .acts .sg-chip { min-height: var(--sg-press); }
+  #connect, #compare { background: var(--panel); border: var(--sg-outline-normal) solid var(--line); border-radius: var(--sg-radius-card); padding: 12px 16px; margin: 10px 0 16px; }
+  #connect h2, #compare h2 { margin: 0 0 6px; }
+  details.loose summary { list-style: none; display: inline-flex; align-items: center; min-height: var(--sg-press); margin-top: 8px; } details.loose summary::-webkit-details-marker { display: none; }
+  ol.chains > li { margin: 10px 0; padding: 8px 10px; border-radius: 8px; border: 2px solid transparent; } ol.chains > li.on { border-color: var(--cyan); }
+  ol.steps { padding-left: 20px; } ol.steps li { margin: 4px 0; }
+  .how { font-weight: var(--sg-weight-bold); margin: 0 0 4px; }
+  .scroll { overflow-x: auto; max-width: 100%; } .scroll:focus-visible { outline: 3px solid var(--cyan); }
+  table.cmp, table.grid { border-collapse: collapse; font-size: calc(var(--sg-scale-sm) * 1rem); }
+  table.cmp th, table.cmp td, table.grid th, table.grid td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; }
+  table.cmp td { min-width: 180px; } table.grid th[scope=col] { min-width: 90px; }
+  table.grid td.none { border: 2px dashed var(--magenta); color: var(--magenta-ink); font-weight: var(--sg-weight-bold); }
+</style>
+</head>
+<body class="sg-page mode-3d">
+<main>
+<p><a href="../map/">The simple map</a> · <a href="../research/">The research, in words</a></p>
+<div class="intro">
+<h1>The research graph</h1>
+<p>Every finding from the papers behind Misread Catcher, sorted by topic, with how the findings connect. You can look
+at it three ways that show the same things: as cubes in 3D, as flat cards, or as a plain list. Choosing a finding in one
+view chooses it in the others.</p>
+<p class="small" id="count">Loading…</p>
+</div>
+<section class="note" id="howto">
+<h2>How to use this</h2>
+<ul>
+<li>Boxes marked “Idea to test (ours, not tested)” are our own ideas, not results, and “Our analysis (not peer reviewed)” marks results we worked out ourselves from open data. Both are hidden until you switch them on.</li>
+<li>Choose how to look: cubes in 3D, flat cards or a plain list. They show the same things.</li>
+<li>Search for a word, or open the filters. Choose a finding to see its numbers, who took part and where it is in the paper.</li>
+<li>To see how two things connect, choose one and press “Start a connection here”, then choose the other and press “Connect to here”.</li>
+<li>In the cubes with a keyboard: the arrows move from box to box, Enter opens a topic, Shift and the arrows turn the view, + and − come closer or go back, and Escape goes back.</li>
+<li>“Back to the start” always takes you back to the beginning.</li>
+</ul>
+<h2>How far to trust this</h2>
+<ul id="trustfacts"><li>Loading…</li></ul>
+<p>Found a mistake? Please tell us on <a href="https://github.com/adourish/misread-catcher-app/issues" rel="noopener">the issues page</a> (you need a free GitHub account).</p>
+</section>
+<div class="bar" role="group" aria-label="How to look at it">
+<button class="sg-chip" type="button" data-mode="3d" aria-pressed="true">Cubes in 3D</button>
+<button class="sg-chip" type="button" data-mode="flat" aria-pressed="false">Flat cards</button>
+<button class="sg-chip" type="button" data-mode="list" aria-pressed="false">Plain list</button>
+<button class="sg-btn" id="start" type="button">Back to the start</button>
+</div>
+<div class="search" role="search">
+<label class="small" for="q">Search</label>
+<input id="q" type="search" autocomplete="off" placeholder="A word, a name or a year">
+</div>
+<details id="filters" class="filters">
+<summary class="sg-btn">Filters <span class="small" id="filtercount"></span></summary>
+<div class="fgrid">
+<label>Topic <select id="f-topic"><option value="">Any</option></select></label>
+<label>Method <select id="f-method"><option value="">Any</option></select></label>
+<label>Group of people <select id="f-people"><option value="">Any</option></select></label>
+<label>Language <select id="f-language"><option value="">Any</option></select></label>
+<label>From the year <input id="f-from" type="number" inputmode="numeric" min="1900" max="2100"></label>
+<label>To the year <input id="f-to" type="number" inputmode="numeric" min="1900" max="2100"></label>
+<label>How strong (our judgement) <select id="f-strength"><option value="">Any</option><option value="strong">Strong</option><option value="some">Some</option><option value="weak">Weak</option><option value="none">None</option></select></label>
+<label>At least this many people <input id="f-nmin" type="number" inputmode="numeric" min="1"></label>
+<label>How much of the paper we read <select id="f-read"><option value="">Any</option><option value="full">Read in full</option><option value="part">Read in part</option><option value="summary">Only the summary</option><option value="none">Not read by us</option></select></label>
+</div>
+<button class="sg-btn" id="clearfilters" type="button">Clear the filters</button>
+</details>
+<p class="small" id="found" aria-live="polite"></p>
+<ul id="results"></ul>
+<div class="bar only3d" role="group" aria-label="What the cubes show">
+<span class="small">Also show:</span>
+<button class="sg-chip" type="button" data-show="paper" aria-pressed="false">Papers</button>
+<button class="sg-chip" type="button" data-show="method" aria-pressed="false">Methods</button>
+<button class="sg-chip" type="button" data-show="people" aria-pressed="false">Groups of people</button>
+<button class="sg-chip" type="button" data-show="measure" aria-pressed="false">Measures</button>
+<button class="sg-chip" type="button" data-show="unread" aria-pressed="false">Papers we haven't read</button>
+<button class="sg-chip" type="button" data-show="dataset" aria-pressed="false">Datasets</button>
+<button class="sg-chip" type="button" data-show="idea" aria-pressed="false">Ideas to test (ours)</button>
+<button class="sg-chip" type="button" data-show="analysis" aria-pressed="false">Our analyses</button>
+<button class="sg-chip" type="button" id="alllinks" aria-pressed="false">Show all links</button>
+</div>
+<p class="small only3d" id="hint">Tap a topic to see what it links to, and tap it again to open it. Drag to turn, and pinch or scroll to come closer.</p>
+<section id="connect" hidden aria-live="polite"></section>
+<section id="compare" hidden></section>
+<div class="layout">
+<div>
+<div id="g3wrap"><canvas id="g3" tabindex="0" data-src="graph.json" aria-label="The research graph as cubes in 3D. The same things are in the flat cards and the plain list."></canvas></div>
+<div id="topiclist" class="only3d"></div>
+<div id="flat"></div>
+<div id="list"></div>
+</div>
+<aside id="detail" aria-live="polite"><p class="small">Nothing chosen yet. Choose a topic or a finding to see it here.</p></aside>
+</div>
+<section class="note" id="gaps">
+<h2>Where we found nothing</h2>
+<p>Each cell counts the findings we have for a topic in one group of people. “None found” means we found nothing,
+not that nothing exists: we read only some of the research. Press a number to see those findings.</p>
+<div id="gapgrid"><p class="small">Still loading…</p></div>
+</section>
+<section class="note" id="downloads">
+<h2>Download the data</h2>
+<p>Each file says when it was made, how it was checked, that AI did the reading, and how to cite it. The spreadsheet
+(CSV) has one row per finding and opens in Excel with accents right. BibTeX and RIS hold the papers, for reference
+managers. “Connections” has one row per link, with its reason and whose reading it is; the GraphML file opens in
+Gephi, Cytoscape, yEd and R's igraph. With “Only what the search shows”, a link is kept when both its ends are in the
+results.</p>
+<label class="small" for="scope">What to put in it</label>
+<select id="scope"><option value="all">Everything</option><option value="search">Only what the search shows</option></select>
+<div class="bar">
+<button class="sg-btn" type="button" data-dl="csv">Spreadsheet (CSV)</button>
+<button class="sg-btn" type="button" data-dl="json">All the data (JSON)</button>
+<button class="sg-btn" type="button" data-dl="bib">Papers (BibTeX)</button>
+<button class="sg-btn" type="button" data-dl="ris">Papers (RIS)</button>
+<button class="sg-btn" type="button" data-dl="links">Connections (CSV)</button>
+<button class="sg-btn" type="button" data-dl="graphml">Connections for network tools (GraphML)</button>
+</div>
+<p class="small" id="dlnote" aria-live="polite"></p>
+</section>
+<section class="note">
+<h2>Please read this first</h2>
+<p>AI agents did the reading and wrote these findings, in our own words. How strong each finding is, is our judgement,
+not the authors'. Each finding says whether a second agent or a person has checked it against the paper. Follow the
+links before relying on anything here.</p>
+<p>A topic with few findings, or an empty one, means we found little, not that nothing has been studied.</p>
+</section>
+</main>
+<script src="graph3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
