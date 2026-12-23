@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misread Catcher: a map of the research</title>
+<meta name="description" content="How each Misread Catcher feature connects to the studies behind it, including the studies that go against it and the features we left out.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../styleguide.css">
+<script>if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "paper-light";</script>
+<style>
+  body { margin: 0; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; line-height: 1.6; }
+  .intro { max-width: 720px; }
+  h1 { font-size: calc(var(--sg-scale-xl) * 1rem); line-height: 1.25; }
+  h2 { font-size: calc(var(--sg-scale-lg) * 1rem); }
+  a { color: var(--cyan-ink); }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 16px 0 8px; }
+  .bar .sg-chip, .bar .sg-btn { min-height: var(--sg-press); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 12px; padding: 0; list-style: none; font-size: calc(var(--sg-scale-sm) * 1rem); }
+  .key summary { min-height: var(--sg-press); list-style: none; margin: 4px 0; } .key summary::-webkit-details-marker { display: none; }
+  .key summary::before { content: "\25B8\00a0"; } .key[open] summary::before { content: "\25BE\00a0"; }
+  .legend li { display: flex; align-items: center; gap: 6px; }
+  .legend svg { flex: none; }
+  .hint { color: var(--dim-on); font-size: calc(var(--sg-scale-sm) * 1rem); margin: 4px 0 8px; }
+  .layout { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr) 340px; } #detail { position: sticky; top: 12px; align-self: start; max-height: calc(100vh - 24px); overflow: auto; } }
+  #mapwrap { min-width: 0; }
+  body.mode-3d .layout { grid-template-columns: minmax(0, 1fr); }
+  body.mode-3d #detail { position: static; max-height: none; }
+  #map { display: block; border-radius: var(--sg-radius-card); outline-offset: 3px; }
+  #map:focus-visible { outline: 3px solid var(--cyan); }
+  #detail { background: var(--panel); border: var(--sg-outline-normal) solid var(--line); border-radius: var(--sg-radius-card); padding: 14px 16px; min-height: 120px; }
+  #detail h2 { margin: 0 0 4px; font-size: 1.2rem; }
+  .tag { margin: 0 0 8px; font-weight: var(--sg-weight-bold); font-size: calc(var(--sg-scale-sm) * 1rem); }
+  .tag.magenta { color: var(--magenta-ink); } .tag.yellow { color: var(--yellow-ink); } .tag.cyan { color: var(--cyan-ink); }
+  dl { margin: 8px 0; } dt { font-weight: var(--sg-weight-bold); font-size: calc(var(--sg-scale-sm) * 1rem); color: var(--dim-on); } dd { margin: 0 0 6px; overflow-wrap: anywhere; }
+  ul.links { padding-left: 18px; } ul.links li { margin-bottom: 6px; }
+  .how { font-weight: var(--sg-weight-bold); }
+  .jump { font: inherit; color: var(--cyan-ink); background: none; border: 0; padding: 2px 0; text-decoration: underline; cursor: pointer; text-align: left; min-height: 24px; }
+  #listpart { margin-top: 36px; }
+  ul.items { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  ul.items > li { background: var(--panel); border: var(--sg-outline-normal) solid var(--line); border-radius: var(--sg-radius-card); padding: 12px 14px; }
+  ul.items h4 { margin: 0 0 2px; font-size: 1.05rem; }
+  ul.items h4:focus { outline: 3px solid var(--cyan); outline-offset: 4px; }
+  body.list-only #mappart { display: none; }
+  .about { max-width: 720px; margin-top: 36px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body class="sg-page">
+<main>
+<p><a href="../research/">Back to the research</a></p>
+<div class="intro">
+<h1>Misread Catcher: a map of the research</h1>
+<p>How each part of Misread Catcher connects to the studies behind it. The map has three layers: <b>what can go wrong</b>, <b>the studies</b>, and <b>what we built or left out</b>. Studies that go against us are on the map too, and so are the popular ideas we chose not to build, with the reason.</p>
+<p><b>AI did the reading.</b> AI agents searched for the papers, read them and wrote these summaries; twelve papers were read in full a second time to correct the first notes. Our own check of the marks was scored by AI judges too, not by people. A person has not checked every number, so follow the links before relying on one. <span id="count"></span></p>
+</div>
+
+<div class="bar" role="group" aria-label="How to show the map">
+  <div class="sg-chips">
+    <button type="button" class="sg-chip" id="m-flat" aria-pressed="true">Flat map</button>
+    <button type="button" class="sg-chip" id="m-3d" aria-pressed="false">3D</button>
+    <button type="button" class="sg-chip" id="m-list" aria-pressed="false">List only</button>
+  </div>
+  <span id="tools3" hidden>
+    <button type="button" class="sg-btn" id="spin" aria-pressed="false">Turn slowly</button>
+    <button type="button" class="sg-btn" id="home">Back to the start</button>
+    <span id="calm-note" class="hint" hidden>Turning is off because your device asks for less motion.</span>
+  </span>
+</div>
+
+<div id="mappart">
+<details id="key" class="key"><summary class="sg-btn">What the lines mean</summary>
+<ul class="legend" aria-label="Key">
+  <li><svg width="16" height="16" aria-hidden="true"><path d="M8 1 15 8 8 15 1 8Z" fill="var(--magenta)"/></svg>Problem: what can go wrong</li>
+  <li><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="var(--yellow)"/></svg>Study: its finding, then who and when</li>
+  <li><svg width="16" height="16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="var(--cyan)"/></svg>Built (solid edge), planned (dotted edge) or left out (dashed edge)</li>
+  <li><svg width="40" height="10" aria-hidden="true"><line x1="0" y1="5" x2="40" y2="5" stroke="var(--cyan)" stroke-width="2.5"/></svg>supports</li>
+  <li><svg width="40" height="10" aria-hidden="true"><line x1="0" y1="5" x2="40" y2="5" stroke="var(--magenta)" stroke-width="2.5" stroke-dasharray="9 6"/></svg>goes against</li>
+  <li><svg width="40" height="10" aria-hidden="true"><line x1="0" y1="5" x2="40" y2="5" stroke="var(--ink)" stroke-width="2.5"/></svg>some evidence (thicker line)</li>
+  <li><svg width="40" height="10" aria-hidden="true"><line x1="0" y1="5" x2="40" y2="5" stroke="var(--ink)" stroke-width="1.3"/></svg>weak (thin line)</li>
+  <li><svg width="40" height="10" aria-hidden="true"><line x1="2" y1="5" x2="38" y2="5" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="1 5" stroke-linecap="round"/></svg>none: an idea, not tested (dotted)</li>
+</ul>
+</details>
+<p class="hint" id="hint">Loading the map…</p>
+<div class="layout">
+  <div id="mapwrap"><canvas id="map" tabindex="0" role="img" aria-label="Map of the research. The same facts are in the list below the map."></canvas></div>
+  <section id="detail" aria-live="polite" aria-label="The box you chose"></section>
+</div>
+</div>
+
+<section id="listpart">
+<h2>The same facts as a list</h2>
+<div id="list"></div>
+</section>
+
+<section class="about">
+<h2>How this map was made</h2>
+<ul>
+<li>Each study is linked only to what it actually tested or argued. A line's thickness says how strong the evidence is, and its pattern says whether it supports or goes against.</li>
+<li>"How much we read" says whether we read the whole paper or only part of it.</li>
+<li>The map's data is one file in JSON Graph Format (<a href="research-map.json">research-map.json</a>), so other graph tools can open it.</li>
+<li>Nothing on this page is sent anywhere, and it uses no code from other sites.</li>
+</ul>
+<p><a href="../research/">The research page</a> has the longer story and every source.</p>
+</section>
+</main>
+<script src="map.js"></script>
+</body>
+</html>

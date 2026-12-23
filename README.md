@@ -54,6 +54,7 @@ It is not a dyslexia test, a spelling checker or a grammar checker.
 We looked for earlier studies before trusting the idea, and kept the ones that go against it.
 
 - **[Public research page](https://adourish.github.io/misread-catcher/research/):** the same research, for anyone to read.
+- **[A map of the research](https://adourish.github.io/misread-catcher/map/):** how each feature connects to the studies, flat or in 3D.
 - **[What the research says](docs/research.md):** what we learned, what it changed in the tool, and every source.
 - **[How we built it](docs/how-we-built-it.md):** what we tried, what failed, and the numbers.
 

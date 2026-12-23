@@ -1,0 +1,853 @@
+{
+  "graph": {
+    "id": "misread-catcher-research",
+    "label": "Misread Catcher: how each feature connects to the studies behind it",
+    "type": "research",
+    "directed": true,
+    "metadata": {
+      "format": "notes-graph/1",
+      "summary": "What can go wrong, the studies about it, and what we built or left out. Lines show which studies support or go against each box, and how strongly. AI agents did the reading; a person has not checked every number.",
+      "built": "2026-12-23",
+      "private": false,
+      "layout": "layered",
+      "direction": "down",
+      "colorBy": "type",
+      "types": {
+        "problem": {
+          "label": "What can go wrong",
+          "plural": "What can go wrong",
+          "shape": "diamond",
+          "color": {
+            "dark": "#bd3a9f",
+            "light": "#ad1a72"
+          },
+          "size": {
+            "base": 9
+          },
+          "facts": [
+            [
+              "text",
+              "In plain words"
+            ],
+            [
+              "evidence",
+              "How strong the evidence is"
+            ]
+          ]
+        },
+        "study": {
+          "label": "Study",
+          "plural": "Studies",
+          "shape": "circle",
+          "color": {
+            "dark": "#c9a12a",
+            "light": "#9a6700"
+          },
+          "size": {
+            "base": 9
+          },
+          "facts": [
+            [
+              "name",
+              "Study"
+            ],
+            [
+              "text",
+              "In plain words"
+            ],
+            [
+              "evidence",
+              "How strong the evidence is"
+            ],
+            [
+              "read",
+              "How much we read"
+            ],
+            [
+              "cite",
+              "Source"
+            ]
+          ]
+        },
+        "feature": {
+          "label": "What we built or left out",
+          "plural": "What we built or left out",
+          "shape": "square",
+          "color": {
+            "dark": "#1fa8bb",
+            "light": "#1b6cc0"
+          },
+          "size": {
+            "base": 9
+          },
+          "facts": [
+            [
+              "status",
+              "Built, planned or left out"
+            ],
+            [
+              "text",
+              "In plain words"
+            ],
+            [
+              "evidence",
+              "How strong the evidence is"
+            ]
+          ]
+        }
+      },
+      "linkTypes": {
+        "supports": {
+          "label": "supports",
+          "unit": "strength (3 strong, 2 some, 1 weak, 0 none)"
+        },
+        "goes-against": {
+          "label": "goes against",
+          "unit": "strength (3 strong, 2 some, 1 weak, 0 none)",
+          "dashed": true
+        }
+      },
+      "space": {
+        "units": "metres",
+        "inner": 0
+      },
+      "layers": [
+        "problem",
+        "study",
+        "feature"
+      ],
+      "readBy": "AI agents searched and read the papers and wrote these summaries. Twelve of them were then read in full a second time to correct the first notes. A person has not checked every number."
+    },
+    "nodes": {
+      "p-lookalike": {
+        "label": "Reading a word as a look-alike",
+        "metadata": {
+          "type": "problem",
+          "group": "What can go wrong",
+          "evidence": "some",
+          "text": "Reading a word as another word that looks like it and also fits the sentence, such as “unsafe” read as “safe”. Studies show it happens, but nearly all of them are of readers without dyslexia. We found no study of adults with dyslexia doing it silently without noticing: that is the gap we want to test.",
+          "url": "../research/"
+        }
+      },
+      "p-small": {
+        "label": "Missing small words like “not”",
+        "metadata": {
+          "type": "problem",
+          "group": "What can go wrong",
+          "evidence": "some",
+          "text": "The very commonest words are the easiest to miss. In these studies the mistake was printed in the text; with our tool the text is right and the reader slips, which nobody has measured.",
+          "url": "../research/"
+        }
+      },
+      "p-whole-page": {
+        "label": "Reading every word to be sure",
+        "metadata": {
+          "type": "problem",
+          "group": "What can go wrong",
+          "evidence": "weak",
+          "text": "In one small study, readers with dyslexia tended to read a page fully rather than skim it, and went back to check more often. Reading everything takes time and effort.",
+          "url": "../research/"
+        }
+      },
+      "p-time": {
+        "label": "Forgetting a job that is due at a time",
+        "metadata": {
+          "type": "problem",
+          "group": "What can go wrong",
+          "evidence": "some",
+          "text": "In one lab study, adults with ADHD did as well as others on jobs set off by something they saw, and much worse on jobs due at a certain time.",
+          "url": "../research/"
+        }
+      },
+      "p-wrong-marks": {
+        "label": "Marking the wrong words",
+        "metadata": {
+          "type": "problem",
+          "group": "What can go wrong",
+          "evidence": "weak",
+          "text": "Marking or fading the wrong words can make reading worse than no marks at all. Shown once, in fluent adult readers. It is a warning for any tool that picks words by rules, ours included.",
+          "url": "../research/"
+        }
+      },
+      "p-list-hides": {
+        "label": "A short list can hide what it leaves out",
+        "metadata": {
+          "type": "problem",
+          "group": "What can go wrong",
+          "evidence": "none",
+          "text": "A list or summary that leaves something out gives the reader nothing to notice: the gap is invisible. This is an argument made in one paper, not something it tested.",
+          "url": "../research/"
+        }
+      },
+      "s-warde2005": {
+        "label": "Misread words looked alike",
+        "metadata": {
+          "type": "study",
+          "name": "Warde 2005",
+          "group": "Studies",
+          "evidence": "some",
+          "read": "In full",
+          "text": "Reading aloud, 20 college students with learning disabilities misread 1,058 words and 20 others misread 137. Most misread words looked like the real word. It does not say how many still made sense.",
+          "cite": "Warde, B. A. (2005). Reading Miscues of College Students with and without Learning Disabilities. Journal of College Reading and Learning, 36(1), 21-36.",
+          "url": "https://doi.org/10.1080/10790195.2005.10850178"
+        }
+      },
+      "s-johnson2023": {
+        "label": "Swapped letters read as other words",
+        "metadata": {
+          "type": "study",
+          "name": "Johnson and others 2023",
+          "group": "Studies",
+          "evidence": "some",
+          "read": "In full",
+          "text": "Words with two letters swapped (“trail” and “trial”), in sentences that fitted both. Students reading aloud said the other word 3.5 times in 100; others reading silently noticed it 6.6 times in 100, and more may have gone unnoticed. No readers with dyslexia mentioned.",
+          "cite": "Johnson, R. L., Koch, C., & Wootten, M. (2023). Keep clam and carry on: Misperceptions of transposed-letter neighbours. Quarterly Journal of Experimental Psychology, 77(7), 1363-1374.",
+          "url": "https://doi.org/10.1177/17470218231196409"
+        }
+      },
+      "s-bechler2025": {
+        "label": "Look-alikes cost little with dyslexia",
+        "metadata": {
+          "type": "study",
+          "name": "Bechler-Sivan and others 2025",
+          "group": "Studies",
+          "evidence": "some",
+          "read": "In full",
+          "text": "The closest study we found. 25 Hebrew-speaking students with dyslexia and 27 without judged whether the last word of a sentence fitted. Look-alikes cost the readers with dyslexia only a little; sound-alikes were much harder. Unlike our case, the printed word was wrong and readers were told to check it.",
+          "cite": "Bechler-Sivan, I., Menashe, S., & Shaul, S. (2025). Phonological, orthographic, and semantic processing during sentence reading in adults with dyslexia. International Journal of Psychophysiology, 214, 113209.",
+          "url": "https://doi.org/10.1016/j.ijpsycho.2025.113209"
+        }
+      },
+      "s-bentley2026": {
+        "label": "Commonest words missed most",
+        "metadata": {
+          "type": "study",
+          "name": "Bentley and Staub 2026",
+          "group": "Studies",
+          "evidence": "some",
+          "read": "In full",
+          "text": "Six online experiments with readers without reading disorders. A doubled word was missed 25 to 58 times in 100 for the very commonest words, and 8 to 14 times for all others. That fits “not”, but not longer words such as “cannot” or “unsafe”.",
+          "cite": "Bentley, K., & Staub, A. (2026). Which Word Repetitions Do Readers Fail to Notice? Quarterly Journal of Experimental Psychology.",
+          "url": "https://doi.org/10.1177/17470218261473201"
+        }
+      },
+      "s-chiavaroli2017": {
+        "label": "A capital NOT still missed",
+        "metadata": {
+          "type": "study",
+          "name": "Chiavaroli 2017",
+          "group": "Studies",
+          "evidence": "weak",
+          "read": "In full",
+          "text": "In a few chosen exam questions, strong students still seemed to miss a “NOT” that was already in capitals. So a mark may not be enough.",
+          "cite": "Chiavaroli, N. (2017). Negatively-Worded Multiple Choice Questions: An Avoidable Threat to Validity. Practical Assessment, Research & Evaluation, 22(3).",
+          "url": "https://doi.org/10.7275/ca7y-mm27"
+        }
+      },
+      "s-larmene2018": {
+        "label": "Marked drug names: mixed results",
+        "metadata": {
+          "type": "study",
+          "name": "Larmené-Beld and others 2018",
+          "group": "Studies",
+          "evidence": "some",
+          "read": "In full",
+          "text": "A review of ways to stop look-alike drug names being mixed up. Marking the different letters helped in most laboratory studies. One large hospital study found no drop in errors, but nobody knows how fully the hospitals used the marks.",
+          "cite": "Larmené-Beld, K. H. M., Alting, E. K., & Taxis, K. (2018). A systematic literature review on strategies to avoid look-alike errors of labels. European Journal of Clinical Pharmacology, 74(8), 985-993.",
+          "url": "https://doi.org/10.1007/s00228-018-2471-z"
+        }
+      },
+      "s-wu2023": {
+        "label": "A coloured word draws attention",
+        "metadata": {
+          "type": "study",
+          "name": "Wu and others 2023",
+          "group": "Studies",
+          "evidence": "weak",
+          "read": "In full",
+          "text": "28 Chinese students, one word at a time: a word in red seemed to get more attention in brain recordings. Nothing about misreading, understanding or dyslexia. The authors explain it by the red word being unusual, so many marks could weaken it.",
+          "cite": "Wu, Y., Luo, C., Wang, Z., Xie, H., Huang, Y., & Su, Y. (2023 online, 2024 print). A further specification of the effects of font emphasis on reading comprehension. Memory & Cognition, 52, 225-239.",
+          "url": "https://doi.org/10.3758/s13421-023-01457-9"
+        }
+      },
+      "s-palani2020": {
+        "label": "Readers with dyslexia skim less",
+        "metadata": {
+          "type": "study",
+          "name": "Palani and others 2020",
+          "group": "Studies",
+          "evidence": "weak",
+          "read": "In full",
+          "text": "Web search with eye tracking: 14 people with dyslexia (about half under 18) and 13 without. On shared pages, most with dyslexia looked at most of the words rather than skimming. Their eyes spent no extra time on bold text, though some said bold helped. Some of the paper's tables don't add up.",
+          "cite": "Palani, S., Fourney, A., Williams, S., Larson, K., Spiridonova, I., & Morris, M. R. (2020). An Eye Tracking Study of Web Search by People With and Without Dyslexia. SIGIR '20, 729-738.",
+          "url": "https://doi.org/10.1145/3397271.3401103"
+        }
+      },
+      "s-rello2014": {
+        "label": "Bold main ideas helped, on an easy test",
+        "metadata": {
+          "type": "study",
+          "name": "Rello and others 2014",
+          "group": "Studies",
+          "evidence": "weak",
+          "read": "In full",
+          "text": "Readers with dyslexia understood more with the main ideas in bold: 100 in 100 against 77. But there were two short texts and only 3 questions each, too easy to measure much.",
+          "cite": "Rello, L., Saggion, H., & Baeza-Yates, R. (2014). Keyword Highlighting Improves Comprehension for People with Dyslexia. PITR Workshop, 30-37.",
+          "url": "https://doi.org/10.3115/v1/W14-1204"
+        }
+      },
+      "s-beelders2025": {
+        "label": "Half-bold words changed nothing",
+        "metadata": {
+          "type": "study",
+          "name": "Beelders 2025",
+          "group": "Studies",
+          "evidence": "some",
+          "read": "In full",
+          "text": "53 adults, not asked about dyslexia or ADHD, read with the start of every word in bold (“Bionic” reading) and without. Same speed (about 131 words a minute both ways) and the same eye pauses. The bold did not steer the eyes. Understanding was tested but never reported.",
+          "cite": "Beelders, T. (2025). Guiding the gaze: how Bionic Reading influences eye movements. Journal of Eye Movement Research, 18(5), 49.",
+          "url": "https://doi.org/10.3390/jemr18050049"
+        }
+      },
+      "s-gu2024": {
+        "label": "Fading the wrong words made reading worse",
+        "metadata": {
+          "type": "study",
+          "name": "Gu and others 2024",
+          "group": "Studies",
+          "evidence": "some",
+          "read": "In full (the first public copy)",
+          "text": "18 fluent adults, nobody asked about dyslexia. Fading words by how rare they are scored worse than plain text, even though the same amount was faded as in the better method: which words you pick matters. It did not test how many marks are best. The authors also argue that any list or summary can leave out what matters without the reader seeing the gap.",
+          "cite": "Gu, Z., Arawjo, I., Li, K., Kummerfeld, J. K., & Glassman, E. L. (2024). An AI-Resilient Text Rendering Technique for Reading and Skimming Documents. CHI 2024.",
+          "url": "https://doi.org/10.1145/3613904.3642699"
+        }
+      },
+      "s-altgassen2014": {
+        "label": "ADHD: jobs due at a time forgotten",
+        "metadata": {
+          "type": "study",
+          "name": "Altgassen and others 2014",
+          "group": "Studies",
+          "evidence": "some",
+          "read": "In full",
+          "text": "25 adults with ADHD and 25 without, in a 7-minute lab task. Jobs set off by an event went the same in both groups (about half right). Jobs due at a time went much worse with ADHD (roughly 14 in 100 right against 40, read off a chart). No reminder or list was tested.",
+          "cite": "Altgassen, M., Kretschmer, A., & Kliegel, M. (2014). Task Dissociation in Prospective Memory Performance in Individuals With ADHD. Journal of Attention Disorders, 18(7), 617-624.",
+          "url": "https://doi.org/10.1177/1087054712445484"
+        }
+      },
+      "s-azzarello2026": {
+        "label": "Dyslexia fonts: no gain",
+        "metadata": {
+          "type": "study",
+          "name": "Azzarello and others 2026",
+          "group": "Studies",
+          "evidence": "some",
+          "read": "In full (the accepted copy)",
+          "text": "A summary of 15 studies, mostly of children. Dyslexia fonts made no difference to speed or accuracy on average, and a check for missing studies even pointed to slightly worse. Studies disagreed a lot, and only 2 results were from adults.",
+          "cite": "Azzarello, Paek, Hodge, Jameson, Lewis (2026). Does font improve reading in dyslexic children? Meta-analysis of dyslexia-friendly fonts and dyslexic children's reading performance. Annals of Dyslexia.",
+          "url": "https://doi.org/10.1007/s11881-026-00389-8"
+        }
+      },
+      "s-stagg2021": {
+        "label": "Overlays: no change",
+        "metadata": {
+          "type": "study",
+          "name": "Stagg and Kiss 2021",
+          "group": "Studies",
+          "evidence": "weak",
+          "read": "The summary only",
+          "text": "Teenagers with dyslexia: coloured overlays did not change reading speed or errors, while extra-wide letter spacing helped. We read only the summary, so treat this lightly.",
+          "cite": "Stagg, S., & Kiss, A. (2021). Room to read: the effect of extra-large letter spacing and coloured overlays on reading speed and accuracy in adolescents with dyslexia. Research in Developmental Disabilities, 104065.",
+          "url": "https://doi.org/10.1016/j.ridd.2021.104065"
+        }
+      },
+      "s-moussaoui2025": {
+        "label": "One word at a time: ADHD gain only",
+        "metadata": {
+          "type": "study",
+          "name": "Moussaoui and others 2025",
+          "group": "Studies",
+          "evidence": "weak",
+          "read": "In full",
+          "text": "76 students online. The 38 with ADHD understood a little more when words came one at a time in the middle of the screen (77 in 100 right, against 72 with the whole page). The 38 without ADHD tended to do worse, but that gap was not reliable.",
+          "cite": "Moussaoui, Siddiqi, Cheung, Niemeier (2025). Reading without eye movements: improving reading comprehension in young adults with ADHD. Journal of the International Neuropsychological Society, 31, 731-742.",
+          "url": "https://doi.org/10.1017/S1355617725101628"
+        }
+      },
+      "s-owncheck": {
+        "label": "Our own check, AI judges",
+        "metadata": {
+          "type": "study",
+          "name": "Misread Catcher check, December 2026",
+          "group": "Studies",
+          "evidence": "weak",
+          "read": "Our own data: every answer kept",
+          "text": "Two AI models, working apart and not told what made the marks, judged 100 marks and 80 keywords picked at random from 60 saved pages, mostly encyclopedia, some health and government. Both called only 11 of 100 marks useful. Of the keywords, things to do did well (25 of 31 useful); how much (6 of 30) and when (1 of 19) did badly. No person has scored them, and no mail was checked.",
+          "cite": "Misread Catcher speed and accuracy check, 23 December 2026 (not published)."
+        }
+      },
+      "f-marks": {
+        "label": "Marks look-alike words",
+        "metadata": {
+          "type": "feature",
+          "group": "What we built or left out",
+          "status": "built",
+          "evidence": "weak",
+          "text": "Marks words that could be read as a look-alike that also fits, such as “unsafe” read as “safe”. Point at a mark to see the look-alike. Nobody has shown that marks prevent misreading; a reading test we are planning will check it.",
+          "aims": [
+            "p-lookalike",
+            "p-wrong-marks"
+          ],
+          "url": "../research/"
+        }
+      },
+      "f-not-tip": {
+        "label": "“not” says “easy to skip”",
+        "metadata": {
+          "type": "feature",
+          "group": "What we built or left out",
+          "status": "built",
+          "evidence": "some",
+          "text": "On “Fewer marks”, the start setting, most “not”s are marked; “Catch more” marks every one. The box on each says “easy to skip”, because missing it is the likely slip, not swapping it.",
+          "aims": [
+            "p-small"
+          ],
+          "url": "../research/"
+        }
+      },
+      "f-fewer": {
+        "label": "Starts on “Fewer marks”",
+        "metadata": {
+          "type": "feature",
+          "group": "What we built or left out",
+          "status": "built",
+          "evidence": "none",
+          "text": "At the start, only words whose look-alike would also make sense are marked. Our own check only: no study shows that fewer marks are better, and Gu 2024 does not either. Gu shows that which words are picked matters; it did not test how many.",
+          "aims": [
+            "p-wrong-marks"
+          ],
+          "url": "../research/"
+        }
+      },
+      "f-bold-keywords": {
+        "label": "Keywords in bold",
+        "metadata": {
+          "type": "feature",
+          "group": "What we built or left out",
+          "status": "built",
+          "evidence": "weak",
+          "text": "Shows what to do, when, how much and who in bold, picked by plain rules of our own. One small study supports bold for readers with dyslexia; two others found bold does not draw the eye. Nobody has tested our rules.",
+          "aims": [
+            "p-whole-page"
+          ],
+          "url": "../research/"
+        }
+      },
+      "f-at-a-glance": {
+        "label": "“At a glance” list",
+        "metadata": {
+          "type": "feature",
+          "group": "What we built or left out",
+          "status": "built",
+          "evidence": "weak",
+          "text": "The settings window lists the page's keywords; press one to go to it on the page. A list can leave things out, so the page itself stays whole and every mark stays in place.",
+          "aims": [
+            "p-whole-page",
+            "p-list-hides"
+          ],
+          "url": "../research/"
+        }
+      },
+      "f-dates": {
+        "label": "Dates and money that matter",
+        "metadata": {
+          "type": "feature",
+          "group": "What we built or left out",
+          "status": "planned",
+          "evidence": "weak",
+          "text": "Planned, as a switch: mark appointments, deadlines, payments and prices. In our own check, dates and amounts on encyclopedia pages were mostly background, so this aims only at the ones you have to act on. Nothing shows a visible date is enough on its own.",
+          "aims": [
+            "p-time"
+          ],
+          "url": "../research/"
+        }
+      },
+      "f-fonts": {
+        "label": "Dyslexia fonts",
+        "metadata": {
+          "type": "feature",
+          "group": "What we built or left out",
+          "status": "left out",
+          "evidence": "some",
+          "text": "Left out. No gain on average in children, and one check pointed to slightly worse. The page's own font is left alone.",
+          "url": "../research/"
+        }
+      },
+      "f-half-bold": {
+        "label": "Half-bold words",
+        "metadata": {
+          "type": "feature",
+          "group": "What we built or left out",
+          "status": "left out",
+          "evidence": "some",
+          "text": "Left out. Bolding the start of every word (“Bionic” reading) did not change speed or eye pauses in 53 adults. Nobody asked them about dyslexia.",
+          "url": "../research/"
+        }
+      },
+      "f-overlays": {
+        "label": "Coloured overlays",
+        "metadata": {
+          "type": "feature",
+          "group": "What we built or left out",
+          "status": "left out",
+          "evidence": "weak",
+          "text": "Left out. One study of teenagers found no change; one tiny study of children found a small gain. A tint also fights the page's own contrast.",
+          "url": "../research/"
+        }
+      },
+      "f-summaries": {
+        "label": "Automatic summaries",
+        "metadata": {
+          "type": "feature",
+          "group": "What we built or left out",
+          "status": "left out",
+          "evidence": "weak",
+          "text": "Left out. A summary can leave out or change what matters, and the reader cannot see the gap. Marks keep every word in view.",
+          "url": "../research/"
+        }
+      },
+      "f-one-word": {
+        "label": "One word at a time",
+        "metadata": {
+          "type": "feature",
+          "group": "What we built or left out",
+          "status": "left out",
+          "evidence": "weak",
+          "text": "Left out. It helped students with ADHD a little and the others tended to do worse. It changes how reading works, so it is not a mark on a page.",
+          "url": "../research/"
+        }
+      }
+    },
+    "edges": [
+      {
+        "id": "e1",
+        "source": "s-warde2005",
+        "target": "p-lookalike",
+        "relation": "supports",
+        "metadata": {
+          "weight": 2,
+          "strength": "some",
+          "note": "Most misread words looked like the real word."
+        }
+      },
+      {
+        "id": "e2",
+        "source": "s-johnson2023",
+        "target": "p-lookalike",
+        "relation": "supports",
+        "metadata": {
+          "weight": 2,
+          "strength": "some",
+          "note": "Readers said or saw the swapped-letter word, in readers without dyslexia."
+        }
+      },
+      {
+        "id": "e3",
+        "source": "s-bechler2025",
+        "target": "p-lookalike",
+        "relation": "goes-against",
+        "metadata": {
+          "weight": 2,
+          "strength": "some",
+          "note": "Look-alikes cost readers with dyslexia only a little."
+        }
+      },
+      {
+        "id": "e4",
+        "source": "s-bechler2025",
+        "target": "f-marks",
+        "relation": "goes-against",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "If look-alikes cost little, real misreads may be rare."
+        }
+      },
+      {
+        "id": "e5",
+        "source": "s-bentley2026",
+        "target": "p-small",
+        "relation": "supports",
+        "metadata": {
+          "weight": 2,
+          "strength": "some",
+          "note": "The very commonest words are missed most."
+        }
+      },
+      {
+        "id": "e6",
+        "source": "s-bentley2026",
+        "target": "f-not-tip",
+        "relation": "supports",
+        "metadata": {
+          "weight": 2,
+          "strength": "some",
+          "note": "“not” is common enough for this evidence; “cannot” and “unsafe” are not."
+        }
+      },
+      {
+        "id": "e7",
+        "source": "s-chiavaroli2017",
+        "target": "f-not-tip",
+        "relation": "goes-against",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "A “NOT” in capitals was still missed."
+        }
+      },
+      {
+        "id": "e8",
+        "source": "s-larmene2018",
+        "target": "f-marks",
+        "relation": "supports",
+        "metadata": {
+          "weight": 2,
+          "strength": "some",
+          "note": "Marking look-alike drug names helped in most laboratory studies."
+        }
+      },
+      {
+        "id": "e9",
+        "source": "s-larmene2018",
+        "target": "f-marks",
+        "relation": "goes-against",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "A large hospital study found no drop in errors."
+        }
+      },
+      {
+        "id": "e10",
+        "source": "s-wu2023",
+        "target": "f-marks",
+        "relation": "supports",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "A coloured word seems to get more attention."
+        }
+      },
+      {
+        "id": "e11",
+        "source": "s-palani2020",
+        "target": "p-whole-page",
+        "relation": "supports",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "Readers with dyslexia looked at most words rather than skimming."
+        }
+      },
+      {
+        "id": "e12",
+        "source": "s-palani2020",
+        "target": "f-bold-keywords",
+        "relation": "goes-against",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "No extra eye time on bold text."
+        }
+      },
+      {
+        "id": "e13",
+        "source": "s-palani2020",
+        "target": "f-at-a-glance",
+        "relation": "supports",
+        "metadata": {
+          "weight": 0,
+          "strength": "none",
+          "note": "The authors suggest a summary at the top of a page, but did not test it."
+        }
+      },
+      {
+        "id": "e14",
+        "source": "s-rello2014",
+        "target": "f-bold-keywords",
+        "relation": "supports",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "Main ideas in bold: more understood, on an easy test."
+        }
+      },
+      {
+        "id": "e15",
+        "source": "s-beelders2025",
+        "target": "f-half-bold",
+        "relation": "goes-against",
+        "metadata": {
+          "weight": 2,
+          "strength": "some",
+          "note": "No change in speed or eye pauses."
+        }
+      },
+      {
+        "id": "e16",
+        "source": "s-beelders2025",
+        "target": "f-bold-keywords",
+        "relation": "goes-against",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "Bold did not steer the eyes."
+        }
+      },
+      {
+        "id": "e17",
+        "source": "s-gu2024",
+        "target": "p-wrong-marks",
+        "relation": "supports",
+        "metadata": {
+          "weight": 2,
+          "strength": "some",
+          "note": "Fading poorly chosen words scored worse than plain text."
+        }
+      },
+      {
+        "id": "e18",
+        "source": "s-gu2024",
+        "target": "p-list-hides",
+        "relation": "supports",
+        "metadata": {
+          "weight": 0,
+          "strength": "none",
+          "note": "The authors' argument, not tested."
+        }
+      },
+      {
+        "id": "e19",
+        "source": "s-gu2024",
+        "target": "f-summaries",
+        "relation": "goes-against",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "Summaries of any kind can change the meaning."
+        }
+      },
+      {
+        "id": "e20",
+        "source": "s-gu2024",
+        "target": "f-at-a-glance",
+        "relation": "goes-against",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "A list of the page's own words can still leave out what matters."
+        }
+      },
+      {
+        "id": "e21",
+        "source": "s-altgassen2014",
+        "target": "p-time",
+        "relation": "supports",
+        "metadata": {
+          "weight": 2,
+          "strength": "some",
+          "note": "Jobs due at a time went much worse with ADHD."
+        }
+      },
+      {
+        "id": "e22",
+        "source": "s-altgassen2014",
+        "target": "f-dates",
+        "relation": "supports",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "The time is the weak spot, so a date belongs with its job; no reminder was tested."
+        }
+      },
+      {
+        "id": "e23",
+        "source": "s-azzarello2026",
+        "target": "f-fonts",
+        "relation": "goes-against",
+        "metadata": {
+          "weight": 2,
+          "strength": "some",
+          "note": "No difference on average, mostly in children."
+        }
+      },
+      {
+        "id": "e24",
+        "source": "s-stagg2021",
+        "target": "f-overlays",
+        "relation": "goes-against",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "Overlays did not change speed or errors (summary only)."
+        }
+      },
+      {
+        "id": "e25",
+        "source": "s-moussaoui2025",
+        "target": "f-one-word",
+        "relation": "supports",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "A small gain for students with ADHD."
+        }
+      },
+      {
+        "id": "e26",
+        "source": "s-moussaoui2025",
+        "target": "f-one-word",
+        "relation": "goes-against",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "Students without ADHD tended to do worse."
+        }
+      },
+      {
+        "id": "e27",
+        "source": "s-owncheck",
+        "target": "f-marks",
+        "relation": "goes-against",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "Both judges called only 11 of 100 marks useful."
+        }
+      },
+      {
+        "id": "e28",
+        "source": "s-owncheck",
+        "target": "f-bold-keywords",
+        "relation": "supports",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "Things to do: 25 of 31 useful."
+        }
+      },
+      {
+        "id": "e29",
+        "source": "s-owncheck",
+        "target": "f-bold-keywords",
+        "relation": "goes-against",
+        "metadata": {
+          "weight": 1,
+          "strength": "weak",
+          "note": "When: 1 of 19 useful; how much: 6 of 30."
+        }
+      }
+    ]
+  }
+}
