@@ -155,7 +155,7 @@
           "type": "problem",
           "group": "What can go wrong",
           "evidence": "some",
-          "text": "In one lab study, adults with ADHD did as well as others on jobs set off by something they saw, and much worse on jobs due at a certain time.",
+          "text": "In one lab study, adults with ADHD did as well as others on jobs set off by something they saw, and much worse on jobs due at a certain time. A later study by the same first author reports trouble with both kinds; we read only its summary.",
           "url": "../research/"
         }
       },
@@ -278,7 +278,7 @@
           "group": "Studies",
           "evidence": "weak",
           "read": "In full",
-          "text": "Web search with eye tracking: 14 people with dyslexia (about half under 18) and 13 without. On shared pages, most with dyslexia looked at most of the words rather than skimming. Their eyes spent no extra time on bold text, though some said bold helped. Some of the paper's tables don't add up.",
+          "text": "Web search with eye tracking: 14 people with dyslexia (about half under 18) and 13 without. On shared pages, most with dyslexia looked at most of the words rather than skimming. Both groups looked at bold text for about as long. It did not compare bold with plain text, and some people said bold helped. Some of the paper's tables don't add up.",
           "cite": "Palani, S., Fourney, A., Williams, S., Larson, K., Spiridonova, I., & Morris, M. R. (2020). An Eye Tracking Study of Web Search by People With and Without Dyslexia. SIGIR '20, 729-738.",
           "url": "https://doi.org/10.1145/3397271.3401103"
         }
@@ -436,7 +436,7 @@
           "group": "What we built or left out",
           "status": "built",
           "evidence": "weak",
-          "text": "Shows what to do, when, how much and who in bold, picked by plain rules of our own. One small study supports bold for readers with dyslexia; two others found bold does not draw the eye. Nobody has tested our rules.",
+          "text": "Shows what to do, when, how much and who in bold, picked by plain rules of our own. One small study supports bold for readers with dyslexia; one study of half-bold words found the bold did not steer the eyes, which is a different use of bold. Nobody has tested our rules.",
           "aims": [
             "p-whole-page"
           ],
@@ -648,17 +648,6 @@
           "weight": 1,
           "strength": "weak",
           "note": "Readers with dyslexia looked at most words rather than skimming."
-        }
-      },
-      {
-        "id": "e12",
-        "source": "s-palani2020",
-        "target": "f-bold-keywords",
-        "relation": "goes-against",
-        "metadata": {
-          "weight": 1,
-          "strength": "weak",
-          "note": "No extra eye time on bold text."
         }
       },
       {
