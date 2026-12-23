@@ -55,8 +55,8 @@ We looked for earlier studies before trusting the idea, and kept the ones that g
 
 - **[Public research page](https://adourish.github.io/misread-catcher/research/):** the same research, for anyone to read.
 - **[A map of the research](https://adourish.github.io/misread-catcher/map/):** how each feature connects to the studies, flat or in 3D.
-- **[The research graph](https://adourish.github.io/misread-catcher/graph/):** search 354 findings from 59 papers (41 of them
-  about AI models, not people), see how they connect and where nothing was found, and download the data. The file: [research/graph.json](research/graph.json) (CC BY 4.0).
+- **[The research graph](https://adourish.github.io/misread-catcher/graph/):** search 354 findings from 59 papers (41 of the findings, from 9 papers,
+  are about AI models, not people), see how they connect and where nothing was found, and download the data. The file: [research/graph.json](research/graph.json) (CC BY 4.0).
 - **[Ideas to test](https://adourish.github.io/misread-catcher/ideas/):** questions for reading researchers.
 - **[What the research says](docs/research.md):** what we learned, what it changed in the tool, and every source.
 - **[How we built it](docs/how-we-built-it.md):** what we tried, what failed, and the numbers.
