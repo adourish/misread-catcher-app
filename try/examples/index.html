@@ -21,10 +21,7 @@
   main > ol > li { margin-bottom: 12px; }
   main { max-width: 1100px; } main > p, main > ul, .scene > p { max-width: 46rem; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .scene { border: var(--sg-outline-normal) solid var(--plain-line); border-left: 5px solid var(--cyan); border-radius: var(--sg-radius-card); padding: 4px 16px 12px; margin: 0 0 16px; }
-  .scene:not([open]) { padding-bottom: 4px; }
-  .scene > summary { cursor: pointer; min-height: var(--sg-press); padding: 8px 0; } .scene > summary h2 { display: inline; margin: 0; }
-  summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+   summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
   .more > summary { cursor: pointer; font-weight: var(--sg-weight-bold); min-height: var(--sg-press); padding: 10px 0; }
   .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; align-items: start; margin: 0 0 12px; } .ba h3 { margin: 8px 0; font-size: 1rem; }
   @media (max-width: 800px) { .ba { grid-template-columns: 1fr; } }
@@ -59,7 +56,7 @@
   <p class="honest">Eight kinds of long text, before and in the calm view. The words are the same. Only the gaps and the
     marks are new.</p>
   <p>These are places where we think it could help. <b>We haven't tested yet if it does.</b> The calm view is in our test
-    version (1.6.0), which isn't in the store yet.</p>
+    version (1.6.0), which isn't in the store yet. Press a box to open or close it.</p>
   <p><b>The marks:</b> <span class="do">solid line</span>, something to do. <span class="not">Dashed line</span>, what not to do or
     what can't be done. <span class="unsure">Dotted line</span>, the writer isn't sure.</p>
   <details class="scene" id="exam" open>

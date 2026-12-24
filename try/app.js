@@ -14,7 +14,7 @@
   // are now. Opening the page at an address (#word-check) leaves the focus where it is.
   function show(view, moveFocus) {
     for (const b of document.querySelectorAll(".steps .sg-chip")) b.setAttribute("aria-pressed", String(b.dataset.view === view));
-    for (const v of ["try", "check", "send"]) $("view-" + v).hidden = v !== view;
+    for (const v of ["try", "check", "send", "get"]) $("view-" + v).hidden = v !== view;
     $("check-offer").hidden = view !== "try";   // no need to offer it once it is open
     if (view === "send") drawTotals();
     window.scrollTo(0, 0);
@@ -25,7 +25,7 @@
   }
   for (const b of document.querySelectorAll(".steps .sg-chip")) b.onclick = () => show(b.dataset.view, true);
   $("check-open").onclick = () => { show("check"); $("check-go").focus(); };
-  const fromAddress = () => { if (location.hash === "#word-check") show("check"); else if (location.hash === "#view-try") show("try"); };   // the shared menu's "Try it" comes here
+  const fromAddress = () => { if (location.hash === "#word-check") show("check"); else if (location.hash === "#view-try") show("try"); else if (location.hash === "#get-the-tools") show("get"); };   // the shared menu's "Try it" comes here
   addEventListener("hashchange", fromAddress); fromAddress();
 
   // A problem stays on the page until it is dealt with (WCAG 2.2.1): it goes in a problem box, never in a message that

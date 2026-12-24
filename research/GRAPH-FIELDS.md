@@ -98,6 +98,22 @@ An analysis also uses `measures`, `studied-in`, `about` and `uses-method` as a f
 `supports`, `goes-against`, `fails-to-repeat` or `narrows` towards a finding (with `reason`, `strength`, `source` `ours`
 and `checked`).
 
+## Copies that other people keep
+
+`skills/update-research-graph/scripts/update.py` makes copies that hold added papers. The published file has none of these
+fields. In a copy:
+
+| Where | Field | What it holds |
+|---|---|---|
+| an added box or link | `addedWith`, `addedBy` | the key of the paper it came with, and who added it (a group or a role) |
+| an added paper | `readBy`, `addedOn`, `licence` | `AI agent` or `person`; the day it was added; the terms of the wording, from whoever added it |
+| a link of ours | `was` | where one end pointed before an added paper took the place of our unread box for it |
+| `graph.metadata` | `added`, `changed` | the added papers with counts of checked and unchecked findings; our boxes changed, taken out or made by hand |
+| `graph.metadata` | `base` | our own wording of `label`, `readBy`, `licence` and `trust`, and a fingerprint of each of our boxes (`marks`), so a merge can tell our part from theirs |
+
+`strengthBy` and `source` still say `ours` on added boxes and links, because the page knows only `ours` and `authors`; there
+it means the judgement of whoever added them, and `addedBy` says who that is.
+
 ## How the view uses them
 
 - The view opens on the topic boxes. A finding sits in the topic of its main concept (the `about` link with

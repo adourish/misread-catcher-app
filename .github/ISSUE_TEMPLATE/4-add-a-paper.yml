@@ -1,0 +1,39 @@
+name: Add a paper to the research graph
+description: Ask us to add your paper, or one you know, to the findings.
+title: "Paper: "
+labels: ["paper"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you. **This is public.** Please give a link, and don't attach the paper unless its licence lets anyone share it. We look at these about once a week."
+  - type: input
+    id: link
+    attributes:
+      label: Link to the paper
+      placeholder: "https://doi.org/..."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What does it find, in a sentence or two? (optional)
+      placeholder: For example, adults with dyslexia missed more swapped words when words came one at a time.
+  - type: dropdown
+    id: free
+    attributes:
+      label: Can anyone read it for free?
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+  - type: dropdown
+    id: mine
+    attributes:
+      label: Is it your paper? (optional)
+      options:
+        - Yes, I'm an author
+        - "No"
+  - type: input
+    id: data
+    attributes:
+      label: Is the data shared? If so, where, and may others share copies? (optional)

@@ -20,6 +20,7 @@
   h1, code { overflow-wrap: anywhere; }
   main > ol > li { margin-bottom: 12px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tour { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 16px; margin: 0 0 12px; } .tour figure { margin: 0; } .tour img { width: 100%; height: auto; display: block; border-radius: var(--sg-radius-card); border: var(--sg-outline-normal) solid var(--plain-line); } .tour a:focus-visible img { outline: 3px solid var(--cyan); outline-offset: 2px; } .tour figcaption { margin: 6px 0 0; }
   .sets { list-style: none; padding: 0; }
   .sets li { border: var(--sg-outline-normal) solid var(--plain-line); border-left: 5px solid var(--cyan); border-radius: var(--sg-radius-card); background: var(--panel); padding: 12px 14px; margin: 0 0 12px; line-height: 1.7; }
 </style>
@@ -62,6 +63,16 @@
     <li><a href="../help/#claude">Search them with Claude Code</a></li>
   </ul>
 
+  <h3 id="tour">What the 3D graph looks like</h3>
+  <p>Start with all the topics, then go closer. Press a picture to open the real thing. On a phone, the plain list is easier.</p>
+  <div class="tour">
+    <figure><a href="../graph/#view=3d"><img src="../graph/img/1-topics.webp" width="1428" height="1044" loading="lazy" alt="Rows of see-through boxes, each with a topic name and a number, such as Fonts and layout, 48 findings."></a><figcaption><b>1. All the topics.</b> Each box is a topic, such as “Fonts and layout”. A bigger box holds more findings.</figcaption></figure>
+    <figure><a href="../graph/#view=3d&amp;topic=topic%3AHard+words"><img src="../graph/img/2-topic-links.webp" width="1428" height="1044" loading="lazy" alt="The Hard words box is lit up. Thick lines join it to two other topics, with 13 and 11 links."></a><figcaption><b>2. How topics connect.</b> Choose a topic to see which others it links to. The number is how many links.</figcaption></figure>
+    <figure><a href="../graph/#view=3d&amp;topic=topic%3AHard+words"><img src="../graph/img/3-inside.webp" width="1428" height="1044" loading="lazy" alt="The Hard words box is open, with stacks of blue and pink cubes inside, and dashed empty cubes at the back."></a><figcaption><b>3. Inside a topic.</b> Blue cubes are findings. Pink cubes are subjects. Dashed ones are where we found nothing.</figcaption></figure>
+    <figure><a href="../graph/#view=3d&amp;chosen=f-rossierbisaillon2025-2"><img src="../graph/img/4-finding.webp" width="1428" height="1044" loading="lazy" alt="One blue cube, Long rare words cost most with dyslexia, joined by lines to its paper, Adults with dyslexia, Reading aloud, Eye tracking in a lab and Reading time."></a><figcaption><b>4. One finding, and what it links to.</b> The paper it&#x27;s in, who took part, what was measured and how.</figcaption></figure>
+  </div>
+  <p>Everything in the cubes is also in a <a href="../graph/#view=list">plain list</a>.</p>
+
   <h2 id="dyslexia">Raw data from people with dyslexia</h2>
   <p>These are the answers and measurements from the studies themselves. They belong to the researchers, so the links go to
     their pages. "Our copy" means we also hold a version in simple tables, with names, exact ages and dates left out. These are records of
@@ -99,7 +110,8 @@
       and in Experiment 1 of Fitzsimmons 2020 is from the same 32 people.</li>
     <li>Please don't try to work out who took part.</li>
   </ul>
-  <p>Do you have data that should be here? <a href="https://github.com/adourish/misread-catcher-app/issues/new/choose" rel="noopener">Tell us on GitHub</a>.</p>
+  <p><b>Is a paper missing?</b> <a href="https://github.com/adourish/misread-catcher-app/issues/new?template=4-add-a-paper.yml" rel="noopener">Ask us to add it</a>. Do you have data that should be here?
+    <a href="https://github.com/adourish/misread-catcher-app/issues/new/choose" rel="noopener">Tell us on GitHub</a>.</p>
 </main>
 <footer>Last checked 24 December 2026.</footer>
 </body>

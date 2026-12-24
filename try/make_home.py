@@ -46,6 +46,7 @@ def blocks(p, links):
                 E(c["live"]), E(links[c["key"]]["url"]), E(c["link"]))
         else:
             state = '<p class="get-state">%s</p>' % E(c["waiting"])
+            if c.get("now"): state += '<p><a href="%s">%s</a></p>' % (E(c["now"]["href"]), E(c["now"]["text"]))   # another way to get it today
         cards.append('<div class="get-card"><h3>%s</h3><p class="get-for">%s</p>%s<p>%s</p></div>' % (E(c["name"]), E(c["for"]), state, E(c["today"])))
     get = ('<section class="get" aria-labelledby="get-h"><h2 id="get-h">Get it</h2><div class="get-cards">%s</div></section>' % "".join(cards)
            if cards else "")

@@ -48,6 +48,8 @@
     <li><a href="#look">Look without downloading</a></li>
     <li><a href="#download">Download it</a></li>
     <li><a href="#claude">Use it with Claude Code</a></li>
+    <li><a href="#update">Update it, or build your own</a></li>
+    <li><a href="#add">Ask us to add a paper</a></li>
     <li><a href="#trust">Before you rely on it</a></li>
     <li><a href="#credit">Give credit</a></li>
   </ul>
@@ -117,6 +119,37 @@
   <h3>With another AI assistant</h3>
   <p>If it can read files and run commands, ask it to read <code>SKILL.md</code> in the same folder. If it can only take
     uploads, give it the spreadsheet.</p>
+
+  <h2 id="update">Update it, or build your own</h2>
+  <p>You can keep your own copy, add papers to it, bring in our newest findings, or start a new graph on another subject.
+    Your copy stays on your computer. You need Claude Code and Python 3.9 or later.</p>
+
+  <h3>Set it up</h3>
+  <ol>
+    <li><a href="https://github.com/adourish/misread-catcher-app/archive/refs/heads/main.zip" rel="noopener">Download our files (ZIP)</a>
+      and unzip them.</li>
+    <li>Open Claude Code in that folder and paste:</li>
+  </ol>
+  <pre>Read skills/update-research-graph/SKILL.md. Make me my own copy of the research graph, in a new folder outside this one. Then check it and show it to me.</pre>
+
+  <h3>Then ask for what you want</h3>
+  <ul>
+    <li><b>Add a paper:</b> "Add this paper to my graph." Give it a link or a file you're allowed to read. It reads the paper,
+      writes the findings in its own words, and asks a second AI agent to check them.</li>
+    <li><b>Look at it:</b> "Show me my graph." It gives you an address that only works on your computer.</li>
+    <li><b>Get our newest findings:</b> "Bring in the newest findings, and keep mine." If you and we changed the same thing, it
+      asks you which one to keep.</li>
+    <li><b>Take a paper out:</b> "Remove this paper from my graph."</li>
+    <li><b>Start again on another subject:</b> "Start a new graph about maths and reading."</li>
+  </ul>
+  <p>It keeps a backup each time it changes something. A finding that nobody has checked is marked "not checked".</p>
+  <p><b>Why not rebuild ours from the start?</b> Our own build needs the full text of the papers, and we aren't allowed to share
+    that. Your copy starts from our finished file instead.</p>
+
+  <h2 id="add">Ask us to add a paper</h2>
+  <p>Is your paper missing, or one you know? <a href="https://github.com/adourish/misread-catcher-app/issues/new?template=4-add-a-paper.yml" rel="noopener">Ask us to add it</a>. It needs a free GitHub account, and
+    what you write is public. We look about once a week. We can't promise to add every paper, but we'll answer.</p>
+  <p>If you added a paper to your own copy, you can offer it to us the same way.</p>
 
   <h2 id="trust">Before you rely on it</h2>
   <ul>

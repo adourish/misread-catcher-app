@@ -61,6 +61,7 @@
    "waiting": "Coming soon: waiting for the Chrome store's review.",
    "live": "Ready: get it from the Chrome Web Store.",
    "link": "Get the browser extension",
+   "now": {"text": "Install it from a download today", "href": "try/#get-the-tools"},
    "today": "Today it marks words that are easy to misread or miss, such as \"not\", and can show key words in bold."
   },
   {

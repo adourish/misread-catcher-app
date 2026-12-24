@@ -48,5 +48,7 @@ down how many were wrong and how many had slips. If two AI agents did both, say 
 - "We found none" is about your search, not about the world.
 
 ## The file format
-To add to the reading research graph, follow `research/GRAPH-FIELDS.md` in this repository. To search it, use the skill
+To add a paper to your own copy of the reading research graph, or to share it with us, use the skill
+`update-research-graph`: it writes the file to fill in, and checks it. All the field names are in
+`research/GRAPH-FIELDS.md` in this repository. To search it, use the skill
 `reading-research-graph`.

@@ -37,3 +37,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 :root[data-reading-size] main { font-size: var(--reading-text); }
 :root[data-reading-space] main { line-height: var(--reading-line); }
 :root[data-reading-space] main p, :root[data-reading-space] main li { margin-bottom: calc(var(--reading-part-gap) * 0.6); }
+/* Big folds (Design, Examples): a box with a word on the right that says it opens, not only a small arrow. The word is
+   decoration: a screen reader already says "collapsed" or "expanded", so it is left out of what is read (the / "" part). */
+details.part, details.scene { border: var(--sg-outline-normal) solid var(--plain-line); border-left: 5px solid var(--cyan); border-radius: var(--sg-radius-card); background: var(--panel); margin: 0 0 12px; padding: 0 16px; }
+details.part > summary, details.scene > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; cursor: pointer; min-height: 56px; padding: 8px 0; }
+details.part > summary::-webkit-details-marker, details.scene > summary::-webkit-details-marker { display: none; }
+details.part > summary h2, details.scene > summary h2 { margin: 0; }
+details.part > summary::after, details.scene > summary::after { content: "+ Open"; content: "+ Open" / ""; flex: none; min-width: 5.2em; text-align: center; padding: 8px 12px; border: var(--sg-outline-normal) solid var(--cyan); border-radius: var(--sg-radius-button); color: var(--cyan-ink); font-weight: var(--sg-weight-bold); }
+details.part[open] > summary::after, details.scene[open] > summary::after { content: "\2212 Close"; content: "\2212 Close" / ""; }
+details.part > summary:hover::after, details.scene > summary:hover::after { border-width: 3px; padding: 7px 11px; }
+details.part[open] > summary, details.scene[open] > summary { border-bottom: var(--sg-outline-normal) solid var(--line); margin-bottom: 12px; }
+.openall { margin: 0 0 12px; }

@@ -29,6 +29,9 @@ Run from this folder. The program looks for `research/graph.json` in the reposit
 Add `--json` for data instead of text, and `--all-fields` to a search to look in numbers, limits and who took part as well.
 A word in "who" or "limits" can mean the opposite: "dyslexia was not asked about".
 
+Add `--file my-graph.json` before the command to search your own copy. To make one, or to add papers to it, use the skill
+`update-research-graph`. In such a copy, a box with `addedBy` was added by someone else and not read or checked by us.
+
 ## A good way to work
 1. `search` with two or three different wordings. Papers use other words than people do: "skip" and "fixation".
 2. `show` each finding you want to use. Read its limits and its check note.

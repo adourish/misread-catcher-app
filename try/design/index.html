@@ -14,9 +14,6 @@
   h3 { font-size: 1.05rem; margin: 22px 0 6px; }
   a { color: var(--cyan-ink); }
   .lead { font-size: 1.08rem; margin: 0 0 16px; }
-  details.part { border-top: var(--sg-outline-normal) solid var(--line); }
-  details.part:last-of-type { border-bottom: var(--sg-outline-normal) solid var(--line); }
-  details.part > summary { cursor: pointer; display: list-item; padding: 14px 0; min-height: var(--sg-press); }
   details.part > summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
   details.part > div { padding: 0 0 20px; }
   li { margin: 0 0 6px; }
@@ -102,6 +99,8 @@
     </ul>
   </section>
 
+  <p id="folds-say">Press a box to open it.</p>
+  <p class="openall"><button class="sg-btn" id="openall" type="button">Open them all</button></p>
   <details class="part" id="rules">
     <summary><h2>The rules, and how sure we are</h2></summary>
     <div>

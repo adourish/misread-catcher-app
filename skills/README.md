@@ -6,11 +6,13 @@ commands can use them: copy the folder to where your assistant looks for skills,
 
 - **[reading-research-graph](reading-research-graph/SKILL.md):** search our research data, and find how studies connect.
   How to set it up with Claude Code: https://adourish.github.io/misread-catcher/help/
+- **[update-research-graph](update-research-graph/SKILL.md):** keep your own copy of the research data: get our newest, add
+  papers you have read, or start a new graph on another subject.
 - **[misread-check](misread-check/SKILL.md):** find words in a text that a reader could misread without noticing, and the
   things the text asks for.
 - **[find-connections](find-connections/SKILL.md):** look across many studies from ten angles for what the authors may have
   missed, then try to break each idea.
 - **[read-a-paper](read-a-paper/SKILL.md):** take findings out of a research paper, and have them checked by someone else.
 
-They need Python 3.9 or later, and Node.js for `misread-check`. Nothing is sent anywhere, except that the first one
-downloads our data file if you don't have it.
+They need Python 3.9 or later, and Node.js for `misread-check`. Nothing is sent anywhere, except that the first two
+download our data file, and the first can fetch raw data from the researchers' own pages when you ask it to.
