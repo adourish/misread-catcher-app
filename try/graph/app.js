@@ -172,7 +172,7 @@
       d.appendChild(el("ul", { "class": "links" }, groups[k].slice(0, 40).map(function (e) {
         var o = other(e, x), md = e.md, bits = [];
         if (crosses(e)) bits.push("model vs people");
-        if ((sameData(e) || e.rel === "same-data") && md.reason !== SAME) bits.push(SAME);
+        if (sameData(e)) bits.push(SAME);
         if (md.which) bits.push(md.which);
         if (md.strength) bits.push("strength: " + md.strength);
         if (md.source) bits.push(md.source === "ours" ? "our reading" : "the authors' claim");
@@ -213,7 +213,7 @@
   //    most, so at most two other links, and at most 4 steps);
   // 0: not a connection: anything through one of our ideas, a shared group of people or method, a gap, a paper both cite,
   //    or a longer way round.
-  var SAME = "The two reports describe the same readers, pages, set-up and scores. We have not confirmed that they share data. To be safe we count them as one study.";
+  var SAME = "These two findings come from two papers we count as one study, so they are not two studies agreeing.";   // the reason itself is in the data, on the same-data link
   var LOOSE = ["uses-method", "studied-in", "gap-in", "idea-from", "idea-fills", "tests-idea", "cites", "has-data", "uses-data", "described-in", "could-test", "same-data"];   // sharing a dataset is not a connection either
   var COST = { "supports": 1, "goes-against": 1, "narrows": 1, "fails-to-repeat": 1, "idea-from": 12, "cites": 4, "in-paper": 4, "about": 5, "measures": 6, "uses-method": 30, "studied-in": 30, "gap-in": 30 };
   function cost(e) { return COST[e.rel] || 9; }
@@ -222,18 +222,22 @@
     if (es.some(function (e) { return LOOSE.indexOf(e.rel) >= 0 || sameData(e); }) || es.filter(function (e) { return FF.indexOf(e.rel) < 0; }).length > 2 || es.length > 4) return 0;
     return es.every(function (e) { return FF.indexOf(e.rel) >= 0; }) ? 1 : 2;
   }
-  function shortest(a, b, banN, banE) {   // the cheapest chain from a to b, avoiding some boxes and links (Dijkstra)
-    var dist = new Map([[a, 0]]), prev = new Map(), done = new Set(), q = [a];
-    while (q.length) {
-      var u = q[0], ui = 0; q.forEach(function (n, i) { if (dist.get(n) < dist.get(u)) { u = n; ui = i; } }); q.splice(ui, 1);
-      if (done.has(u)) continue; done.add(u); if (u === b) break;
+  var MAXSTEPS = 6;   // a connection has at most 4 steps; 6 leaves room for the loosely alike ones, and keeps the search fast
+  function shortest(a, b, banN, banE, maxSteps) {   // the cheapest chain from a to b of at most maxSteps links, avoiding some boxes and links (Dijkstra with a heap)
+    maxSteps = maxSteps == null ? MAXSTEPS : maxSteps;
+    var dist = new Map([[a, 0]]), steps = new Map([[a, 0]]), prev = new Map(), done = new Set(), heap = [[0, a]];
+    var push = function (x) { heap.push(x); var i = heap.length - 1; while (i > 0) { var p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; var t = heap[p]; heap[p] = heap[i]; heap[i] = t; i = p; } };
+    var pop = function () { var top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; var i = 0; for (;;) { var l = 2 * i + 1, r = l + 1, m = i; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === i) break; var t = heap[m]; heap[m] = heap[i]; heap[i] = t; i = m; } } return top; };
+    while (heap.length) {
+      var u = pop()[1]; if (done.has(u)) continue; done.add(u); if (u === b) break;
+      if (steps.get(u) >= maxSteps) continue;
       u.links.forEach(function (e) {
         var v = other(e, u); if (banN.has(v) || banE.has(e) || done.has(v)) return;
-        if (v !== b && (v.kind === "group")) return;
-        var dv = dist.get(u) + cost(e); if (!dist.has(v) || dv < dist.get(v)) { dist.set(v, dv); prev.set(v, { n: u, e: e }); q.push(v); }
+        if (v !== b && v.kind === "group") return;
+        var dv = dist.get(u) + cost(e); if (!dist.has(v) || dv < dist.get(v)) { dist.set(v, dv); steps.set(v, steps.get(u) + 1); prev.set(v, { n: u, e: e }); push([dv, v]); }
       });
     }
-    if (!dist.has(b) || !done.has(b)) return null;
+    if (!done.has(b)) return null;
     var nodes = [b], edges = [], c = b; while (c !== a) { var p = prev.get(c); edges.unshift(p.e); nodes.unshift(p.n); c = p.n; }
     return { nodes: nodes, edges: edges, cost: dist.get(b) };
   }
@@ -246,10 +250,10 @@
       for (var i = 0; i < last.nodes.length - 1; i++) {
         var spur = last.nodes[i], rootN = last.nodes.slice(0, i + 1), rootE = last.edges.slice(0, i), banE = new Set(), banN = new Set(rootN.slice(0, -1));
         A.concat(B).forEach(function (p) { if (p.nodes.length > i && p.nodes.slice(0, i + 1).every(function (n, j) { return n === rootN[j]; })) banE.add(p.edges[i]); });
-        var sp = shortest(spur, b, banN, banE); if (!sp) continue;
+        var sp = shortest(spur, b, banN, banE, MAXSTEPS - i); if (!sp) continue;
         var cand = { nodes: rootN.slice(0, -1).concat(sp.nodes), edges: rootE.concat(sp.edges) };
         cand.cost = cand.edges.reduce(function (s, e) { return s + cost(e); }, 0);
-        if (cand.nodes.length > 9) continue;
+        if (cand.edges.length > MAXSTEPS) continue;
         var kk = key(cand); if (!A.concat(B).some(function (p) { return key(p) === kk; })) B.push(cand);
       }
       if (!B.length) break;
@@ -354,7 +358,25 @@
     if (c.findings) li("A second AI agent checked " + (c.byAgent || 0) + " of the " + c.findings + " findings against the paper. It found " + (c.errors || "an unknown number") + " wrong (a wrong number, group, direction or claim) and " + (c.smallSlips || 0) + " with small slips. All were fixed, but a check like this does not catch everything.");
     li(c.byPerson ? c.byPerson + " findings have been checked by a person." : "No person has checked the findings yet.");
     li("How strong a finding is, is our judgement, not the authors'. Read the paper before relying on a finding.");
+    var rounds = Array.isArray(G3.meta().trust) ? G3.meta().trust : TRUST;   // the data's own wording when it has it
+    rounds.forEach(function (r) {
+      var item = el("li", {}, [el("b", { text: r.head + (r.text ? ": " : "") }), document.createTextNode(r.text || "")]);
+      if (r.items && r.items.length) item.appendChild(el("ul", {}, r.items.map(function (x) { return el("li", { text: x }); })));
+      t.appendChild(item);
+    });
   }
+  // From the research report's "How far to trust this", as the lead asked, without the names of our own check programs.
+  // A trust list in the data's metadata (the same shape) takes its place.
+  var TRUST = [
+    { head: "The first 354 findings", text: "(rounds 1 to 4): in a later spot check, another AI agent re-read 60 of them at random and found none wrong and 14 with small slips (now fixed). Up to about 5 in 100 could still be wrong. 15 findings could not be re-checked, because we don't have the full paper (Azzarello 2026, Mason 2024, Silvers 1997)." },
+    { head: "Round 5", text: "(31 papers, 247 findings): a first spot check of 60 found 4 still wrong after the fixes, so every finding was checked again by agents who had not seen the earlier checks. That found 7 wrong in all (2.8%) and 58 slips; all were fixed, each against its line in the paper. A last spot check of 60 then found none wrong and 15 with small slips (now fixed). Up to about 5 in 100 could still be wrong." },
+    { head: "Round 6", text: "(the 5 papers added last, 48 findings): after the first check and fixes, another AI agent re-read every finding and found none wrong and 10 with small slips (now fixed). Up to about 7 in 100 could still be wrong, because 48 is a small number to check." },
+    { head: "What went wrong and what we changed", text: "", items: [
+      "A middle model's first pass made clearly more errors than a strong model's: in findings, about twice as many in one round. Papers our claims rest on now get a strong model's first pass.",
+      "One unchecked claim from a checker went into 11 findings. A fix now goes in only with the line in the paper that supports it.",
+      "Journal details were sometimes written from memory. Every paper's DOI, title, year, volume and pages are now checked against Crossref.",
+      "Some short phrases were copied from the papers into the \"who\" and \"design\" fields. Every field is now scanned for 8 or more words in a row from the paper." ] }
+  ];
 
   /* ---------- under the cubes: the open topic's findings, in the order of the stacks ---------- */
   function topicList() {

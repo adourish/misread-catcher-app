@@ -16,6 +16,7 @@ written.
 | `built` | the day the file was made, `YYYY-MM-DD` |
 | `readBy` | one sentence saying that AI did the reading |
 | `checked` | `{"findings": n, "byAgent": n, "byPerson": n, "errors": "x of y", "smallSlips": n, "note": "..."}`: how many findings there are, how many a second agent or a person checked, how many the check found wrong (a wrong number, group, direction or claim), and how many had a small slip that did not change the meaning |
+| `trust` | how far to trust the findings, shown on the page under "How far to trust this": a list of `{"head", "text", "items"}` (`text` and `items` may be left out), in the same order as the report, copied from `research/tools/trust.json`; no program names |
 | `licence` | the licence of our own wording, as text; for now `"pending: our own wording, CC BY 4.0 suggested"`, until the maker decides |
 
 ## Boxes (`nodes`)
@@ -29,7 +30,7 @@ Every box has `label` (short, 3 to 8 words) and, in `metadata`, `type` and `text
 | `method` | `m-<slug>` (`m-eye-tracking`) | none |
 | `measure` | `ms-<slug>` (`ms-reading-time`) | none: `label` is what was measured in plain words, `text` one sentence on how |
 | `people` | `g-<slug>` (`g-adults-dyslexia`) | `participant` (`people`, or `AI model` for `g-ai-models`, "AI models (not people)"), `condition` (`dyslexia`, `adhd`, `both`, `none`, `unknown` or `not a person`), `age` (`children`, `teens`, `adults`, `mixed` or `not a person`) |
-| `concept` | `c-<slug>` (`c-function-words`) | `topic`: the topic box it sits in ("Look-alike words"); about 10 to 15 topic names in the whole file, several concepts to a topic |
+| `concept` | `c-<slug>` (`c-function-words`) | `topic`: the topic box it sits in ("Look-alike words"); about 10 to 24 topic names in the whole file, several concepts to a topic, and at most about 50 findings to a topic (split it as it grows; `python try/publish.py --topics` lists the sizes, and the build warns past 50) |
 | `gap` | `gap-<slug>` | `concept`, `people`, `measure`: the ids of the boxes it is a gap in (any may be missing); `text` is worded "We found no finding on ..." |
 | `feature` | `x-<slug>` (`x-not-tip`) | `status` (`built`, `planned` or `left out`) |
 | `analysis` | `a-<slug>` | a result we worked out ourselves from open data, never shown as a study finding: `label` (8 words at most), `text`, the finding fields (`numbers`, `n`, `who`, `language`, `design`, `limits`, `strength`, `strengthBy` `"ours"`, `checked`, `checkNote`), and `status` (`"our analysis, not peer reviewed"`), `dataset` (`{"name", "url", "licence", "cite"}`), `plan` (a link to the plan in the public repository, adourish/misread-catcher-app) and `planDate` (written before the data was opened), `planSaved` (one sentence on where and when the plan was first saved, and so how far an outsider can check the time), `changes` (a list of `{"what", "when"}`, `when` being `"written before the data was opened"` or `"written after the numbers were seen"`; empty if none), `redone` (`matched`, `differed` or `not yet`: a second agent redid it from scratch), `code` (a link to the program in the public repository). No numbers go in until the result has held up |
@@ -86,7 +87,7 @@ reading), on finding-to-finding links `checked` (`agent`, `person` or `no`), and
 | `gap-in` | gap to concept, people or measure |
 | `idea-from` | idea to finding; metadata `role` (`for`, `against` or `background`), `reason` (one sentence), `source` (`ours`), `checked` |
 | `idea-fills` | idea to gap, where an idea matches a gap |
-| `same-data` | paper to paper: both report one experiment; metadata `reason`, `which` ("Fitzsimmons 2020 Experiment 1 and Jayes 2022 Experiment 2"; never "=", as we have not confirmed they are the same), `source` (`ours`), `checked`, `checkNote`. The two count as one study. The page says: "The two reports describe the same readers, pages, set-up and scores. We have not confirmed that they share data. To be safe we count them as one study." A link between their findings is marked "(we count these two reports as one study)" and never counts as two studies agreeing, and a chain through it is not a connection |
+| `same-data` | paper to paper: both report one experiment; metadata `reason`, `which` ("Fitzsimmons 2020 Experiment 1 and Jayes 2022 Experiment 2"; never "=", as we have not confirmed they are the same), `source` (`ours`), `checked`, `checkNote`. The two count as one study. The page shows `reason` as written, so it must say how sure we are (today: "The open data files of the two papers hold the same recordings. Two papers can properly report different analyses of one set of recordings, so we count them as one study."). A link between their findings is marked "(we count these two reports as one study)" and never counts as two studies agreeing, and a chain through it is not a connection |
 | `has-data` | paper to dataset: the study's own data |
 | `uses-data` | paper or analysis to dataset: a study or analysis of ours that reused it |
 | `described-in` | dataset to the paper that describes it (it may be a paper we have not read) |

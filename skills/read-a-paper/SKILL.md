@@ -32,6 +32,12 @@ that this is your judgement. Write down results that found nothing as well.
 ## 3. Have someone else check it
 A reader who did not write the findings checks each one against the paper alone, without your notes. Then fix them, and write
 down how many were wrong and how many had slips. If two AI agents did both, say that no person has checked it.
+- **A checker's fix goes in only with the paper's line attached.** Before you apply a fix, find the line or page in
+  the paper that supports it. A checker can be wrong too: one unchecked claim once went into 11 findings.
+- **Check again after fixing.** Fixes can add errors. A fresh checker, who has not seen the earlier checks, re-reads
+  a random sample (for example 60 findings). If more than 1 in 60 is still wrong, re-check them all.
+- **Papers that claims rest on** get their first pass from a strong model; a middle model may write the rest, with a
+  strong model checking every finding and listing main results the first pass left out.
 
 ## 4. Connect papers with care
 - The same topic is not "supports". Both must have measured the same thing, in people who can be compared.
