@@ -5,3 +5,4 @@ extension/pdf/pdfjs/** -text -diff linguist-vendored
 # tool can read the checksum files and a table made again by data.py is the same, byte for byte.
 research/open-data/** text eol=lf
 research/open-data/*/original/** -text
+analyses/** text eol=lf
