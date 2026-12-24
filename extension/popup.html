@@ -27,7 +27,7 @@
   #glance h3 { font-size: calc(var(--sg-scale-sm) * 1rem); margin: 8px 0 4px; }
   #glance div { display: flex; flex-wrap: wrap; gap: 6px; }
   #glance button { max-width: 100%; text-align: start; white-space: normal; }
-  #glance { margin: 0 0 12px; }
+  #glance { margin: 0 0 12px; } #glance details .help { margin: 0; }
 </style>
 </head>
 <body class="sg-page">
@@ -57,9 +57,10 @@
     read as. From the keyboard: <kbd>Alt+Shift+N</kbd> for the next marked word, <kbd>Alt+Shift+P</kbd> for the one before.</p>
   <p class="help">Break up long text shows a long paragraph in short pieces, with at most two marks in each, or one if you
     choose that. The list at the top has everything that was found. No word is changed. Some important
-    things are missed, so a piece with no mark can still matter.</p>
+    things are missed, so a piece with no mark can still matter. Which ones are marked is under "How many to mark".</p>
   <p class="help">Keywords are what to do, when, how much and who. They are found by simple rules, so some are missed. PDFs always use the tint, with a thin line.</p>
-  <p class="help">It marks words whose look-alike turns the sentence round, such as "unsafe" read as "safe".</p>
+  <p class="help">It marks words whose look-alike turns the sentence round, such as "unsafe" read as "safe". At "Only with a good
+    reason", only where that could change what you do.</p>
   <details id="access">
     <summary>Accessibility and keys</summary>
     <ul class="help">

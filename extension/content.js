@@ -48,7 +48,9 @@
   const usual = self.MisreadMarks.make(FINDER, SKIM, RULES);
   // Long text broken up (src/chunks.js says where, src/gaps.js shows it beside the words, never in them). Not in PDFs.
   const chunker = self.MisreadChunks.make(FINDER, SKIM, RULES), CALM = ["not", "do", "unsure"], BOLD = "data-misread-calm";
-  self.MC_SHARED = { chunker, fromAI: b => fromAI(b), settings: () => settings };   // for the calm view (calm.js); the page can't see it
+  // Which of the finds have a good reason to be marked (src/good-reason.js). Null at the other two choices: then everything is as it was
+  const REASON = self.MisreadReason.make(RULES, self.MisreadChunks.ends), good = () => levelOf(settings.level).good ? REASON : null;
+  self.MC_SHARED = { chunker, fromAI: b => fromAI(b), settings: () => settings, good, level: () => levelOf(settings.level) };   // for the calm view (calm.js); the page can't see it
   const STILL_MS = 1000;   // a paragraph is broken up when it has been left alone this long, so not while an answer is being written
   const gaps = self.MC_READER ? null : self.MisreadGaps.make(), breaking = () => !!gaps && settings.chunks;
   const AI = /(?:^|\.)(?:chatgpt\.com|chat\.openai\.com|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com|m365\.cloud\.microsoft|perplexity\.ai|chat\.mistral\.ai|chat\.deepseek\.com|grok\.com|meta\.ai)$/i;
@@ -114,6 +116,7 @@
   const NOT = /^not$/i;
   const blocks = new Map();          // block element -> { found: [{ range, for, word, phrase, skip }] }
   let shown = [];                    // the marks drawn now, in page order
+  let left = [];                     // careful words found and not marked, as they have no good reason: only for the At a glance list
   let keywords = [];                 // the keywords drawn now, in page order: { kind, text, range }
   let focusAt = -1;
   const dirty = new Set();
@@ -160,29 +163,30 @@
   function breakUp(b, nodes, text, how, rangeAt, before) {   // where this block's long paragraphs are cut, and its few marks
     // A line break in the page ends a paragraph too: mail often has one long block with empty lines in it
     const from = [0]; let at = 0; nodes.forEach((n, i) => { if (i) { const r = document.createRange(); r.setStartAfter(nodes[i - 1]); r.setEndBefore(n); if (r.cloneContents().querySelector("br")) from.push(at); } at += n.data.length; }); from.push(text.length);
-    const out = { cuts: [], marks: [], found: [], words: 0, old: 0 }, ai = settings.unsure && fromAI(b), quoted = !!b.closest(QUOTE), asked = !!b.closest(ASKED);
+    const out = { cuts: [], marks: [], found: [], words: 0, old: 0 }, ai = settings.unsure && fromAI(b), why = good(), quoted = !!b.closest(QUOTE), asked = !!b.closest(ASKED);
     if (/^H[1-6]$/.test(b.tagName)) return { ...out, words: wordsIn(text) };   // a heading stands out by itself
     for (let i = 0; i + 1 < from.length; i++) {
-      const s = from[i], r = chunker.find(text.slice(s, from[i + 1]), { how, reader: toReader, before, keys: settings.keys, unsure: ai, one: settings.one });
+      const s = from[i], r = chunker.find(text.slice(s, from[i + 1]), { how, reader: toReader, before, keys: settings.keys, unsure: ai, one: settings.one, good: why });
       if (!quoted && !asked) out.cuts.push(...r.cuts.map(c => c + s));
-      for (const m of r.marks) out.marks.push({ kind: m.kind, strength: m.strength, before: out.words + m.before, range: rangeAt(m.at + s, m.end - m.at), text: text.slice(m.at + s, m.end + s).replace(/\s/g, " "), m: m.m && { ...m.m, at: m.m.at + s } });
-      for (const m of r.found) if (m.kind !== "unsure") out.found.push({ kind: m.kind === "not" ? "careful" : "do", text: text.slice(m.at + s, m.end + s).replace(/\s+/g, " "), range: rangeAt(m.at + s, m.end - m.at) });
+      for (const m of r.marks) out.marks.push({ of: m, good: m.good, kind: m.kind, strength: m.strength, before: out.words + m.before, range: rangeAt(m.at + s, m.end - m.at), text: text.slice(m.at + s, m.end + s).replace(/\s/g, " "), m: m.m && { ...m.m, at: m.m.at + s } });
+      for (const m of r.found) if (m.kind !== "unsure") out.found.push({ of: m, kind: m.kind === "not" ? "careful" : "do", text: text.slice(m.at + s, m.end + s).replace(/\s+/g, " "), range: rangeAt(m.at + s, m.end - m.at) });
       out.words += r.words; out.old += r.old;
     }
     return out;
   }
   function reading(text, how, rangeAt, before) {   // one block: its careful words, and its keywords when they are on
     const flat = text.replace(/\s/g, " "), all = settings.keys ? usual.find(text, { how, reader: reader ? undefined : toReader, before }) : { careful: finder.find(text, how).found, keys: [] };
-    const marks = all.careful, dos = all.keys.filter(k => k.kind === "do"), rest = (d, m) => [[d.at, m.at], [m.at + m.len, d.end]].filter(p => p[1] > p[0]).map(p => rangeAt(p[0], p[1] - p[0]));
+    const marks = all.careful, dos = all.keys.filter(k => k.kind === "do"), why = good(), g = why && why.look(text, { reader: reader ? undefined : toReader, before, dos }), rest = (d, m) => [[d.at, m.at], [m.at + m.len, d.end]].filter(p => p[1] > p[0]).map(p => rangeAt(p[0], p[1] - p[0]));
     const found = marks.map(m => {
       const c = self.SkimWords.careful(flat, m, settings.keys), end = m.at + m.len, order = dos.find(d => d.not && m.at >= d.at && end <= d.end);   // "do not" is marked with the whole instruction it belongs to
       return Object.assign(marked(text, m, rangeAt(m.at, m.len)), {
+        good: !g || g.careful(m),
         within: dos.some(d => m.at >= d.at && end <= d.end),   // its words are already in a thing to do, so the list says them once
         bold: rangeAt(c.strong[0], c.strong[1] - c.strong[0]), text: flat.slice(c.at, c.end),
         beside: order ? rest(order, m) : [[c.at, m.at], [end, c.end]].filter(p => p[1] > p[0]).map(p => rangeAt(p[0], p[1] - p[0]))
       });
     });
-    const keys = all.keys.map(k => ({ kind: k.kind, text: flat.slice(k.at, k.end), range: rangeAt(k.at, k.end - k.at), strength: k.kind === "do" ? self.MisreadMarks.strength(k) : 0, before: k.kind === "do" ? wordsIn(flat.slice(0, k.at)) : 0 }));
+    const keys = all.keys.map(k => ({ kind: k.kind, text: flat.slice(k.at, k.end), range: rangeAt(k.at, k.end - k.at), good: !g || g.key(k), strength: k.kind === "do" ? self.MisreadMarks.strength(k) : 0, before: k.kind === "do" ? wordsIn(flat.slice(0, k.at)) : 0 }));
     return { found, keys, old: all.old || 0, words: wordsIn(text) };
   }
   const pause = () => new Promise(r => setTimeout(r, 0));
@@ -223,11 +227,11 @@
     const all = [], keys = [], was = reader && shown[focusAt], list = [];
     for (const [b, rec] of blocks) { if (!b.isConnected) { blocks.delete(b); continue; } list.push([b, rec]); for (const m of rec.found) if (alive(m.range)) all.push(m); for (const k of rec.keys) if (alive(k.range)) keys.push(k); }
     if (list.length > 1) list.sort((x, y) => x[0] === y[0] ? 0 : x[0].compareDocumentPosition(y[0]) & 4 ? -1 : 1);
-    shown = all.sort((a, b) => a.range.compareBoundaryPoints(Range.START_TO_START, b.range));
+    all.sort((a, b) => a.range.compareBoundaryPoints(Range.START_TO_START, b.range)); shown = all.filter(m => m.good); left = all.filter(m => !m.good);
     keywords = keys.sort((a, b) => a.range.compareBoundaryPoints(Range.START_TO_START, b.range));
     if (breaking()) { drawBroken(list); return; }
     // Where a page is nearly all orders, the plain ones are thinned out. The At a glance list still has them all.
-    { let at = 0, old = 0, other = shown.length; const d = []; for (const [, r] of list) { for (const k of r.keys) if (k.kind !== "do") other++; else if (k.quiet !== true) d.push({ word: at + k.before, strength: k.quiet === false ? 9 : k.strength, k }); at += r.words; old += r.old; }
+    if (good()) keywords.forEach(k => { k.quiet = !k.good; }); else { let at = 0, old = 0, other = shown.length; const d = []; for (const [, r] of list) { for (const k of r.keys) if (k.kind !== "do") other++; else if (k.quiet !== true) d.push({ word: at + k.before, strength: k.quiet === false ? 9 : k.strength, k }); at += r.words; old += r.old; }
       const keep = self.MisreadMarks.thin(d, self.MisreadMarks.room(old, other)); d.forEach((x, i) => { x.k.quiet = !keep[i]; }); }
     const look = styleNow(), put = (name, list) => { if (list.length) CSS.highlights.set(name, new Highlight(...list)); else CSS.highlights.delete(name); };
     const words = shown.map(m => m.range), beside = shown.flatMap(m => m.beside).filter(alive), keyed = keywords.filter(k => !k.quiet).map(k => k.range);
@@ -256,7 +260,7 @@
     const el = r.startContainer.parentElement;
     return !el || !el.checkVisibility || el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
   }
-  function clear() { [MARK, FOCUS, ...EXTRA].forEach(n => CSS.highlights.delete(n)); whole(); shown = []; keywords = []; focusAt = -1; forget(); hide(); }
+  function clear() { [MARK, FOCUS, ...EXTRA].forEach(n => CSS.highlights.delete(n)); whole(); shown = []; left = []; keywords = []; focusAt = -1; forget(); hide(); }
 
   // On a long page, what is on the screen or near it is read first. The rest waits until it is scrolled near, or until
   // something asks about the whole page (the settings window, the keys that go from mark to mark).
@@ -466,12 +470,17 @@
   // ---- the "At a glance" list in the settings window ----
   let glance = [];
   function glanceList() {   // each thing once, in page order; the window says how many it left out
-    const seen = new Set();
+    const seen = new Set(), why = good();
     // With long text broken up, a chunk shows two marks at most. The list has everything that was found
     const whole = breaking() ? [...blocks.values()].flatMap(r => r.all || []).filter(g => alive(g.range)).sort((a, b) => a.range.compareBoundaryPoints(Range.START_TO_START, b.range)).concat(keywords.filter(k => k.kind !== "do")) : null;
-    glance = (whole || shown.filter(m => !m.within).map(m => ({ kind: "careful", text: m.text, range: m.range })).concat(keywords))
+    glance = whole || shown.concat(left).filter(m => !m.within).map(m => ({ kind: "careful", text: m.text, range: m.range, good: m.good })).concat(keywords);
+    if (why) {   // marked on the page, or only found? The marked ones first, so a thing that is both is said to be marked
+      const drawn = new Set(picked.map(m => m.of)), inside = r => picked.some(m => alive(m.range) && m.range.compareBoundaryPoints(Range.START_TO_START, r) <= 0 && m.range.compareBoundaryPoints(Range.END_TO_END, r) >= 0);
+      glance = glance.map(g => ({ kind: g.kind, text: g.text, range: g.range, marked: whole ? g.of ? drawn.has(g.of) : inside(g.range) : !!g.good })).sort((a, b) => b.marked - a.marked);
+    }
+    glance = glance
       .filter(g => { const k = g.kind + " " + g.text.toLowerCase(); return seen.has(k) || !visible(g.range) ? false : seen.add(k); });
-    return glance.map(g => ({ kind: g.kind, text: g.text.replace(/\s+/g, " ") }));
+    return glance.map(g => ({ kind: g.kind, text: g.text.replace(/\s+/g, " "), ...(why ? { marked: g.marked } : {}) }));
   }
   function goTo(n) {
     const g = glance[n]; if (!g || !alive(g.range)) return;
@@ -513,7 +522,8 @@
     read: list => { if (active()) run(list); },                 // these pages' text is ready, or has changed
     drop: () => { blocks.clear(); clear(); },                    // another PDF is being opened
     here: () => shown[focusAt] || null,                          // the mark being looked at from the keyboard
-    marksOf: b => (blocks.get(b) || { found: [] }).found,
+    marksOf: b => (blocks.get(b) || { found: [] }).found.filter(m => m.good),
+    count: text => { const why = good(); if (!why) return null; const g = why.look(text); return finder.find(text, "more").found.filter(g.careful).length; },   // the marks in a paragraph of a page not drawn yet
     look: m => { const i = shown.indexOf(m); if (i >= 0) { focusAt = i; look(m); } return i >= 0; },
     say: words => { say.textContent = words; }
   });

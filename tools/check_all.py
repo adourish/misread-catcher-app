@@ -6,7 +6,8 @@ r"""Runs every check of the Misread Catcher extension, in Chrome and Edge, and s
 1. Makes the store zip (extension/package.py), which checks the name, version, icons, licences and files.
 2. Checks the unzipped zip on made-up web pages (tools/check_extension.py), in Edge and in Chrome.
 3. Checks the PDF reader (tools/check_pdf.py), in Edge and in Chrome.
-4. With --sites, checks real public pages (tools/check_sites.py), in both browsers.
+4. Checks the choice "Only with a good reason", where the extension starts (tools/check_reason.py), in Edge and in Chrome.
+5. With --sites, checks real public pages (tools/check_sites.py), in both browsers.
 
 Needs the Python packages playwright and reportlab, and Chrome and Edge installed. Stops with 1 if anything failed.
 """
@@ -29,6 +30,8 @@ def main():
             results.append(run("Web pages in " + b.title(), ["tools/check_extension.py", b, unpacked]))
     for b in ("edge", "chrome"):
         results.append(run("PDFs in " + b.title(), ["tools/check_pdf.py"] + ([b] if b == "chrome" else [])))
+    for b in ("edge", "chrome"):
+        results.append(run("Only with a good reason in " + b.title(), ["tools/check_reason.py", b]))
     if "--sites" in sys.argv:
         for b in ("edge", "chrome"):
             results.append(run("Real web pages in " + b.title(), ["tools/check_sites.py", b, unpacked if results[0][1] else os.path.join(ROOT, "extension")]))

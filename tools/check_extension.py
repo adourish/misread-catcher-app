@@ -83,7 +83,7 @@ def main():
         ok("asks for storage and the right-click menu only", man.get("permissions") == ["storage", "contextMenus"] and not man.get("host_permissions") and not man.get("optional_permissions"), man.get("permissions"))
         ok("has an icon at every size", set(man.get("icons", {})) >= {"16", "32", "48", "128"}, man.get("icons"))
 
-        store({"chunks": False})   # these checks are for the marks with long text left whole; tools/check_wall.py checks it broken up
+        store({"chunks": False, "level": "Fewer marks"})   # the start, "Only with a good reason", has its own checks: tools/check_reason.py. these checks are for the marks with long text left whole; tools/check_wall.py checks it broken up
         pg = ctx.new_page(); errors = []
         pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         pg.goto(site + "page.html"); before = pg.evaluate("document.body.innerHTML"); t0 = time.time()

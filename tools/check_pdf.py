@@ -85,6 +85,7 @@ def main():
         def load(name): pg.goto(home + "pdf/reader.html"); pg.set_input_files("#file", os.path.join(folder, name)); settle()
         def level(v): sw.evaluate("v=>chrome.storage.local.set(v)", v); pg.wait_for_timeout(700)
 
+        level({"level": "Fewer marks"})   # the start, "Only with a good reason", is checked by tools/check_reason.py
         load("leaflet.pdf"); got = E(MARKS); want = ["un-safe", "can-not", "not", "now", "not", "unable"]
         ok("marks on the right words (hyphens, columns, bold, link)", sorted(got) == sorted(want), got)
         ok("marks counted over all pages", words("count") == "7 words marked", words("count"))

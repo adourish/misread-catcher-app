@@ -93,7 +93,7 @@
       words.classList.toggle("quiet", bolds * 100 >= self.MisreadChunks.BOLD_LOT * got.words && got.words > 40);
       const rules = []; let before = "";
       for (const b of got.blocks) {
-        const r = /^(?:p|li)$/.test(b.kind) ? shared.chunker.find(b.text, { how: "more", reader, before: b.kind === "li" ? before : "", keys: true, unsure: ai, one: look.calmMarks === 1 }) : { cuts: [], marks: [], words: READ.wordsOf(b.text).length, old: 0 };
+        const r = /^(?:p|li)$/.test(b.kind) ? shared.chunker.find(b.text, { how: "more", good: shared.good(), reader, before: b.kind === "li" ? before : "", keys: true, unsure: ai, one: look.calmMarks === 1 }) : { cuts: [], marks: [], words: READ.wordsOf(b.text).length, old: 0 };
         rules.push(r); if (b.kind !== "li" && b.text) before = b.text.slice(-300);
       }
       const marks = look.calmMarks ? self.MisreadChunks.page(rules, self.MisreadMarks.thin, self.MisreadMarks.room) : rules.map(() => []);
@@ -180,7 +180,7 @@
     choices("Spacing", SPACES.map(x => x.name), () => SPACES.indexOf(of(SPACES, look.calmSpace, SHARED.spacing)), i => { look.calmSpace = SPACES[i].key; });
     choices("Typeface", FONTS.map(x => x.name), () => FONTS.indexOf(of(FONTS, look.calmFont, FONTS[0].key)), i => { look.calmFont = FONTS[i].key; });
     choices("Marks", MARKS, () => look.calmMarks, i => { look.calmMarks = i; const n = v.here; build(); focus(n, false); });
-    aa.append(el("p", "", KEY)); v.voiceNote = el("p"); aa.append(v.voiceNote); aa.append(el("p", "", "Keys: Down and Up go from part to part. Escape closes."));
+    const level = shared.level(); aa.append(el("p", "", "Marks here say how many. Which ones is in the settings window, now: " + (level.says || level.name) + ".")); aa.append(el("p", "", KEY)); v.voiceNote = el("p"); aa.append(v.voiceNote); aa.append(el("p", "", "Keys: Down and Up go from part to part. Escape closes."));
     aaB.onclick = () => { aa.hidden = !aa.hidden; aaB.setAttribute("aria-expanded", String(!aa.hidden)); };
     function dress() {
       const t = theme(), set = (k, x) => box.style.setProperty(k, x); for (const k of ["back", "ink", "faded", "focus", "panel", "edge", "cyan", "yellow", "magenta"]) set("--" + k, t[k]); set("--tint", SHARED.tint * 100 + "%"); box.style.colorScheme = t.scheme;

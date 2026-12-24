@@ -1,6 +1,6 @@
 {
  "_about": "What the extension's calm view showed (made by make_examples.py --view). Don't edit by hand.",
- "version": "1.6.1",
+ "version": "1.7.0",
  "exam": [
   {
    "kind": "p",
@@ -8,7 +8,7 @@
   },
   {
    "kind": "p",
-   "html": "Most files are opened many times during the first 30 days. After that they are opened only once or twice a year, but when a customer asks for an older file it <span class=\"do\">must be available within milliseconds</span>. Because of a legal agreement, <span class=\"not\">the files must not be changed or deleted by anyone</span>, including administrators, for one year after they are uploaded. "
+   "html": "Most files are opened many times during the first 30 days. After that they are opened only once or twice a year, but when a customer asks for an older file it must be available within milliseconds. Because of a legal agreement, <span class=\"not\">the files must not be changed or deleted by anyone</span>, including administrators, for one year after they are uploaded. "
   },
   {
    "kind": "p",
@@ -20,11 +20,11 @@
   },
   {
    "kind": "p",
-   "html": "A. Turn on S3 Object Lock in governance mode with a retention period of one year. <span class=\"do\">Create an S3 Lifecycle rule that moves the files to S3 Glacier Instant Retrieval after 30 days</span>."
+   "html": "A. Turn on S3 Object Lock in governance mode with a retention period of one year. Create an S3 Lifecycle rule that moves the files to S3 Glacier Instant Retrieval after 30 days."
   },
   {
    "kind": "p",
-   "html": "B. Turn on S3 Object Lock in compliance mode with a retention period of one year. <span class=\"do\">Create an S3 Lifecycle rule that moves the files to S3 Glacier Instant Retrieval after 30 days</span>."
+   "html": "B. Turn on S3 Object Lock in compliance mode with a retention period of one year. Create an S3 Lifecycle rule that moves the files to S3 Glacier Instant Retrieval after 30 days."
   },
   {
    "kind": "p",
@@ -32,7 +32,7 @@
   },
   {
    "kind": "p",
-   "html": "D. Turn on S3 Versioning and add a bucket policy that denies delete requests. <span class=\"do\">Run an AWS Lambda function every day</span> that copies files older than 30 days to a second bucket that uses S3 Glacier Instant Retrieval."
+   "html": "D. Turn on S3 Versioning and add a bucket policy that denies delete requests. Run an AWS Lambda function every day that copies files older than 30 days to a second bucket that uses S3 Glacier Instant Retrieval."
   }
  ],
  "passage": [
@@ -50,7 +50,7 @@
   },
   {
    "kind": "p",
-   "html": "Mara Ellison, a retired bus driver who had learned to read there at the age of forty, was the first to notice the mistake. She did not write to the newspaper or start a petition, as her neighbours urged her to. Instead, she sat by the door for six weeks with a notebook and counted everyone who came in, on evenings and weekends as well as mornings. Her total was four times higher than the council's. She was careful not to claim that this proved the library should <span class=\"do\">stay open</span>. It showed only, she wrote, that the council had not yet asked the right question. The council reopened the library in the autumn, although it never admitted that the first count had been wrong."
+   "html": "Mara Ellison, a retired bus driver who had learned to read there at the age of forty, was the first to notice the mistake. She did not write to the newspaper or start a petition, as her neighbours urged her to. Instead, she sat by the door for six weeks with a notebook and counted everyone who came in, on evenings and weekends as well as mornings. Her total was four times higher than the council's. She was careful not to claim that this proved the library should stay open. It showed only, she wrote, that the council had not yet asked the right question. The council reopened the library in the autumn, although it never admitted that the first count had been wrong."
   },
   {
    "kind": "p",
@@ -88,7 +88,7 @@
   },
   {
    "kind": "p",
-   "html": "If you have any claims that are only half finished, please <span class=\"do\">send them in before then</span>, because drafts will not be copied across. The new system opens on Monday 18 January and you will sign in with your normal work password. "
+   "html": "If you have any claims that are only half finished, please send them in before then, because drafts will not be copied across. The new system opens on Monday 18 January and you will sign in with your normal work password. "
   },
   {
    "kind": "p",
@@ -122,7 +122,7 @@
   },
   {
    "kind": "p",
-   "html": "I was not able to run the integration tests, because <span class=\"not\">the test database was not available</span>, but the changes are straightforward and should work as expected."
+   "html": "I was not able to run the integration tests, because the test database was not available, but the changes are straightforward and should work as expected."
   },
   {
    "kind": "h",
@@ -146,29 +146,29 @@
   },
   {
    "kind": "p",
-   "html": "Overall this is a significant step forward and puts the project in a great position. There are a few small items left, and none of them should <span class=\"do\">take long</span>. "
+   "html": "Overall this is a significant step forward and puts the project in a great position. There are a few small items left, and none of them should take long. "
   },
   {
    "kind": "p",
-   "html": "Please <span class=\"do\">confirm that you are happy with three retries instead of five</span>. Once you approve, I can merge the changes and start on the reporting module. Would you like me to go ahead?"
+   "html": "Please confirm that you are happy with three retries instead of five. Once you approve, I can merge the changes and start on the reporting module. Would you like me to go ahead?"
   }
  ],
  "lease": [
   {
    "kind": "p",
-   "html": "The rent is due on the first day of each month and <span class=\"do\">must be paid</span> by bank transfer to the account shown on the last page. If the rent is more than seven days late, a fee of $40 will be added. "
+   "html": "The rent is due on the first day of each month and must be paid by bank transfer to the account shown on the last page. If the rent is more than seven days late, a fee of $40 will be added. "
   },
   {
    "kind": "p",
-   "html": "The tenant agrees to keep the home clean and in good condition, and to tell the landlord about any damage or leak within 48 hours of noticing it. The landlord will repair the heating, the plumbing and the roof, but <span class=\"not\">is not responsible for damage caused</span> by the tenant or by visitors. "
+   "html": "The tenant agrees to keep the home clean and in good condition, and to tell the landlord about any damage or leak within 48 hours of noticing it. The landlord will repair the heating, the plumbing and the roof, but is not responsible for damage caused by the tenant or by visitors. "
   },
   {
    "kind": "p",
-   "html": "Small marks from normal use are expected and <span class=\"not\">will not be charged</span> for. "
+   "html": "Small marks from normal use are expected and will not be charged for. "
   },
   {
    "kind": "p",
-   "html": "<span class=\"not\">The tenant may not keep pets without written permission from the landlord</span>, and may not rent out a room or the whole home to anyone else, even for one night. Walls may be painted if the landlord agrees to the colour in advance. "
+   "html": "<span class=\"not\">The tenant may not keep pets without written permission from the landlord</span>, and <span class=\"not\">may not rent out a room</span> or the whole home to anyone else, even for one night. Walls may be painted if the landlord agrees to the colour in advance. "
   },
   {
    "kind": "p",
@@ -176,7 +176,7 @@
   },
   {
    "kind": "p",
-   "html": "The deposit will be returned within 30 days of the tenant moving out, less <span class=\"do\">the cost of any cleaning or repairs that are needed</span>. The tenant should <span class=\"do\">take photographs of every room on the first day</span> and keep a copy."
+   "html": "The deposit will be returned within 30 days of the tenant moving out, less <span class=\"do\">the cost of any cleaning or repairs that are needed</span>. The tenant should take photographs of every room on the first day and keep a copy."
   }
  ],
  "benefits": [
@@ -190,11 +190,11 @@
   },
   {
    "kind": "p",
-   "html": "Thank you for sending the form. We have looked at the information you gave us, and we need some <span class=\"do\">more before we can make a decision</span>. <span class=\"not\">This does not mean that your application has been turned down</span>. "
+   "html": "Thank you for sending the form. We have looked at the information you gave us, and we need some more before we can make a decision. This does not mean that your application has been turned down. "
   },
   {
    "kind": "p",
-   "html": "Please <span class=\"do\">send us a copy</span> of your last two energy bills and one letter that shows your name and address, such as a bank statement or a letter from a doctor. "
+   "html": "Please send us a copy of your last two energy bills and one letter that shows your name and address, such as a bank statement or a letter from a doctor. "
   },
   {
    "kind": "p",
@@ -202,11 +202,11 @@
   },
   {
    "kind": "p",
-   "html": "You do not need to send your passport or birth certificate, and <span class=\"not\">we will not be able to return original documents</span>, so please <span class=\"do\">send copies only</span>. You can upload the copies on our website, bring them to the front desk, or post them to the address at the top of this letter. We must have them by 22 January. "
+   "html": "You do not need to send your passport or birth certificate, and <span class=\"not\">we will not be able to return original documents</span>, so please send copies only. You can upload the copies on our website, bring them to the front desk, or post them to the address at the top of this letter. We must have them by 22 January. "
   },
   {
    "kind": "p",
-   "html": "If we do not hear from you by then, we will close your application and you will have to <span class=\"do\">start again</span>. "
+   "html": "If we do not hear from you by then, we will close your application and you will have to start again. "
   },
   {
    "kind": "p",
@@ -232,7 +232,7 @@
   },
   {
    "kind": "p",
-   "html": "Children should <span class=\"do\">wear school uniform and comfortable shoes</span>, and bring a waterproof coat because part of the visit is outside. They will <span class=\"do\">need a packed lunch and a drink</span>. "
+   "html": "Children should wear school uniform and comfortable shoes, and bring a waterproof coat because part of the visit is outside. They will need a packed lunch and a drink. "
   },
   {
    "kind": "p",
@@ -240,11 +240,11 @@
   },
   {
    "kind": "p",
-   "html": "<span class=\"not\">Money for the gift shop is not needed</span>, and phones should <span class=\"do\">be left at home</span>. "
+   "html": "Money for the gift shop is not needed, and phones should be left at home. "
   },
   {
    "kind": "p",
-   "html": "The trip costs $12, which can be paid online. If the cost is a problem, please <span class=\"do\">speak to the office in private</span> and we will help. "
+   "html": "The trip costs $12, which can be paid online. If the cost is a problem, please speak to the office in private and we will help. "
   },
   {
    "kind": "p",

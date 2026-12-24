@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
 FILES = ["manifest.json", "background.js", "content.js", "levels.js", "marks.css", "popup.html", "popup.js",
-         "styleguide.css", "lib/word-finder.js", "lib/turn-words.js", "lib/swap-finder.js", "lib/swap-words.js", "lib/keywords.js", "lib/rules-2.js", "lib/usual-marks.js", "lib/asks.js", "lib/chunks.js", "lib/gaps.js", "lib/calm-read.js", "calm-themes.js", "calm.js",
+         "styleguide.css", "lib/word-finder.js", "lib/turn-words.js", "lib/swap-finder.js", "lib/swap-words.js", "lib/keywords.js", "lib/rules-2.js", "lib/usual-marks.js", "lib/asks.js", "lib/chunks.js", "lib/good-reason.js", "lib/gaps.js", "lib/calm-read.js", "calm-themes.js", "calm.js",
          "lib/my-pairs.js", "lib/look-finder.js", "lib/opposite-words.js", "feedback.html", "feedback.js", "form.js",
          "icons/icon-16.png", "icons/icon-32.png", "icons/icon-48.png", "icons/icon-128.png",
          "pdf/reader.html", "pdf/reader.css", "pdf/reader.js", "pdf/lines.js"]

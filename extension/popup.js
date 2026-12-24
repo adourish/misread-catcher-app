@@ -11,7 +11,7 @@ let s = { ...START }, site = "", tabId = null;
 // The level rows, from the one settings list (levels.js).
 self.MC_LEVELS.forEach(l => {
   const lab = document.createElement("label"), r = document.createElement("input"), txt = document.createElement("span"), help = document.createElement("small");
-  r.type = "radio"; r.name = "level"; r.value = l.name; txt.textContent = l.name; help.textContent = l.help;
+  r.type = "radio"; r.name = "level"; r.value = l.name; txt.textContent = l.says || l.name; help.textContent = l.help;
   txt.appendChild(help); lab.append(r, txt); $("levels").appendChild(lab);
 });
 
@@ -42,26 +42,34 @@ function status() {
     if (r.pdf) { $("now").textContent = "This is a PDF. Press Open with marks to see its marked words."; $("pdf-open").onclick = () => reader("?tab=" + tabId + "&file=" + encodeURIComponent(r.address)); return; }
     const where = r.reader ? " in this PDF." : " on this page.";
     $("now").textContent = !r.on ? "Not marking words" + where : r.marked === 1 ? "1 word marked" + where : r.marked + " words marked" + where;
+    if (r.on && !r.marked && levelNow().good) $("now").textContent = "Nothing marked" + where + " No good reason was found, but some are missed, so read it as usual.";
   }).catch(() => { $("now").textContent = "This page can't be marked (browser pages and the extension store can't be). If it is a PDF from this computer, press Choose a PDF file."; });
 }
+const levelNow = () => self.MC_LEVELS.find(l => l.name === s.level) || self.MC_LEVELS.find(l => l.name === self.MC_START_LEVEL);
 const MOST = 3;   // things shown under each heading before "more"
 function glance() {   // what the page asks for, when, how much and who; press one to go to it
   const place = $("glance");
   chrome.tabs.sendMessage(tabId, { type: "glance" }).then(list => {
     place.textContent = ""; place.hidden = !(s.keys && list && list.length); if (place.hidden) return;
     const h = document.createElement("h2"); h.textContent = "At a glance"; place.append(h);
-    for (const [kind, name] of self.MC_KINDS) {
-      const its = list.map((g, n) => ({ ...g, n })).filter(g => g.kind === kind); if (!its.length) continue;
-      const h3 = document.createElement("h3"), row = document.createElement("div"); h3.textContent = name;
-      const add = g => { const b = document.createElement("button"); b.className = "sg-btn"; b.type = "button"; b.textContent = g.text; b.onclick = () => chrome.tabs.sendMessage(tabId, { type: "go", n: g.n }).catch(() => {}); row.append(b); return b; };
-      its.slice(0, MOST).forEach(add);
-      if (its.length > MOST) {
-        const m = document.createElement("button"); m.className = "sg-btn"; m.type = "button"; m.textContent = "Show " + (its.length - MOST) + " more";
-        m.onclick = () => { m.remove(); its.slice(MOST).map(add)[0].focus(); }; row.append(m);
-      }
-      place.append(h3, row);
-    }
+    const all = list.map((g, n) => ({ ...g, n })), rest = all.filter(g => g.marked === false); groups(place, all.filter(g => g.marked !== false));
+    if (!rest.length) return;   // at "Only with a good reason": what was found and not marked, said plainly
+    const more = document.createElement("details"), sum = document.createElement("summary"), says = document.createElement("p"); more.id = "unmarked"; says.className = "help";
+    sum.textContent = "Found, not marked (" + rest.length + ")"; says.textContent = "These are not marked on the page. They can still matter."; more.append(sum, says); groups(more, rest); place.append(more);
   }).catch(() => { place.hidden = true; });
+}
+function groups(place, list) {   // a heading for each kind, and a button for each thing
+  for (const [kind, name] of self.MC_KINDS) {
+    const its = list.filter(g => g.kind === kind); if (!its.length) continue;
+    const h3 = document.createElement("h3"), row = document.createElement("div"); h3.textContent = name;
+    const add = g => { const b = document.createElement("button"); b.className = "sg-btn"; b.type = "button"; b.textContent = g.text; b.onclick = () => chrome.tabs.sendMessage(tabId, { type: "go", n: g.n }).catch(() => {}); row.append(b); return b; };
+    its.slice(0, MOST).forEach(add);
+    if (its.length > MOST) {
+      const m = document.createElement("button"); m.className = "sg-btn"; m.type = "button"; m.textContent = "Show " + (its.length - MOST) + " more";
+      m.onclick = () => { m.remove(); its.slice(MOST).map(add)[0].focus(); }; row.append(m);
+    }
+    place.append(h3, row);
+  }
 }
 function reader(which) {   // a new tab beside this one, so the original stays open
   chrome.tabs.query({ active: true, currentWindow: true }).then(([tab]) =>

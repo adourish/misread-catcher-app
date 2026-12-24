@@ -47,6 +47,7 @@ def main():
     shutil.copy(os.path.join(src, "usual-marks.js"), os.path.join(lib, "usual-marks.js"))
     shutil.copy(os.path.join(src, "asks.js"), os.path.join(lib, "asks.js"))       # more ways of asking, and more limits
     shutil.copy(os.path.join(src, "chunks.js"), os.path.join(lib, "chunks.js"))   # where to break up a long paragraph
+    shutil.copy(os.path.join(src, "good-reason.js"), os.path.join(lib, "good-reason.js"))   # which finds have a good reason to be marked
     shutil.copy(os.path.join(src, "gaps.js"), os.path.join(lib, "gaps.js"))       # and how to show it without changing the page
     shutil.copy(os.path.join(src, "calm-read.js"), os.path.join(lib, "calm-read.js"))   # one message, word for word, for the calm view
     # The reader's own pairs and the opposites they can turn on (src/my-pairs.js, src/look-finder.js); off at first

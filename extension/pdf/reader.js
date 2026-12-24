@@ -46,7 +46,7 @@ async function textOf(n) {
   const odd = (all.match(/[-�\u0000-\u001f]/g) || []).length > all.length * .3;
   return pages[n] = pages[n] || { items: items.length, parts: self.MCLines.paragraphs(items), letters: all.length, odd, n: null };
 }
-function count(p) { p.n = on ? p.parts.reduce((k, x) => k + finder.find(x.text, how).found.length, 0) : 0; }
+function count(p) { p.n = on ? p.parts.reduce((k, x) => { const n = marks && marks.count(x.text); return k + (typeof n === "number" ? n : finder.find(x.text, how).found.length); }, 0) : 0; }
 
 function rangeIn(divs, part, at, len) {   // the words' place in the text layer
   let a = at, b = at + len - 1;

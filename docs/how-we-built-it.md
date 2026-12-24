@@ -41,7 +41,7 @@ it missed were one word on one page, "nonprescription".
 readers' results say it should.
 
 **After that:** "Catch more" gained 90 words with two letters that can swap, such as "trail" and "trial". The starting
-setting, "Fewer marks", did not change.
+setting, "Fewer marks", did not change. Since version 1.7.0 it starts on "Only with a good reason", which marks about half as much.
 
 **A longer list, tried and left out:** a computer search found 647 more pairs, such as "minimum" and "maximum". Two
 stricter AI judges both called only 6 in 100 of their marks useful. The same judges gave the marks we make today 16 in

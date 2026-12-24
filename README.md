@@ -89,7 +89,7 @@ It started on 22 December 2026, so it is very new. The website's
 [Where we are](https://adourish.github.io/misread-catcher/#where) part is kept up to date.
 
 - **Browser extension** (Chrome and Edge): alpha. Version 1.2.1 is waiting for the Chrome Web Store's review. The newest test
-  version, 1.6.1, has the calm view: [install it from a download](https://adourish.github.io/misread-catcher/get/).
+  version, 1.7.0, has the calm view and marks only what has a good reason: [install it from a download](https://adourish.github.io/misread-catcher/get/).
 - **Android app:** alpha, on our own phone only.
 - **[Get the tools](https://adourish.github.io/misread-catcher/get/):** install the browser extension from a download.
 - **[Try-it page](https://adourish.github.io/misread-catcher/try/):** public. Paste your own text and see the marks, or

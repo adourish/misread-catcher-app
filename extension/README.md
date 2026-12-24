@@ -25,8 +25,12 @@ After a new finder or word list, run `make.py` again and press the reload button
 
 - **The settings window** (the extension's button in the toolbar): marking on or off everywhere, on or off for the
   site you're on, and how many to mark:
-  - **Fewer marks** (the start): leaves out places where the look-alike plainly doesn't fit.
-  - **Catch more:** marks every word on the list, and some words that become another word when two letters swap
+  - **Only with a good reason** (the start since 1.7.0): only where missing it would change what you do. A "not" or a limit,
+    a warning, a deadline, a dose, something urgent (`src/good-reason.js`). With no good reason, nothing is marked. It misses
+    more than the others do: `paper/good-reason.md`. "At a glance" lists what was found and not marked, and says so.
+  - **More marks** (called "Fewer marks" before 1.7.0, and still kept under that name): leaves out places where the look-alike
+    plainly doesn't fit.
+  - **Most marks** (kept as "Catch more"): marks every word on the list, and some words that become another word when two letters swap
     ("trail" and "trial", from `src/swap-words.txt`).
 - **Mark style:** Bold and tint (the start), Bold, or Tint. Bold is drawn over the words, so the page is not changed. PDFs always
   use the tint.
@@ -49,7 +53,7 @@ One message or article at a time, over the page, with everything else gone. The 
 - **Open it:** the button in the settings window, **Alt+Shift+C**, or right-click and choose **Open in calm view**. It takes the
   words you have selected. With none selected, it takes the message under the pointer (right-click) or the longest text on the screen.
 - **Focus:** click a part, or use the Down and Up keys. The other parts fade. The foot says "4 of 12".
-- **Aa:** theme, text size, spacing, letters, and marks (none, one or two in each part). Kept in this browser.
+- **Aa:** theme, text size, spacing, letters, and marks (none, one or two in each part). Which ones is the choice in the settings window. Kept in this browser.
 - **Listen:** reads the part in focus with a voice on this computer. Voices that send the words to a server are never used.
 - **"All the words are here"** shows only after every word was compared with the page. If something is missing, it says so.
 - **Not read:** the page's buttons and menus. A picture or a formula is named, not shown.
@@ -107,7 +111,9 @@ from its own tab made that unnecessary.
 
 ## Changing the settings list
 
-The settings window's rows and the marking both come from `levels.js`: change the list there and nowhere else.
+The settings window's rows and the marking both come from `levels.js`: change the list there and nowhere else. Never change a
+`name` there: it is what browsers have kept. A reader who chose before keeps their choice; one who never chose gets the new start.
+Checks: `tools/check_reason.py`.
 
 ## Why marks aren't in the Tab order
 

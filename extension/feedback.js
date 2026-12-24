@@ -30,8 +30,8 @@ function rows() {   // the pairs for the form: ours that caught the reader are t
 function formAddress() {
   const t = M.totals(s.tally, prefs()), f = self.MC_FORM, q = new URLSearchParams({ usp: "pp_url" });
   const level = self.MC_LEVELS.some(l => l.name === s.level) ? s.level : self.MC_START_LEVEL;
-  q.set(f.setting, level);
-  q.set(f.version, "extension " + VERSION + "; marks looked at " + t.shown + ", caught me " + t.caught + ", I had it right " + t.right +
+  if (f.settings.includes(level)) q.set(f.setting, level);   // a name the form doesn't know could be refused, so it is only said below
+  q.set(f.version, "extension " + VERSION + "; setting " + level + "; marks looked at " + t.shown + ", caught me " + t.caught + ", I had it right " + t.right +
     ", bad mark " + t.bad + ", missed " + t.missed + ", own pairs " + t.added + ", removed " + t.removed + (s.opposites ? ", opposites on" : ""));
   const p = M.formText(rows()); if (p.text) q.set(f.pairs, "Pairs that trip me up: " + p.text);
   return { url: f.url + "?" + q.toString(), fits: p.fits };
@@ -96,7 +96,7 @@ $("file").onchange = async () => {
 const how = () => document.querySelector("input[name=how]:checked").value;
 document.querySelectorAll("input[name=how]").forEach(r => r.addEventListener("change", showChanges));
 const NAMES = { on: "Mark words", level: "How many to mark", style: "Mark style", keys: "Show keywords", opposites: "Opposites" };
-const said = v => v === true ? "On" : v === false ? "Off" : String(v);
+const said = v => { const l = self.MC_LEVELS.find(x => x.name === v); return v === true ? "On" : v === false ? "Off" : l ? l.says || l.name : String(v); };
 function showChanges() {
   if (!pending) return;
   const r = M.bringIn(settingsOnly(), prefs(), pending, how()), ul = $("changes"); ul.textContent = "";

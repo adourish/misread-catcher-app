@@ -9,6 +9,7 @@
 //     careful  the finder's own marks, for the caller's own use.   words, old: for page() below
 //     before: for a list item, the line above the list. Give it, or the items of "What I need from you:" can't be told from any other list
 //     one: true gives at most one mark for each chunk (found still has everything).
+//     good: src/good-reason.js, to mark only what has a good reason. The gaps stay the same, and so does what is found, but for rules in texts that never say "you"; each thing found then says good: true or false
 //     keys: false leaves things to do out.   unsure: true adds "I'm not certain ..." (only for answers from an AI)
 // The rules, and how well they do: docs/wall-of-text/RESULT.md. No AI, no network, no page code.
 "use strict";
@@ -98,9 +99,10 @@ function unsure(s) {
 
 // The whole page: plain orders are thinned out where there are a lot of them, so what is marked stands out.
 //   page(blocks, thin, room) takes what find() gave for each block, in reading order, and gives the marks to show for each.
+//   One with a good reason (good: true) is never thinned out.
 function page(blocks, thin, room) {
   let at = 0, old = 0, other = 0; const list = [], show = blocks.map(() => []);
-  blocks.forEach((b, i) => { for (const m of b.marks) if (m.kind !== "do") other++; else if (m.kept !== false) list.push({ word: at + (m.before || 0), strength: m.kept ? 9 : m.strength, m, i }); at += b.words; old += b.old; });
+  blocks.forEach((b, i) => { for (const m of b.marks) if (m.kind !== "do" || m.good) other++; else if (m.kept !== false) list.push({ word: at + (m.before || 0), strength: m.kept ? 9 : m.strength, m, i }); at += b.words; old += b.old; });
   const keep = thin(list, room(old, other)); list.forEach((x, i) => { x.m.kept = keep[i]; });   // decided once: a mark never comes or goes because more of the page was read
   return blocks.map(b => b.marks.filter(m => m.kept !== false));
 }
@@ -113,7 +115,8 @@ function make(finder, skim, rules) {
     const others = skim.find(flat, careful, { lone: false }), old = others.filter(k => k.kind === "do");
     const lead = opt.before ? rules.leadOf(opt.before, true) : "", dos = rules.find(text, { reader, lead, more: true }).filter(d => d.kind === "do");
     const firm = rules.find(text, { reader, lead }).filter(d => d.kind === "careful");   // version 2's careful words: fewer, and more often useful
-    let mine = -1;
+    let mine = -1; const rule = new Map(), spare = [];   // spare: careful words left out below, looked at once more when only a good reason counts.
+    // rule: which rule found a thing to do
     for (const d of dos) {
       if (/^come (?:out|off|down|through|apart|away|back on)\b/i.test(flat.slice(d.at, d.end)) && d.why === "somebody") continue;   // "the old tank has to come out"
       if (!d.not && /\b(?:i|we)(?:['’]ll| will| also| still| do| would| may| might| just| now)* (?:need|have|has|must|should|ought)(?: to)?(?: also| still| just)?\s*$/i.test(flat.slice(Math.max(0, d.at - 40), d.at)) && !/^(?:know|hear)\b/i.test(flat.slice(d.at))) { mine = d.end; continue; }   // the writer's own job
@@ -122,6 +125,7 @@ function make(finder, skim, rules) {
       for (const o of others) if (/when|money/.test(o.kind) && o.at >= end && /^,? ?(?:on|by|at|before|for|of|in)? ?$/.test(flat.slice(end, o.at)) && o.end - d.at < 110) end = o.end;   // "return the form by Friday": the date goes with it
       end = tidy(flat, d.at, whole(flat, d.at, end));
       const dated = others.some(o => /when|money/.test(o.kind) && o.at >= d.at && o.end <= end);
+      rule.set(d.at, d.why);
       all.push({ at: d.at, end, kind: d.not ? "not" : "do", strength: d.not ? 5 : /^(?:urgent|dose)$/.test(d.why) ? 4 : dated || /^(?:please|must|ask|must-be|need)$/.test(d.why) ? 2 : 1 });
     }
     const E = ends(text), at0 = [0, ...E.map(i => i + /^\s*/.exec(text.slice(i))[0].length)];
@@ -138,6 +142,7 @@ function make(finder, skim, rules) {
       if (over) { if (over.kind === "not" && !over.word) { over.word = m.word; over.for = m.for; over.skip = !!m.skip; over.m = m; } continue; }
       const p = phrase(flat, m, skim); if (p) p[1] = tidy(flat, p[0], whole(flat, p[0], p[1]));
       if (p && !IDLE.test(flat.slice(p[0], p[1])) && !/\b(?:if|when|whether|unless|as|that|what|which|who)\s+(?:\w+\s+)?$/i.test(flat.slice(Math.max(0, p[0] - 24), p[0])) && (firm.some(f => f.at < m.at + m.len && m.at < f.end) || toReader(flat.slice(p[0], p[1]), m.word))) all.push({ at: p[0], end: p[1], kind: "not", strength: 3, word: m.word, for: m.for, skip: !!m.skip, m });
+      else if (p && opt.good) spare.push({ at: p[0], end: p[1], kind: "not", strength: 3, word: m.word, for: m.for, skip: !!m.skip, m });
     }
     // Under a line that asks for things ("Here is what I would like you to do before Friday:"), every item is one of them, whatever its first word
     if (reader && (lead === "ask" || lead === "things") && !/\b(?:if|when|whenever|unless|where|because|for|with|about)\s*:\s*$/i.test(opt.before)) {   // under "Tell us if:" the items are cases, not jobs
@@ -154,9 +159,15 @@ function make(finder, skim, rules) {
     const e = ends(text), starts = [0, ...e.map(i => i + /^\s*/.exec(text.slice(i))[0].length)], S = starts.map((at, i) => ({ at, s: text.slice(at, i < e.length ? e[i] : text.length) }));
     if (opt.unsure) for (const x of S) { const u = unsure(x.s); if (u && !all.some(a => a.at < x.at + u.end && x.at + u.at < a.end && a.strength > 3)) { for (let i = all.length - 1; i >= 0; i--) if (all[i].at < x.at + u.end && x.at + u.at < all[i].end) all.splice(i, 1); all.push({ at: x.at + u.at, end: x.at + u.end, kind: "unsure", strength: 1.5 }); } }
     all.sort((a, b) => a.at - b.at || b.strength - a.strength);
-    const cuts = split(S, all), edges = [0, ...cuts, text.length], marks = [];
+    if (opt.good) { const g = opt.good.look(text, { reader, before: opt.before }); for (const a of all) a.good = g.span(a.why || !rule.has(a.at) ? a : { ...a, why: rule.get(a.at) }); }
+    const cuts = split(S, all);
+    if (spare.length) {   // a contract that never says "you": its rules are marked too. Added after the gaps are chosen, so those stay the same
+      const g = opt.good.look(text, { reader, before: opt.before }); for (const a of spare) if (g.binds(a.m) && !all.some(b => a.at < b.end && b.at < a.end)) all.push({ ...a, good: true });
+      all.sort((a, b) => a.at - b.at || b.strength - a.strength);
+    }
+    const edges = [0, ...cuts, text.length], marks = [];
     for (let i = 0; i + 1 < edges.length; i++) {
-      const here = all.filter(a => a.at >= edges[i] && a.at < edges[i + 1]); if (!here.length) continue;
+      const here = all.filter(a => a.at >= edges[i] && a.at < edges[i + 1] && a.good !== false); if (!here.length) continue;
       const top = here.slice().sort((a, b) => b.strength - a.strength || a.at - b.at), act = m => m.kind !== "unsure", pick = [top[0]];
       const next = opt.one ? null : top.find(m => m !== top[0] && act(m) && act(top[0]) && (m.at >= top[0].end || m.end <= top[0].at)); if (next) pick.push(next);   // "Do not delete ...", then "Turn off syncing first"
       for (const m of pick.sort((a, b) => a.at - b.at)) { m.before = words(text.slice(0, m.at)); marks.push(m); }

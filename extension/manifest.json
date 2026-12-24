@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Misread Catcher",
   "short_name": "Misread Catcher",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "description": "Marks words you could misread without noticing, plus key details like dates. Made with dyslexia in mind. Nothing is collected.",
   "minimum_chrome_version": "105",
   "permissions": [
@@ -28,6 +28,7 @@
         "lib/usual-marks.js",
         "lib/asks.js",
         "lib/chunks.js",
+        "lib/good-reason.js",
         "lib/gaps.js",
         "lib/my-pairs.js",
         "lib/look-finder.js",
