@@ -27,6 +27,8 @@ def menu(root, here):
     items.append(("code", "Code", links["code"]))
     home = ' aria-current="page"' if here == "home" else ""
     out = ['<li class="brand"><a href="%s"%s>Misread Catcher</a></li>' % (root or "./", home)]
+    # The reading settings (reading.js), next to the name: on a phone they share the first line, the pages take the second.
+    out.append('<li class="reading"><button type="button" id="reading-open" aria-expanded="false" aria-controls="reading-panel">Reading</button></li>')
     for key, word, href in items:
         cur = ' aria-current="page"' if key == here else ""
         extra = ' rel="noopener"' if href.startswith("http") else ""
@@ -46,6 +48,8 @@ def put(text, page):
     m = menu(root, here)
     if "site.css" not in text.split("</head>", 1)[0]:
         text = text.replace("</head>", '<link rel="stylesheet" href="%ssite.css">\n</head>' % root, 1)
+    if "reading.js\"" not in text.split("</head>", 1)[0]:   # the reading settings, in place before the page is drawn
+        text = text.replace("</head>", '<script src="%sreading.js"></script>\n</head>' % root, 1)
     text = re.sub(r"<main(?![^>]*\bid=)", '<main id="main"', text, count=1)   # where the skip link lands
     if BLOCK.search(text):
         return BLOCK.sub(lambda _: m, text, count=1)

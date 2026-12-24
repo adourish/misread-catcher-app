@@ -10,9 +10,9 @@
 .site-menu .ext a { color: var(--cyan-ink); }
 @media (max-width: 420px) { .site-menu ul { padding: 2px 4px; } .site-menu a { padding: 0 9px; } }
 /* The name at the left is the way home. On a narrow screen it takes its own line, so the five items fit on one. */
-.site-menu .brand { margin-right: auto; }
+.site-menu .reading { margin-right: auto; }   /* the name and Reading on the left, the pages after */
 .site-menu .brand a { font-weight: var(--sg-weight-heavy); padding-left: 4px; }
-@media (max-width: 560px) { .site-menu .brand { flex-basis: 100%; } }
+@media (max-width: 760px) { .site-menu .brand { flex: 0 0 55%; } .site-menu .reading { flex: 1 0 40%; margin-right: 0; display: flex; justify-content: flex-end; } }   /* name and Reading share line one, the pages take line two */
 /* The skip link: hidden until the keyboard reaches it, then shown at the top left. */
 .skip { position: absolute; left: 8px; top: -100px; z-index: 10; padding: 10px 14px; background: var(--panel); color: var(--ink); font-weight: var(--sg-weight-bold); border: 3px solid var(--cyan); border-radius: 6px; }
 .skip:focus { top: 8px; }
@@ -22,3 +22,18 @@ main:focus { outline: none; }
 .sg-field input, .sg-field textarea, .sg-field select, .sg-search, input[type="search"], input[type="number"], input[type="text"], select, textarea { border-color: var(--dim); }
 .sg-field input:focus-visible, .sg-field textarea:focus-visible, .sg-field select:focus-visible, .sg-search:focus-visible,
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; border-color: var(--cyan); }
+/* The "Reading" button in the menu and its settings (reading.js). */
+.site-menu .reading button { min-height: var(--sg-press); padding: 0 12px; font: inherit; font-weight: var(--sg-weight-bold); color: var(--cyan-ink);
+  background: none; border: var(--sg-outline-normal) solid var(--plain-line); border-radius: var(--sg-radius-button); cursor: pointer; }
+.site-menu .reading button[aria-expanded="true"] { border-color: var(--cyan); border-width: 3px; }
+.site-menu .reading button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.reading-panel { max-width: 760px; margin: 12px auto; padding: 12px 16px; background: var(--panel); border: var(--sg-outline-normal) solid var(--plain-line); border-left: 6px solid var(--cyan); border-radius: var(--sg-radius-card); }
+.reading-panel h2 { margin: 0 0 4px; font-size: calc(var(--sg-scale-lg) * 1rem); }
+.reading-note { margin: 0 0 8px; color: var(--dim); }
+.reading-name { margin: 10px 0 4px; font-weight: var(--sg-weight-bold); }
+.reading-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.reading-end { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+/* A chosen size or spacing changes the reading text; "As made" leaves each page as it was made. */
+:root[data-reading-size] main { font-size: var(--reading-text); }
+:root[data-reading-space] main { line-height: var(--reading-line); }
+:root[data-reading-space] main p, :root[data-reading-space] main li { margin-bottom: calc(var(--reading-part-gap) * 0.6); }
