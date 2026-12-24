@@ -53,7 +53,8 @@
   var EXTRA = [["paper", "Papers"], ["method", "Methods"], ["people", "Groups of people"], ["measure", "Measures"], ["unread", "Papers we haven't read"], ["dataset", "Datasets"], ["idea", "Ideas to test (ours, not tested)"], ["analysis", "Our analyses (not peer reviewed)"]];   // boxes behind the switches
   var C = {}, FAM = "sans-serif", N = [], E = [], by = {}, G = [], gBy = {}, TL = [], W = 0, H = 0, DPR = 1, FOCAL = 900, cols0 = 0;
   var cam = { yaw: 0.5, pitch: 0.5, dist: 4000, tx: 0, ty: 0, tz: 0 }, goal = null, sel = null, hov = null, raf = 0, hits = [];
-  var isReady = false, show = { paper: false, method: false, people: false, measure: false, unread: false, dataset: false, idea: false, analysis: false }, allLinks = false, light = null, META = {}, ptrs = {}, drag = null, pinch = null;
+  var isReady = false, roomH = 0, show = { paper: false, method: false, people: false, measure: false, unread: false, dataset: false, idea: false, analysis: false }, allLinks = false, light = null, kept = null, drawn = [],   // kept: what the search and filters leave, or null when nothing is chosen
+     META = {}, ptrs = {}, drag = null, pinch = null;
 
   function colours() {
     var s = getComputedStyle(document.documentElement);
@@ -123,7 +124,7 @@
     TL = TL.filter(function (t) { return t.n >= TL.min; }); TL.min = TL.length ? TL[TL.length - 1].n : 0;
   }
   function place() {   // the topic boxes on the floor in a grid, the three extra boxes in a row behind; cubes in stacks inside
-    var cols = W < 600 ? 2 : W < 1000 ? 3 : 4; if (cols === cols0) return; cols0 = cols;
+    var cols = W < 600 ? 2 : W > H * 1.7 ? 5 : W < 1000 ? 3 : 4; if (cols === cols0) return; cols0 = cols;
     var topics = G.filter(function (g) { return !g.extra; }), extras = G.filter(function (g) { return g.extra; });
     var colW = [], rowD = [], z0 = 0;
     topics.forEach(function (g, i) { var c = i % cols, r = Math.floor(i / cols); colW[c] = Math.max(colW[c] || 0, g.h[0] * 2); rowD[r] = Math.max(rowD[r] || 0, g.h[2] * 2); });
@@ -171,9 +172,19 @@
     }
     c.dist = b; return c;
   }
+  function live(g) { return vis(g) && (!kept || g.left > 0); }   // a topic with something left in it
+  function whole() {   // every topic in view, or with a filter on, every topic with something left
+    var tall = H > W * 1.2, some = G.filter(live); return fit(some.length ? some : G.filter(vis), tall ? 0.05 : 0.45, tall ? 1.2 : 0.78, W < 600 ? 10 : 24);
+  }
+  function keep(set) {   // the search and filters: cubes that don't fit go away, and each topic says how many are left
+    kept = set || null;
+    G.forEach(function (g) { g.left = kept ? g.items.filter(function (n) { return kept.has(n) && (n.kind === "finding" || g.extra || !g.findings); }).length : 0; });
+    if (!calmQ.matches && !sel && !G.some(function (g) { return g.open; })) goal = whole();   // with less motion asked for, the view stays where it is
+    go();
+  }
   function home(now) {
     G.forEach(function (g) { g.open = false; }); lend(null); sel = null;
-    var tall = H > W * 1.2; goal = fit(G.filter(vis), tall ? 0.05 : 0.45, tall ? 1.2 : 0.78, W < 600 ? 10 : 24);
+    goal = whole();
     if (now) { Object.assign(cam, goal); goal = null; }
     tell(null); go();
   }
@@ -251,7 +262,7 @@
       path(c, o.f);
       ctx.globalAlpha = (g.open ? .03 : front ? .16 : .1) * fade; ctx.fillStyle = g === sel || g === hov ? C.cyan : C["dim-on"]; ctx.fill();
       if (o.f[7] > 0 && !g.open) { ctx.globalAlpha = .06 * fade; ctx.fillStyle = "#ffffff"; ctx.fill(); }
-      ctx.globalAlpha = (g.open ? .45 : .7) * fade; ctx.strokeStyle = g === hov || g === sel ? C.cyan : C["dim-on"]; ctx.lineWidth = g === sel ? 3 : g === hov ? 2 : 1.2; ctx.stroke();
+      ctx.globalAlpha = (g.open ? .45 : .7) * fade; ctx.strokeStyle = g === hov || g === sel ? C.cyan : C["dim-on"]; ctx.lineWidth = g === sel ? 3 : g === hov ? 2 : 1.2; if (!live(g)) ctx.setLineDash([6, 6]); ctx.stroke(); ctx.setLineDash([]);
     });
     ctx.globalAlpha = 1; return c;
   }
@@ -263,17 +274,20 @@
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
     var shown = G.filter(vis), open = G.filter(function (g) { return g.open; });
     shown.forEach(function (g) { g.P = proj(g.x, g.y, g.z); });
-    var near = new Set(), cubes = [];
-    open.forEach(function (g) { g.items.forEach(function (n) { cubes.push(n); }); });
-    if (sel && sel.kind !== "group") sel.links.forEach(function (e) { var o = other(e, sel); near.add(o); if (cubes.indexOf(o) < 0) cubes.push(o); });   // linked cubes show even in a closed box
-    if (light) light.nodes.forEach(function (n) { if (cubes.indexOf(n) < 0) cubes.push(n); });   // lit cubes show wherever they are
+    var near = new Set(), cubes = new Set();
+    open.forEach(function (g) { g.items.forEach(function (n) { if (!kept || kept.has(n)) cubes.add(n); }); });
+    if (kept) kept.forEach(function (n) { if (n.kind !== "group" && vis(n.g)) cubes.add(n); });   // what fits the filters shows even in a closed box
+    if (sel && sel.kind !== "group") { cubes.add(sel); sel.links.forEach(function (e) { var o = other(e, sel); near.add(o); cubes.add(o); }); }   // so do the chosen cube's links
+    if (light) light.nodes.forEach(function (n) { cubes.add(n); });   // lit cubes show wherever they are
+    cubes = Array.from(cubes); drawn = cubes;
+    var out = function (n) { return kept && !kept.has(n); };   // only here because the chosen cube or a chain links to it
     var focusSet = null;
     if (sel && sel.kind !== "group") { focusSet = new Set(near); focusSet.add(sel); }
     if (light) { focusSet = focusSet || new Set(); light.nodes.forEach(function (n) { focusSet.add(n); }); }
     cubes.forEach(function (n) { n.P = proj(n.x, n.y, n.z); });
     hits = []; var labels = [], boxNames = [];
     // 1. far sides of the boxes
-    shown.forEach(function (g) { if (g.P) glass(g, false, open.length && !g.open ? .35 : 1); });
+    shown.forEach(function (g) { if (g.P) glass(g, false, open.length && !g.open || !live(g) ? .35 : 1); });
     // 2. links: between topics at the start; the chosen cube's links when one is chosen; the findings' own links inside an open box
     var focus = sel && sel.kind === "group" ? sel : hov && hov.kind === "group" ? hov : null;   // lines only for the topic pointed at or chosen, unless all are asked for
     var lines = open.length ? [] : TL.filter(function (t) { return allLinks || t.a === focus || t.b === focus; });
@@ -295,13 +309,13 @@
     var selD = sel && sel.P ? sel.P.d : 0;
     items.forEach(function (n) {
       if (n.kind === "group") {
-        var c = glass(n, true, open.length ? .35 : 1); if (!c) return;
+        var c = glass(n, true, open.length || !live(n) ? .35 : 1); if (!c) return;
         if (!open.length) boxNames.push({ g: n, b: bbox(c) });
         hits.push({ o: n, box: bbox(c), d: n.P.d + 1e5 });   // a closed box is picked only where no cube is
         return;
       }
       var related = !focusSet || focusSet.has(n), inFront = sel && sel.kind !== "group" && !related && n.P.d < selD - 60;
-      var alpha = related ? 1 : .1, c = cube(n, alpha, inFront);   // a cube between the camera and the chosen one is drawn as an outline, so it can't hide it
+      var alpha = !related ? .1 : out(n) && n !== sel ? .35 : 1, c = cube(n, alpha, inFront);   // a cube between the camera and the chosen one is drawn as an outline, so it can't hide it
       if (!c) return; hits.push({ o: n, box: bbox(c), d: n.P.d });
       if (inFront) return;
       if (n !== sel && related && (n === hov || near.has(n) || (light && light.nodes.has(n)) || !focusSet)) labels.push(n);
@@ -328,16 +342,16 @@
     // 5. how many findings each pair of topics shares, written on the link
     lines.forEach(function (t) { if (t.mid) { var w = size(String(t.n), 12) + 6, at = spot(t.mid.x, t.mid.y, w, 20, false); if (at) { pill(String(t.n), at.x, at.y, null); taken.push({ x: at.x, y: at.y, w: w, h: 20 }); } } });
     // topic names: the chosen one and the biggest first; a name that would lie on another is left off (the list carries it)
-    boxNames.sort(function (a, b) { return (b.g === sel) - (a.g === sel) || (b.g.findings || 0) - (a.g.findings || 0); }).forEach(function (o) {
-      var args = [o.g.label, (o.b.x0 + o.b.x1) / 2, (o.b.y0 + o.b.y1) / 2, W < 600 ? 15 : 16, false, Math.max(90, (o.b.x1 - o.b.x0) * .9), count(o.g), o.g === sel];
-      var r = tag.apply(null, args.concat([true]));
+    boxNames.sort(function (a, b) { return (b.g === sel) - (a.g === sel) || (kept ? b.g.left - a.g.left : 0) || (b.g.findings || 0) - (a.g.findings || 0); }).forEach(function (o) {
+      var args = [o.g.label, (o.b.x0 + o.b.x1) / 2, (o.b.y0 + o.b.y1) / 2, W < 600 ? 15 : 16, false, Math.max(90, (o.b.x1 - o.b.x0) * .9), count(o.g), o.g === sel, !live(o.g)];
+      var r = tag.apply(null, args.concat([true]));   // measured first
       if (o.g === sel || o.g === hov || free(r.x, r.y, r.w, r.h)) taken.push(tag.apply(null, args));
     });
     // cube names: the chosen cube's links, a lit chain and the pointed-at cube first; then as many as fit, nearest first
     labels.sort(function (a, b) { return (near.has(b) || b === hov ? 1 : 0) - (near.has(a) || a === hov ? 1 : 0) || a.P.d - b.P.d; }).forEach(function (n) {
       var b = bbox(corners(n)); if (!b) return; var must = n === hov;   // a lit chain's names are listed in full under the cubes, so they too give way when there is no room
-      var w = size(n.label, 14), at = spot((b.x0 + b.x1) / 2, clamp(b.y0 - 14, 16, H - 16), w, 25, must);
-      if (at) taken.push(tag(n.label, at.x, at.y, 14));
+      var name = (out(n) ? "Not in your filters: " : "") + n.label, w = size(name, 14), at = spot((b.x0 + b.x1) / 2, clamp(b.y0 - 14, 16, H - 16), w, 25, must);
+      if (at) taken.push(tag(name, at.x, at.y, 14));
     });
     if (light && light.pills) light.edges.forEach(function (e) { if (e.a.P && e.b.P) linkWords(e, e.a.P, e.b.P, false); });
     if (chosen) sel.links.forEach(function (e) { var o = other(e, sel); if (o.P) linkWords(e, sel.P, o.P, false); });
@@ -359,18 +373,19 @@
   function bbox(c) { if (!c) return null; var b = { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 }; c.forEach(function (q) { b.x0 = Math.min(b.x0, q.x); b.x1 = Math.max(b.x1, q.x); b.y0 = Math.min(b.y0, q.y); b.y1 = Math.max(b.y1, q.y); }); return b; }
   function wrapText(t, max) { var rows = [""]; t.split(/\s+/).forEach(function (w) { var cur = rows[rows.length - 1], s = cur ? cur + " " + w : w; if (ctx.measureText(s).width <= max || !cur) rows[rows.length - 1] = s; else rows.push(w); }); return rows; }
   function count(g) {
+    if (kept) { var all = g.findings || g.items.length; return g.left ? g.left + " of " + all + (g.findings ? " findings" : "") : "none of " + all; }
     if (g.extra) return g.items.length + " " + g.label.toLowerCase();
     if (!g.findings) return g.items.length + (g.items[0] && g.items[0].kind === "feature" ? " features" : " boxes");
     return g.findings + (g.findings === 1 ? " finding" : " findings");
   }
-  function tag(t, x, y, fs, big, maxw, sub, on, dry) {   // dry: only measure it   // a flat, upright name label; with maxw, wrapped to that width; sub: a smaller line under it
+  function tag(t, x, y, fs, big, maxw, sub, on, faint, dry) {   // dry: only measure it   // a flat, upright name label; with maxw, wrapped to that width; sub: a smaller line under it
     ctx.font = "700 " + fs + "px " + FAM; if (!big && !maxw && t.length > 40) t = t.slice(0, 38) + "…";
     var rows = maxw ? wrapText(t, maxw - 14) : [t], lh = fs + 3, sh = sub ? 17 : 0;
     var w = Math.max.apply(null, rows.map(function (r) { return ctx.measureText(r).width; }).concat(sub ? [(ctx.font = "600 13px " + FAM, ctx.measureText(sub).width)] : [])) + 16, hh = rows.length * lh + 8 + sh;
     x = clamp(x, w / 2 + 4, W - w / 2 - 4); y = clamp(y, hh / 2 + 2, H - hh / 2 - 2);
     if (dry) return { x: x, y: y, w: w, h: hh };
     ctx.globalAlpha = .95; rr(x - w / 2, y - hh / 2, w, hh, 6); ctx.fillStyle = C.panel; ctx.fill(); ctx.globalAlpha = 1;
-    ctx.strokeStyle = on ? C.cyan : C.line; ctx.lineWidth = on ? 2.5 : 1; ctx.stroke(); ctx.fillStyle = C.ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.strokeStyle = on ? C.cyan : C.line; ctx.lineWidth = on ? 2.5 : 1; if (faint) ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = faint ? C["dim-on"] : C.ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.font = "700 " + fs + "px " + FAM; var top = y - hh / 2 + 4 + lh / 2;
     rows.forEach(function (r, i) { ctx.fillText(r, x, top + i * lh); });
     if (sub) { ctx.font = "600 13px " + FAM; ctx.fillStyle = C["dim-on"]; ctx.fillText(sub, x, top + rows.length * lh - 1); }
@@ -442,7 +457,7 @@
       ev.preventDefault(); draw(); return;
     }
     if (/^Arrow/.test(k)) {
-      var list = open ? open.items : G.filter(vis), at = list.indexOf(sel), step = k === "ArrowRight" || k === "ArrowDown" ? 1 : -1;
+      var list = (open ? open.items : G.filter(vis)).filter(function (n) { return !kept || (open ? kept.has(n) : n.left > 0); }), at = list.indexOf(sel), step = k === "ArrowRight" || k === "ArrowDown" ? 1 : -1;
       var next = list[at < 0 ? (step > 0 ? 0 : list.length - 1) : (at + step + list.length) % list.length];
       if (next) { if (next.kind === "group") choose(next); else choose(next, true); }
       ev.preventDefault(); return;
@@ -461,11 +476,17 @@
     draw();
   }, { passive: false });
 
+  function room() { var box = $("vbody"), s = box && getComputedStyle(box).overflowY; return s === "auto" ? box.clientHeight : box && getComputedStyle($("vpane")).overflowY === "auto" ? $("vpane").clientHeight * .75 : 0; }   // the height of the pane the cubes stand in, when it scrolls on its own
   function size() {
-    W = Math.max(280, wrap.clientWidth); H = Math.round(W < 600 ? Math.max(420, Math.min(innerHeight * 0.72, W * 1.3)) : Math.max(480, Math.min(innerHeight * 0.78, 860)));
+    var w0 = W; roomH = room(); W = Math.max(240, wrap.clientWidth); H = roomH ? Math.max(280, roomH - 60) : Math.round(W < 600 ? Math.max(420, Math.min(innerHeight * 0.72, W * 1.3)) : Math.max(480, Math.min(innerHeight * 0.78, 860)));
     DPR = window.devicePixelRatio || 1; FOCAL = Math.min(W, H) * 1.1;
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cv.style.width = W + "px"; cv.style.height = H + "px";
-    var c0 = cols0; place(); if (c0 && c0 !== cols0 && !sel && !G.some(function (g) { return g.open; })) home(true); else draw();
+    var c0 = cols0; place(); if (c0 && c0 !== cols0 && !sel && !G.some(function (g) { return g.open; })) home(true);
+    else if ((sel || G.some(function (g) { return g.open; })) && Math.abs(w0 - W) > 100) {   // the details opened or closed beside the cubes: what is chosen is brought back into view
+      var o = G.filter(function (g) { return g.open; })[0];
+      if (sel && sel.kind !== "group") { goal = fit([sel].concat(sel.links.map(function (e) { return other(e, sel); })), cam.yaw, cam.pitch, W < 600 ? 34 : 60); goal.dist = Math.max(goal.dist, 420); } else goal = o ? fit([o], cam.yaw, clamp(cam.pitch, .35, .7), W < 600 ? 10 : 30) : whole();
+      draw(); go();
+    } else { if (!sel && !goal && !G.some(function (g) { return g.open; }) && (w0 !== W || !calmQ.matches)) Object.assign(cam, whole()); draw(); }   // a pane made wider or narrower: all the topics still fit
   }
   function setShow(kind, on) {
     lend(null); sel = null; show[kind] = on; cols0 = 0; place();
@@ -476,7 +497,7 @@
     if (light && fly) { goal = fit(Array.from(light.nodes), cam.yaw, cam.pitch, W < 600 ? 30 : 60); goal.dist = Math.max(goal.dist, 420); }
     go();
   }
-  window.Graph3D = { isReady: function () { return isReady; }, light: setLight, meta: function () { return META; }, minLink: function () { return TL.min; }, allLinks: function (on) { allLinks = on; draw(); }, chosen: function () { return sel; }, openTopic: function () { return G.filter(function (g) { return g.open; })[0] || null; }, shown: function (k) { return show[k]; }, choose: choose, home: home, open: function (label) { if (gBy[label]) openGroup(gBy[label]); }, show: setShow,
+  window.Graph3D = { isReady: function () { return isReady; }, light: setLight, keep: keep, drawn: function () { return drawn.filter(function (n) { return n.kind === "finding" && (!kept || kept.has(n)); }).map(function (n) { return n.id; }); }, left: function () { return kept ? G.filter(function (g) { return !g.extra; }).map(function (g) { return [g.label, count(g)]; }) : null; }, meta: function () { return META; }, minLink: function () { return TL.min; }, allLinks: function (on) { allLinks = on; draw(); }, chosen: function () { return sel; }, openTopic: function () { return G.filter(function (g) { return g.open; })[0] || null; }, shown: function (k) { return show[k]; }, choose: choose, home: home, open: function (label) { if (gBy[label]) openGroup(gBy[label]); }, show: setShow,
     byId: function (id) { return by[id]; }, nodes: function () { return N; }, edges: function () { return E; }, groups: function () { return G; }, LINK: LINK, KIND: KIND };
 
   var src = (new URLSearchParams(location.search).get("data") || cv.dataset.src || "graph.json");
@@ -487,10 +508,11 @@
     var findings = N.filter(function (n) { return n.kind === "finding"; }).length, papers = N.filter(function (n) { return n.kind === "paper" && n.m.read !== "none"; }).length;   // in words a visitor knows: findings and papers we read
     $("count").textContent = findings + " findings from " + papers + " papers, in " + topics + " topics" + (data.graph && data.graph.metadata && data.graph.metadata.fake ? " (made-up data)" : "") + ".";
     isReady = true; document.body.classList.add("ready"); document.dispatchEvent(new CustomEvent("graphready"));
-  }).catch(function (err) { $("count").textContent = "The graph could not be loaded (" + err.message + ")."; var gg = $("gapgrid"); if (gg) gg.textContent = "The data could not be loaded, so there is no grid. This says nothing about the research."; });
+  }).catch(function (err) { $("count").textContent = $("found").textContent = "The graph could not be loaded (" + err.message + ")."; var gg = $("gapgrid"); if (gg) gg.textContent = "The data could not be loaded, so there is no grid. This says nothing about the research."; });
   document.querySelectorAll("[data-show]").forEach(function (b) {
     b.addEventListener("click", function () { var on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); setShow(b.dataset.show, on); });
   });
-  if (window.ResizeObserver) new ResizeObserver(function () { if (N.length && wrap.clientWidth > 0 && Math.abs(wrap.clientWidth - W) > 1) size(); }).observe(wrap);
+  var watch = window.ResizeObserver && new ResizeObserver(function () { if (N.length && wrap.clientWidth > 0 && (Math.abs(wrap.clientWidth - W) > 1 || Math.abs(room() - roomH) > 1)) size(); });
+  if (watch) { watch.observe(wrap); if ($("vbody")) watch.observe($("vbody")); }
   matchMedia("(prefers-color-scheme: light)").addEventListener("change", function () { setTimeout(function () { colours(); draw(); }, 0); });
 })();
