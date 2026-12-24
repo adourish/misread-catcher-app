@@ -43,6 +43,7 @@
   .sg-note { margin: 12px 0; }
   .sg-note.problem::before { content: "Problem: "; font-weight: var(--sg-weight-bold); color: var(--magenta-ink); }
   .sg-note.problem { border-color: var(--magenta); border-style: dashed; }
+  .sg-note.problem:empty { display: none; }   /* on the page from the start, so its words are read out when they come */
   .sg-toast { bottom: 16px; }
   [hidden] { display: none !important; }
 </style>
@@ -104,7 +105,7 @@
       <button class="sg-btn" id="example" type="button">Use an example</button>
     </div>
     <div class="sg-loading" id="loading" role="status" hidden>Loading the word list...</div>
-    <div class="sg-note problem" id="mark-problem" role="alert" hidden></div>
+    <div class="sg-note problem" id="mark-problem" role="alert"></div>
     <div id="result" hidden>
       <p id="result-count" role="status"></p>
       <div class="out" id="out"></div>
@@ -177,6 +178,7 @@
     <div class="send-choice">
       <button class="sg-btn" id="send-copy" type="button">Copy my results</button>
       <p>Copies the same totals, to paste wherever you like.</p>
+      <div class="sg-note problem" id="send-problem" role="alert"></div>
     </div>
   </section>
 </main>

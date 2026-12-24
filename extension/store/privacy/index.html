@@ -16,9 +16,21 @@
   // Follow the device: dark or light.
   if (matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "midnight";
 </script>
+<link rel="stylesheet" href="../site.css">
 </head>
 <body class="sg-page">
-<main>
+<!-- menu -->
+<a class="skip" href="#main">Skip to the main part</a>
+<nav class="site-menu" aria-label="Misread Catcher pages"><ul>
+<li class="brand"><a href="../">Misread Catcher</a></li>
+<li><a href="../try/">Try it</a></li>
+<li><a href="../research/">Research</a></li>
+<li><a href="../graph/">Explore</a></li>
+<li><a href="../design/">Design</a></li>
+<li><a href="https://github.com/adourish/misread-catcher-app" rel="noopener">Code</a></li>
+</ul></nav>
+<!-- /menu -->
+<main id="main">
   <h1>Misread Catcher: privacy</h1>
   <p class="dim">For the Misread Catcher browser extension. Last changed 2026-12-23.</p>
 

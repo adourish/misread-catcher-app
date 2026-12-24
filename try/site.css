@@ -17,3 +17,8 @@
 .skip { position: absolute; left: 8px; top: -100px; z-index: 10; padding: 10px 14px; background: var(--panel); color: var(--ink); font-weight: var(--sg-weight-bold); border: 3px solid var(--cyan); border-radius: 6px; }
 .skip:focus { top: 8px; }
 main:focus { outline: none; }
+/* Fields: an edge that can be seen (at least 3 to 1, WCAG 1.4.11) and a focus ring, not only a colour change of the
+   edge (WCAG 2.4.7). The style guide will take the same fix. */
+.sg-field input, .sg-field textarea, .sg-field select, .sg-search, input[type="search"], input[type="number"], input[type="text"], select, textarea { border-color: var(--dim); }
+.sg-field input:focus-visible, .sg-field textarea:focus-visible, .sg-field select:focus-visible, .sg-search:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; border-color: var(--cyan); }

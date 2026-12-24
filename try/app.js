@@ -10,18 +10,27 @@
   let setting = "more", usedMarks = false, finder = null, loadingList = null, checkDone = null, toastTimer = 0;
 
   // ---- steps ----
-  function show(view) {
+  // A step chosen by the person moves the keyboard focus to that step's heading, so a screen reader says where they
+  // are now. Opening the page at an address (#word-check) leaves the focus where it is.
+  function show(view, moveFocus) {
     for (const b of document.querySelectorAll(".steps .sg-chip")) b.setAttribute("aria-pressed", String(b.dataset.view === view));
     for (const v of ["try", "check", "send"]) $("view-" + v).hidden = v !== view;
     $("check-offer").hidden = view !== "try";   // no need to offer it once it is open
     if (view === "send") drawTotals();
     window.scrollTo(0, 0);
+    if (moveFocus) {
+      const h = [...$("view-" + view).querySelectorAll("h2")].find(x => x.offsetParent !== null);
+      if (h) { h.tabIndex = -1; h.focus(); }
+    }
   }
-  for (const b of document.querySelectorAll(".steps .sg-chip")) b.onclick = () => show(b.dataset.view);
+  for (const b of document.querySelectorAll(".steps .sg-chip")) b.onclick = () => show(b.dataset.view, true);
   $("check-open").onclick = () => { show("check"); $("check-go").focus(); };
   const fromAddress = () => { if (location.hash === "#word-check") show("check"); else if (location.hash === "#view-try") show("try"); };   // the shared menu's "Try it" comes here
   addEventListener("hashchange", fromAddress); fromAddress();
 
+  // A problem stays on the page until it is dealt with (WCAG 2.2.1): it goes in a problem box, never in a message that
+  // goes away. The boxes are on the page from the start, empty, so a screen reader hears the words when they change.
+  function problem(id, text) { $(id).textContent = text || ""; }
   function say(text) {
     const t = $("toast"); t.textContent = text; t.hidden = false;
     clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 6000);
@@ -50,8 +59,8 @@
   }
 
   function mark() {
-    const text = $("text").value; $("mark-problem").hidden = true;
-    if (!text.trim()) { $("result").hidden = true; say("Paste or type some text first."); $("text").focus(); return; }
+    const text = $("text").value; problem("mark-problem");
+    if (!text.trim()) { $("result").hidden = true; problem("mark-problem", "Paste or type some text first."); $("text").focus(); return; }
     // Worded as "easy to skip": an order such as "Do not chew" (skip, from word finder v1), and every "not". "Not" is
     // about five times as common as "now", so readers seldom swap it for "now"; the danger is missing it. Which words
     // are marked is unchanged.
@@ -80,8 +89,8 @@
         : marks.length + (marks.length === 1 ? " word" : " words") + " marked in " + r.words + " words, with " + NAMES[setting] + ".";
       $("result").hidden = false;
     }).catch(() => {
-      $("mark-problem").textContent = "the word list could not be loaded. Check the connection, then press Mark my text again.";
-      $("mark-problem").hidden = false; loadingList = null;
+      problem("mark-problem", "The word list could not be loaded. Check the connection, then press Mark my text again.");
+      loadingList = null;
     });
   }
 
@@ -174,9 +183,9 @@
   $("send-github").onclick = () => window.open(issueUrl(), "_blank", "noopener");
   $("github-choice").hidden = !S.github.shown;
   $("send-copy").onclick = () => {
-    const text = report();
+    const text = report(); problem("send-problem");
     (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => say("Copied your results."),
-      () => say("Could not copy. Select the totals on the page and copy them instead."));
+      () => problem("send-problem", "Could not copy. Select the totals on the page and copy them instead."));
   };
 
   // For the page's tests.
