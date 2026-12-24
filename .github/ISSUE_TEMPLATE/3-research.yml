@@ -1,0 +1,29 @@
+name: Work with us on a study
+description: For researchers who might want to test the tool, or use it in a study.
+title: "Study: "
+labels: ["research"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. What you write here is public, so please leave out anything private, and anything about people who took part in a study. Every question can be left empty except the first.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to find out, or talk about?
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: What do you study, and where?
+      description: For example, reading and eye movements, at a university.
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you need from us?
+      description: For example, a test tool, a version with only the gaps, a link to your eye tracker, or data.
+  - type: textarea
+    id: trust
+    attributes:
+      label: What would you change in the tool, or want to see before you trust it?

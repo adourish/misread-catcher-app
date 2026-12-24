@@ -49,13 +49,14 @@
 <li><a href="../design/" aria-current="page">Design</a></li>
 <li><a href="../data/">Data</a></li>
 <li><a href="../help/">Help</a></li>
+<li><a href="../about/">About</a></li>
 <li><a href="https://github.com/adourish/misread-catcher-app" rel="noopener">Code</a></li>
 </ul></nav>
 <!-- /menu -->
 <main id="main">
   <p><a href="../design/">Back to Design</a></p>
   <h1>Where this could help</h1>
-  <p class="honest">Five kinds of long text, before and in the calm view. The words are the same. Only the gaps and the
+  <p class="honest">Eight kinds of long text, before and in the calm view. The words are the same. Only the gaps and the
     marks are new.</p>
   <p>These are places where we think it could help. <b>We haven't tested yet if it does.</b> The calm view is in our test
     version (1.6.0), which isn't in the store yet.</p>
@@ -80,7 +81,7 @@
       <div><h3>What the calm view missed or got wrong</h3><ul><li>It didn't mark “LEAST”.</li><li>It marked steps in answers A, B and D, but not C. A mark means “this is an instruction”. It says nothing about which answer is right.</li></ul></div>
     </div>
     <details class="more"><summary>The answer, and why</summary><p><b>B.</b> In compliance mode nobody can delete the files early, not even an administrator. In governance mode (A) people with a special permission can. Deep Archive (C) takes hours to give a file back, not milliseconds. D needs custom code, and an administrator could change the policy.</p></details>
-      <p class="small">We wrote this question ourselves in the style of the exam. The real exam questions are confidential, so we don't use them. This is for studying only: you can't use tools like this in the real exam.</p>
+      <p class="small">We wrote this question ourselves in the style of the exam. The real exam questions are confidential, so we don't use them. This is for studying: in the real exam you can only use what the exam provider allows.</p>
   </details>
   <details class="scene" id="agent">
     <summary><h2>Checking what an AI agent did</h2></summary>
@@ -143,6 +144,67 @@
     </div>
     
   </details>
+  <details class="scene" id="benefits">
+    <summary><h2>A letter about help with bills</h2></summary>
+    <p>Letters like this decide if you get help. The deadline and what to send are deep inside.</p>
+    <div class="ba">
+      <section aria-label="Before: A letter about help with bills"><h3 class="tag">Before</h3><div class="text plain"><p>Dear applicant,</p><p>We are writing about your application for help with heating costs, which we received on 4 December. Thank you for sending the form. We have looked at the information you gave us, and we need some more before we can make a decision. This does not mean that your application has been turned down. Please send us a copy of your last two energy bills and one letter that shows your name and address, such as a bank statement or a letter from a doctor. We cannot accept screenshots or photographs of a screen. You do not need to send your passport or birth certificate, and we will not be able to return original documents, so please send copies only. You can upload the copies on our website, bring them to the front desk, or post them to the address at the top of this letter. We must have them by 22 January. If we do not hear from you by then, we will close your application and you will have to start again. If you need more time, call us before that date and we can usually add two weeks. If someone in your home is seriously ill or you have no heating now, do not wait for our decision. Call the emergency number on the back of this page, which is open day and night. Payments normally arrive within ten working days of a decision and go straight to your energy supplier, so you will see them on your bill and not in your bank account.</p></div></section>
+      <section aria-label="In the calm view: A letter about help with bills"><h3 class="tag">In the calm view</h3><div class="text calm"><p>Dear applicant,</p>
+<p>We are writing about your application for help with heating costs, which we received on 4 December.</p>
+<p>Thank you for sending the form. We have looked at the information you gave us, and we need some <span class="do"><span class="sr">To do: </span>more before we can make a decision<span class="sr"> (end)</span></span>. <span class="not"><span class="sr">Not to do: </span>This does not mean that your application has been turned down<span class="sr"> (end)</span></span>.</p>
+<p>Please <span class="do"><span class="sr">To do: </span>send us a copy<span class="sr"> (end)</span></span> of your last two energy bills and one letter that shows your name and address, such as a bank statement or a letter from a doctor.</p>
+<p><span class="not"><span class="sr">Not to do: </span>We cannot accept screenshots or photographs of a screen<span class="sr"> (end)</span></span>.</p>
+<p>You do not need to send your passport or birth certificate, and <span class="not"><span class="sr">Not to do: </span>we will not be able to return original documents<span class="sr"> (end)</span></span>, so please <span class="do"><span class="sr">To do: </span>send copies only<span class="sr"> (end)</span></span>. You can upload the copies on our website, bring them to the front desk, or post them to the address at the top of this letter. We must have them by 22 January.</p>
+<p>If we do not hear from you by then, we will close your application and you will have to <span class="do"><span class="sr">To do: </span>start again<span class="sr"> (end)</span></span>.</p>
+<p>If you need more time, call us before that date and we can usually add two weeks. If someone in your home is seriously ill or <span class="not"><span class="sr">Not to do: </span>you have no heating now<span class="sr"> (end)</span></span>, <span class="not"><span class="sr">Not to do: </span>do not wait for our decision<span class="sr"> (end)</span></span>.</p>
+<p><span class="do"><span class="sr">To do: </span>Call the emergency number on the back of this page<span class="sr"> (end)</span></span>, which is open day and night. Payments normally arrive within ten working days of a decision and go straight to your energy supplier, so you will see them on your bill and not in your bank account.</p></div></section>
+    </div>
+    <div class="ba">
+      <div><h3>Easy to miss here</h3><ul><li>They must have your papers <b>by 22 January</b>, or you start again.</li><li>Send <b>copies only</b>. They can't give originals back.</li><li>If you have no heating now, <b>don't wait</b>. Call the emergency number.</li></ul></div>
+      <div><h3>What the calm view missed or got wrong</h3><ul><li>It didn't mark the deadline.</li><li>It marked “more before we can make a decision” and “start again” as things to do. They aren't.</li></ul></div>
+    </div>
+    
+  </details>
+  <details class="scene" id="school">
+    <summary><h2>A school letter to parents</h2></summary>
+    <p>A friendly letter about a trip, with about ten things to do hidden in it.</p>
+    <div class="ba">
+      <section aria-label="Before: A school letter to parents"><h3 class="tag">Before</h3><div class="text plain"><p>Dear parents and carers,</p><p>We are very excited that Year 4 will be visiting the River Museum on Thursday 28 January. The children have been learning about rivers all term and this is a wonderful chance for them to see real boats, maps and models up close. The coach will leave at 8.15 am, which is earlier than the normal start of the school day, so please make sure your child is in the playground by 8 am. We will be back at about 4 pm, traffic permitting. Children should wear school uniform and comfortable shoes, and bring a waterproof coat because part of the visit is outside. They will need a packed lunch and a drink. Please do not send nuts, as one of the children has a serious allergy. Money for the gift shop is not needed, and phones should be left at home. The trip costs $12, which can be paid online. If the cost is a problem, please speak to the office in private and we will help. We cannot take any child without a signed permission form, even if the trip has been paid for, and the form is at the bottom of this letter. It must be returned by Friday 15 January. We are also looking for three parents to come with us. If your child takes medicine during the day, tell the office at least two days before the trip.</p><p>Yours sincerely,<br>Mrs Lane</p></div></section>
+      <section aria-label="In the calm view: A school letter to parents"><h3 class="tag">In the calm view</h3><div class="text calm"><p>Dear parents and carers,</p>
+<p>We are very excited that Year 4 will be visiting the River Museum on Thursday 28 January. The children have been learning about rivers all term and this is a wonderful chance for them to see real boats, maps and models up close.</p>
+<p>The coach will leave at 8.15 am, which is earlier than the normal start of the school day, so please <span class="do"><span class="sr">To do: </span>make sure your child is in the playground by 8 am<span class="sr"> (end)</span></span>. We will be back at about 4 pm, traffic permitting.</p>
+<p>Children should <span class="do"><span class="sr">To do: </span>wear school uniform and comfortable shoes<span class="sr"> (end)</span></span>, and bring a waterproof coat because part of the visit is outside. They will <span class="do"><span class="sr">To do: </span>need a packed lunch and a drink<span class="sr"> (end)</span></span>.</p>
+<p>Please <span class="not"><span class="sr">Not to do: </span>do not send nuts<span class="sr"> (end)</span></span>, as one of the children has a serious allergy.</p>
+<p><span class="not"><span class="sr">Not to do: </span>Money for the gift shop is not needed<span class="sr"> (end)</span></span>, and phones should <span class="do"><span class="sr">To do: </span>be left at home<span class="sr"> (end)</span></span>.</p>
+<p>The trip costs $12, which can be paid online. If the cost is a problem, please <span class="do"><span class="sr">To do: </span>speak to the office in private<span class="sr"> (end)</span></span> and we will help.</p>
+<p><span class="not"><span class="sr">Not to do: </span>We cannot take any child without a signed permission form<span class="sr"> (end)</span></span>, even if the trip has been paid for, and the form is at the bottom of this letter. It <span class="do"><span class="sr">To do: </span>must be returned by Friday 15 January<span class="sr"> (end)</span></span>. We are also looking for three parents to come with us.</p>
+<p>If your child takes medicine during the day, <span class="do"><span class="sr">To do: </span>tell the office at least two days before the trip<span class="sr"> (end)</span></span>.</p>
+<p>Yours sincerely,<br>Mrs Lane</p></div></section>
+    </div>
+    <div class="ba">
+      <div><h3>Easy to miss here</h3><ul><li>Be there <b>by 8 am</b>, earlier than normal.</li><li><b>No nuts.</b> A child has a serious allergy.</li><li><b>No form, no trip</b>, even if you've paid. It's due by Friday 15 January.</li></ul></div>
+      <div><h3>What the calm view missed or got wrong</h3><ul><li>It has a lot of marks, so nothing stands out much.</li><li>It didn't mark “bring a waterproof coat”.</li></ul></div>
+    </div>
+    
+  </details>
+  <details class="scene" id="terms">
+    <summary><h2>Terms for a free trial</h2></summary>
+    <p>The words nobody reads, until the money leaves their account.</p>
+    <div class="ba">
+      <section aria-label="Before: Terms for a free trial"><h3 class="tag">Before</h3><div class="text plain"><p>Your free trial starts on the day you sign up and lasts for 14 days. You will not be charged during the trial. When the trial ends, your plan will change to the yearly plan and we will take the full price of $96 from your card, unless you cancel at least 24 hours before the trial ends. Deleting the app does not cancel your plan. To cancel, open Settings on our website, choose Plan, and follow the steps until you see a message that says your plan has been cancelled. If you do not see that message, your plan is still active. Yearly plans renew every year at the price shown on our website on that day, which may be higher than the price you first paid. We will send a reminder by email, but it is your responsibility to check the date. We do not give refunds for part of a year. You may use the app on up to three devices, and you may not share your account with people outside your home. We may change these terms from time to time. If we do, we will put the new terms on our website, and if you keep using the app after that, it means that you agree to them. You can download your files at any time while your plan is active. After it ends we keep them for 30 days and then delete them, and we cannot get them back.</p></div></section>
+      <section aria-label="In the calm view: Terms for a free trial"><h3 class="tag">In the calm view</h3><div class="text calm"><p>Your free trial starts on the day you sign up and lasts for 14 days.</p>
+<p><span class="not"><span class="sr">Not to do: </span>You will not be charged during the trial<span class="sr"> (end)</span></span>. When the trial ends, your plan will change to the yearly plan and we will take the full price of $96 from your card, unless you cancel at least 24 hours before the trial ends.</p>
+<p><span class="not"><span class="sr">Not to do: </span>Deleting the app does not cancel your plan<span class="sr"> (end)</span></span>. To cancel, <span class="do"><span class="sr">To do: </span>open Settings on our website<span class="sr"> (end)</span></span>, choose Plan, and follow the steps until you see a message that says your plan has been cancelled. If you do not see that message, your plan is still active.</p>
+<p>Yearly plans renew every year at the price shown on our website on that day, which may be higher than the price you first paid. We will send a reminder by email, but it is your responsibility to check the date.</p>
+<p>We do not give refunds for part of a year. <span class="not"><span class="sr">Not to do: </span>You may use the app on up to three devices<span class="sr"> (end)</span></span>, and <span class="not"><span class="sr">Not to do: </span>you may not share your account with people outside your home<span class="sr"> (end)</span></span>. We may change these terms from time to time.</p>
+<p>If we do, we will put the new terms on our website, and if you keep using the app after that, it means that you agree to them. You can download your files at any time while your plan is active. After it ends we keep them for 30 days and then delete them, and <span class="not"><span class="sr">Not to do: </span>we cannot get them back<span class="sr"> (end)</span></span>.</p></div></section>
+    </div>
+    <div class="ba">
+      <div><h3>Easy to miss here</h3><ul><li>It costs <b>$96</b> unless you cancel <b>24 hours before</b> the trial ends.</li><li><b>Deleting the app doesn't cancel it.</b></li><li>The price can go up when it renews.</li></ul></div>
+      <div><h3>What the calm view missed or got wrong</h3><ul><li>It marked “you will not be charged during the trial”, but not the $96 that comes after it. A mark in the wrong place could mislead you.</li><li>It marked “you may use the app on up to three devices” as something you can't do. That's wrong.</li></ul></div>
+    </div>
+    
+  </details>
   <details class="scene" id="passage">
     <summary><h2>A reading passage in a school test</h2></summary>
     <p>Some school tests, like the ACT, give you a long passage and then questions about it. We tried a shorter one. <b>The calm view helps less here</b>, and we want to show that too.</p>
@@ -163,7 +225,7 @@
       <div><h3>What the calm view missed or got wrong</h3><ul><li>It left one paragraph long.</li><li>Its only mark, “stay open”, is wrong: it isn't something to do.</li><li>It looks for instructions, and a story doesn't have many. It didn't mark “EXCEPT”.</li></ul></div>
     </div>
     <details class="more"><summary>The answer</summary><p><b>B.</b> A grant had already paid for the roof. The council was worried about how few people it had counted.</p></details>
-      <p class="small">We made up the passage and the questions. This is for practice, not for use in a real test.</p>
+      <p class="small">We made up the passage and the questions. This is for practice: in a real test, students can only use what the school or test provider allows.</p>
   </details>
   <h2>How we made these</h2>
   <p>We made up all the texts. The “after” side has the same gaps and marks our browser extension showed, with its mistakes left in. It

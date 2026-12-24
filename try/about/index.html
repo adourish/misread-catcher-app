@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misread Catcher: about, and working with us</title>
+<script>/* Follow the device's dark or light setting. */ if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "paper-light";</script>
+<link rel="stylesheet" href="../styleguide.css">
+<style>
+  body { margin: 0; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px 16px 40px; }
+  h1 { font-size: calc(var(--sg-scale-xl) * 1rem); margin: 8px 0 12px; }
+  h2 { font-size: calc(var(--sg-scale-lg) * 1rem); margin: 28px 0 8px; }
+  a { color: var(--cyan-ink); }
+  li { margin: 0 0 6px; }
+  .honest { border-left: 5px solid var(--cyan); padding: 4px 0 4px 14px; margin: 0 0 16px; font-size: 1.05rem; }
+  .level { font-weight: var(--sg-weight-bold); }
+  footer { max-width: 760px; margin: 0 auto; padding: 16px 16px 32px; color: var(--dim); border-top: var(--sg-outline-normal) solid var(--line); }
+  pre { background: var(--panel); border: var(--sg-outline-normal) solid var(--plain-line); border-left: 5px solid var(--cyan); padding: 12px; margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  h1, code { overflow-wrap: anywhere; }
+  main > ol > li { margin-bottom: 12px; }
+</style>
+<link rel="stylesheet" href="../site.css">
+<script src="../reading.js"></script>
+</head>
+<body class="sg-page">
+<!-- menu -->
+<a class="skip" href="#main">Skip to the main part</a>
+<nav class="site-menu" aria-label="Misread Catcher pages"><ul>
+<li class="brand"><a href="../">Misread Catcher</a></li>
+<li class="reading"><button type="button" id="reading-open" aria-expanded="false" aria-controls="reading-panel">Reading</button></li>
+<li><a href="../try/">Try it</a></li>
+<li><a href="../research/">Research</a></li>
+<li><a href="../graph/">Explore</a></li>
+<li><a href="../design/">Design</a></li>
+<li><a href="../data/">Data</a></li>
+<li><a href="../help/">Help</a></li>
+<li><a href="../about/" aria-current="page">About</a></li>
+<li><a href="https://github.com/adourish/misread-catcher-app" rel="noopener">Code</a></li>
+</ul></nav>
+<!-- /menu -->
+<main id="main">
+  <h1>About</h1>
+  <p class="honest">We want long text to be easier for everyone to read, and we want proof of what helps and what
+    doesn't. <a href="#join">We're looking for researchers to test it with us.</a></p>
+  <ul>
+    <li><a href="#goal">Our goal</a></li>
+    <li><a href="#ai">Where we use AI, and where we don't</a></li>
+    <li><a href="#join">Work with us on a study</a></li>
+    <li><a href="#help">Other ways to help</a></li>
+  </ul>
+
+  <h2 id="goal">Our goal</h2>
+  <p>A free tool that helps people read long text without missing the parts that matter. It's for people with dyslexia, and
+    for anyone who is tired, busy or skimming.</p>
+  <ol>
+    <li><b>Learn</b> from the research that's already there, and share what we find.</li>
+    <li><b>Build</b> simple tools from it.</li>
+    <li><b>Test</b> them fairly with real readers.</li>
+    <li><b>Share the result</b>, even if the answer is "it doesn't help".</li>
+  </ol>
+  <p>We're on steps 1 and 2. <b>Nobody has shown yet that our tool helps people read.</b></p>
+
+  <h3 id="schools">Later: students and schools</h3>
+  <p>We'd love students to be able to use this in class, and one day in tests. In a test, a student who needs help can be
+    allowed extra time or a tool. This is called an accommodation. The school or the test provider decides what's
+    allowed, and they need good reasons to trust a tool.</p>
+  <p>So the order matters: a fair study first, led by a researcher. Then, if it helps, we'd work with schools on what they
+    need, such as students' privacy, accessibility and a version that can be locked for tests. <b>No school or test
+    provider has approved it today.</b></p>
+
+  <h2 id="ai">Where we use AI, and where we don't</h2>
+  <ul>
+    <li><b>The reading tool has no AI inside.</b> It uses plain rules. That keeps it free, private, and the same every
+      time.</li>
+    <li><b>We use AI to do the work behind it:</b> reading papers, writing code and checking each other's work. We say so,
+      and we publish the mistakes we find.</li>
+    <li><b>The tool can help you read what AI writes.</b> AI answers are long, and it's easy to miss an "I'm not sure".
+      <a href="../examples/#agent">See an example</a>.</li>
+  </ul>
+
+  <h2 id="join">Work with us on a study</h2>
+  <p>We can build tools. We can't run a proper study alone. That needs a researcher, an ethics review and people who are
+    willing to take part.</p>
+
+  <h3>What we'd like to find out</h3>
+  <ul>
+    <li><b>Does it help?</b> Do people understand more, read faster or go back less when long text is broken up and
+      marked? Or does it make no difference, or even get in the way?</li>
+    <li><b>Who does it help?</b> People with dyslexia, people without, or people who were never told they might have it?</li>
+    <li><b>Could it be fair in a test?</b> Would it help students who need it, without giving away answers?</li>
+    <li><b>Which part helps?</b> The gaps, the marks, or both?</li>
+    <li><b>Do adults with dyslexia notice small mistakes like "the the" more, less or about as often as others?</b> We
+      found no test of this. We have a draft plan to share.</li>
+  </ul>
+
+  <h3>What we can bring</h3>
+  <p>The person behind this project is a software architect, so the technical side is covered:</p>
+  <ul>
+    <li><b>Test tools made for your study:</b> on the web, in a browser or on Android.</li>
+    <li><b>Different versions to compare:</b> gaps only, marks only, both, or plain text.</li>
+    <li><b>Eye tracking:</b> we can connect a test to your lab's eye tracker, or to a webcam where that's exact enough.</li>
+    <li><b>The research so far:</b> <a href="../graph/">findings from 100 papers</a> and
+      <a href="../data/">links to open data</a>.</li>
+    <li><b>Changes to the tool</b> that you or your readers ask for.</li>
+  </ul>
+
+  <h3>What we're looking for</h3>
+  <ul>
+    <li>A researcher who studies reading or dyslexia and would lead the study.</li>
+    <li>An ethics review through a university. Nobody takes part before that.</li>
+    <li>Help to reach enough people. A small trial could come first, then a bigger study.</li>
+    <li>People who work in schools or with accommodations, to tell us what they'd need.</li>
+    <li>Your ideas. What would you want to see in the tool? What would make you trust the result?</li>
+  </ul>
+
+  <h3>How we'd keep it fair</h3>
+  <ul>
+    <li>We made the tool, so we shouldn't be the judges. You'd lead the design and check the results.</li>
+    <li>The plan would be made public before the first person takes part.</li>
+    <li>The result would be published either way: better, worse or no difference.</li>
+    <li>Your study's data would stay under your ethics rules, not ours.</li>
+  </ul>
+  <p><a class="sg-btn" href="https://github.com/adourish/misread-catcher-app/issues/new?template=3-research.yml" rel="noopener">Talk to us about a study</a></p>
+  <p>This opens a form on GitHub. It needs a free account, and what you write is public, so please leave out anything
+    private.</p>
+
+  <h2 id="help">Other ways to help</h2>
+  <ul>
+    <li><b>Researchers:</b> tell us if we got your paper wrong, or if we may share your data.
+      <a href="../credits/">Who allows sharing</a>.</li>
+    <li><b>Teachers and schools:</b> tell us what would have to be true before you could use it.</li>
+    <li><b>Readers:</b> <a href="../try/">try it</a> and tell us what gets in your way.</li>
+    <li><b>People who write code:</b> <a href="https://github.com/adourish/misread-catcher-app" rel="noopener">it's all
+      open</a>.</li>
+  </ul>
+  <p><a href="../#where">How it started, and where we are now</a>.</p>
+</main>
+<footer>Last updated 24 December 2026.</footer>
+</body>
+</html>
