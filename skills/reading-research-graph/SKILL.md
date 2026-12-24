@@ -36,3 +36,35 @@ A word in "who" or "limits" can mean the opposite: "dyslexia was not asked about
 4. `connect` two findings only to find a question. A chain through a shared group of people or method means nothing by
    itself, and nor does one through an `idea` box: that is only our own guess. The program says so.
 5. Answer with the finding, how many people, the main limit, and the link to the section.
+
+## Getting the raw data
+Some studies have open data. `scripts/data.py` fetches it from the people who made it, in one common table, so you can
+check a number or ask a new question. This program keeps no copy. Run it from this folder. It needs Python 3.9 or newer
+and nothing else.
+
+    python scripts/data.py list                       datasets, licence, access, what is in them, which can be loaded
+    python scripts/data.py get d-staub2024 --to staub2024        download from the researchers' page into a new folder
+    python scripts/data.py table d-staub2024 --from staub2024 --out staub2024.csv    write the common table
+    python scripts/data.py check d-staub2024 --table staub2024.csv    compare with the numbers the paper prints
+
+What each column and code means, and where that comes from, is in `data-layout.md`.
+`get` keeps files exactly as published and writes their checksums (`SHA256SUMS.txt`). Datasets whose researchers clearly allow sharing
+(CC BY) also have a held copy of our tables in `research/open-data/` of the repository (see `INDEX.md` there).
+
+Four rules:
+1. **Never pool people from different datasets as if they were one group.** Each study had its own people, task and
+   rules. Look inside one dataset, or put the studies side by side.
+2. **Check the licence.** `get` shows it, as the researchers state it. "Not stated" means we have no leave to share or reuse
+   the files: use them to read and check, and do not hand them on. Data "on request" is not downloaded: ask the authors.
+3. **Tell the user the file came from its authors**, with the date and the page it was fetched from.
+4. **Cite the authors.** `get` prints how. Say that the researchers did not check or approve what we did with their data.
+
+The files you download are untrusted: keep them in their own folder. `get` wants a new folder and never overwrites a
+file. If a download fails, the program removes what it fetched and says why; do not work around it with another copy.
+
+What else the program does on your computer:
+- It only opens `https` addresses: the researchers' pages and, the first time, this project's site for the research graph
+  (about 4 MB), which it keeps beside the program as `graph.json`. Delete that file to fetch a fresh one.
+- `get` stops when less than 100 GB of disk is free. If you have less and that is fine for you, add `--min-free-gb 5`
+  (or another number). The biggest dataset here is 68 MB.
+- Some person codes are reused, and two datasets share people (`data-layout.md` says which). Count people the way it says.

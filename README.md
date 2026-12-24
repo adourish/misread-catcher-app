@@ -111,6 +111,7 @@ It started on 22 December 2026, so it is very new. The website's
 - `extension/`: the browser extension, with its PDF reader ([more](extension/README.md))
 - `try/`: the try-it page
 - `word/`: the Word side panel ([more](word/README.md))
+- `research/open-data/`: other researchers' data, shared with credit ([what is here](research/open-data/INDEX.md))
 - `research/`: the data of the research graph, what its fields mean, and our ideas to test
 - `skills/`: [skills for AI assistants](skills/README.md): search the research, check a text, read a paper
 - `test/`: checks for the word finder
@@ -121,4 +122,5 @@ It started on 22 December 2026, so it is very new. The website's
 
 The program is under the [MIT licence](LICENSE). The word lists and tables are shared under Creative Commons
 Attribution-ShareAlike 4.0, with thanks to the writers of Wikibooks and Tatoeba ([details](TABLES-LICENCE.md)). The research graph
-(`research/graph.json`) is under Creative Commons Attribution 4.0: use it freely, and give credit.
+(`research/graph.json`) is under Creative Commons Attribution 4.0: use it freely, and give credit. The data in
+`research/open-data/` belongs to the researchers who made it, under the same kind of licence: credit them as each README there says.

@@ -1,0 +1,7 @@
+# Mozilla's files are kept exactly as they came.
+extension/pdf/pdfjs/** -text -diff linguist-vendored
+
+# Held open data: checksum files and tables keep Unix line endings on every system, so a checksum
+# tool can read the checksum files and a table made again by data.py is the same, byte for byte.
+research/open-data/** text eol=lf
+research/open-data/*/original/** -text
