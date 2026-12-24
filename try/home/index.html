@@ -32,6 +32,15 @@
   /* The stage label: a word in a dashed box, so it reads as "early" without colour. */
   .stage { display: inline-block; border: 2px dashed var(--yellow); border-radius: 6px; padding: 0 6px; font-weight: var(--sg-weight-heavy); color: var(--ink); }
   .stage-line { margin: 0 0 20px; color: var(--ink); }
+  /* Get it: two cards, side by side, one above the other on a phone. The state is in words; no button until it's ready. */
+  .get { margin: 0 0 24px; }
+  .get-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .get-card { border: var(--sg-outline-normal) solid var(--plain-line); border-radius: var(--sg-radius-card); padding: 10px 14px; background: var(--panel); }
+  .get-card h3 { margin: 0 0 2px; }
+  .get-card p { margin: 6px 0; }
+  .get-for { color: var(--dim); margin-top: 0 !important; }
+  .get-state { font-weight: var(--sg-weight-bold); border-left: 4px dashed var(--yellow); padding-left: 8px; }
+  .get-state.ready { border-left: 4px solid var(--cyan); }
   section { margin: 28px 0 0; }
   .promises { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
   .promises li { padding-left: 30px; position: relative; font-weight: var(--sg-weight-bold); }
@@ -107,6 +116,9 @@
   <!-- stage -->
 <p class="stage-line"><span class="stage">Early research project</span> The browser extension and the Android app are alpha versions: early, still changing, and they will make mistakes.</p>
   <!-- /stage -->
+  <!-- get -->
+<section class="get" aria-labelledby="get-h"><h2 id="get-h">Get it</h2><div class="get-cards"><div class="get-card"><h3>Browser extension</h3><p class="get-for">For Chrome and Edge.</p><p class="get-state">Coming soon: waiting for the Chrome store&#x27;s review.</p><p>Today it marks words that are easy to misread or miss, such as &quot;not&quot;, and can show key words in bold.</p></div><div class="get-card"><h3>Android app</h3><p class="get-for">For Android phones.</p><p class="get-state">Not ready yet: an early version, on our own phone only.</p><p>Its calm view shows long text broken into short parts, with the easy-to-miss words marked.</p></div></div></section>
+  <!-- /get -->
 
   <section aria-labelledby="promises-h">
     <h2 id="promises-h">Three promises</h2>
@@ -162,7 +174,8 @@
     <li><a href="privacy/">Privacy</a></li>
     <li><a href="accessibility/">Accessibility</a></li>
     <li><a href="map/">Research map</a></li>
-    <li><a href="https://github.com/adourish/misread-catcher-app/issues" rel="noopener">Tell us about a problem</a></li>
+    <li><a href="https://github.com/adourish/misread-catcher-app#readme" rel="noopener">The code and its README</a></li>
+    <li><a href="https://github.com/adourish/misread-catcher-app/issues/new/choose" rel="noopener">Tell us about a problem</a></li>
   </ul>
   <!-- updated -->
 <p id="version">Last updated 24 December 2026.</p>

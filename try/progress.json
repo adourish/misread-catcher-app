@@ -7,11 +7,13 @@
   "parts": [
    {
     "name": "Browser extension",
-    "stage": "alpha, version 1.2.1 waiting for the store's review"
+    "stage": "alpha, version 1.2.1 waiting for the store's review",
+    "key": "extension"
    },
    {
     "name": "Android app",
-    "stage": "alpha, on our own phone only"
+    "stage": "alpha, on our own phone only",
+    "key": "android"
    }
   ]
  },
@@ -50,5 +52,25 @@
  "went_wrong_link": {
   "text": "How good are the marks?, on the research page",
   "href": "research/#how-good-are-the-marks"
- }
+ },
+ "get": [
+  {
+   "key": "extension",
+   "name": "Browser extension",
+   "for": "For Chrome and Edge.",
+   "waiting": "Coming soon: waiting for the Chrome store's review.",
+   "live": "Ready: get it from the Chrome Web Store.",
+   "link": "Get the browser extension",
+   "today": "Today it marks words that are easy to misread or miss, such as \"not\", and can show key words in bold."
+  },
+  {
+   "key": "android",
+   "name": "Android app",
+   "for": "For Android phones.",
+   "waiting": "Not ready yet: an early version, on our own phone only.",
+   "live": "Ready: get it from Google Play.",
+   "link": "Get the Android app",
+   "today": "Its calm view shows long text broken into short parts, with the easy-to-miss words marked."
+  }
+ ]
 }

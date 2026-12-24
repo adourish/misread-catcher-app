@@ -433,7 +433,7 @@
 
   /* ---------- search with filters ---------- */
   var hay = new Map(), FIL = ["topic", "method", "people", "language", "from", "to", "strength", "nmin", "read"];
-  function filters() { var f = {}; FIL.forEach(function (k) { var v = $("f-" + k).value; if (v) f[k] = v; }); return f; }
+  function filters() { var f = {}; FIL.forEach(function (k) { var v = $("f-" + k).value.trim(); if (/^(from|to|nmin)$/.test(k)) v = v.replace(/\D/g, ""); if (v) f[k] = v; }); return f; }   // number boxes are text boxes with a number keypad: keep only the digits
   function clearFilters() { FIL.forEach(function (k) { $("f-" + k).value = ""; }); }
   function setFilters(f) { clearFilters(); Object.keys(f).forEach(function (k) { $("f-" + k).value = f[k]; }); $("filters").open = true; search(); $("q").scrollIntoView({ block: "start" }); }
   function fill() {   // the choices in each filter, from the data

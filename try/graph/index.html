@@ -133,10 +133,10 @@
 <label>Method <select id="f-method"><option value="">Any</option></select></label>
 <label>Group of people <select id="f-people"><option value="">Any</option></select></label>
 <label>Language <select id="f-language"><option value="">Any</option></select></label>
-<label>From the year <input id="f-from" type="number" inputmode="numeric" min="1900" max="2100"></label>
-<label>To the year <input id="f-to" type="number" inputmode="numeric" min="1900" max="2100"></label>
+<label>From the year <input id="f-from" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></label>
+<label>To the year <input id="f-to" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></label>
 <label>How strong (our judgement) <select id="f-strength"><option value="">Any</option><option value="strong">Strong</option><option value="some">Some</option><option value="weak">Weak</option><option value="none">None</option></select></label>
-<label>At least this many people <input id="f-nmin" type="number" inputmode="numeric" min="1"></label>
+<label>At least this many people <input id="f-nmin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
 <label>How much of the paper we read <select id="f-read"><option value="">Any</option><option value="full">Read in full</option><option value="part">Read in part</option><option value="summary">Only the summary</option><option value="none">Not read by us</option></select></label>
 </div>
 <div class="bar only3d" role="group" aria-label="What the cubes show">
@@ -158,7 +158,7 @@
 <section id="compare" hidden></section>
 <div class="layout">
 <div>
-<div id="g3wrap"><canvas id="g3" tabindex="0" data-src="graph.json" aria-label="The research graph as cubes in 3D. The same things are in the flat cards and the plain list."></canvas></div>
+<div id="g3wrap"><canvas id="g3" role="img" tabindex="0" data-src="graph.json" aria-label="The research graph as cubes in 3D. The same things are in the flat cards and the plain list."></canvas></div>
 <div id="topiclist" class="only3d"></div>
 <div id="flat"></div>
 <div id="list"></div>

@@ -1,5 +1,12 @@
 {
- "_about": "Links shared by every public page's menu. 'Get the extension' shows only when extension.live is true, so nobody meets a dead link. After a change, run: python try/menu.py",
+ "_about": "Links shared by every public page's menu. 'Get the extension' shows only when extension.live is true, so nobody meets a dead link. After a change, run: python try/menu.py. 'live': true also turns the landing page's 'Get it' card into a link and its state into the ready words (try/progress.json, 'get'); then run python try/make_home.py too.",
  "code": "https://github.com/adourish/misread-catcher-app",
- "extension": {"url": "https://chromewebstore.google.com/detail/ghafbbbpnkniicmneinmgcijdjgnaokp", "live": false}
+ "extension": {
+  "url": "https://chromewebstore.google.com/detail/ghafbbbpnkniicmneinmgcijdjgnaokp",
+  "live": false
+ },
+ "android": {
+  "url": "",
+  "live": false
+ }
 }

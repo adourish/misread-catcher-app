@@ -34,6 +34,9 @@ def menu(root, here):
     ext = links.get("extension") or {}
     if ext.get("live") and ext.get("url"):
         out.append('<li class="ext"><a href="%s" rel="noopener">Get the extension</a></li>' % html.escape(ext["url"]))
+    app = links.get("android") or {}
+    if app.get("live") and app.get("url"):
+        out.append('<li class="ext"><a href="%s" rel="noopener">Get the app</a></li>' % html.escape(app["url"]))
     skip = '<a class="skip" href="#main">Skip to the main part</a>\n'   # the first Tab stop: past the menu (WCAG 2.4.1)
     return '<!-- menu -->\n' + skip + '<nav class="site-menu" aria-label="Misread Catcher pages"><ul>\n' + "\n".join(out) + "\n</ul></nav>\n<!-- /menu -->\n"
 

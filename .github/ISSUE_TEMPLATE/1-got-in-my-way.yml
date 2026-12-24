@@ -1,0 +1,38 @@
+name: Something got in my way
+description: Something on the website, in the browser extension or in the Android app was hard to use, or you couldn't use it.
+title: "Got in my way: "
+labels: ["barrier"]
+body:
+  - type: markdown
+    attributes:
+      value: "**This is public. Please don't paste private emails or messages.** You can leave any question blank."
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where was it?
+      options:
+        - The website
+        - The browser extension
+        - The Android app
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What were you trying to do?
+      placeholder: For example, read an email with the marks on.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What got in the way?
+      placeholder: For example, the text was too faint, or I couldn't reach a button with the keyboard.
+    validations:
+      required: true
+  - type: input
+    id: how
+    attributes:
+      label: Do you use anything to help you read or use your device? (optional)
+      placeholder: For example, a screen reader, zoom, large text or the keyboard only.

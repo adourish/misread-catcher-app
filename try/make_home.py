@@ -1,5 +1,5 @@
 """Writes the landing page's changing parts from try/progress.json and try/site-links.json, so an update is one edit:
-the stage line by the main button, "Where we are", the "Get the extension" button (only once the store address is
+the stage line by the main button, the "Get it" cards (plain words until a part is live, then a link), "Where we are", the "Get the extension" button (only once the store address is
 live) and the "Last updated" line at the foot. Each part sits between <!-- name --> and <!-- /name --> in
 try/home/index.html.
 
@@ -33,7 +33,22 @@ def blocks(p, links):
     if rest.startswith(label + ". "):
         rest = rest[len(label) + 2:]
     stage = '<p class="stage-line"><span class="stage">%s</span> %s</p>' % (E(label), E(rest))
-    parts = "".join("<li><b>%s:</b> %s</li>" % (E(x["name"]), E(x["stage"])) for x in st["parts"])
+    live = lambda key: bool((links.get(key) or {}).get("live") and (links.get(key) or {}).get("url"))
+    card = {c["key"]: c for c in p.get("get", [])}
+    # "Where we are" agrees with the cards: once a part is live, its line says the card's ready words.
+    parts = "".join("<li><b>%s:</b> %s</li>" % (E(x["name"]), E(card[x["key"]]["live"] if x.get("key") in card and live(x["key"]) else x["stage"]))
+                    for x in st["parts"])
+    # "Get it": plain words until there is something to get, then a real link. Nothing to press before that.
+    cards = []
+    for c in p.get("get", []):
+        if live(c["key"]):
+            state = '<p class="get-state ready">%s</p><p><a class="sg-btn" href="%s" rel="noopener">%s</a></p>' % (
+                E(c["live"]), E(links[c["key"]]["url"]), E(c["link"]))
+        else:
+            state = '<p class="get-state">%s</p>' % E(c["waiting"])
+        cards.append('<div class="get-card"><h3>%s</h3><p class="get-for">%s</p>%s<p>%s</p></div>' % (E(c["name"]), E(c["for"]), state, E(c["today"])))
+    get = ('<section class="get" aria-labelledby="get-h"><h2 id="get-h">Get it</h2><div class="get-cards">%s</div></section>' % "".join(cards)
+           if cards else "")
     done = "".join('<li><span class="when">%s:</span> %s</li>' % (day(x["date"]), E(x["text"])) for x in p["done"])
     now = "".join("<li>%s</li>" % E(x) for x in p["now"])
     nxt = "".join("<li>%s</li>" % E(x) for x in p["next"])
@@ -54,7 +69,7 @@ def blocks(p, links):
     button = ('<a class="sg-btn" href="%s" rel="noopener">Get the extension</a>' % E(ext["url"])
               if ext.get("live") and ext.get("url") else "")
     updated = '<p id="version">Last updated %s.</p>' % day(p["updated"])
-    return {"stage": stage, "progress": progress, "ext": button, "updated": updated}
+    return {"stage": stage, "get": get, "progress": progress, "ext": button, "updated": updated}
 
 
 def fill(text, parts):

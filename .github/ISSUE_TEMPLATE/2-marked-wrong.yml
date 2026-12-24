@@ -1,0 +1,40 @@
+name: Something was marked wrong or missed
+description: A word was marked that shouldn't have been, or a word that matters wasn't marked.
+title: "Marks: "
+labels: ["marks"]
+body:
+  - type: markdown
+    attributes:
+      value: "**This is public. Please don't paste private emails or messages.** Copy only the one sentence, and change any names or numbers in it."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options:
+        - A word was marked that didn't need it
+        - A word that matters wasn't marked
+        - The text was broken up in the wrong place
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: sentence
+    attributes:
+      label: The sentence, with any names or numbers changed
+      placeholder: For example, Please do not reply to this message.
+    validations:
+      required: true
+  - type: input
+    id: word
+    attributes:
+      label: Which word?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you see it?
+      options:
+        - The try-it page
+        - The browser extension
+        - The Android app
