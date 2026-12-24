@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misread Catcher: examples</title>
+<script>/* Follow the device's dark or light setting. */ if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "paper-light";</script>
+<link rel="stylesheet" href="../styleguide.css">
+<style>
+  body { margin: 0; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px 16px 40px; }
+  h1 { font-size: calc(var(--sg-scale-xl) * 1rem); margin: 8px 0 12px; }
+  h2 { font-size: calc(var(--sg-scale-lg) * 1rem); margin: 28px 0 8px; }
+  a { color: var(--cyan-ink); }
+  li { margin: 0 0 6px; }
+  .honest { border-left: 5px solid var(--cyan); padding: 4px 0 4px 14px; margin: 0 0 16px; font-size: 1.05rem; }
+  .level { font-weight: var(--sg-weight-bold); }
+  footer { max-width: 760px; margin: 0 auto; padding: 16px 16px 32px; color: var(--dim); border-top: var(--sg-outline-normal) solid var(--line); }
+  pre { background: var(--panel); border: var(--sg-outline-normal) solid var(--plain-line); border-left: 5px solid var(--cyan); padding: 12px; margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  h1, code { overflow-wrap: anywhere; }
+  main > ol > li { margin-bottom: 12px; }
+  main { max-width: 1100px; } main > p, main > ul, .scene > p { max-width: 46rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .scene { border: var(--sg-outline-normal) solid var(--plain-line); border-left: 5px solid var(--cyan); border-radius: var(--sg-radius-card); padding: 4px 16px 12px; margin: 0 0 16px; }
+  .scene:not([open]) { padding-bottom: 4px; }
+  .scene > summary { cursor: pointer; min-height: var(--sg-press); padding: 8px 0; } .scene > summary h2 { display: inline; margin: 0; }
+  summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  .more > summary { cursor: pointer; font-weight: var(--sg-weight-bold); min-height: var(--sg-press); padding: 10px 0; }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; align-items: start; margin: 0 0 12px; } .ba h3 { margin: 8px 0; font-size: 1rem; }
+  @media (max-width: 800px) { .ba { grid-template-columns: 1fr; } }
+  .text { background: var(--panel); border: var(--sg-outline-normal) solid var(--plain-line); border-radius: var(--sg-radius-card); padding: 14px 16px; position: relative; }
+  .plain p { margin: 0 0 8px; line-height: 1.4; } .calm p { margin: 0 0 1.2em; line-height: 1.75; } .text p:last-child { margin-bottom: 0; } .text .h { font-weight: var(--sg-weight-heavy); }
+  .do, .not, .unsure { box-decoration-break: clone; -webkit-box-decoration-break: clone; padding-bottom: 1px; }
+  .do { border-bottom: 3px solid var(--yellow); } .not { border-bottom: 3px dashed var(--cyan); } .unsure { border-bottom: 3px dotted var(--magenta); }
+  .small { color: var(--dim); }
+</style>
+<link rel="stylesheet" href="../site.css">
+<script src="../reading.js"></script>
+</head>
+<body class="sg-page">
+<!-- menu -->
+<a class="skip" href="#main">Skip to the main part</a>
+<nav class="site-menu" aria-label="Misread Catcher pages"><ul>
+<li class="brand"><a href="../">Misread Catcher</a></li>
+<li class="reading"><button type="button" id="reading-open" aria-expanded="false" aria-controls="reading-panel">Reading</button></li>
+<li><a href="../try/">Try it</a></li>
+<li><a href="../research/">Research</a></li>
+<li><a href="../graph/">Explore</a></li>
+<li><a href="../design/" aria-current="page">Design</a></li>
+<li><a href="../data/">Data</a></li>
+<li><a href="../help/">Help</a></li>
+<li><a href="https://github.com/adourish/misread-catcher-app" rel="noopener">Code</a></li>
+</ul></nav>
+<!-- /menu -->
+<main id="main">
+  <p><a href="../design/">Back to Design</a></p>
+  <h1>Where this could help</h1>
+  <p class="honest">Five kinds of long text, before and in the calm view. The words are the same. Only the gaps and the
+    marks are new.</p>
+  <p>These are places where we think it could help. <b>We haven't tested yet if it does.</b> The calm view is in our test
+    version (1.6.0), which isn't in the store yet.</p>
+  <p><b>The marks:</b> <span class="do">solid line</span>, something to do. <span class="not">Dashed line</span>, what not to do or
+    what can't be done. <span class="unsure">Dotted line</span>, the writer isn't sure.</p>
+  <details class="scene" id="exam" open>
+    <summary><h2>Studying for a certification exam</h2></summary>
+    <p>Getting ready for an exam like the AWS cloud certifications can mean reading 500 or more practice questions. If each were as long as this one, that's about 146,000 words, more than many novels. Often one small phrase decides the answer.</p>
+    <div class="ba">
+      <section aria-label="Before: Studying for a certification exam"><h3 class="tag">Before</h3><div class="text plain"><p>A media company runs a website where customers upload long video files. The files are stored in an Amazon S3 bucket in the S3 Standard storage class. Each file is between 2 GB and 5 GB, and the company adds about 40 TB of new files every month. Most files are opened many times during the first 30 days. After that they are opened only once or twice a year, but when a customer asks for an older file it must be available within milliseconds. Because of a legal agreement, the files must not be changed or deleted by anyone, including administrators, for one year after they are uploaded. The company wants to lower its storage costs. The operations team is small, and it does not want to manage servers or write custom code. A solutions architect must recommend a solution that meets these requirements with the LEAST operational overhead. Which solution should the architect choose?</p><p>A. Turn on S3 Object Lock in governance mode with a retention period of one year. Create an S3 Lifecycle rule that moves the files to S3 Glacier Instant Retrieval after 30 days.</p><p>B. Turn on S3 Object Lock in compliance mode with a retention period of one year. Create an S3 Lifecycle rule that moves the files to S3 Glacier Instant Retrieval after 30 days.</p><p>C. Turn on S3 Object Lock in compliance mode with a retention period of one year. Create an S3 Lifecycle rule that moves the files to S3 Glacier Deep Archive after 30 days.</p><p>D. Turn on S3 Versioning and add a bucket policy that denies delete requests. Run an AWS Lambda function every day that copies files older than 30 days to a second bucket that uses S3 Glacier Instant Retrieval.</p></div></section>
+      <section aria-label="In the calm view: Studying for a certification exam"><h3 class="tag">In the calm view</h3><div class="text calm"><p>A media company runs a website where customers upload long video files. The files are stored in an Amazon S3 bucket in the S3 Standard storage class. Each file is between 2 GB and 5 GB, and the company adds about 40 TB of new files every month.</p>
+<p>Most files are opened many times during the first 30 days. After that they are opened only once or twice a year, but when a customer asks for an older file it <span class="do"><span class="sr">To do: </span>must be available within milliseconds<span class="sr"> (end)</span></span>. Because of a legal agreement, <span class="not"><span class="sr">Not to do: </span>the files must not be changed or deleted by anyone<span class="sr"> (end)</span></span>, including administrators, for one year after they are uploaded.</p>
+<p>The company wants to lower its storage costs. The operations team is small, and it does not want to manage servers or write custom code.</p>
+<p>A solutions architect must recommend a solution that meets these requirements with the LEAST operational overhead. Which solution should the architect choose?</p>
+<p>A. Turn on S3 Object Lock in governance mode with a retention period of one year. <span class="do"><span class="sr">To do: </span>Create an S3 Lifecycle rule that moves the files to S3 Glacier Instant Retrieval after 30 days<span class="sr"> (end)</span></span>.</p>
+<p>B. Turn on S3 Object Lock in compliance mode with a retention period of one year. <span class="do"><span class="sr">To do: </span>Create an S3 Lifecycle rule that moves the files to S3 Glacier Instant Retrieval after 30 days<span class="sr"> (end)</span></span>.</p>
+<p>C. Turn on S3 Object Lock in compliance mode with a retention period of one year. Create an S3 Lifecycle rule that moves the files to S3 Glacier Deep Archive after 30 days.</p>
+<p>D. Turn on S3 Versioning and add a bucket policy that denies delete requests. <span class="do"><span class="sr">To do: </span>Run an AWS Lambda function every day<span class="sr"> (end)</span></span> that copies files older than 30 days to a second bucket that uses S3 Glacier Instant Retrieval.</p></div></section>
+    </div>
+    <div class="ba">
+      <div><h3>Easy to miss here</h3><ul><li>Files must not be changed or deleted <b>by anyone, including administrators</b>.</li><li>Older files must open <b>within milliseconds</b>.</li><li>The question asks for the <b>LEAST</b> work to run, not the lowest price.</li></ul></div>
+      <div><h3>What the calm view missed or got wrong</h3><ul><li>It didn't mark “LEAST”.</li><li>It marked steps in answers A, B and D, but not C. A mark means “this is an instruction”. It says nothing about which answer is right.</li></ul></div>
+    </div>
+    <details class="more"><summary>The answer, and why</summary><p><b>B.</b> In compliance mode nobody can delete the files early, not even an administrator. In governance mode (A) people with a special permission can. Deep Archive (C) takes hours to give a file back, not milliseconds. D needs custom code, and an administrator could change the policy.</p></details>
+      <p class="small">We wrote this question ourselves in the style of the exam. The real exam questions are confidential, so we don't use them. This is for studying only: you can't use tools like this in the real exam.</p>
+  </details>
+  <details class="scene" id="agent">
+    <summary><h2>Checking what an AI agent did</h2></summary>
+    <p>AI agents write long, cheerful reports, and then ask you to approve the work. People call the padding “slop”. The few lines you need for a fair decision are buried in it.</p>
+    <div class="ba">
+      <section aria-label="Before: Checking what an AI agent did"><h3 class="tag">Before</h3><div class="text plain"><p class="h">Summary</p><p>Great progress! I've completed the migration of the <b>payment module</b> and everything is looking <b>really solid</b>. The new structure is <b>cleaner</b>, <b>faster</b> and <b>much easier to maintain</b>, and it follows <b>industry best practices</b> throughout. I moved the shared logic into one place, renamed several files so that they are more consistent, and updated the comments to match. I also took the opportunity to simplify the retry logic, which now stops after three attempts instead of five. All of the unit tests pass. I was not able to run the integration tests, because the test database was not available, but the changes are straightforward and should work as expected.</p><p class="h">What changed</p><p>The biggest improvement is in how refunds are handled. Previously the code checked the refund amount in <b>two different places</b>, which was <b>redundant</b>, so I removed one of the checks. I'm not certain whether the other service still depends on the old check, but it seems unlikely. The settings file has been <b>reorganised</b> for clarity. Do not deploy this before the new environment variable is added to production, or payments will fail when the service starts. The documentation has been <b>fully refreshed</b> and now gives a <b>comprehensive overview</b> of the whole flow.</p><p class="h">Next steps</p><p>Overall this is a <b>significant step forward</b> and puts the project in a <b>great position</b>. There are a few small items left, and none of them should take long. Please confirm that you are happy with three retries instead of five. Once you approve, I can merge the changes and start on the <b>reporting module</b>. Would you like me to go ahead?</p></div></section>
+      <section aria-label="In the calm view: Checking what an AI agent did"><h3 class="tag">In the calm view</h3><div class="text calm"><p class="h">Summary</p>
+<p>Great progress! I've completed the migration of the payment module and everything is looking really solid. The new structure is cleaner, faster and much easier to maintain, and it follows industry best practices throughout.</p>
+<p>I moved the shared logic into one place, renamed several files so that they are more consistent, and updated the comments to match. I also took the opportunity to simplify the retry logic, which now stops after three attempts instead of five. All of the unit tests pass.</p>
+<p>I was not able to run the integration tests, because <span class="not"><span class="sr">Not to do: </span>the test database was not available<span class="sr"> (end)</span></span>, but the changes are straightforward and should work as expected.</p>
+<p class="h">What changed</p>
+<p>The biggest improvement is in how refunds are handled. Previously the code checked the refund amount in two different places, which was redundant, so I removed one of the checks.</p>
+<p><span class="unsure"><span class="sr">Not sure: </span>I'm not certain whether the other service still depends on the old check<span class="sr"> (end)</span></span>, but it seems unlikely. The settings file has been reorganised for clarity.</p>
+<p><span class="not"><span class="sr">Not to do: </span>Do not deploy<span class="sr"> (end)</span></span> this before the new environment variable is added to production, or payments will fail when the service starts. The documentation has been fully refreshed and now gives a comprehensive overview of the whole flow.</p>
+<p class="h">Next steps</p>
+<p>Overall this is a significant step forward and puts the project in a great position. There are a few small items left, and none of them should <span class="do"><span class="sr">To do: </span>take long<span class="sr"> (end)</span></span>.</p>
+<p>Please <span class="do"><span class="sr">To do: </span>confirm that you are happy with three retries instead of five<span class="sr"> (end)</span></span>. Once you approve, I can merge the changes and start on the reporting module. Would you like me to go ahead?</p></div></section>
+    </div>
+    <div class="ba">
+      <div><h3>Easy to miss here</h3><ul><li>The integration tests <b>were not run</b>.</li><li>It removed a refund check, and is <b>not certain</b> whether another service needs it.</li><li>It changed five retries to three <b>without asking first</b>.</li><li><b>Do not deploy</b> before the new setting is in place.</li></ul></div>
+      <div><h3>What the calm view missed or got wrong</h3><ul><li>It marked “take long”, which means nothing.</li><li>It marked why the tests didn't run, but not the words saying they didn't.</li><li>It can't tell you if the AI is right. It only helps you find the lines to question.</li></ul></div>
+    </div>
+    <p><b>Good questions before you say yes:</b> What was not tested? What is it unsure about? What did it decide without asking me?</p>
+  </details>
+  <details class="scene" id="email">
+    <summary><h2>Reading a long work email</h2></summary>
+    <p>One long paragraph, with the deadline and the “do not” in the middle.</p>
+    <div class="ba">
+      <section aria-label="Before: Reading a long work email"><h3 class="tag">Before</h3><div class="text plain"><p>Hi everyone,</p><p>Thanks for your patience while we sorted out the move to the new expenses system. It has taken longer than any of us wanted, but the supplier has now fixed the last of the problems we found in testing and we are ready to switch over. The old system will stay open until 5 pm on Friday 15 January, and after that you will still be able to look at old claims, but you will not be able to change them or add new ones. If you have any claims that are only half finished, please send them in before then, because drafts will not be copied across. The new system opens on Monday 18 January and you will sign in with your normal work password. You will get an invitation by email from the supplier, which looks a bit odd but is real. Please do not reply to it, as nobody reads that mailbox. The first time you sign in you will be asked for your bank details. Finance has checked the new system, and there is a short video that shows each step. Receipts now need to be added as a photo or a PDF, one for each item, and the limit for meals has not changed. Managers will need to approve claims within ten days instead of thirty. There will be two drop-in sessions for anyone who wants help, on Tuesday at 10 am and Thursday at 2 pm, both in the large meeting room.</p><p>Best wishes,<br>Sam</p></div></section>
+      <section aria-label="In the calm view: Reading a long work email"><h3 class="tag">In the calm view</h3><div class="text calm"><p>Hi everyone,</p>
+<p>Thanks for your patience while we sorted out the move to the new expenses system. It has taken longer than any of us wanted, but the supplier has now fixed the last of the problems we found in testing and we are ready to switch over.</p>
+<p>The old system will stay open until 5 pm on Friday 15 January, and after that you will still be able to look at old claims, but <span class="not"><span class="sr">Not to do: </span>you will not be able to change them or add new ones<span class="sr"> (end)</span></span>.</p>
+<p>If you have any claims that are only half finished, please <span class="do"><span class="sr">To do: </span>send them in before then<span class="sr"> (end)</span></span>, because drafts will not be copied across. The new system opens on Monday 18 January and you will sign in with your normal work password.</p>
+<p>You will get an invitation by email from the supplier, which looks a bit odd but is real. Please <span class="not"><span class="sr">Not to do: </span>do not reply to it<span class="sr"> (end)</span></span>, as nobody reads that mailbox. The first time you sign in you will be asked for your bank details.</p>
+<p>Finance has checked the new system, and there is a short video that shows each step. Receipts now need to be added as a photo or a PDF, one for each item, and the limit for meals has not changed.</p>
+<p>Managers will need to approve claims within ten days instead of thirty. There will be two drop-in sessions for anyone who wants help, on Tuesday at 10 am and Thursday at 2 pm, both in the large meeting room.</p>
+<p>Best wishes,<br>Sam</p></div></section>
+    </div>
+    <div class="ba">
+      <div><h3>Easy to miss here</h3><ul><li>The old system closes at <b>5 pm on Friday 15 January</b>.</li><li>Half-finished claims <b>will not be copied</b>, so send them in first.</li><li><b>Do not reply</b> to the invitation.</li></ul></div>
+      <div><h3>What the calm view missed or got wrong</h3><ul><li>It didn't mark the date or time of the deadline.</li><li>It missed that managers now have ten days, not thirty.</li></ul></div>
+    </div>
+    
+  </details>
+  <details class="scene" id="lease">
+    <summary><h2>Reading a rental agreement</h2></summary>
+    <p>Rules, fees and time limits, all in the same grey block.</p>
+    <div class="ba">
+      <section aria-label="Before: Reading a rental agreement"><h3 class="tag">Before</h3><div class="text plain"><p>The rent is due on the first day of each month and must be paid by bank transfer to the account shown on the last page. If the rent is more than seven days late, a fee of $40 will be added. The tenant agrees to keep the home clean and in good condition, and to tell the landlord about any damage or leak within 48 hours of noticing it. The landlord will repair the heating, the plumbing and the roof, but is not responsible for damage caused by the tenant or by visitors. Small marks from normal use are expected and will not be charged for. The tenant may not keep pets without written permission from the landlord, and may not rent out a room or the whole home to anyone else, even for one night. Walls may be painted if the landlord agrees to the colour in advance. The landlord may enter the home to make repairs or to show it to new tenants, but will give at least 24 hours' notice except in an emergency. This agreement lasts for twelve months. It will renew for another twelve months unless the tenant gives notice in writing at least 60 days before it ends. The deposit will be returned within 30 days of the tenant moving out, less the cost of any cleaning or repairs that are needed. The tenant should take photographs of every room on the first day and keep a copy.</p></div></section>
+      <section aria-label="In the calm view: Reading a rental agreement"><h3 class="tag">In the calm view</h3><div class="text calm"><p>The rent is due on the first day of each month and <span class="do"><span class="sr">To do: </span>must be paid<span class="sr"> (end)</span></span> by bank transfer to the account shown on the last page. If the rent is more than seven days late, a fee of $40 will be added.</p>
+<p>The tenant agrees to keep the home clean and in good condition, and to tell the landlord about any damage or leak within 48 hours of noticing it. The landlord will repair the heating, the plumbing and the roof, but <span class="not"><span class="sr">Not to do: </span>is not responsible for damage caused<span class="sr"> (end)</span></span> by the tenant or by visitors.</p>
+<p>Small marks from normal use are expected and <span class="not"><span class="sr">Not to do: </span>will not be charged<span class="sr"> (end)</span></span> for.</p>
+<p><span class="not"><span class="sr">Not to do: </span>The tenant may not keep pets without written permission from the landlord<span class="sr"> (end)</span></span>, and may not rent out a room or the whole home to anyone else, even for one night. Walls may be painted if the landlord agrees to the colour in advance.</p>
+<p>The landlord may enter the home to make repairs or to show it to new tenants, but will give at least 24 hours' notice except in an emergency. This agreement lasts for twelve months. It will renew for another twelve months unless the tenant gives notice in writing at least 60 days before it ends.</p>
+<p>The deposit will be returned within 30 days of the tenant moving out, less <span class="do"><span class="sr">To do: </span>the cost of any cleaning or repairs that are needed<span class="sr"> (end)</span></span>. The tenant should <span class="do"><span class="sr">To do: </span>take photographs of every room on the first day<span class="sr"> (end)</span></span> and keep a copy.</p></div></section>
+    </div>
+    <div class="ba">
+      <div><h3>Easy to miss here</h3><ul><li>Rent more than seven days late costs <b>$40</b>.</li><li><b>No pets</b> without written permission.</li><li>It <b>renews for a year</b> unless you give notice 60 days before it ends.</li></ul></div>
+      <div><h3>What the calm view missed or got wrong</h3><ul><li>It missed the $40 fee, the 60 days, and the rule about renting out a room.</li><li>For anything you sign, read every line. A part with no mark can still matter.</li></ul></div>
+    </div>
+    
+  </details>
+  <details class="scene" id="passage">
+    <summary><h2>A reading passage in a school test</h2></summary>
+    <p>Some school tests, like the ACT, give you a long passage and then questions about it. We tried a shorter one. <b>The calm view helps less here</b>, and we want to show that too.</p>
+    <div class="ba">
+      <section aria-label="Before: A reading passage in a school test"><h3 class="tag">Before</h3><div class="text plain"><p>When the town of Harrow Bridge closed its library in the spring, most people assumed that the reason was money. The council had, after all, spent two years warning that its budget was shrinking, and the building needed a new roof. Yet the minutes of the council's meetings, which almost nobody read at the time, tell a more complicated story. The roof had already been paid for by a grant, and the library cost less to run than the car park beside it. What worried the council was not the cost of the building but the number of people who used it, which had been counted only on weekday mornings, when the schools were open and most adults were at work. Mara Ellison, a retired bus driver who had learned to read there at the age of forty, was the first to notice the mistake. She did not write to the newspaper or start a petition, as her neighbours urged her to. Instead, she sat by the door for six weeks with a notebook and counted everyone who came in, on evenings and weekends as well as mornings. Her total was four times higher than the council's. She was careful not to claim that this proved the library should stay open. It showed only, she wrote, that the council had not yet asked the right question. The council reopened the library in the autumn, although it never admitted that the first count had been wrong.</p><p>According to the passage, all of the following are true EXCEPT:</p><p>A. The council's count left out evenings and weekends.</p><p>B. The council closed the library because it could not pay for a new roof.</p><p>C. Ellison believed that her count did not settle the question on its own.</p><p>D. The council did not say that its first count was a mistake.</p></div></section>
+      <section aria-label="In the calm view: A reading passage in a school test"><h3 class="tag">In the calm view</h3><div class="text calm"><p>When the town of Harrow Bridge closed its library in the spring, most people assumed that the reason was money. The council had, after all, spent two years warning that its budget was shrinking, and the building needed a new roof. Yet the minutes of the council's meetings, which almost nobody read at the time, tell a more complicated story.</p>
+<p>The roof had already been paid for by a grant, and the library cost less to run than the car park beside it.</p>
+<p>What worried the council was not the cost of the building but the number of people who used it, which had been counted only on weekday mornings, when the schools were open and most adults were at work.</p>
+<p>Mara Ellison, a retired bus driver who had learned to read there at the age of forty, was the first to notice the mistake. She did not write to the newspaper or start a petition, as her neighbours urged her to. Instead, she sat by the door for six weeks with a notebook and counted everyone who came in, on evenings and weekends as well as mornings. Her total was four times higher than the council's. She was careful not to claim that this proved the library should <span class="do"><span class="sr">To do: </span>stay open<span class="sr"> (end)</span></span>. It showed only, she wrote, that the council had not yet asked the right question. The council reopened the library in the autumn, although it never admitted that the first count had been wrong.</p>
+<p>According to the passage, all of the following are true EXCEPT:</p>
+<p>A. The council's count left out evenings and weekends.</p>
+<p>B. The council closed the library because it could not pay for a new roof.</p>
+<p>C. Ellison believed that her count did not settle the question on its own.</p>
+<p>D. The council did not say that its first count was a mistake.</p></div></section>
+    </div>
+    <div class="ba">
+      <div><h3>Easy to miss here</h3><ul><li>The question says <b>EXCEPT</b>, so you're looking for the one that's false.</li><li>The roof <b>had already been paid for</b>.</li></ul></div>
+      <div><h3>What the calm view missed or got wrong</h3><ul><li>It left one paragraph long.</li><li>Its only mark, “stay open”, is wrong: it isn't something to do.</li><li>It looks for instructions, and a story doesn't have many. It didn't mark “EXCEPT”.</li></ul></div>
+    </div>
+    <details class="more"><summary>The answer</summary><p><b>B.</b> A grant had already paid for the roof. The council was worried about how few people it had counted.</p></details>
+      <p class="small">We made up the passage and the questions. This is for practice, not for use in a real test.</p>
+  </details>
+  <h2>How we made these</h2>
+  <p>We made up all the texts. The “after” side has the same gaps and marks our browser extension showed, with its mistakes left in. It
+    uses plain rules, not AI. The lists of what's easy to miss are ours, not the tool's.</p>
+  <p>Do you have a kind of text that's hard to get through?
+    <a href="https://github.com/adourish/misread-catcher-app/issues/new/choose" rel="noopener">Tell us on GitHub</a>, but please don't post
+    anything private. You can also <a href="../try/">try your own text</a>, with the marks only.</p>
+</main>
+<footer>Last checked 24 December 2026.</footer>
+<script>/* A link to one example opens it. */ function go() { const d = document.getElementById(location.hash.slice(1)); if (d && d.matches("details.scene")) { d.open = true; d.scrollIntoView(); } } addEventListener("hashchange", go); go();</script>
+</body>
+</html>

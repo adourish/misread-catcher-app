@@ -1,0 +1,182 @@
+{
+ "_about": "What the extension's calm view showed (made by make_examples.py --view). Don't edit by hand.",
+ "version": "1.6.0",
+ "exam": [
+  {
+   "kind": "p",
+   "html": "A media company runs a website where customers upload long video files. The files are stored in an Amazon S3 bucket in the S3 Standard storage class. Each file is between 2 GB and 5 GB, and the company adds about 40 TB of new files every month. "
+  },
+  {
+   "kind": "p",
+   "html": "Most files are opened many times during the first 30 days. After that they are opened only once or twice a year, but when a customer asks for an older file it <span class=\"do\">must be available within milliseconds</span>. Because of a legal agreement, <span class=\"not\">the files must not be changed or deleted by anyone</span>, including administrators, for one year after they are uploaded. "
+  },
+  {
+   "kind": "p",
+   "html": "The company wants to lower its storage costs. The operations team is small, and it does not want to manage servers or write custom code. "
+  },
+  {
+   "kind": "p",
+   "html": "A solutions architect must recommend a solution that meets these requirements with the LEAST operational overhead. Which solution should the architect choose?"
+  },
+  {
+   "kind": "p",
+   "html": "A. Turn on S3 Object Lock in governance mode with a retention period of one year. <span class=\"do\">Create an S3 Lifecycle rule that moves the files to S3 Glacier Instant Retrieval after 30 days</span>."
+  },
+  {
+   "kind": "p",
+   "html": "B. Turn on S3 Object Lock in compliance mode with a retention period of one year. <span class=\"do\">Create an S3 Lifecycle rule that moves the files to S3 Glacier Instant Retrieval after 30 days</span>."
+  },
+  {
+   "kind": "p",
+   "html": "C. Turn on S3 Object Lock in compliance mode with a retention period of one year. Create an S3 Lifecycle rule that moves the files to S3 Glacier Deep Archive after 30 days."
+  },
+  {
+   "kind": "p",
+   "html": "D. Turn on S3 Versioning and add a bucket policy that denies delete requests. <span class=\"do\">Run an AWS Lambda function every day</span> that copies files older than 30 days to a second bucket that uses S3 Glacier Instant Retrieval."
+  }
+ ],
+ "passage": [
+  {
+   "kind": "p",
+   "html": "When the town of Harrow Bridge closed its library in the spring, most people assumed that the reason was money. The council had, after all, spent two years warning that its budget was shrinking, and the building needed a new roof. Yet the minutes of the council's meetings, which almost nobody read at the time, tell a more complicated story. "
+  },
+  {
+   "kind": "p",
+   "html": "The roof had already been paid for by a grant, and the library cost less to run than the car park beside it. "
+  },
+  {
+   "kind": "p",
+   "html": "What worried the council was not the cost of the building but the number of people who used it, which had been counted only on weekday mornings, when the schools were open and most adults were at work. "
+  },
+  {
+   "kind": "p",
+   "html": "Mara Ellison, a retired bus driver who had learned to read there at the age of forty, was the first to notice the mistake. She did not write to the newspaper or start a petition, as her neighbours urged her to. Instead, she sat by the door for six weeks with a notebook and counted everyone who came in, on evenings and weekends as well as mornings. Her total was four times higher than the council's. She was careful not to claim that this proved the library should <span class=\"do\">stay open</span>. It showed only, she wrote, that the council had not yet asked the right question. The council reopened the library in the autumn, although it never admitted that the first count had been wrong."
+  },
+  {
+   "kind": "p",
+   "html": "According to the passage, all of the following are true EXCEPT:"
+  },
+  {
+   "kind": "p",
+   "html": "A. The council's count left out evenings and weekends."
+  },
+  {
+   "kind": "p",
+   "html": "B. The council closed the library because it could not pay for a new roof."
+  },
+  {
+   "kind": "p",
+   "html": "C. Ellison believed that her count did not settle the question on its own."
+  },
+  {
+   "kind": "p",
+   "html": "D. The council did not say that its first count was a mistake."
+  }
+ ],
+ "email": [
+  {
+   "kind": "p",
+   "html": "Hi everyone,"
+  },
+  {
+   "kind": "p",
+   "html": "Thanks for your patience while we sorted out the move to the new expenses system. It has taken longer than any of us wanted, but the supplier has now fixed the last of the problems we found in testing and we are ready to switch over. "
+  },
+  {
+   "kind": "p",
+   "html": "The old system will stay open until 5 pm on Friday 15 January, and after that you will still be able to look at old claims, but <span class=\"not\">you will not be able to change them or add new ones</span>. "
+  },
+  {
+   "kind": "p",
+   "html": "If you have any claims that are only half finished, please <span class=\"do\">send them in before then</span>, because drafts will not be copied across. The new system opens on Monday 18 January and you will sign in with your normal work password. "
+  },
+  {
+   "kind": "p",
+   "html": "You will get an invitation by email from the supplier, which looks a bit odd but is real. Please <span class=\"not\">do not reply to it</span>, as nobody reads that mailbox. The first time you sign in you will be asked for your bank details. "
+  },
+  {
+   "kind": "p",
+   "html": "Finance has checked the new system, and there is a short video that shows each step. Receipts now need to be added as a photo or a PDF, one for each item, and the limit for meals has not changed. "
+  },
+  {
+   "kind": "p",
+   "html": "Managers will need to approve claims within ten days instead of thirty. There will be two drop-in sessions for anyone who wants help, on Tuesday at 10 am and Thursday at 2 pm, both in the large meeting room."
+  },
+  {
+   "kind": "p",
+   "html": "Best wishes,\nSam"
+  }
+ ],
+ "agent": [
+  {
+   "kind": "h",
+   "html": "Summary"
+  },
+  {
+   "kind": "p",
+   "html": "Great progress! I've completed the migration of the payment module and everything is looking really solid. The new structure is cleaner, faster and much easier to maintain, and it follows industry best practices throughout. "
+  },
+  {
+   "kind": "p",
+   "html": "I moved the shared logic into one place, renamed several files so that they are more consistent, and updated the comments to match. I also took the opportunity to simplify the retry logic, which now stops after three attempts instead of five. All of the unit tests pass. "
+  },
+  {
+   "kind": "p",
+   "html": "I was not able to run the integration tests, because <span class=\"not\">the test database was not available</span>, but the changes are straightforward and should work as expected."
+  },
+  {
+   "kind": "h",
+   "html": "What changed"
+  },
+  {
+   "kind": "p",
+   "html": "The biggest improvement is in how refunds are handled. Previously the code checked the refund amount in two different places, which was redundant, so I removed one of the checks. "
+  },
+  {
+   "kind": "p",
+   "html": "<span class=\"unsure\">I'm not certain whether the other service still depends on the old check</span>, but it seems unlikely. The settings file has been reorganised for clarity. "
+  },
+  {
+   "kind": "p",
+   "html": "<span class=\"not\">Do not deploy</span> this before the new environment variable is added to production, or payments will fail when the service starts. The documentation has been fully refreshed and now gives a comprehensive overview of the whole flow."
+  },
+  {
+   "kind": "h",
+   "html": "Next steps"
+  },
+  {
+   "kind": "p",
+   "html": "Overall this is a significant step forward and puts the project in a great position. There are a few small items left, and none of them should <span class=\"do\">take long</span>. "
+  },
+  {
+   "kind": "p",
+   "html": "Please <span class=\"do\">confirm that you are happy with three retries instead of five</span>. Once you approve, I can merge the changes and start on the reporting module. Would you like me to go ahead?"
+  }
+ ],
+ "lease": [
+  {
+   "kind": "p",
+   "html": "The rent is due on the first day of each month and <span class=\"do\">must be paid</span> by bank transfer to the account shown on the last page. If the rent is more than seven days late, a fee of $40 will be added. "
+  },
+  {
+   "kind": "p",
+   "html": "The tenant agrees to keep the home clean and in good condition, and to tell the landlord about any damage or leak within 48 hours of noticing it. The landlord will repair the heating, the plumbing and the roof, but <span class=\"not\">is not responsible for damage caused</span> by the tenant or by visitors. "
+  },
+  {
+   "kind": "p",
+   "html": "Small marks from normal use are expected and <span class=\"not\">will not be charged</span> for. "
+  },
+  {
+   "kind": "p",
+   "html": "<span class=\"not\">The tenant may not keep pets without written permission from the landlord</span>, and may not rent out a room or the whole home to anyone else, even for one night. Walls may be painted if the landlord agrees to the colour in advance. "
+  },
+  {
+   "kind": "p",
+   "html": "The landlord may enter the home to make repairs or to show it to new tenants, but will give at least 24 hours' notice except in an emergency. This agreement lasts for twelve months. It will renew for another twelve months unless the tenant gives notice in writing at least 60 days before it ends. "
+  },
+  {
+   "kind": "p",
+   "html": "The deposit will be returned within 30 days of the tenant moving out, less <span class=\"do\">the cost of any cleaning or repairs that are needed</span>. The tenant should <span class=\"do\">take photographs of every room on the first day</span> and keep a copy."
+  }
+ ]
+}

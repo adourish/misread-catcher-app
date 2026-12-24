@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # belongs to. The landing page is try/home/index.html, served at the top; the try-it page is try/index.html, served at /try/.
 PAGES = {"home/index.html": ("", "home"), "index.html": ("../", "try"), "research/index.html": ("../", "research"),
          "map/index.html": ("../", "research"), "graph/index.html": ("../", "explore"), "ideas/index.html": ("../", "research"),
-         "design/index.html": ("../", "design"), "accessibility/index.html": ("../", None), "help/index.html": ("../", "help"), "credits/index.html": ("../", "data"), "data-page/index.html": ("../", "data"),
+         "design/index.html": ("../", "design"), "accessibility/index.html": ("../", None), "help/index.html": ("../", "help"), "credits/index.html": ("../", "data"), "examples/index.html": ("../", "design"), "data-page/index.html": ("../", "data"),
          "../extension/store/privacy/index.html": ("../", None)}   # the privacy page, served at /privacy/: its text stays as the store links to it
 BLOCK = re.compile(r"<!-- menu -->.*?<!-- /menu -->\n?", re.S)
 
