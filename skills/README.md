@@ -10,6 +10,8 @@ commands can use them: copy the folder to where your assistant looks for skills,
   papers you have read, or start a new graph on another subject.
 - **[misread-check](misread-check/SKILL.md):** find words in a text that a reader could misread without noticing, and the
   things the text asks for.
+- **[clear-answers](clear-answers/SKILL.md):** lay out an AI's answers so they are easier to read: the answer first, short parts,
+  and very little bold. It comes with a program that counts the bold and checks that no word changed.
 - **[find-connections](find-connections/SKILL.md):** look across many studies from ten angles for what the authors may have
   missed, then try to break each idea.
 - **[read-a-paper](read-a-paper/SKILL.md):** take findings out of a research paper, and have them checked by someone else.

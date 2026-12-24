@@ -44,8 +44,8 @@
      ]
     },
     {
-     "head": "Marks made for the reader, and fonts (7 papers, 32 findings)",
-     "text": "Silvers 1997, Gier 2009, 2010 and 2011, Mason 2024 and Azzarello 2026 were read in full. Of Ponce 2022, only the published summary. Another AI agent checked all 32 findings against the papers and found none wrong and 8 with small slips (now fixed). Up to about 9 in 100 could still be wrong, because 32 is a small number to check."
+     "head": "Marks made for the reader, and fonts (7 papers, 46 findings)",
+     "text": "Silvers 1997, Gier 2009, 2010 and 2011, Mason 2024, Azzarello 2026 and Ponce 2022 were read in full. Other AI agents checked all 46 findings against the papers and found 1 wrong (it named the wrong group) and 14 with small slips (all now fixed)."
     },
     {
      "head": "What went wrong and what we changed",
@@ -58,15 +58,15 @@
     }
    ],
    "checked": {
-    "findings": 773,
-    "byAgent": 773,
+    "findings": 787,
+    "byAgent": 787,
     "byPerson": 0,
-    "errors": "28 of 773",
-    "smallSlips": 213,
+    "errors": "29 of 787",
+    "smallSlips": 219,
     "links": {
-     "checked": 96,
+     "checked": 101,
      "wrong": 8,
-     "changed": 46
+     "changed": 49
     },
     "note": "'errors' counts findings the checker found wrong (a wrong number, group, direction or claim), 'smallSlips' those with a slip that did not change the meaning; all were fixed afterwards. Links between findings: 'wrong' ones were removed, 'changed' ones corrected. checkNote says what was checked."
    },
@@ -20551,8 +20551,8 @@
      "read": "none",
      "cite": "Lorch and others (1995). Effects of Typographical Cues on Reading and Recall of Text. Contemporary Educational Psychology.",
      "openalex": "W2119326036",
-     "via": "OpenCitations Index (CC0): cites or is cited by our papers",
-     "connections": 3
+     "via": "OpenCitations Index (CC0): cites or is cited by our papers; an author of a paper we read pointed us to it, for what it says about the parts left unmarked",
+     "connections": 4
     }
    },
    "p-x-cashen1970-role-of-the-isolation-effect-i": {
@@ -20570,7 +20570,7 @@
      "cite": "Cashen and Leicht (1970). Role of the isolation effect in a formal educational setting.. Journal of Educational Psychology.",
      "openalex": "W2001788098",
      "via": "OpenCitations Index (CC0): cites or is cited by our papers",
-     "connections": 3
+     "connections": 4
     }
    },
    "p-x-gregor2003-seeworda-personal-word-proces": {
@@ -20930,7 +20930,7 @@
      "cite": "Schneider and others (2018). A meta-analysis of how signaling affects learning with media. Educational Research Review.",
      "openalex": "W2770853336",
      "via": "OpenCitations Index (CC0): cites or is cited by our papers",
-     "connections": 2
+     "connections": 3
     }
    },
    "p-x-ashby2005-eye-movements-of-highly-skille": {
@@ -21434,7 +21434,7 @@
      "cite": "Crouse and Idstein (1972). Effects of encoding cues on prose learning.. Journal of Educational Psychology.",
      "openalex": "W2039546856",
      "via": "OpenCitations Index (CC0): cites or is cited by our papers",
-     "connections": 2
+     "connections": 3
     }
    },
    "p-x-berget2015-do-autocomplete-functions-redu": {
@@ -21578,7 +21578,7 @@
      "cite": "Yue and others (2014). Highlighting and Its Relation to Distributed Study and Students’ Metacognitive Beliefs. Educational Psychology Review.",
      "openalex": "W2008692466",
      "via": "OpenCitations Index (CC0): cites or is cited by our papers",
-     "connections": 2
+     "connections": 3
     }
    },
    "p-x-peterson1991-the-cognitive-functions-of-und": {
@@ -21596,7 +21596,7 @@
      "cite": "Peterson (1991). The cognitive functions of underlining as a study technique. Reading Research and Instruction.",
      "openalex": "W2175979272",
      "via": "OpenCitations Index (CC0): cites or is cited by our papers",
-     "connections": 2
+     "connections": 3
     }
    },
    "p-x-suarez-coalla2015-reading-difficulties-in-spanis": {
@@ -26829,7 +26829,7 @@
      "concept": "c-comprehension",
      "people": "g-adults-dyslexia",
      "measure": "ms-effect-size",
-     "text": "We found no finding on understanding what was read in adults with dyslexia that measured size of a difference, though 3 of our papers measured it in adults without a reading condition, children with ADHD, children with ADHD and dyslexia. This is about our papers only, not all research."
+     "text": "We found no finding on understanding what was read in adults with dyslexia that measured size of a difference, though 4 of our papers measured it in adults without a reading condition, children with ADHD, children with ADHD and dyslexia, students (reading conditions not asked). This is about our papers only, not all research."
     }
    },
    "gap-comprehension-children-dyslexia-effect-size": {
@@ -26839,7 +26839,7 @@
      "concept": "c-comprehension",
      "people": "g-children-dyslexia",
      "measure": "ms-effect-size",
-     "text": "We found no finding on understanding what was read in children with dyslexia that measured size of a difference, though 3 of our papers measured it in adults without a reading condition, children with ADHD, children with ADHD and dyslexia. This is about our papers only, not all research."
+     "text": "We found no finding on understanding what was read in children with dyslexia that measured size of a difference, though 4 of our papers measured it in adults without a reading condition, children with ADHD, children with ADHD and dyslexia, students (reading conditions not asked). This is about our papers only, not all research."
     }
    },
    "gap-comprehension-adults-adhd-effect-size": {
@@ -26849,7 +26849,7 @@
      "concept": "c-comprehension",
      "people": "g-adults-adhd",
      "measure": "ms-effect-size",
-     "text": "We found no finding on understanding what was read in adults with ADHD that measured size of a difference, though 3 of our papers measured it in adults without a reading condition, children with ADHD, children with ADHD and dyslexia. This is about our papers only, not all research."
+     "text": "We found no finding on understanding what was read in adults with ADHD that measured size of a difference, though 4 of our papers measured it in adults without a reading condition, children with ADHD, children with ADHD and dyslexia, students (reading conditions not asked). This is about our papers only, not all research."
     }
    },
    "gap-comprehension-adults-dyslexia-reading-speed": {
@@ -27846,52 +27846,52 @@
      "venue": "Educational Psychology Review, 34(2), 989-1024",
      "doi": "10.1007/s10648-021-09654-1",
      "url": "https://doi.org/10.1007/s10648-021-09654-1",
-     "read": "summary",
-     "readNote": "only the published summary was available; the full paper is paywalled",
+     "read": "full",
+     "readNote": "an author's copy, all 36 journal pages, tables and reference list too; sent for reading only and not to be shared",
      "cite": "Ponce, H. R., Mayer, R. E., & Méndez, E. E. (2022). Effects of learner-generated highlighting and instructor-provided highlighting on learning from text: A meta-analysis. Educational Psychology Review, 34(2), 989-1024. https://doi.org/10.1007/s10648-021-09654-1",
      "openalex": "W4205468342",
      "data": "no statement found",
-     "dataNote": "Only the published summary was read, and it says nothing about the data."
+     "dataNote": "No statement on data in the paper. Each study's result, spread and group sizes are printed in Tables 3, 4 and 5."
     }
    },
    "f-ponce2022-1": {
     "label": "Ready-made highlights: pooled gain",
     "metadata": {
      "type": "finding",
-     "text": "Pooled over earlier experiments, students did better on memory and on understanding when the important parts of a text were already highlighted for them.",
-     "numbers": "Average effect sizes: memory 0.44, understanding 0.44; college students 0.41, school students 0.48. The 36 articles and 85 effect sizes cover ready-made and own highlighting together.",
-     "section": "Abstract (summary only)",
-     "page": "989-1024 (article pages; summary only)",
+     "text": "Pooled over earlier experiments, students did better on memory and on understanding when the important parts of a text were already marked for them than when they only read it.",
+     "numbers": "Memory g = 0.44, 95% range 0.32 to 0.57, p < .001, 21 comparisons, 1,845 people. Understanding g = 0.44, 95% range 0.13 to 0.75, p = .006, 5 comparisons, 281 people. Both together g = 0.44, 0.32 to 0.55, with no difference between the two kinds of test (Q = 0.0, p = .934). In everyday terms (our conversion, for bell-shaped scores with equal spread): the average student, in 50th place out of 100 with plain text, would move up to about 67th with marks.",
+     "section": "Results: Does instructor-provided highlighting improve learning?; Table 8",
+     "page": "999, 1010, 1013, 1015-1016",
      "sectionLink": "none",
-     "who": "college students and school students; the summary doesn't say how many people, their ages or countries, or whether any had dyslexia",
-     "language": "not given in the summary",
-     "design": "a meta-analysis (a study that pools earlier studies) of controlled experiments on learning from a school or college text, with and without highlighting; 36 published articles from 1938 to 2019, 85 effect sizes",
-     "limits": "Only the published summary was read. It gives no ranges, no count of people, no spread between studies, no check for missing studies, and no split between marked and unmarked parts. Only published articles were pooled.",
-     "strength": "weak",
+     "who": "college students and school students (fifth and sixth graders were the youngest); the paper says nothing about dyslexia or ADHD",
+     "language": "not reported for the pooled studies; articles in English only",
+     "design": "a meta-analysis (a study that pools earlier studies): 36 published articles from 1938 to 2019, 85 effect sizes; each compared marks with only reading or studying the same kind of text",
+     "limits": "Published articles in English only. The paper reports no rating of how good each study was. The marks were good ones, mostly on main ideas, and some tests asked about just what was marked: in one study the words used in the test questions were underlined, and in another students were told that the underlined parts held the answers (Table 3, p. 999). One very large result (3.22), from students told that the underlined parts held the answers, was cut to 1.03 before pooling (p. 999, p. 1010); without it we get about 0.40 for memory. Understanding rests on only 5 comparisons, and 2 of them (150 of the 281 people) are Silvers and Kreiner 1997, which is also in this graph, so the two are not independent. The Gier studies in this graph are not among those pooled.",
+     "strength": "some",
      "strengthBy": "ours",
      "year": 2022,
      "checked": "agent",
-     "checkNote": "ERIC summary: instructor-provided 'improved both memory and comprehension, both with an average effect size of 0.44'; 0.41 college, 0.48 school; 36 articles 1938-2019, 85 effect sizes. Nothing beyond the summary in the claim; the article page numbers are not in the ERIC fields read."
+     "checkNote": "Table 8 (p. 1013), p. 1015-1016; 150 of 281 people is right and no Gier paper is in the reference list. Slip: did not say that one very large result (3.22, p. 999) was cut to 1.03 (p. 1010). Added."
     }
    },
    "f-ponce2022-2": {
     "label": "Own highlighting: memory, not understanding",
     "metadata": {
      "type": "finding",
-     "text": "Pooled over earlier experiments, students who were asked to highlight for themselves remembered more, but their understanding did not clearly improve.",
-     "numbers": "Average effect sizes: memory 0.36, understanding 0.20 (reported as no improvement); college students 0.39, school students 0.24 (reported as no improvement).",
-     "section": "Abstract (summary only)",
-     "page": "989-1024 (article pages; summary only)",
+     "text": "Pooled over earlier experiments, students who marked a text themselves remembered more than students who only read, but their understanding did not clearly improve.",
+     "numbers": "Memory g = 0.36, 95% range 0.08 to 0.64, p = .013, 12 comparisons, 1,251 people. Understanding g = 0.20, 95% range -0.08 to 0.48, p = .155, 8 comparisons, 861 people. Both together g = 0.30, 0.10 to 0.50. The gap between the two kinds of test was not significant (Q = 0.3, p = .561).",
+     "section": "Results: Does learner-generated highlighting improve learning?; Table 6",
+     "page": "1010-1014",
      "sectionLink": "none",
-     "who": "college students and school students; the summary doesn't say how many people, their ages or countries, or whether any had dyslexia",
-     "language": "not given in the summary",
-     "design": "a meta-analysis (a study that pools earlier studies) of controlled experiments on learning from a school or college text, with and without highlighting; 36 published articles from 1938 to 2019, 85 effect sizes",
-     "limits": "Only the published summary was read. It gives no ranges, no count of people, no spread between studies, no check for missing studies, and no split between marked and unmarked parts. Only published articles were pooled.",
-     "strength": "weak",
+     "who": "college students and school students (fifth and sixth graders were the youngest); the paper says nothing about dyslexia or ADHD",
+     "language": "not reported for the pooled studies; articles in English only",
+     "design": "a meta-analysis (a study that pools earlier studies): 36 published articles from 1938 to 2019, 85 effect sizes; each compared marks with only reading or studying the same kind of text",
+     "limits": "Published articles in English only. The paper reports no rating of how good each study was. The memory and understanding results did not differ clearly from each other, so this does not show that marking helps one and not the other.",
+     "strength": "some",
      "strengthBy": "ours",
      "year": 2022,
      "checked": "agent",
-     "checkNote": "ERIC summary: learner-generated 'improved memory but not comprehension', 0.36 and 0.20; 'for college students but not for school students', 0.39 and 0.24. Matches."
+     "checkNote": "Table 6 (p. 1011), p. 1010 and 1014; the group sizes add up to 1,251 and 861."
     }
    },
    "f-silvers1997-3": {
@@ -28033,6 +28033,323 @@
      "people": "g-adults-adhd",
      "measure": "ms-judgement-accuracy",
      "text": "We found no finding on bold and coloured words in adults with ADHD that measured guess of own score, though 3 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
+    }
+   },
+   "f-ponce2022-3": {
+    "label": "Ready-made marks: college and school alike",
+    "metadata": {
+     "type": "finding",
+     "text": "Marks already made for the reader went with higher scores both for college students and for school students, with no clear difference between the two.",
+     "numbers": "College g = 0.41, 95% range 0.27 to 0.54, p < .001, 17 comparisons, 1,505 people. School g = 0.48, 95% range 0.18 to 0.78, p = .002, 6 comparisons, 490 people. Difference between them: Q = 0.2, p = .640.",
+     "section": "Results: Does instructor-provided highlighting improve learning for college and K-12 students?; Table 8",
+     "page": "1013, 1016",
+     "sectionLink": "none",
+     "who": "college students and school students (fifth and sixth graders were the youngest); the paper says nothing about dyslexia or ADHD",
+     "language": "not reported for the pooled studies; articles in English only",
+     "design": "a meta-analysis (a study that pools earlier studies): 36 published articles from 1938 to 2019, 85 effect sizes; each compared marks with only reading or studying the same kind of text",
+     "limits": "Published articles in English only. The paper reports no rating of how good each study was. Only 6 comparisons with school students, and none with children younger than fifth grade. Memory and understanding scores were combined.",
+     "strength": "some",
+     "strengthBy": "ours",
+     "year": 2022,
+     "checked": "agent",
+     "checkNote": "Table 8 (p. 1013), p. 1016; the group sizes add up to 1,505 and 490; youngest grades p. 1020."
+    }
+   },
+   "f-ponce2022-4": {
+    "label": "Own marks: clear only in college",
+    "metadata": {
+     "type": "finding",
+     "text": "Marking a text themselves went with higher scores for college students; for school students the gain was not clear, but the two groups did not clearly differ from each other.",
+     "numbers": "College g = 0.39, 95% range 0.15 to 0.63, p = .001, 11 comparisons, 758 people. School g = 0.24, 95% range -0.20 to 0.68, p = .278, 6 comparisons, 755 people. Difference between them: Q = 0.4, p = .517.",
+     "section": "Results: Does learner-generated highlighting improve learning for college and K-12 students?; Table 6",
+     "page": "1011, 1014",
+     "sectionLink": "none",
+     "who": "college students and school students (fifth and sixth graders were the youngest); the paper says nothing about dyslexia or ADHD",
+     "language": "not reported for the pooled studies; articles in English only",
+     "design": "a meta-analysis (a study that pools earlier studies): 36 published articles from 1938 to 2019, 85 effect sizes; each compared marks with only reading or studying the same kind of text",
+     "limits": "Published articles in English only. The paper reports no rating of how good each study was. No clear gain in school students is not proof of no gain: 6 comparisons that disagreed a lot (I-squared 84%).",
+     "strength": "some",
+     "strengthBy": "ours",
+     "year": 2022,
+     "checked": "agent",
+     "checkNote": "Table 6 (p. 1011), p. 1014; the group sizes add up to 758 and 755."
+    }
+   },
+   "f-ponce2022-5": {
+    "label": "Ready-made marks: how much results vary",
+    "metadata": {
+     "type": "finding",
+     "text": "The range the paper gives for a new study of ready-made marks stays above zero for memory, but for understanding it runs from a loss to a large gain.",
+     "numbers": "95% prediction range (where the true effect in a new, similar setting would fall): memory 0.04 to 0.84, I-squared 45%; understanding -0.43 to 1.30, I-squared 40%; college 0.01 to 0.81, 43%; school -0.40 to 1.36, 61%.",
+     "section": "Results: Instructor-provided highlighting; Table 8",
+     "page": "1013, 1016",
+     "sectionLink": "none",
+     "who": "college students and school students (fifth and sixth graders were the youngest); the paper says nothing about dyslexia or ADHD",
+     "language": "not reported for the pooled studies; articles in English only",
+     "design": "a meta-analysis (a study that pools earlier studies): 36 published articles from 1938 to 2019, 85 effect sizes; each compared marks with only reading or studying the same kind of text",
+     "limits": "The authors say these ranges support the consistency of the results (p. 1016); for understanding and for school students the ranges cross zero, so that is hard to see (our reading). With 5 or 6 comparisons such a range is itself rough.",
+     "strength": "some",
+     "strengthBy": "ours",
+     "year": 2022,
+     "checked": "agent",
+     "checkNote": "Table 8 (p. 1013); the authors' words on consistency are on p. 1016, and the doubt about them is fair."
+    }
+   },
+   "f-ponce2022-6": {
+    "label": "Own marks: results vary a lot",
+    "metadata": {
+     "type": "finding",
+     "text": "Studies of readers marking a text themselves disagreed a lot, so in a new setting it could go with anything from a clear loss to a large gain.",
+     "numbers": "95% prediction range: memory -0.63 to 1.35, I-squared 79%; understanding -0.62 to 1.03, I-squared 65%; college -0.37 to 1.15, 60%; school -1.24 to 1.72, 84%. Single results in Table 3 run from -0.22 to 2.08.",
+     "section": "Results: Does learner-generated highlighting improve learning?; Tables 3 and 6",
+     "page": "999-1004, 1010-1014",
+     "sectionLink": "none",
+     "who": "college students and school students (fifth and sixth graders were the youngest); the paper says nothing about dyslexia or ADHD",
+     "language": "not reported for the pooled studies; articles in English only",
+     "design": "a meta-analysis (a study that pools earlier studies): 36 published articles from 1938 to 2019, 85 effect sizes; each compared marks with only reading or studying the same kind of text",
+     "limits": "The paper gives examples of studies at both ends but does not test why they differ, beyond the kind of test and the age group.",
+     "strength": "some",
+     "strengthBy": "ours",
+     "year": 2022,
+     "checked": "agent",
+     "checkNote": "Table 6 (p. 1011); -0.22 (p. 999) and 2.08 (p. 1000) are the lowest and highest rows for own marks."
+    }
+   },
+   "f-ponce2022-7": {
+    "label": "Badly placed marks: pooled loss",
+    "metadata": {
+     "type": "finding",
+     "text": "Pooled over six comparisons, students given a text with the wrong parts marked, or who marked unimportant parts, scored lower than students who only read; the comparisons disagreed a lot.",
+     "numbers": "g = -0.70, 95% range -1.40 to -0.01, p = .047, 6 comparisons from 4 studies; I-squared 89%; 95% prediction range -3.21 to 1.78. One by one (Table 5): 0.22, -0.56, 0.20, -0.93, -2.05, -1.07.",
+     "section": "Results: Does inappropriate highlighting hurt learning?; Table 5",
+     "page": "1008, 1016-1017",
+     "sectionLink": "none",
+     "who": "college students and school students (fifth and sixth graders were the youngest); the paper says nothing about dyslexia or ADHD",
+     "language": "not reported for the pooled studies; articles in English only",
+     "design": "a meta-analysis (a study that pools earlier studies): 36 published articles from 1938 to 2019, 85 effect sizes; each compared marks with only reading or studying the same kind of text",
+     "limits": "Only just significant. The two largest losses are both from Silvers and Kreiner 1997, which is also in this graph, so this is not independent of it. Our recalculation from Table 5 (the same kind of model gives -0.70 for all six): without those two, -0.25, 95% range -0.83 to 0.32, not clear. In one of the six the students did the marking themselves. The two small gains came from marks on trivial or less important statements. The paper reports no bias check for these six. The Gier studies are not included.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2022,
+     "checked": "agent",
+     "checkNote": "Table 5 (p. 1008), p. 1016-1017. Redone from the table: -0.70 for all six; -0.25 (-0.83 to 0.32) without the two Silvers and Kreiner rows."
+    }
+   },
+   "f-ponce2022-8": {
+    "label": "One study: light underlining beat heavy",
+    "metadata": {
+     "type": "finding",
+     "text": "In the one pooled study that compared amounts, lightly underlined sentences were remembered much better than in plain text, and heavily underlined ones hardly better.",
+     "numbers": "Lorch, Lorch and Klusewitz 1995, against no underlining: target sentences lightly underlined g = 1.03 (standard error 0.24); heavily underlined g = 0.14 (0.22). 42 people against 40 in each.",
+     "section": "Table 3",
+     "page": "1002",
+     "sectionLink": "none",
+     "who": "college students; the paper says nothing about dyslexia or ADHD",
+     "language": "not reported for the pooled studies; articles in English only",
+     "design": "one study's rows in a meta-analysis table; groups with underlining against a group with none",
+     "limits": "One study with college students, seen only as rows in this paper's table; we have not read the study itself. The paper did not pool results by amount of marking and does not say how much was light or heavy.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2022,
+     "checked": "agent",
+     "checkNote": "Table 3 (p. 1002): 1.03 (0.24) and 0.14 (0.22), 42 against 40."
+    }
+   },
+   "f-ponce2022-9": {
+    "label": "One study: unmarked sentences, nothing clear",
+    "metadata": {
+     "type": "finding",
+     "text": "In the same single study, sentences left unmarked were not remembered clearly better or worse than in plain text, whether the rest of the text was lightly or heavily underlined.",
+     "numbers": "Lorch, Lorch and Klusewitz 1995, against no underlining: target sentences not underlined, rest lightly underlined g = 0.33 (standard error 0.22); rest heavily underlined g = -0.01 (0.22). 42 people against 40 in each.",
+     "section": "Table 3; Method: Effect Size Calculation and Statistical Analyses",
+     "page": "1002, 1007",
+     "sectionLink": "none",
+     "who": "college students; the paper says nothing about dyslexia or ADHD",
+     "language": "not reported for the pooled studies; articles in English only",
+     "design": "one study's rows in a meta-analysis table; groups with underlining against a group with none",
+     "limits": "These are the only rows the tables label as unmarked parts. The paper does not pool marked and unmarked parts apart: by its method, these rows were averaged with the marked ones into that study's single result. So its gain for ready-made marks says little about the parts left plain. With about 40 people a group, a small loss or gain could be missed. We have not read the study itself.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2022,
+     "checked": "agent",
+     "checkNote": "Table 3 (p. 1002), averaging p. 1007. Slip: 'about as well as in plain text' was too strong for 0.33 with standard error 0.22. Reworded."
+    }
+   },
+   "f-ponce2022-10": {
+    "label": "Training in marking: large pooled gain",
+    "metadata": {
+     "type": "finding",
+     "text": "Students who were first taught how to mark a text, and then marked one, scored higher than students who only read.",
+     "numbers": "g = 1.02, 95% range 0.36 to 1.69, p = .002, 4 comparisons, 184 people; I-squared 77%; 95% prediction range -1.91 to 3.95. The training lasted from about 1 to 7.5 hours (Table 4).",
+     "section": "Results: Does learner-generated highlighting improve learning after receiving training?; Tables 4 and 7",
+     "page": "1005-1006, 1012, 1014",
+     "sectionLink": "none",
+     "n": 184,
+     "who": "college students and school students (fifth and sixth graders were the youngest); the paper says nothing about dyslexia or ADHD",
+     "language": "not reported for the pooled studies; articles in English only",
+     "design": "a meta-analysis (a study that pools earlier studies): 36 published articles from 1938 to 2019, 85 effect sizes; each compared marks with only reading or studying the same kind of text",
+     "limits": "Published articles in English only. The paper reports no rating of how good each study was. Four small comparisons that disagreed a lot. The comparison is with only reading, not with marking without training, so it can't show how much the training itself added.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2022,
+     "checked": "agent",
+     "checkNote": "Table 7 (p. 1012), p. 1014; the 184 people fit four rows of Table 4."
+    }
+   },
+   "f-ponce2022-11": {
+    "label": "Marking plus notes or a diagram",
+    "metadata": {
+     "type": "finding",
+     "text": "Students who marked a text and then did something with it, such as taking notes, filling in a diagram of the ideas or answering questions, scored higher than students who only read.",
+     "numbers": "g = 0.82, 95% range 0.40 to 1.24, p < .001, 3 comparisons, 123 people as the paper counts them; I-squared 35%; 95% prediction range -3.09 to 4.73.",
+     "section": "Results: Does learner-generated highlighting improve learning when used with a complementary learning strategy?; Table 7",
+     "page": "1005-1006, 1012, 1015, 1020-1021",
+     "sectionLink": "none",
+     "who": "school students (fifth and sixth graders); the paper says nothing about dyslexia or ADHD",
+     "language": "not reported for the pooled studies; articles in English only",
+     "design": "a meta-analysis (a study that pools earlier studies): 36 published articles from 1938 to 2019, 85 effect sizes; each compared marks with only reading or studying the same kind of text",
+     "limits": "Published articles in English only. The paper reports no rating of how good each study was. Only 3 comparisons. By the group sizes in Table 4, two of them come from one study by some of the same authors and share its comparison group, so fewer than 123 different students took part (our reading). The comparison is with only reading, so the notes or the diagram may be doing the work. In one of these same studies, another group, given ready-made underlining followed by questions, scored lower than plain reading (-0.87, standard error 0.42, p. 1005).",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2022,
+     "checked": "agent",
+     "checkNote": "Numbers match Table 7 (p. 1012), but the group was wrong: Table 4 (p. 1005-1006) lists all three comparisons as school students, not college students. Fixed."
+    }
+   },
+   "f-ponce2022-12": {
+    "label": "Reviewing your own marks: no clear gain",
+    "metadata": {
+     "type": "finding",
+     "text": "Students who marked a text and went back over it a week later did not clearly score higher than students who only read or studied it.",
+     "numbers": "g = -0.06, 95% range -0.38 to 0.25, p = .692, 5 comparisons, 271 people as the paper counts them; I-squared 40%; 95% prediction range -0.94 to 0.82. The review lasted 4.5 to 15 minutes.",
+     "section": "Results: Does learner-generated highlighting improve learning when asked to review what they had highlighted?; Table 7",
+     "page": "1005, 1012, 1015, 1019",
+     "sectionLink": "none",
+     "who": "college students; the paper says nothing about dyslexia or ADHD",
+     "language": "not reported for the pooled studies; articles in English only",
+     "design": "a meta-analysis (a study that pools earlier studies): 36 published articles from 1938 to 2019, 85 effect sizes; each compared marks with only reading or studying the same kind of text",
+     "limits": "Published articles in English only. The paper reports no rating of how good each study was. By the group sizes, two of the five comparisons come from one study, where some students reviewed a copy without their marks and some tests came two months later (our reading). All memory tests with college students, so it says nothing about understanding or children.",
+     "strength": "some",
+     "strengthBy": "ours",
+     "year": 2022,
+     "checked": "agent",
+     "checkNote": "Table 7 (p. 1012), p. 1015 and 1019. Slip: did not say that some students reviewed a copy without their marks (p. 1005). Added."
+    }
+   },
+   "f-ponce2022-13": {
+    "label": "Authors' bias check: no sign of missing studies",
+    "metadata": {
+     "type": "finding",
+     "text": "The authors' one check for missing studies found the results evenly spread, and they judged that studies with poor results were not likely to be missing.",
+     "numbers": "Trim and Fill method with a funnel plot (Fig. 4): symmetrical. No numbers are printed for it. Left out before pooling: 15 articles with too few numbers, 5 theses, 4 with no comparison group.",
+     "section": "Results: Examining publication bias; Method: Literature Search Strategies",
+     "page": "997, 1017, 1021",
+     "sectionLink": "none",
+     "who": "college students and school students (fifth and sixth graders were the youngest); the paper says nothing about dyslexia or ADHD",
+     "language": "not reported for the pooled studies; articles in English only",
+     "design": "a meta-analysis (a study that pools earlier studies): 36 published articles from 1938 to 2019, 85 effect sizes; each compared marks with only reading or studying the same kind of text",
+     "limits": "The check covered ready-made and own marks together, not wrong marks, training or added activities. Our own rough check from the tables found that smaller studies tended to show bigger gains, so missing studies can't be ruled out. The authors name the lack of theses and unpublished studies as a possible limit.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2022,
+     "checked": "agent",
+     "checkNote": "p. 1017 and p. 997 match. Slip: the strength was set too high. Lowered, with a caution from a check of our own."
+    }
+   },
+   "f-ponce2022-14": {
+    "label": "One study: kinds of mark compared",
+    "metadata": {
+     "type": "finding",
+     "text": "In the one pooled study that set many kinds of mark side by side, most went with small to middling gains, and using all five at once showed none.",
+     "numbers": "Simard 2009, plural markers (the parts of words that show more than one) marked, against no marks: underlining g = 0.14, colour 0.45, italics 0.41, bold 0.28, capitals 0.68, three kinds together 0.62, all five together -0.04; standard errors 0.28 to 0.29; 21 to 29 people against 25.",
+     "section": "Table 3",
+     "page": "1003",
+     "sectionLink": "none",
+     "who": "school students; the paper says nothing about dyslexia or ADHD",
+     "language": "not reported for the pooled studies; articles in English only",
+     "design": "one study's rows in a meta-analysis table; seven marked versions against a group with none",
+     "limits": "Small groups, so the differences between kinds of mark could be luck; the paper does not test them. The marks were on plural markers, not on main ideas. We have not read the study itself.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2022,
+     "checked": "agent",
+     "checkNote": "Table 3 (p. 1003), all numbers match. Slip: the paper says 'plural markers', not word endings. Reworded."
+    }
+   },
+   "f-ponce2022-15": {
+    "label": "Authors' advice: mark sparingly",
+    "metadata": {
+     "type": "finding",
+     "text": "The authors advise readers and designers to mark fairly little, and to choose main ideas or words that show how a text is organised, because too much marking dulls its effect.",
+     "numbers": "No pooled number. The advice to mark sparingly rests on two single studies they cite: Lorch and others 1995, and Lege 2019 for harm from too much. The advice to choose main ideas is tied to the pooled loss from badly placed marks (g = -0.70).",
+     "section": "Discussion: Practical contributions; Empirical Contribution",
+     "page": "1019-1020",
+     "sectionLink": "none",
+     "who": "college students and school students (fifth and sixth graders were the youngest); the paper says nothing about dyslexia or ADHD",
+     "language": "not reported for the pooled studies; articles in English only",
+     "design": "a meta-analysis (a study that pools earlier studies): 36 published articles from 1938 to 2019, 85 effect sizes; each compared marks with only reading or studying the same kind of text",
+     "limits": "The advice to mark sparingly is not a pooled result: the paper did not pool studies by how much was marked.",
+     "strength": "none",
+     "strengthBy": "ours",
+     "year": 2022,
+     "checked": "agent",
+     "checkNote": "p. 1019-1020. Slip: only the advice to mark sparingly rests on the two single studies; the advice on main ideas is tied to the pooled loss (p. 1019). Reworded."
+    }
+   },
+   "f-ponce2022-16": {
+    "label": "One study: own marks, screen and paper",
+    "metadata": {
+     "type": "finding",
+     "text": "In one pooled study, students who marked a text themselves showed no clear gain in understanding over only reading, on a screen or on paper.",
+     "numbers": "Ben-Yehudah and Eshet-Alkalai 2018, against only reading: on a screen g = -0.07 (standard error 0.28), 25 people against 25; on paper g = 0.48 (0.28), 26 against 26.",
+     "section": "Table 3",
+     "page": "1004",
+     "sectionLink": "none",
+     "who": "college students; the paper says nothing about dyslexia or ADHD",
+     "language": "not reported for the pooled studies; articles in English only",
+     "design": "one study's rows in a meta-analysis table; groups who marked against groups who only read",
+     "limits": "One study with small groups, seen only as rows in this paper's table; we have not read the study itself. The paper does not test whether screen and paper differ.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2022,
+     "checked": "agent",
+     "checkNote": "Proposed by the checker as left out: Table 3 (p. 1004), -0.07 on screen and 0.48 on paper, standard error 0.28."
+    }
+   },
+   "p-x-golding1992-the-limited-facilitative-effec": {
+    "label": "Golding 1992",
+    "metadata": {
+     "type": "paper",
+     "text": "Not read by us: found because it is linked to several of our papers.",
+     "authors": "Golding, Fowler",
+     "year": 1992,
+     "title": "The limited facilitative effect of typographical signals",
+     "venue": "Contemporary Educational Psychology",
+     "doi": "10.1016/0361-476x(92)90052-z",
+     "url": "https://doi.org/10.1016/0361-476x(92)90052-z",
+     "read": "none",
+     "cite": "Golding and Fowler (1992). The limited facilitative effect of typographical signals. Contemporary Educational Psychology.",
+     "openalex": "W2076916266",
+     "via": "an author of a paper we read pointed us to it, for what it says about the parts left unmarked; no free copy found",
+     "connections": 1
+    }
+   },
+   "p-x-johnson1988-effects-of-underlining-textboo": {
+    "label": "Johnson 1988",
+    "metadata": {
+     "type": "paper",
+     "text": "Not read by us: found because it is linked to several of our papers.",
+     "authors": "Johnson",
+     "year": 1988,
+     "title": "Effects of underlining textbook sentences on passage and sentence retention",
+     "venue": "Reading Research and Instruction",
+     "doi": "10.1080/19388078809557955",
+     "url": "https://doi.org/10.1080/19388078809557955",
+     "read": "none",
+     "cite": "Johnson (1988). Effects of underlining textbook sentences on passage and sentence retention. Reading Research and Instruction.",
+     "openalex": "W2013958414",
+     "via": "an author of a paper we read pointed us to it, for what it says about the parts left unmarked; no free copy found",
+     "connections": 3
     }
    }
   },
@@ -121323,221 +121640,11 @@
     }
    },
    {
-    "source": "f-ponce2022-1",
-    "target": "m-meta-analysis",
-    "relation": "uses-method",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours"
-    }
-   },
-   {
-    "source": "f-ponce2022-1",
-    "target": "g-students-mixed",
-    "relation": "studied-in",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours"
-    }
-   },
-   {
-    "source": "f-ponce2022-1",
-    "target": "c-text-emphasis",
-    "relation": "about",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours",
-     "main": true
-    }
-   },
-   {
-    "source": "f-ponce2022-1",
-    "target": "c-comprehension",
-    "relation": "about",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours"
-    }
-   },
-   {
-    "source": "f-ponce2022-1",
-    "target": "ms-pooled-effect",
-    "relation": "measures",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours",
-     "value": 0.44,
-     "valueText": "average effect 0.44",
-     "unit": "average effect size (kind not named in the summary)",
-     "group": "college and school students",
-     "condition": "ready-made highlighting, memory",
-     "comparable": false
-    }
-   },
-   {
-    "source": "f-ponce2022-1",
-    "target": "ms-pooled-effect",
-    "relation": "measures",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours",
-     "value": 0.44,
-     "valueText": "average effect 0.44",
-     "unit": "average effect size (kind not named in the summary)",
-     "group": "college and school students",
-     "condition": "ready-made highlighting, understanding",
-     "comparable": false
-    }
-   },
-   {
-    "source": "f-ponce2022-1",
-    "target": "ms-pooled-effect",
-    "relation": "measures",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours",
-     "value": 0.41,
-     "valueText": "average effect 0.41",
-     "unit": "average effect size (kind not named in the summary)",
-     "group": "college students",
-     "condition": "ready-made highlighting, all learning",
-     "comparable": false
-    }
-   },
-   {
-    "source": "f-ponce2022-1",
-    "target": "ms-pooled-effect",
-    "relation": "measures",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours",
-     "value": 0.48,
-     "valueText": "average effect 0.48",
-     "unit": "average effect size (kind not named in the summary)",
-     "group": "school students",
-     "condition": "ready-made highlighting, all learning",
-     "comparable": false
-    }
-   },
-   {
     "source": "f-ponce2022-2",
     "target": "p-ponce2022",
     "relation": "in-paper",
     "metadata": {
      "source": "authors"
-    }
-   },
-   {
-    "source": "f-ponce2022-2",
-    "target": "m-meta-analysis",
-    "relation": "uses-method",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours"
-    }
-   },
-   {
-    "source": "f-ponce2022-2",
-    "target": "g-students-mixed",
-    "relation": "studied-in",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours"
-    }
-   },
-   {
-    "source": "f-ponce2022-2",
-    "target": "c-reader-highlighting",
-    "relation": "about",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours",
-     "main": true
-    }
-   },
-   {
-    "source": "f-ponce2022-2",
-    "target": "c-comprehension",
-    "relation": "about",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours"
-    }
-   },
-   {
-    "source": "f-ponce2022-2",
-    "target": "ms-pooled-effect",
-    "relation": "measures",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours",
-     "value": 0.36,
-     "valueText": "average effect 0.36",
-     "unit": "average effect size (kind not named in the summary)",
-     "group": "college and school students",
-     "condition": "own highlighting, memory",
-     "comparable": false
-    }
-   },
-   {
-    "source": "f-ponce2022-2",
-    "target": "ms-pooled-effect",
-    "relation": "measures",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours",
-     "value": 0.2,
-     "valueText": "average effect 0.20",
-     "unit": "average effect size (kind not named in the summary)",
-     "group": "college and school students",
-     "condition": "own highlighting, understanding",
-     "comparable": false
-    }
-   },
-   {
-    "source": "f-ponce2022-2",
-    "target": "ms-pooled-effect",
-    "relation": "measures",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours",
-     "value": 0.39,
-     "valueText": "average effect 0.39",
-     "unit": "average effect size (kind not named in the summary)",
-     "group": "college students",
-     "condition": "own highlighting, all learning",
-     "comparable": false
-    }
-   },
-   {
-    "source": "f-ponce2022-2",
-    "target": "ms-pooled-effect",
-    "relation": "measures",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours",
-     "value": 0.24,
-     "valueText": "average effect 0.24",
-     "unit": "average effect size (kind not named in the summary)",
-     "group": "school students",
-     "condition": "own highlighting, all learning",
-     "comparable": false
     }
    },
    {
@@ -121917,32 +122024,6 @@
     }
    },
    {
-    "source": "f-mason2024-1",
-    "target": "f-ponce2022-1",
-    "relation": "goes-against",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "reason": "The pooled summary reports that ready-made highlighting improved students' understanding of a text; in this later study of 170 students reading on screen it did not clearly do so. One study with no clear gain does not overturn a pooled result, and we have read only the summary of the pooled one.",
-     "source": "ours",
-     "checked": "agent",
-     "checkNote": "Checked: True: Mason's first hypothesis, built on Ponce, 'was not confirmed' (p. 12). Worth adding that the authors do not call it a contradiction: they say their result for reflective readers 'parallels' Ponce 'very partially' (p. 13), and that all but one of the pooled studies used paper (p. 4)."
-    }
-   },
-   {
-    "source": "f-gier2009-3",
-    "target": "f-ponce2022-1",
-    "relation": "goes-against",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "reason": "The pooled summary reports that ready-made highlighting improved understanding across students, and learning in college students; here well-placed highlighting did not clearly raise understanding scores in 180 college students. We don't know if this study is among those pooled, and we have read only the summary of the pooled one.",
-     "source": "ours",
-     "checked": "agent",
-     "checkNote": "Changed after the check: Relation is fair, but the reason misreads the summary. It gives understanding (0.44) for all students together and college students (0.41) for all learning together; it never says understanding improved in college students. Write 'improved understanding across students, and learning in college students'."
-    }
-   },
-   {
     "source": "f-azzarello2026-1",
     "target": "f-franzen2021-2",
     "relation": "supports",
@@ -122278,6 +122359,1283 @@
     "relation": "gap-in",
     "metadata": {
      "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-1",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-1",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-1",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-1",
+    "target": "c-comprehension",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-1",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 0.44,
+     "valueText": "g = 0.44",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "college and school students",
+     "condition": "ready-made marks, memory",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-1",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 0.44,
+     "valueText": "g = 0.44",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "college and school students",
+     "condition": "ready-made marks, understanding",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-2",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-2",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-2",
+    "target": "c-reader-highlighting",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-2",
+    "target": "c-comprehension",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-2",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 0.36,
+     "valueText": "g = 0.36",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "college and school students",
+     "condition": "own marks, memory",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-2",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 0.2,
+     "valueText": "g = 0.20",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "college and school students",
+     "condition": "own marks, understanding",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-3",
+    "target": "p-ponce2022",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-3",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-3",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-3",
+    "target": "g-children-no-condition",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-3",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-3",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 0.41,
+     "valueText": "g = 0.41",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "college students",
+     "condition": "ready-made marks, all learning",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-3",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 0.48,
+     "valueText": "g = 0.48",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "school students",
+     "condition": "ready-made marks, all learning",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-4",
+    "target": "p-ponce2022",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-4",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-4",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-4",
+    "target": "g-children-no-condition",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-4",
+    "target": "c-reader-highlighting",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-4",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 0.39,
+     "valueText": "g = 0.39",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "college students",
+     "condition": "own marks, all learning",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-4",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 0.24,
+     "valueText": "g = 0.24",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "school students",
+     "condition": "own marks, all learning",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-5",
+    "target": "p-ponce2022",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-5",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-5",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-5",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-5",
+    "target": "c-comprehension",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-5",
+    "target": "ms-heterogeneity",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 45,
+     "valueText": "I-squared 45%",
+     "unit": "I-squared (%)",
+     "group": "college and school students",
+     "condition": "ready-made marks, memory",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-5",
+    "target": "ms-heterogeneity",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 40,
+     "valueText": "I-squared 40%",
+     "unit": "I-squared (%)",
+     "group": "college and school students",
+     "condition": "ready-made marks, understanding",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-6",
+    "target": "p-ponce2022",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-6",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-6",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-6",
+    "target": "c-reader-highlighting",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-6",
+    "target": "ms-heterogeneity",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 79,
+     "valueText": "I-squared 79%",
+     "unit": "I-squared (%)",
+     "group": "college and school students",
+     "condition": "own marks, memory",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-6",
+    "target": "ms-heterogeneity",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 65,
+     "valueText": "I-squared 65%",
+     "unit": "I-squared (%)",
+     "group": "college and school students",
+     "condition": "own marks, understanding",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-7",
+    "target": "p-ponce2022",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-7",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-7",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-7",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-7",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": -0.7,
+     "valueText": "g = -0.70",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "college and school students",
+     "condition": "badly placed marks, memory and understanding",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-8",
+    "target": "p-ponce2022",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-8",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-8",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-8",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-8",
+    "target": "ms-effect-size",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 1.03,
+     "valueText": "g = 1.03",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "college students",
+     "condition": "target sentences lightly underlined, memory",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-8",
+    "target": "ms-effect-size",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.14,
+     "valueText": "g = 0.14",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "college students",
+     "condition": "target sentences heavily underlined, memory",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-9",
+    "target": "p-ponce2022",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-9",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-9",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-9",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-9",
+    "target": "ms-effect-size",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.33,
+     "valueText": "g = 0.33",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "college students",
+     "condition": "target sentences unmarked, rest lightly underlined, memory",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-9",
+    "target": "ms-effect-size",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": -0.01,
+     "valueText": "g = -0.01",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "college students",
+     "condition": "target sentences unmarked, rest heavily underlined, memory",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-10",
+    "target": "p-ponce2022",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-10",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-10",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-10",
+    "target": "c-reader-highlighting",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-10",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 1.02,
+     "valueText": "g = 1.02",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "college and school students",
+     "condition": "own marks after training, all learning",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-11",
+    "target": "p-ponce2022",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-11",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-11",
+    "target": "g-children-no-condition",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-11",
+    "target": "c-reader-highlighting",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-11",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.82,
+     "valueText": "g = 0.82",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "school students (fifth and sixth graders)",
+     "condition": "own marks plus notes, a diagram or questions, all learning",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-12",
+    "target": "p-ponce2022",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-12",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-12",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-12",
+    "target": "c-reader-highlighting",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-12",
+    "target": "c-rereading",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-12",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": -0.06,
+     "valueText": "g = -0.06",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "college students",
+     "condition": "own marks reviewed a week later, memory",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-13",
+    "target": "p-ponce2022",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-13",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-13",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-13",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-13",
+    "target": "c-reader-highlighting",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-14",
+    "target": "p-ponce2022",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-14",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-14",
+    "target": "g-children-no-condition",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-14",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-14",
+    "target": "ms-effect-size",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.28,
+     "valueText": "g = 0.28",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "school students",
+     "condition": "bold only, memory",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-14",
+    "target": "ms-effect-size",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.45,
+     "valueText": "g = 0.45",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "school students",
+     "condition": "colour only, memory",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-14",
+    "target": "ms-effect-size",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": -0.04,
+     "valueText": "g = -0.04",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "school students",
+     "condition": "five kinds of mark at once, memory",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-15",
+    "target": "p-ponce2022",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-15",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "none",
+     "weight": 0,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-15",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "none",
+     "weight": 0,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-15",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "none",
+     "weight": 0,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-15",
+    "target": "c-highlight-limit",
+    "relation": "about",
+    "metadata": {
+     "strength": "none",
+     "weight": 0,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-16",
+    "target": "p-ponce2022",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-16",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-16",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-16",
+    "target": "c-reader-highlighting",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-16",
+    "target": "c-comprehension",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-16",
+    "target": "ms-effect-size",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": -0.07,
+     "valueText": "g = -0.07",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "college students",
+     "condition": "own marks on a screen, understanding",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-16",
+    "target": "ms-effect-size",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.48,
+     "valueText": "g = 0.48",
+     "unit": "Hedges' g (a difference in units of the usual spread of scores)",
+     "group": "college students",
+     "condition": "own marks on paper, understanding",
+     "comparable": false
+    }
+   },
+   {
+    "source": "p-ponce2022",
+    "target": "p-silvers1997",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-mason2024-1",
+    "target": "f-ponce2022-1",
+    "relation": "goes-against",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "reason": "The pooled paper found a gain in understanding from ready-made marks, over 5 comparisons with 281 people; this later study of 170 students reading on screen found no clear gain. Its result still fits inside the range the pooled paper gives for a new study (-0.43 to 1.30), so it does not overturn it.",
+     "source": "ours",
+     "checked": "agent",
+     "checkNote": "Checked again against the full paper: fair, and the range for a new study is right (p. 1013)."
+    }
+   },
+   {
+    "source": "f-gier2009-3",
+    "target": "f-ponce2022-1",
+    "relation": "goes-against",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "reason": "The pooled paper found a gain in understanding from ready-made marks; here well-placed marks did not clearly raise understanding scores in 180 college students. This study is not among those pooled, though an earlier one by the same team is, and that one also found no clear gain by itself.",
+     "source": "ours",
+     "checked": "agent",
+     "checkNote": "Checked again against the full paper: Gier 2009 is not pooled; Silvers is, at 0.12 and 0.23 (p. 1002), neither clear."
+    }
+   },
+   {
+    "source": "f-ponce2022-7",
+    "target": "f-gier2009-1",
+    "relation": "supports",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "reason": "Pooled over six comparisons, badly placed marks went with lower scores than plain text, as in this study, which is not among the six. The two largest losses in the pool come from an earlier study by the same team, so the support is only partly independent.",
+     "source": "ours",
+     "checked": "agent",
+     "checkNote": "The partly independent wording is right (Table 5, p. 1008)."
+    }
+   },
+   {
+    "source": "f-ponce2022-7",
+    "target": "f-silvers1997-1",
+    "relation": "narrows",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "reason": "The pooled paper counts this study's two experiments among its six comparisons, so it is not independent of them. The other four, all memory tests, were mixed (two losses, two small gains) and unclear when pooled alone (our sum), so the loss may depend on the test and on how wrong the marks are.",
+     "source": "ours",
+     "checked": "agent",
+     "checkNote": "Changed after the check: -0.93 is itself a large loss, so the range alone was weak; the reason now rests on the four other results being mixed (p. 1008)."
+    }
+   },
+   {
+    "source": "f-mason2024-1",
+    "target": "f-ponce2022-2",
+    "relation": "supports",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "reason": "Both found no clear gain in understanding when students marked a text themselves: the pooled paper over 8 comparisons, and this later study, which is not among them, in students reading on screen.",
+     "source": "ours",
+     "checked": "agent",
+     "checkNote": "Changed after the check: strength lowered to weak, because two unclear results are not strong support for each other."
+    }
+   },
+   {
+    "source": "f-joshi2024-1",
+    "target": "f-ponce2022-8",
+    "relation": "supports",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "reason": "In both, less marking went with better test scores than a lot of marking. The studies differ: here readers chose their own marks under a limit and could see them during the test; in the pooled paper's single study the underlining was ready-made and the test was memory. So this is only loose support.",
+     "source": "ours",
+     "checked": "agent",
+     "checkNote": "Changed after the check: 'better memory' became 'better test scores', because the test in Joshi 2024 was open-book with the highlights on screen."
+    }
+   },
+   {
+    "source": "f-zhao2025-2",
+    "target": "f-ponce2022-1",
+    "relation": "narrows",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "reason": "The pooled gain from ready-made marks comes from students, with nothing said about dyslexia. Here highlights made by an AI model did not clearly raise scores on six questions about the text in online adults with self-rated dyslexia, so the gain may not carry over to these readers or to marks chosen by a program.",
+     "source": "ours",
+     "checked": "agent",
+     "checkNote": "Changed after a second check: the score was on six questions about the text, not a general understanding score."
+    }
+   },
+   {
+    "source": "p-ponce2022",
+    "target": "p-x-lorch1995-effects-of-typographical-cues",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "p-ponce2022",
+    "target": "p-x-cashen1970-role-of-the-isolation-effect-i",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "p-ponce2022",
+    "target": "p-x-schneider2018-a-meta-analysis-of-how-signali",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "p-ponce2022",
+    "target": "p-x-crouse1972-effects-of-encoding-cues-on-pr",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "p-ponce2022",
+    "target": "p-x-yue2014-highlighting-and-its-relation",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "p-ponce2022",
+    "target": "p-x-peterson1991-the-cognitive-functions-of-und",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "p-ponce2022",
+    "target": "p-x-golding1992-the-limited-facilitative-effec",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "p-silvers1997",
+    "target": "p-x-johnson1988-effects-of-underlining-textboo",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "p-mason2024",
+    "target": "p-x-johnson1988-effects-of-underlining-textboo",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "p-ponce2022",
+    "target": "p-x-johnson1988-effects-of-underlining-textboo",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
     }
    }
   ]

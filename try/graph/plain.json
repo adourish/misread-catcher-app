@@ -315,62 +315,83 @@
     "marks"
    ],
    "ask": "Do highlighting and headings help?",
-   "answer": "Marks in the wrong places can make you understand less, and a warning didn't fix that. Good marks made by someone else help in some studies and not in others. If you mark a text yourself, marking less may work better than marking a lot. Headings written as questions helped in one small study.",
+   "answer": "Good marks made for you can help you remember more. They may help you understand more too, but that's less sure. Marks in the wrong places can make you understand less. If you mark a text yourself, you may remember more, and marking a little may work better than marking a lot. Headings written as questions helped in one small study.",
    "adds": [
     {
-     "side": "against",
-     "text": "Marks in the wrong places lowered scores in two studies by the same team. In one, students with wrong marks scored about 7 out of 18. Students with no marks scored about 11. The wrong marks also fooled them: the parts they felt they understood best were often the parts they got wrong.",
+     "side": "for",
+     "text": "One paper put 36 older articles on highlighting together. When the main points were already marked, students remembered more. Picture 100 students in line, from the lowest score to the highest. The one in 50th place would move up to about 67th if they had good marks and the others didn't. But some of the tests asked about just the parts that were marked. The authors checked whether studies with poor results were missing, and saw no sign of it. Our own rough check leaves that open.",
      "ids": [
-      "f-silvers1997-1",
-      "f-gier2009-1",
-      "f-gier2009-4"
-     ]
-    },
-    {
-     "side": "against",
-     "text": "Another team saw something like it. When a program faded the wrong words in a text, 18 people scored lower than with plain text.",
-     "ids": [
-      "f-gu2024-4"
-     ]
-    },
-    {
-     "side": "against",
-     "text": "A warning wasn't enough. Students were told that the marks might help or harm, and those with wrong marks still scored lower.",
-     "ids": [
-      "f-silvers1997-2"
+      "f-ponce2022-1",
+      "f-ponce2022-13"
      ]
     },
     {
      "side": "unclear",
-     "text": "Marking the text yourself may protect you. When students traced with a finger, added marks in their own colour, or used a highlighter pen, wrong marks no longer clearly lowered their scores. But nobody in those studies only read, so we can't be sure why.",
+     "text": "Understanding went up by about as much, but that rests on only 5 comparisons. A new study could find anything from a loss to a big gain. Two later studies, one with marks made by AI, found no clear gain. Two studies by another team found none either, and one of those two is in the 36.",
+     "ids": [
+      "f-ponce2022-1",
+      "f-ponce2022-5",
+      "f-mason2024-1",
+      "f-zhao2025-2",
+      "f-gier2009-3",
+      "f-silvers1997-3"
+     ]
+    },
+    {
+     "side": "unclear",
+     "text": "In one small study, people with dyslexia got more questions right when the key words were in bold. But it used only two short texts with three questions each, and some of its printed scores don't add up. People without dyslexia showed no clear change.",
+     "ids": [
+      "f-rello2014-3"
+     ]
+    },
+    {
+     "side": "for",
+     "text": "Students who marked the text themselves remembered more too. Their understanding didn't clearly improve, and the studies disagreed a lot.",
+     "ids": [
+      "f-ponce2022-2",
+      "f-ponce2022-6"
+     ]
+    },
+    {
+     "side": "for",
+     "text": "Less marking may be better. In one study, people could highlight only about 1 word in 10. The next day they got more answers right than people who could highlight as much as they liked, or not at all. They could see their marks during the test. In another, lightly underlined sentences were remembered much better, and heavily underlined ones hardly better.",
+     "ids": [
+      "f-joshi2024-1",
+      "f-ponce2022-8"
+     ]
+    },
+    {
+     "side": "unclear",
+     "text": "What about the parts left unmarked? In one study that underlined a little or a lot of the rest, they showed no clear gain and no clear loss.",
+     "ids": [
+      "f-ponce2022-9"
+     ]
+    },
+    {
+     "side": "against",
+     "text": "Marks in the wrong places lowered scores in two studies by the same team. In one, students with wrong marks scored about 7 out of 18. Students with no marks scored about 11. The wrong marks also fooled them: the parts they felt they understood best were often the parts they got wrong. A warning didn't fix it.",
+     "ids": [
+      "f-silvers1997-1",
+      "f-gier2009-1",
+      "f-gier2009-4",
+      "f-silvers1997-2"
+     ]
+    },
+    {
+     "side": "against",
+     "text": "The paper that put studies together also found a loss from wrong marks. But it had only 6 comparisons, and the two biggest losses came from that same team. Without those two, by our own sums, the loss wasn't clear. In a study by another team, a program faded words by how common they are, not by what matters, and 18 people scored lower than with plain text.",
+     "ids": [
+      "f-ponce2022-7",
+      "f-gu2024-4"
+     ]
+    },
+    {
+     "side": "unclear",
+     "text": "Marking the text yourself may protect you. When students traced with a finger, added marks in their own colour, or ran an electronic highlighter over the text, wrong marks no longer clearly lowered their scores. But nobody in those studies only read, so we can't be sure why.",
      "ids": [
       "f-gier2010-1",
       "f-gier2010-2",
       "f-gier2011-1"
-     ]
-    },
-    {
-     "side": "no difference",
-     "text": "Good marks made by someone else gave no clear gain in three studies of students. Marks made by AI gave no clear gain in a fourth study.",
-     "ids": [
-      "f-silvers1997-3",
-      "f-gier2009-3",
-      "f-mason2024-1",
-      "f-zhao2025-2"
-     ]
-    },
-    {
-     "side": "for",
-     "text": "But a paper that put 36 older articles on highlighting together did find a gain from good marks made for the reader.",
-     "ids": [
-      "f-ponce2022-1"
-     ]
-    },
-    {
-     "side": "for",
-     "text": "In one study, people could highlight only about 1 word in 10. The next day they got more answers right than people who could highlight as much as they liked, or not at all.",
-     "ids": [
-      "f-joshi2024-1"
      ]
     },
     {
@@ -387,7 +408,7 @@
      "kind": "agree",
      "a": "f-gu2024-4",
      "b": "f-gier2009-1",
-     "text": "Two different teams both found lower scores when the wrong parts of a text stood out. The marks were not the same kind, so they agree only loosely."
+     "text": "Two different teams both found lower scores when the parts that stood out weren't chosen for what mattered. The marks were not the same kind, so they agree only loosely."
     },
     {
      "kind": "agree",
@@ -399,16 +420,28 @@
      "kind": "disagree",
      "a": "f-mason2024-1",
      "b": "f-ponce2022-1",
-     "text": "The paper that put many studies together found a gain from good marks made for the reader. This later study didn't."
+     "text": "The paper that put many studies together found better understanding with good marks made for the reader. This later study didn't, but one study can't overturn the rest."
     },
     {
      "kind": "agree",
      "a": "f-zhao2025-2",
      "b": "f-mason2024-1",
      "text": "These two agree: marks made by someone else, or by AI, didn't clearly raise scores."
+    },
+    {
+     "kind": "agree",
+     "a": "f-ponce2022-7",
+     "b": "f-gier2009-1",
+     "text": "Both found lower scores with marks in the wrong places. They aren't fully separate: the biggest losses in the first come from the same team as the second."
+    },
+    {
+     "kind": "agree",
+     "a": "f-joshi2024-1",
+     "b": "f-ponce2022-8",
+     "text": "In both, a little marking went with better scores than a lot. In one the readers made the marks, in the other they were ready-made, so they agree only loosely."
     }
    ],
-   "sure": "Fairly sure that wrong marks can do harm. It showed up each time students only read a text with wrong marks, and the drop was large. But most of the work on wrong marks comes from one group, with college students in the United States. They marked whole sentences or longer parts, and the questions were often about the parts left unmarked. Not sure about good marks. The studies disagree, and we've read only the summary of the paper that put many together. The study with a limit on marking is just one study, and people could see their marks during the test. In the headings study, the headings were much like the questions that came later.",
+   "sure": "Fairly sure that good marks help students remember more. But the paper that put the studies together used only published articles, and it didn't say how good each study was. Not sure about understanding. Fairly sure that wrong marks can do harm, but not how much: most of that comes from one team, with college students in the United States. They marked whole sentences or longer parts, and the questions were often about the parts left unmarked. Not sure how little marking is best. In the headings study, the headings were much like the questions that came later.",
    "try": [
     {
      "text": "Highlight less. Set a small limit for yourself, about 1 word in 10, and see if you remember more.",
@@ -424,6 +457,12 @@
      ]
     },
     {
+     "text": "After you mark a text, take short notes or fill in a diagram of the ideas. This was tested with fifth and sixth graders, against only reading.",
+     "ids": [
+      "f-ponce2022-11"
+     ]
+    },
+    {
      "text": "Write a question above each part of your notes, and see if it helps you follow the ideas.",
      "ids": [
       "f-prinzweiss2023-1"
@@ -432,9 +471,10 @@
    ],
    "skip": [
     {
-     "text": "Highlighting nearly everything.",
+     "text": "Highlighting a lot.",
      "ids": [
-      "f-joshi2024-1"
+      "f-joshi2024-1",
+      "f-ponce2022-8"
      ]
     },
     {
@@ -443,26 +483,42 @@
       "f-silvers1997-1",
       "f-silvers1997-2"
      ]
+    },
+    {
+     "text": "Counting on a quick look back at your own marks a week later.",
+     "ids": [
+      "f-ponce2022-12"
+     ]
     }
    ],
-   "unknown": "Whether marks chosen by a tool help with misread words. Nobody we found has tested that, and it includes our own tool. A wrong mark from our tool could do harm too, because it may pull your eyes from what matters. So fewer marks, and only where the tool has good reason, looks safer than many. We don't know if one wrongly marked word does as much harm as a whole wrong sentence. None of the studies of wrong marks asked who had dyslexia or ADHD.",
+   "unknown": "Whether our own tool helps. It marks words that are easy to misread, and these studies mostly marked main ideas, so their gain may not carry over. Nobody we found has tested marks like ours. So our tool should mark few words, only where it has good reason, and it can't promise that you'll understand more. A wrong mark could do harm by pulling your eyes from what matters. We don't know if one wrongly marked word does as much harm as a whole wrong sentence. We know very little about marks for people with dyslexia, and we found nothing on ADHD.",
    "findings": [
+    "f-ponce2022-1",
+    "f-ponce2022-13",
+    "f-ponce2022-5",
+    "f-mason2024-1",
+    "f-zhao2025-2",
+    "f-gier2009-3",
+    "f-silvers1997-3",
+    "f-rello2014-3",
+    "f-ponce2022-2",
+    "f-ponce2022-6",
+    "f-joshi2024-1",
+    "f-ponce2022-8",
+    "f-ponce2022-9",
     "f-silvers1997-1",
     "f-gier2009-1",
     "f-gier2009-4",
-    "f-gu2024-4",
     "f-silvers1997-2",
+    "f-ponce2022-7",
+    "f-gu2024-4",
     "f-gier2010-1",
     "f-gier2010-2",
     "f-gier2011-1",
-    "f-silvers1997-3",
-    "f-gier2009-3",
-    "f-mason2024-1",
-    "f-zhao2025-2",
-    "f-ponce2022-1",
-    "f-joshi2024-1",
     "f-prinzweiss2023-1",
-    "f-prinzweiss2023-2"
+    "f-prinzweiss2023-2",
+    "f-ponce2022-11",
+    "f-ponce2022-12"
    ]
   },
   {
@@ -747,9 +803,17 @@
   "f-gier2010-1": "When students traced the important parts with a finger, wrong highlighting in the text didn't clearly change their scores.",
   "f-gier2010-2": "When students added their own marks in blue, wrong yellow highlighting in the text didn't clearly lower their scores.",
   "f-gier2011-1": "When students marked the text themselves with a highlighter pen, wrong highlighting no longer clearly lowered their scores compared with none. They still scored lower than students with good highlighting.",
-  "f-ponce2022-1": "Many studies put together found that students remembered and understood more when the important parts were already highlighted for them.",
+  "f-ponce2022-1": "Many studies put together found that students remembered and understood more when the important parts were already marked for them. Understanding was tested far less often.",
   "f-azzarello2026-7": "Studies where dyslexia fonts did badly may be missing. With a guess at those added, the fonts came out slightly worse than ordinary ones. The authors say to be careful with this.",
-  "f-azzarello2026-8": "The biggest study of dyslexia fonts, with 272 Dutch children, found almost no difference."
+  "f-azzarello2026-8": "The biggest study of dyslexia fonts, with 272 Dutch children, found almost no difference.",
+  "f-ponce2022-2": "Many studies put together found that students who marked a text themselves remembered more. They didn't clearly understand more.",
+  "f-ponce2022-5": "With good ready-made marks, a new study would most likely find a gain in memory. For understanding, it could find a loss or a big gain.",
+  "f-ponce2022-6": "Studies of people marking a text themselves disagreed a lot. Some found a loss and some found a big gain.",
+  "f-ponce2022-7": "Six comparisons put together found lower scores when the wrong parts were marked. The two biggest losses came from one paper.",
+  "f-ponce2022-8": "In one study, sentences with light underlining were remembered much better than in plain text. With heavy underlining, they were remembered hardly better.",
+  "f-ponce2022-9": "In one study, the sentences left unmarked were not remembered clearly better or worse than in a text with no marks at all.",
+  "f-ponce2022-11": "Fifth and sixth graders who marked a text and then took notes, filled in a diagram or answered questions scored higher than those who only read.",
+  "f-ponce2022-12": "Students who marked a text and went over it again a week later didn't clearly do better than students who only read."
  },
  "words": [
   [

@@ -76,7 +76,7 @@ We looked for earlier studies before trusting the idea, and kept the ones that g
 
 - **[Public research page](https://adourish.github.io/misread-catcher/research/):** the same research, for anyone to read.
 - **[A map of the research](https://adourish.github.io/misread-catcher/map/):** how each feature connects to the studies, flat or in 3D.
-- **[The research graph](https://adourish.github.io/misread-catcher/graph/):** search 773 findings from more than 100 papers (41 of the findings, from 9 papers, are about AI models, not people), see how they connect and where nothing was found, and download the data. The file: [research/graph.json](research/graph.json) (CC BY 4.0).
+- **[The research graph](https://adourish.github.io/misread-catcher/graph/):** search 787 findings from more than 100 papers (41 of the findings, from 9 papers, are about AI models, not people), see how they connect and where nothing was found, and download the data. The file: [research/graph.json](research/graph.json) (CC BY 4.0).
 - **[Ideas to test](https://adourish.github.io/misread-catcher/ideas/):** questions for reading researchers.
 - **[How we design for easy reading](https://adourish.github.io/misread-catcher/design/):** the rules we follow, how
   sure we are of each, and the standards we aim to meet.
@@ -117,7 +117,7 @@ It started on 22 December 2026, so it is very new. The website's
 - `research/`: the data of the research graph, what its fields mean, and our ideas to test
 - `analyses/`: our own analyses of open data, with the plans and programs, [open for checking](analyses/README.md)
 - `AGENTS.md`: start here if you are an AI tool, or ask yours to read it
-- `skills/`: [skills for AI assistants](skills/README.md): search the research, check a text, read a paper
+- `skills/`: [skills for AI assistants](skills/README.md): search the research, make AI answers easier to read, check a text, read a paper
 - `test/`: checks for the word finder
 - `tools/`: scripts that check the finder, count marks and build the word lists
 - `lib-tables/`, `small-tables/`: word tables used by an earlier version of the finder

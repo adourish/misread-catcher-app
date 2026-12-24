@@ -42,8 +42,59 @@
 <main id="main">
   <h1>How to</h1>
   <p><b>Install the browser extension:</b> <a href="../get/#install">steps, with a download</a>.</p>
+  <p><b>Make AI answers easier to read:</b> <a href="#clear">instructions to paste</a>.</p>
+  <p><b>Use the research data:</b> <a href="#data">look, download, or ask an AI tool</a>.</p>
 
-  <h2>Use the research data</h2>
+  <h2 id="clear">Make AI answers easier to read</h2>
+  <p>AI answers are often long and full of bold. In studies of students, marks in the wrong places could make people understand less
+    (<a href="../graph/#ask=marking">what the research says</a>). These instructions ask the AI for short parts, more space, and bold only on what you
+    mustn't miss.</p>
+
+  <details class="more"><summary>See an example, before and after</summary>
+  <p>We made up the message. An AI laid it out with the full version of these instructions. No word was changed. Here is part of it.</p>
+  <p><b>Before:</b></p>
+  <blockquote><p><b>Moving your photos off the old phone</b> is <b>straightforward</b>, but there are a <b>few important considerations</b> to keep in
+    mind. First, make sure the <b>old phone</b> is <b>charged</b> and connected to <b>Wi-Fi</b>, then open the <b>Photos app</b> and turn on
+    <b>backup</b>, which can take <b>several hours</b> depending on how many <b>photos</b> you have. The free plan holds 15 GB, and if you go over
+    it new photos silently stop being backed up. Do not reset the old phone until the backup says it is complete, because anything not yet
+    copied cannot be recovered.</p></blockquote>
+  <p><b>After:</b></p>
+  <blockquote>
+    <p>Moving your photos off the old phone is straightforward, but there are a few important considerations to keep in mind.</p>
+    <p>First, make sure the old phone is charged and connected to Wi-Fi, then open the Photos app and turn on backup, which can take several
+      hours depending on how many photos you have.</p>
+    <p>The free plan holds 15 GB, and if you go over it new photos silently stop being backed up.</p>
+    <p><b>Do not reset</b> the old phone until the backup says it is complete, because anything not yet copied cannot be recovered.</p>
+  </blockquote>
+  </details>
+
+  <h3>In any AI chat</h3>
+  <p>Paste this at the start of a chat. Or put it in your AI's settings, where it's often called "custom instructions" or
+    "personal preferences".</p>
+  <pre>How to lay out your answers to me:
+- Put the answer first, then what I need to do, then the reasons.
+- One idea in each paragraph, two or three short sentences, with a blank line between.
+- Use a list only for steps, choices or things to check.
+- Bold only what would change what I do if I missed it: a "not", a deadline, an amount, or a warning. At most one short phrase in a paragraph, and none in most.
+- Don't bold key terms, names or the start of each bullet. If you aren't sure it matters, leave it plain.
+- If you aren't sure of something, say "I'm not sure" in that same sentence.
+- If I give you a text to lay out, change only the spacing and the bold. Keep every word.</pre>
+
+  <h3>In Claude Code and other coding tools</h3>
+  <p>The full version is a "skill" called <b>clear-answers</b>. It also has a small program that counts the bold and checks that no word was
+    changed. Paste this:</p>
+  <pre>Get the "clear-answers" skill from https://github.com/adourish/misread-catcher-app (it's in the folder skills). Read its files first and tell me what it does. If I agree, copy the folder to where you keep my personal skills, and use it for your longer answers to me.</pre>
+  <p>We've only tried it with Claude Code.</p>
+
+  <h3>Good to know</h3>
+  <ul>
+    <li><b>We haven't tested this on people.</b> Some rules come from studies and some are our own choice.
+      <a href="https://github.com/adourish/misread-catcher-app/blob/main/skills/clear-answers/SKILL.md" rel="noopener">See which is which</a>.</li>
+    <li><b>An AI won't always follow it,</b> and it can pick the wrong words to bold. No bold doesn't mean nothing matters.</li>
+    <li><b>Change it to suit you.</b> If a rule doesn't help you, take it out.</li>
+  </ul>
+
+  <h2 id="data">Use the research data</h2>
   <p class="honest">You can look through it here, download it, or ask an AI tool to search it for you. It's free to use.</p>
   <ul>
     <li><a href="#what">What it is</a></li>

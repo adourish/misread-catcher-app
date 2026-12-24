@@ -11,6 +11,7 @@ short sentences, and say what you did.
 | Take findings out of a paper properly | `skills/read-a-paper/SKILL.md` |
 | Get the raw data behind a study | `skills/reading-research-graph/SKILL.md`, the part on raw data |
 | Look for connections between studies | `skills/find-connections/SKILL.md` |
+| Space out and mark your own answers, or a text, so it is easier to read | `skills/clear-answers/SKILL.md` |
 | Check a text for words that are easy to misread | `skills/misread-check/SKILL.md` |
 
 ## Set up

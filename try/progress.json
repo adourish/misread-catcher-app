@@ -47,7 +47,7 @@
  "went_wrong": [
   "Marks we called more useful than they were. Our first judging of the marks in the version sent to the store was too kind: one AI judge, which also wrote the rule, called about 7 in 10 useful. Two stricter AI judges, on other pages, agreed on only 13 of 80. Later, in the tests of breaking up text, two judges agreed so closely that one may have copied the other: with a judge who worked alone, 68% of marks were useful, not 81%.",
   "A test version of the Android calm view left out a paragraph. Our tests missed it: we saw it when using it on a real phone. It was never released. Every word is now compared with the original.",
-  "Research findings with mistakes. A second AI agent checked all 773 findings against the papers. It found 28 wrong, such as a wrong number or a result called clear when it was not, and 213 with small slips. All were fixed. No person has checked them yet."
+  "Research findings with mistakes. A second AI agent checked all 787 findings against the papers. It found 29 wrong, such as a wrong number or a result called clear when it was not, and 219 with small slips. All were fixed. No person has checked them yet."
  ],
  "went_wrong_link": {
   "text": "How good are the marks?, on the research page",
