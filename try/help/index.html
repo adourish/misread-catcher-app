@@ -31,7 +31,7 @@
 <li class="reading"><button type="button" id="reading-open" aria-expanded="false" aria-controls="reading-panel">Reading</button></li>
 <li><a href="../get/">Get the tools</a></li>
 <li><a href="../design/">Design</a></li>
-<li><a href="../research/">Research</a></li>
+<li><a href="../findings/">Key findings</a></li>
 <li><a href="../graph/">Explore</a></li>
 <li><a href="../data/">Data</a></li>
 <li><a href="../help/" aria-current="page">How to</a></li>
@@ -44,14 +44,13 @@
   <p><b>Install the browser extension:</b> <a href="../get/#install">steps, with a download</a>.</p>
 
   <h2>Use the research data</h2>
-  <p class="honest">You can look through it here, download it, or ask an AI assistant such as Claude Code to search it
-    for you. It's free to use.</p>
+  <p class="honest">You can look through it here, download it, or ask an AI tool to search it for you. It's free to use.</p>
   <ul>
     <li><a href="#what">What it is</a></li>
     <li><a href="#look">Look without downloading</a></li>
     <li><a href="#download">Download it</a></li>
-    <li><a href="#claude">Use it with Claude Code</a></li>
-    <li><a href="#update">Update it, or build your own</a></li>
+    <li><a href="#claude">Use it with an AI tool</a> (Claude Code, Devin and others)</li>
+    <li><a href="#update">Add more data, or build your own graph</a></li>
     <li><a href="#add">Ask us to add a paper</a></li>
     <li><a href="#trust">Before you rely on it</a></li>
     <li><a href="#credit">Give credit</a></li>
@@ -82,20 +81,26 @@
   <p>Or <a href="../graph/graph.json" download="misread-catcher-graph.json">download the whole file (JSON, about 4 MB)</a>.
     <a href="https://github.com/adourish/misread-catcher-app/blob/main/research/GRAPH-FIELDS.md" rel="noopener">What each field means</a>.</p>
 
-  <h2 id="claude">Use it with Claude Code</h2>
-  <p>Claude Code is an AI assistant that works with files on your computer. Our add-on (called a "skill") shows it how
-    to search the graph. You need <a href="https://code.claude.com/docs/en/quickstart" rel="noopener">Claude Code</a> and Python 3.9 or later.</p>
+  <h2 id="claude">Use it with an AI tool</h2>
+  <p>AI tools that can read files and run programs can search the graph for you. They include Claude Code, Devin, Codex,
+    Cursor, GitHub Copilot and Gemini CLI. The instructions for them are in our files, so you don't need to explain anything. <b>We've only
+    tested this with Claude Code.</b></p>
 
-  <h3>The easy way</h3>
-  <p>Open Claude Code and paste this:</p>
-  <pre id="ask">Get the "reading-research-graph" skill from https://github.com/adourish/misread-catcher-app (it's in the folder skills/reading-research-graph). Read its files first and tell me what they do. If I agree, copy the folder into my personal Claude Code skills folder. Then run its "about" command to check that it works.</pre>
+  <h3>Start here, with any tool</h3>
+  <p>Paste this:</p>
+  <pre id="ask">Get the project https://github.com/adourish/misread-catcher-app and read its AGENTS.md. Then use the skill "reading-research-graph" to answer my questions about reading research. Start by telling me, in plain words, what is in the graph and how far I can trust it.</pre>
+  <p>It needs Python 3.9 or later.</p>
 
-  <h3>By hand</h3>
+  <h3>Claude Code</h3>
+  <p>To have the graph ready in every project, add it as a "skill". You need
+    <a href="https://code.claude.com/docs/en/quickstart" rel="noopener">Claude Code</a>. Paste this:</p>
+  <pre>Get the "reading-research-graph" and "update-research-graph" skills from https://github.com/adourish/misread-catcher-app (they're in the folder skills). Read their files first and tell me what they do. If I agree, copy both folders into my personal Claude Code skills folder. Then run the "about" command to check that it works.</pre>
+  <details class="more"><summary>Or do it by hand</summary>
   <ol>
     <li><a href="https://github.com/adourish/misread-catcher-app/archive/refs/heads/main.zip" rel="noopener">Download our files (ZIP)</a>
       and unzip them.</li>
-    <li>Find the folder <b>skills</b>, then <b>reading-research-graph</b>.</li>
-    <li>Copy that whole folder into your Claude Code skills folder. Make the skills folder if it isn't there.
+    <li>Open the folder <b>skills</b>. Copy <b>reading-research-graph</b> and <b>update-research-graph</b> into your Claude Code
+      skills folder. Make that folder if it isn't there.
       <ul>
         <li>Windows: <code>%USERPROFILE%\.claude\skills</code></li>
         <li>Mac and Linux: <code>~/.claude/skills</code></li>
@@ -103,49 +108,66 @@
     <li>Open Claude Code and type <code>/reading-research-graph about</code>. If it isn't found, close Claude Code and
       open it again.</li>
   </ol>
-  <p>The first search downloads the data once and keeps it beside the add-on. To get newer data later, delete
-    <code>graph.json</code> from the add-on's <code>scripts</code> folder.</p>
+  </details>
+
+  <h3>Devin</h3>
+  <ul>
+    <li><b>On your computer (Devin CLI):</b> open our folder and paste the message under "Start here".</li>
+    <li><b>In the cloud:</b> start a session and paste the same message. Devin works on its own computer there, so ask it to
+      give you the finished file to download. "Show me my graph" won't open on yours.</li>
+  </ul>
+
+  <h3>Codex, Cursor, GitHub Copilot, Gemini CLI and others</h3>
+  <p><a href="https://github.com/adourish/misread-catcher-app/archive/refs/heads/main.zip" rel="noopener">Download our files (ZIP)</a>,
+    unzip them, open that folder in your tool, and paste the message under "Start here". If your tool doesn't find the instructions, say: "Read
+    AGENTS.md first."</p>
+
+  <h3>A chat that only takes uploads</h3>
+  <p>Give it the <a href="#download">spreadsheet</a> and ask your question. It can't run our programs, so check its answers more
+    carefully.</p>
 
   <h3>Things to ask</h3>
-  <p>Type <code>/reading-research-graph</code> and then your question, or just ask:</p>
   <ul>
-    <li>"What does the reading research graph say about missed swapped words? Give me the paper for each finding."</li>
+    <li>"What does the graph say about missed swapped words? Give me the paper for each finding."</li>
     <li>"Which findings about bold text go against each other?"</li>
     <li>"What did these papers not measure in adults with dyslexia?"</li>
-    <li>"Here is my result. Which findings in the graph are closest to it, and which disagree?"</li>
+    <li>"Here is my result. Which findings are closest to it, and which disagree?"</li>
+    <li>"Get me the open data behind this study, and tell me its licence."</li>
   </ul>
-  <p>The search program sends nothing anywhere. It only downloads our data file. A second program can fetch a set of data
-    from its researchers' page, only when you ask for it. But Claude Code is an online service, so
-    what you ask it, and the files it reads, go to its maker. Check your own rules before you use it with
-    private data, such as data about people who took part in a study.</p>
+  <p><b>Private data:</b> our programs send nothing anywhere. They only download files. But most AI tools are online services, so what you
+    type and the files they read go to the company that makes them. Check your own rules before you use one with data about people who took
+    part in a study.</p>
 
-  <h3>With another AI assistant</h3>
-  <p>If it can read files and run commands, ask it to read <code>SKILL.md</code> in the same folder. If it can only take
-    uploads, give it the spreadsheet.</p>
+  <h2 id="update">Add more data, or build your own graph</h2>
+  <p>You can keep your own copy, add papers to it, bring in our newest findings, or start a graph on another subject. Your copy
+    is yours, and ours doesn't change.</p>
 
-  <h2 id="update">Update it, or build your own</h2>
-  <p>You can keep your own copy, add papers to it, bring in our newest findings, or start a new graph on another subject.
-    Your copy stays on your computer. You need Claude Code and Python 3.9 or later.</p>
+  <h3>1. Make your copy</h3>
+  <p>With any tool above, paste:</p>
+  <pre>Get the project https://github.com/adourish/misread-catcher-app and read its AGENTS.md. Then follow skills/update-research-graph/SKILL.md. Make me my own copy of the research graph, in a new folder outside the project. Check it and show it to me.</pre>
 
-  <h3>Set it up</h3>
+  <h3>2. Add a paper</h3>
   <ol>
-    <li><a href="https://github.com/adourish/misread-catcher-app/archive/refs/heads/main.zip" rel="noopener">Download our files (ZIP)</a>
-      and unzip them.</li>
-    <li>Open Claude Code in that folder and paste:</li>
+    <li>Say: "Add this paper to my graph." Give it a link, or a file you're allowed to read.</li>
+    <li>It reads the paper and writes each finding in its own words, with the numbers, who took part and the page.</li>
+    <li>Ask it to have a second AI agent check each finding against the paper. If your tool can't do that, the finding is marked
+      "not checked".</li>
+    <li><b>Read the findings yourself.</b> If it's your own study, you're the best person to check them.</li>
   </ol>
-  <pre>Read skills/update-research-graph/SKILL.md. Make me my own copy of the research graph, in a new folder outside this one. Then check it and show it to me.</pre>
 
-  <h3>Then ask for what you want</h3>
+  <h3>3. Add the data behind it</h3>
+  <p>The graph holds findings, not raw data. If the study's data is shared, say: "Add where the data is, its licence, and whether
+    others may share it." Keep the data files outside the graph.</p>
+
+  <h3>Other things to ask for</h3>
   <ul>
-    <li><b>Add a paper:</b> "Add this paper to my graph." Give it a link or a file you're allowed to read. It reads the paper,
-      writes the findings in its own words, and asks a second AI agent to check them.</li>
-    <li><b>Look at it:</b> "Show me my graph." It gives you an address that only works on your computer.</li>
+    <li><b>Look at it:</b> "Show me my graph."</li>
     <li><b>Get our newest findings:</b> "Bring in the newest findings, and keep mine." If you and we changed the same thing, it
       asks you which one to keep.</li>
     <li><b>Take a paper out:</b> "Remove this paper from my graph."</li>
-    <li><b>Start again on another subject:</b> "Start a new graph about maths and reading."</li>
+    <li><b>Another subject:</b> "Start a new graph about maths and reading."</li>
   </ul>
-  <p>It keeps a backup each time it changes something. A finding that nobody has checked is marked "not checked".</p>
+  <p>It keeps a backup each time it changes something.</p>
   <p><b>Why not rebuild ours from the start?</b> Our own build needs the full text of the papers, and we aren't allowed to share
     that. Your copy starts from our finished file instead.</p>
 

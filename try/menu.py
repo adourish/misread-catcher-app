@@ -1,5 +1,5 @@
 """Puts the one shared menu at the top of every public page: the name "Misread Catcher" (the way home), then Get the tools,
-Design, Research, Explore, Data, How to, About, Code (and Get the extension, once try/site-links.json says it is live). Ideas is reached
+Design, Key findings, Explore, Data, How to, About, Code (and Get the extension, once try/site-links.json says it is live). Ideas is reached
 from Research. Design shows only once its page (try/design/index.html) exists, so the menu never has a dead link. The menu sits between <!-- menu --> and <!-- /menu --> right
 after <body ...>; this script writes it, so every page's menu is the same. Run it after changing site-links.json or
 the menu, and after make_research.py or make_ideas.py (they call it themselves).
@@ -12,8 +12,8 @@ import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Each public page (its file under try/), how far its place on the site is from the site's top, and which menu item it
 # belongs to. The landing page is try/home/index.html, served at the top; the try-it page is try/index.html, served at /try/.
-PAGES = {"home/index.html": ("", "home"), "index.html": ("../", None), "get/index.html": ("../", "get"), "research/index.html": ("../", "research"),
-         "map/index.html": ("../", "research"), "graph/index.html": ("../", "explore"), "ideas/index.html": ("../", "research"),
+PAGES = {"home/index.html": ("", "home"), "index.html": ("../", None), "get/index.html": ("../", "get"), "research/index.html": ("../", "findings"), "findings/index.html": ("../", "findings"),
+         "map/index.html": ("../", "findings"), "graph/index.html": ("../", "explore"), "ideas/index.html": ("../", "findings"),
          "design/index.html": ("../", "design"), "accessibility/index.html": ("../", None), "help/index.html": ("../", "help"), "credits/index.html": ("../", "data"), "examples/index.html": ("../", "design"), "about/index.html": ("../", "about"), "data-page/index.html": ("../", "data"),
          "../extension/store/privacy/index.html": ("../", None)}   # the privacy page, served at /privacy/: its text stays as the store links to it
 BLOCK = re.compile(r"<!-- menu -->.*?<!-- /menu -->\n?", re.S)
@@ -24,7 +24,7 @@ def menu(root, here):
     items = [("get", "Get the tools", root + "get/")]
     if os.path.exists(os.path.join(HERE, "design", "index.html")):
         items.append(("design", "Design", root + "design/"))
-    items += [("research", "Research", root + "research/"), ("explore", "Explore", root + "graph/")]
+    items += [("findings", "Key findings", root + "findings/"), ("explore", "Explore", root + "graph/")]
     items.append(("data", "Data", root + "data/"))   # our findings to download, and the raw data researchers share
     items.append(("help", "How to", root + "help/"))   # how to download the research data and use it with an AI assistant
     items.append(("about", "About", root + "about/"))   # our goal, and the call for researchers

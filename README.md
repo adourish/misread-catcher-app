@@ -115,6 +115,7 @@ It started on 22 December 2026, so it is very new. The website's
 - `word/`: the Word side panel ([more](word/README.md))
 - `research/open-data/`: other researchers' data, shared with credit ([what is here](research/open-data/INDEX.md))
 - `research/`: the data of the research graph, what its fields mean, and our ideas to test
+- `AGENTS.md`: start here if you are an AI tool, or ask yours to read it
 - `skills/`: [skills for AI assistants](skills/README.md): search the research, check a text, read a paper
 - `test/`: checks for the word finder
 - `tools/`: scripts that check the finder, count marks and build the word lists
