@@ -155,7 +155,7 @@
         var doi = p.doi && /^10\./.test(p.doi) ? p.doi : null;
         return el("li", {}, [p.cite || "", doi ? el("span", { "class": "why" }, [el("a", { href: "https://doi.org/" + doi, rel: "noopener", text: "doi " + doi })]) : p.doi ? el("span", { "class": "why", text: p.doi }) : null]);
       }))); row("Who", [m.groups, m.n ? "(" + m.n + " people)" : ""].filter(Boolean).join(" ")); row("Language", m.language); row("Size", m.dataSize);
-      row("How far we looked", m.opened === "files" ? "we looked inside the files" : m.opened === "page only" ? "we read only its page, not the files" : m.opened);
+      row("How far we looked", m.opened === "files" ? "we looked inside the files" : m.opened === "page only" ? "we read only its page, not the files" : m.opened === "not opened" ? "we did not open it: this rests on the paper's own description" : m.opened);
       row("Checked", [CHECKED[m.checked] ? CHECKED[m.checked].replace(/^./, function (c) { return c.toUpperCase(); }) : "", m.checkNote].filter(Boolean).join(". "));
       d.appendChild(el("p", { "class": "small", text: "This page describes the dataset and links to it. None of its data is copied here." }));
     } else if (x.kind === "people") { row("Condition", m.condition); row("Ages", m.age); }
