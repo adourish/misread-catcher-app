@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Misread Catcher: the research graph</title>
-<meta name="description" content="Findings from more than 100 papers, in our own words, with how they connect and where we found nothing.">
+<meta name="description" content="Questions about reading, with short answers in plain words and the studies behind them: fonts, bold text, listening, skimming, dyslexia and ADHD.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../styleguide.css">
 <script>if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "paper-light";</script>
@@ -22,8 +22,6 @@
   main .sg-btn.main, dialog .sg-btn.main { border-color: var(--cyan); }
   main .sg-chip[aria-pressed="true"], dialog .sg-chip[aria-pressed="true"] { border-color: var(--cyan); }
   .small { color: var(--dim-on); font-size: calc(var(--sg-scale-sm) * 1rem); }
-  .lead { margin: 2px 0 4px; }
-  .trust, .models, #count { margin: 0; }
   :is(main, dialog) :is(button, input, summary, a, [tabindex]):focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
   :is(main, dialog) :is(h2, p, section)[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 
@@ -32,10 +30,11 @@
   .vhead { display: flex; flex-wrap: wrap; gap: 8px 6px; align-items: center; }
   .search { flex: 1 1 240px; display: flex; min-width: 0; max-width: 640px; }
   .search input { flex: 1 1 100px; width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; font: inherit; font-weight: var(--sg-weight-bold); padding: 6px 12px; color: var(--ink); background: var(--panel); border: var(--sg-outline-normal) solid var(--dim); border-radius: var(--sg-radius-card); }
+  #shorter { display: inline-flex; align-items: center; margin: 0; }
   #filterbtn { flex: none; display: inline-flex; align-items: center; gap: 6px; }
   #filterbtn svg, .icon svg, .backbtn svg { width: 20px; height: 20px; flex: none; }
   #filterbtn[aria-expanded="true"] { background: rgba(var(--cyan-rgb), .2); box-shadow: inset 0 0 0 2px var(--cyan); border-color: var(--cyan); }
-  .switch { display: flex; flex: 0 1 auto; min-width: 0; }
+  .switch { display: flex; flex-wrap: wrap; flex: 0 1 auto; min-width: 0; }
   #start { padding: 4px 9px; }
   .switch button { flex: 1 1 auto; min-height: 44px; padding: 4px 9px; font-size: calc(var(--sg-scale-md) * 1rem); color: var(--ink); white-space: normal; }
   .droprow { flex: 1 1 100%; min-width: 0; } .droprow:empty { display: none; }
@@ -46,6 +45,7 @@
   #sortbox { margin-left: auto; }
   #sort, #scope { font: inherit; min-height: 44px; color: var(--ink); background: var(--panel); border: var(--sg-outline-normal) solid var(--dim); border-radius: 10px; padding: 4px 8px; max-width: 100%; }
   #close { flex: 1 1 100%; margin: 0; } #close:empty { display: none; }
+  #answers { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; } #answers p { margin: 0; }
   #trays { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; } #trays:empty { display: none; }
   .vbody { min-width: 0; padding-top: 10px; }
   .edge { display: none; }
@@ -117,7 +117,6 @@
   body:not(.mode-flat) #flat { display: none; }
   body:not(.mode-list) #list, body.searching #list { display: none; }
   body.mode-flat #matching { display: none; }
-  body.searching #vpane .doors { display: none; }
   #matching > #sortbox { display: block; margin: 8px 0; }
   #peek { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; margin-top: 6px; background: var(--panel); border: 2px solid var(--cyan); border-radius: var(--sg-radius-card); } #peek p { flex: 1 1 180px; margin: 0; min-width: 0; overflow-wrap: anywhere; }
   ul.links { padding-left: 0; list-style: none; margin: 0; } ul.links li { margin: 0 0 8px; }
@@ -151,47 +150,67 @@
   details.fold { margin: 8px 0; } details.fold > summary { cursor: pointer; display: list-item; padding: 10px 0; font-weight: var(--sg-weight-bold); color: var(--cyan-ink); }   /* the browser's own open and shut triangle stays */
   details.fold > summary:focus-visible { border-radius: 4px; }
   details.fold.note > summary { font-size: calc(var(--sg-scale-lg) * 1rem); color: var(--ink); border-top: var(--sg-outline-normal) solid var(--line); padding-top: 8px; }
-  .doors { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); max-width: 900px; margin: 10px 0; }
-  .door { display: flex; flex-direction: column; gap: 2px; padding: 8px 14px; min-height: 44px; box-sizing: border-box; justify-content: center; text-decoration: none; color: var(--ink); background: var(--panel); border: var(--sg-outline-normal) solid var(--dim); border-radius: var(--sg-radius-card); }
-  .door b { color: var(--cyan-ink); font-size: 1.1rem; } .door span { color: var(--dim-on); font-size: calc(var(--sg-scale-sm) * 1rem); }
-  .door:hover b { text-decoration: underline; }
   .foot { max-width: 1400px; margin: 0 auto; padding: 8px 16px 32px; color: var(--dim-on); font-size: calc(var(--sg-scale-sm) * 1rem); border-top: var(--sg-outline-normal) solid var(--line); }
-  .foot p { margin: 8px 0 0; }
+  .foot p { margin: 8px 0 0; } .foot details.fold > summary { padding: 13px 0; }
 
-  @media (min-width: 900px) {   /* side by side, each pane scrolling on its own; app.js sets the widths and the height */
-    main { max-width: 1900px; padding: 8px 16px 48px; }
-    .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; align-items: start; }
-    .intro .trust, .intro .models, .intro .lead, .intro #count { line-height: 1.4; }
-    details.fold#trust { margin: 0; } #trust > summary { padding: 9px 0; } #trust[open] { grid-column: 1 / -1; }
-    #explore { height: var(--ph, calc(100vh - 210px)); grid-template-columns: var(--cols, minmax(0, 420px) 12px minmax(0, 1fr)); border: var(--sg-outline-normal) solid var(--dim); border-radius: var(--sg-radius-card); overflow: clip; }
-    #fslot, #vpane, #dpane { min-height: 0; min-width: 0; }
-    #fslot { overflow: auto; background: var(--panel); padding: 6px 10px; } #fslot:empty { display: none; }
-    #fpane .fhead { position: sticky; top: -6px; background: var(--panel); z-index: 2; padding: 4px 0; } #fslot .ffoot { display: none; }
-    #vpane { display: flex; flex-direction: column; padding: 8px 6px 0 10px; }
-    .vhead { flex: none; padding-right: 6px; } .vbody { flex: 1; min-height: 0; overflow: auto; scrollbar-gutter: stable; padding: 8px 6px 8px 4px; }
-    #vpane.loose { display: block; overflow: auto; } #vpane.loose .vbody { overflow: visible; }
-    #dpane { overflow: auto; } .backbtn, #trays, body:not(.nodet) #peek { display: none !important; } body.nodet #dpane, body.nodet #edge-d { display: none; }
-    .intro .doors { grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 20px; margin: 0; } .intro .door { padding: 0; border: 0; background: none; } .intro .door span { display: none; } .intro .door b { font-size: 1rem; }
-    .edge { display: block; position: relative; cursor: col-resize; touch-action: none; background: var(--night); }
-    .edge::before { content: ""; position: absolute; top: 0; bottom: 0; left: 5px; width: 2px; background: var(--dim); }
-    .edge::after { content: ""; position: absolute; top: calc(50% - 18px); left: 3px; width: 6px; height: 36px; border-radius: 3px; background: var(--dim); }
-    .edge:hover::before, .edge:focus-visible::before, .edge.drag::before { width: 6px; left: 3px; background: var(--cyan); } .edge:hover::after, .edge:focus-visible::after, .edge.drag::after { background: var(--cyan); }
-    main .edge:focus-visible { outline-offset: -2px; }
-  }
-  @media (min-width: 900px) and (pointer: coarse) { .edge { width: 24px; } .edge::before { left: 11px; } .edge::after { left: 9px; } }
-  @media (max-width: 899px) {
-    #fslot { display: none; }
-    #dpane { display: none; } body.full #dpane { display: block; position: fixed; inset: 0; z-index: 40; overflow: auto; overscroll-behavior: contain; } body.full { overflow: hidden; }
-    .search { max-width: none; } .switch { flex: 1 1 auto; } .switch button { padding: 4px 6px; font-size: calc(var(--sg-scale-sm) * 1rem); } #start { padding: 4px 7px; font-size: calc(var(--sg-scale-sm) * 1rem); }
-  }
-  @media (max-width: 379px) { .switch button { padding: 4px 3px; } }
-  @media (max-width: 599px) { #count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* the line over the findings says it too */
-    .lead { margin: 0 0 2px; } main { padding-top: 8px; } .door span { display: none; } .doors { gap: 6px; margin: 8px 0 4px; } #trust { margin: 0; } #trust > summary { padding: 8px 0; } }   /* the first screen of a small phone still holds the search and all three ways in */
+  /* ---- the first screen: one sentence, the questions, the search and one button ---- */
+  .intro { max-width: 820px; } .lead { font-size: calc(var(--sg-scale-lg, 1.1) * .95rem); margin: 4px 0 8px; } body:not(.home) .lead { display: none; }
+  #plain { margin: 6px 0 8px; font-weight: var(--sg-weight-bold); font-size: calc(var(--sg-scale-lg, 1.1) * 1rem); line-height: 1.4; } #plain:empty { display: none; } #only:empty { display: none; } #only { margin: 0 0 8px; }
+  #plain:focus:not(:focus-visible) { outline: none; }
+  #ask { margin: 10px 0 14px; } #ask h2 { margin: 0 0 8px; } body.panes #ask, body:not(.home):not(.asked) #ask, body:not(.mode-easy) #ask { display: none; }
+  .asks { display: grid; gap: 10px 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); } .want h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .want ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.4rem), 1fr)); } .want li { display: flex; margin: 0 !important; }
+  .asks button { font: inherit; font-weight: var(--sg-weight-bold); line-height: 1.25; width: 100%; min-height: 56px; padding: 8px 12px; text-align: left; color: var(--ink); background: var(--panel); border: var(--sg-outline-normal) solid var(--cyan); border-radius: var(--sg-radius-card); cursor: pointer; overflow-wrap: break-word; }
+  .asks button:hover { background: rgba(var(--cyan-rgb), .14); }
+  .asks button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--cyan); } .asks button[aria-pressed="true"]::before { content: "\2713\00a0"; content: "\2713\00a0" / ""; }
+  @media (min-width: 900px) { .want ul { grid-template-columns: 1fr; } .asks button { padding: 12px 14px; } body.mode-easy main { max-width: 1100px; } }
+  #answer, #few { box-sizing: border-box; max-width: 820px; overflow-wrap: anywhere; } body:not(.panes) #answer { padding: 12px 16px; margin: 8px 0 16px; background: var(--panel); border: var(--sg-outline-normal) solid var(--cyan); border-radius: var(--sg-radius-card); } body.panes #answer, body.panes #few { padding: 10px 16px; }
+  #answer h2, #few h2 { margin: 0 0 6px; } #answer h3 { margin: 14px 0 2px; font-size: 1.05rem; } #answer p { margin: 0 0 8px; } .short { font-size: calc(var(--sg-scale-lg, 1.1) * .95rem); }
+  .easy { list-style: none; padding: 0; margin: 0 0 8px; } .easy > li { margin: 0 0 10px !important; } .easy p { margin: 0 0 2px; }
+  #few .easy > li, body.mode-easy #results > li { padding: 6px 14px 10px; background: var(--panel); border: var(--sg-outline-normal) solid var(--dim); border-radius: var(--sg-radius-card); }
+  .side { padding: 2px 0 2px 12px; border-left: 5px solid var(--dim); } .side[data-side="for"], .side[data-side="agree"] { border-left-color: var(--cyan); } .side[data-side="against"], .side[data-side="disagree"] { border-left: 5px dashed var(--magenta); } .side[data-side="unclear"], .side[data-side="limit"] { border-left: 5px dotted var(--yellow); }
+  .sidename { font-size: calc(var(--sg-scale-sm) * 1rem); } .from { display: flex; flex-wrap: wrap; gap: 0 14px; } #answer .from { margin: 0; } #answer h4, #few h3, #few .easy h3 { margin: 0; font-size: 1.05rem; }
+  .quick { border-left: 5px solid var(--cyan); padding: 4px 12px; margin: 0 0 14px; } .quick p { margin: 0 0 4px; }
+  #ways { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px 6px; align-items: center; min-width: 0; } body:not(.more) :is(#ways, #droprow, #foundbar) { display: none; }
+  body.more #morebtn { background: rgba(var(--cyan-rgb), .2); box-shadow: inset 0 0 0 2px var(--cyan); border-color: var(--cyan); }
+  #morebtn::after { content: " \25BE"; content: " \25BE" / ""; } body.more #morebtn::after { content: " \25B4"; content: " \25B4" / ""; }
+  body:not(.more) main > details.fold.note { display: none; } body.asked.mode-easy #hits, body.asked.mode-3d #hits, body.few.mode-3d #hits, body.touring #hits { display: none; }
+  #trust { margin: 12px 0 0; }
+  .words { margin: 6px 0 10px; padding: 0; list-style: none; } .words li { margin: 0 0 4px !important; }
+  details.fold.deep { border-top: var(--sg-outline-normal) solid var(--line); margin-top: 14px; }
+  .plainly dt { font-size: 1rem; color: var(--ink); } .plainly dd { margin-bottom: 12px; }
+  /* ---- the tour: a small box at the foot of the screen, beside what it talks about ---- */
+  #tour { position: fixed; z-index: 50; right: 12px; bottom: 12px; width: min(400px, calc(100vw - 24px)); max-height: 46vh; overflow: auto; box-sizing: border-box; padding: 12px 16px; background: var(--panel); color: var(--ink); border: 3px solid var(--cyan); border-radius: var(--sg-radius-card); box-shadow: var(--sg-shadow-pop); }
+  #tour h2 { margin: 0 0 4px; } #tour p { margin: 0 0 8px; } body.touring #g3 { border-color: var(--cyan); border-width: 3px; }
+  body.touring main { padding-bottom: 50vh; }
+
+  /* ---- side by side on a wide screen, once a view is chosen: each pane scrolls on its own; app.js sets the widths and the height ---- */
+  body.panes main { max-width: 1900px; padding: 8px 16px 48px; }
+  body.panes .intro { max-width: none; } body.panes:not(.mode-3d) #around, body.panes.mode-list #shorter { display: none; }
+  body.panes #explore { height: var(--ph, calc(100vh - 210px)); grid-template-columns: var(--cols, minmax(0, 420px) 12px minmax(0, 1fr)); border: var(--sg-outline-normal) solid var(--dim); border-radius: var(--sg-radius-card); overflow: clip; }
+  body.panes :is(#fslot, #vpane, #dpane) { min-height: 0; min-width: 0; }
+  body.panes #fslot { overflow: auto; background: var(--panel); padding: 6px 10px; } body.panes #fslot:empty { display: none; }
+  body.panes #fpane .fhead { position: sticky; top: -6px; background: var(--panel); z-index: 2; padding: 4px 0; } body.panes #fslot .ffoot { display: none; }
+  body.panes #vpane { display: flex; flex-direction: column; padding: 8px 6px 0 10px; }
+  body.panes .vhead { flex: none; padding-right: 6px; } body.panes .vbody { flex: 1; min-height: 0; overflow: auto; scrollbar-gutter: stable; padding: 8px 6px 8px 4px; }
+  body.panes #vpane.loose { display: block; overflow: auto; } body.panes #vpane.loose .vbody { overflow: visible; }
+  body.panes #dpane { overflow: auto; } body.panes :is(.backbtn, #trays), body.panes:not(.nodet) #peek { display: none !important; } body.panes.nodet :is(#dpane, #edge-d) { display: none; }
+  body.panes .edge { display: block; position: relative; cursor: col-resize; touch-action: none; background: var(--night); }
+  .edge::before { content: ""; position: absolute; top: 0; bottom: 0; left: 5px; width: 2px; background: var(--dim); }
+  .edge::after { content: ""; position: absolute; top: calc(50% - 18px); left: 3px; width: 6px; height: 36px; border-radius: 3px; background: var(--dim); }
+  .edge:hover::before, .edge:focus-visible::before, .edge.drag::before { width: 6px; left: 3px; background: var(--cyan); } .edge:hover::after, .edge:focus-visible::after, .edge.drag::after { background: var(--cyan); }
+  main .edge:focus-visible { outline-offset: -2px; }
+  @media (pointer: coarse) { .edge { width: 24px; } .edge::before { left: 11px; } .edge::after { left: 9px; } }
+  body:not(.panes) #fslot { display: none; }
+  body:not(.panes) #dpane { display: none; } body.full:not(.panes) #dpane { display: block; position: fixed; inset: 0; z-index: 40; overflow: auto; overscroll-behavior: contain; } body.full:not(.panes) { overflow: hidden; }
+  body:not(.panes) #dpane > :is(#detail, #connect, #compare) { margin: 0 auto; }
+  body:not(.panes) .search { max-width: none; } body:not(.panes) .switch { flex: 1 1 100%; }
+  @media (max-width: 599px) { main { padding-top: 8px; } .switch button { padding: 4px; font-size: calc(var(--sg-scale-sm) * 1rem); } #ask { margin: 6px 0 10px; } #trust > summary { padding: 10px 0; } .lead { margin: 0 0 6px; } }
 </style>
 <link rel="stylesheet" href="../site.css">
 <script src="../reading.js"></script>
 </head>
-<body class="sg-page mode-3d">
+<body class="sg-page mode-easy home">
 <!-- menu -->
 <a class="skip" href="#main">Skip to the main part</a>
 <nav class="site-menu" aria-label="Misread Catcher pages"><ul>
@@ -209,21 +228,17 @@
 <!-- /menu -->
 <main id="main">
 <div class="intro">
-<div>
-<h1>The research graph</h1>
-<p class="lead">Findings from <span id="npapers">100</span> papers, in our own words, with how they connect and where we found nothing.</p>
+<h1>What studies say about reading</h1>
+<p class="lead">What more than 100 research papers add up to, in plain words: what may help you read, what probably doesn't, and what nobody knows yet.</p>
+<p id="plain" role="status" tabindex="-1"></p>
+<div id="only"></div>
 </div>
-<div>
-<p class="trust"><b>Read by AI agents, checked by other AI agents, not by a person.</b></p>
-<p class="small" id="count">Loading…</p>
-<p class="small models" id="nmodels"></p>
-</div>
-<details class="fold" id="trust">
-<summary>How far to trust this</summary>
-<ul id="trustfacts"><li>Loading…</li></ul>
-<p>Found a mistake? Please tell us on <a href="https://github.com/adourish/misread-catcher-app/issues" rel="noopener">the issues page</a> (you need a free GitHub account).</p>
-</details>
-</div>
+<section id="answer" aria-labelledby="aname" hidden></section>
+<section id="ask" aria-labelledby="askname" hidden>
+<h2 id="askname" tabindex="-1">What do you want to do?</h2>
+<div class="asks" id="asks"></div>
+</section>
+<section id="few" aria-labelledby="fewname" hidden></section>
 <section id="explore" aria-label="The findings">
 <div id="fslot"><section id="fpane" aria-labelledby="fname">
 <div class="fhead"><h2 id="fname" tabindex="-1">Filters</h2><button class="sg-btn" id="fclear" type="button" hidden>Clear all</button><button class="sg-btn icon" id="fclose" type="button" aria-label="Close the filters" title="Close the filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
@@ -236,22 +251,29 @@
 <div class="vhead" id="vhead">
 <div class="search" role="search">
 <label class="sg-vh" for="q">Search the findings</label>
-<input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Word, name or year" aria-describedby="qhelp">
+<input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Search: fonts, skimming..." aria-describedby="qhelp">
 <p class="sg-vh" id="qhelp">Results change as you type. Put words in quotes to keep them together. Put a minus before a word to leave it out.</p>
 </div>
-<button class="sg-btn" id="filterbtn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>Filters <span id="filtercount"></span></button>
+<button class="sg-btn" id="morebtn" type="button" aria-expanded="false" aria-controls="ways">More ways to look</button>
+<button class="sg-btn" id="start" type="button" hidden>Back to the questions</button>
+<div id="ways">
 <div class="sg-switch switch" role="group" aria-label="How to look at it">
-<button type="button" data-mode="3d" aria-pressed="true">3D cubes</button>
-<button type="button" data-mode="flat" aria-pressed="false">Cards</button>
-<button type="button" data-mode="list" aria-pressed="false">Plain list</button>
+<button type="button" data-mode="easy" aria-pressed="true">Plain words</button>
+<button type="button" data-mode="3d" aria-pressed="false">3D map</button>
+<button type="button" data-mode="flat" aria-pressed="false">Topic cards</button>
+<button type="button" data-mode="list" aria-pressed="false">Full list</button>
 </div>
-<button class="sg-btn" id="start" type="button">Back to the start</button>
+<button class="sg-btn" id="filterbtn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>Filters and tags <span id="filtercount"></span></button>
+<button class="sg-btn" id="around" type="button">Show me around the map</button>
+<a class="sg-btn" id="shorter" href="../research/">Read the short report</a>
+</div>
 <div class="droprow" id="droprow" role="group" aria-label="Filters"></div>
 <div class="foundbar" id="foundbar">
-<p id="found" role="status" tabindex="-1">Loading…</p>
+<p id="found">Loading…</p>
 <div class="chosen" id="chosen" role="group" aria-label="What you chose" hidden></div>
 <label class="small" id="sortbox" hidden>Order <select id="sort"><option value="best">Best match</option><option value="newest">Newest</option><option value="people">Most people</option><option value="strongest">Strongest</option></select></label>
 </div>
+<div id="answers" role="group" aria-label="Questions that may answer it" hidden></div>
 <p class="small" id="close" role="status"></p>
 <div id="trays"></div>
 </div>
@@ -259,7 +281,7 @@
 <div id="nothing" hidden></div>
 <div id="g3wrap" class="only3d"><canvas id="g3" role="img" tabindex="0" data-src="graph.json" aria-label="The research graph as cubes in 3D. The same things are in the flat cards and the plain list."></canvas></div>
 <div id="peek" class="only3d" hidden></div>
-<p class="small only3d" id="hint">Tap a topic to see what it links to, and tap it again to open it. Drag to turn, and pinch or scroll to come closer.</p>
+<p class="small only3d" id="hint">Press a box, then press it again to open it. Drag to turn. Pinch or scroll to come closer. <button class="go" id="around2" type="button">Show me around</button></p>
 <div id="topiclist" class="only3d"></div>
 <div id="flat"></div>
 <div id="hits" hidden>
@@ -278,22 +300,27 @@
 <section id="connect" hidden aria-live="polite"></section>
 <section id="compare" hidden></section>
 <div id="detail"></div>
-<!-- ways in: app.js puts them in the introduction on a wide screen, and under the search on a phone -->
-<nav class="doors" id="doors" aria-label="Ways in">
-<a class="door" href="#view=list" data-door="search"><b>Search the findings</b><span>Every finding in a plain list, with filters</span></a>
-<a class="door" href="#view=flat" data-door="topics"><b>Browse by topic</b><span>The findings sorted into topics, as cards</span></a>
-<a class="door" href="../research/"><b>The short version</b><span>What the research says, in words</span></a>
-</nav>
 </section>
+</section>
+<details class="fold" id="trust">
+<summary>Read by AI, not checked by a person: how far to trust this</summary>
+<p class="small" id="count">Loading…</p>
+<p class="small models" id="nmodels"></p>
+<ul id="trustfacts"><li>Loading…</li></ul>
+<p>Found a mistake? Please tell us on <a href="https://github.com/adourish/misread-catcher-app/issues" rel="noopener">the issues page</a> (you need a free GitHub account).</p>
+</details>
+<section id="tour" aria-labelledby="tourname" hidden>
+<div aria-live="polite"><h2 id="tourname" tabindex="-1"></h2><p id="toursay"></p></div>
+<div class="acts"><button class="sg-btn main" id="tournext" type="button">Next</button><button class="sg-btn" id="tourskip" type="button">Skip</button></div>
 </section>
 <dialog id="sheet" class="sg-sheet" aria-labelledby="fname"></dialog>
 <div hidden><div id="cubeshow" role="group" aria-label="What the cubes show">
 <button class="sg-chip" type="button" data-show="paper" aria-pressed="false">Papers</button>
-<button class="sg-chip" type="button" data-show="method" aria-pressed="false">Methods</button>
+<button class="sg-chip" type="button" data-show="method" aria-pressed="false">How studies were done</button>
 <button class="sg-chip" type="button" data-show="people" aria-pressed="false">Groups of people</button>
-<button class="sg-chip" type="button" data-show="measure" aria-pressed="false">Measures</button>
+<button class="sg-chip" type="button" data-show="measure" aria-pressed="false">What was measured</button>
 <button class="sg-chip" type="button" data-show="unread" aria-pressed="false">Papers we haven't read</button>
-<button class="sg-chip" type="button" data-show="dataset" aria-pressed="false">Datasets</button>
+<button class="sg-chip" type="button" data-show="dataset" aria-pressed="false">Data behind the studies</button>
 <button class="sg-chip" type="button" data-show="idea" aria-pressed="false">Ideas to test (ours)</button>
 <button class="sg-chip" type="button" data-show="analysis" aria-pressed="false">Our analyses</button>
 <button class="sg-chip" type="button" id="alllinks" aria-pressed="false">Show all links</button>
@@ -302,15 +329,15 @@
 <summary>How to use this</summary>
 <ul>
 <li>Boxes marked “Idea to test (ours, not tested)” are our own ideas, not results, and “Our analysis (not peer reviewed)” marks results we worked out ourselves from open data. Both are hidden until you switch them on, under Filters, “Show in the cubes”.</li>
-<li>Choose how to look: cubes in 3D, flat cards or a plain list. They show the same things.</li>
-<li>Search for a word, tick a tag, or open the other filters. They work the same way in all three views. Ticks in one list mean any of them; two lists together, or a list and a word, mean both. With two tags or more, “All of these” finds only what has every one. Words in quotes are kept together ("repeated word"), and a minus leaves a word out (eye tracking -children).</li>
+<li>Choose how to look: plain words, a 3D map, topic cards or a full list. They show the same things.</li>
+<li>Search for a word, tick a tag, or open the other filters. They work the same way in every view. Ticks in one list mean any of them; two lists together, or a list and a word, mean both. With two tags or more, “All of these” finds only what has every one. Words in quotes are kept together ("repeated word"), and a minus leaves a word out (eye tracking -children).</li>
 <li>The search also looks for word endings, common other words and small typing slips, and says when it did. The tags are worked out by fixed rules from the data, so a few may be wrong.</li>
 <li>Choose a finding to see its numbers, who took part and where it is in the paper.</li>
 <li>On a wide screen the filters, the findings and the details stand side by side. Drag the line between two of them to change their widths, or tab to it and use the arrow keys.</li>
 <li>In the cubes, findings that don't fit your filters go away, and each topic says how many are left.</li>
 <li>To see how two things connect, choose one and press “Start a connection here”, then choose the other and press “Connect to here”.</li>
 <li>In the cubes with a keyboard: the arrows move from box to box, Enter opens a topic, Shift and the arrows turn the view, + and − come closer or go back, and Escape goes back.</li>
-<li>“Back to the start” always takes you back to the beginning.</li>
+<li>“Back to the questions” always takes you back to the beginning.</li>
 </ul>
 </details>
 <details class="fold note" id="gaps">
@@ -320,7 +347,7 @@ not that nothing exists: we read only some of the research. Press a number to se
 <div id="gapgrid"><p class="small">Still loading…</p></div>
 </details>
 <details class="fold note" id="downloads">
-<summary>Download the data</summary>
+<summary>For researchers: download the data</summary>
 <p><a href="../help/">How to use the data, search it with an AI tool, and add to it</a>. <a href="../data/">Raw data from the researchers</a>.</p>
 <p>Each file says when it was made, how it was checked, that AI did the reading, and how to cite it. The spreadsheet
 (CSV) has one row per finding and opens in Excel with accents right. BibTeX and RIS hold the papers, for reference
@@ -341,10 +368,11 @@ results.</p>
 </details>
 </main>
 <footer class="foot">
-<p id="version">Version 5, December 2026<span id="vcount"></span></p>
+<p id="version">Version 6, December 2026<span id="vcount"></span></p>
 <details class="fold" id="changes">
 <summary>What changed</summary>
 <ul>
+<li><b>Version 6, 24 December 2026:</b> the page now opens on questions with short answers in plain words. Every link starts with a line that says what you're looking at. A finding opens in plain words first, with the details for researchers folded under it. The 3D map, the cards, the full list and the filters are one press away, under “More ways to look”. The map draws only the boxes that match, and a short tour explains it.</li>
 <li><b>Version 5, 24 December 2026:</b> the filters, the findings and the details stand side by side on a wide screen. Every filter is now a list you can tick more than one thing in, and works the same in the cubes, the cards and the plain list. Two tags now start as “Any of these”, so an older link with two tags shows more findings than it did; “All of these” gives what it gave before.</li>
 <li><b>Version 4, 24 December 2026:</b> a better search: tags to tap, a search that forgives endings, other words and typing slips, more filters with counts, and results you can read and share. The warning on how far to trust this is now in one place.</li>
 <li><b>Version 3, 23 December 2026:</b> a calmer first screen: one menu shared by every page, one search box and three ways in. The trust line is always shown; the longer notes fold away. Phones open on the topics.</li>

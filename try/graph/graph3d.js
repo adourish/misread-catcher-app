@@ -49,12 +49,12 @@
   };
   var WIDTH = [1.2, 1.4, 2.4, 3.6];
   var FACES = [[[-1, -1, -1], [1, -1, -1], [-1, 1, -1]], [[1, -1, -1], [1, -1, 1], [1, 1, -1]], [[1, -1, 1], [-1, -1, 1], [1, 1, 1]], [[-1, -1, 1], [-1, -1, -1], [-1, 1, 1]]];   // front, right, back, left: top-left, top-right, bottom-left, read from outside
-  var CELL = 150, HW = 56, STACK = 4, PAD = 50, GAPX = 340;   // a stack's footprint, a cube's half-width, cubes per stack, room inside a box, room between boxes
+  var CELL = 150, HW = 56, STACK = 4, PAD = 50, GAPW = 340;   // a stack's footprint, a cube's half-width, cubes per stack, room inside a box, room between boxes
   var EXTRA = [["paper", "Papers"], ["method", "Methods"], ["people", "Groups of people"], ["measure", "Measures"], ["unread", "Papers we haven't read"], ["dataset", "Datasets"], ["idea", "Ideas to test (ours, not tested)"], ["analysis", "Our analyses (not peer reviewed)"]];   // boxes behind the switches
   var C = {}, FAM = "sans-serif", N = [], E = [], by = {}, G = [], gBy = {}, TL = [], W = 0, H = 0, DPR = 1, FOCAL = 900, cols0 = 0;
   var cam = { yaw: 0.5, pitch: 0.5, dist: 4000, tx: 0, ty: 0, tz: 0 }, goal = null, sel = null, hov = null, raf = 0, hits = [];
   var isReady = false, roomH = 0, show = { paper: false, method: false, people: false, measure: false, unread: false, dataset: false, idea: false, analysis: false }, allLinks = false, light = null, kept = null, drawn = [],   // kept: what the search and filters leave, or null when nothing is chosen
-     META = {}, ptrs = {}, drag = null, pinch = null;
+     META = {}, PLAIN = null, close = false, names = [], ptrs = {}, drag = null, pinch = null;
 
   function colours() {
     var s = getComputedStyle(document.documentElement);
@@ -104,10 +104,6 @@
         var ca = a.mainConcept ? a.mainConcept.label : "", cb = b.mainConcept ? b.mainConcept.label : ""; return ca < cb ? -1 : ca > cb ? 1 : a.label < b.label ? -1 : 1;
       });
       g.findings = g.items.filter(function (n) { return n.kind === "finding"; }).length;
-      var st = Math.ceil(g.items.length / STACK); g.cols = Math.ceil(Math.sqrt(st)); g.rows = Math.ceil(st / g.cols);
-      g.h = [(g.cols * CELL) / 2 + PAD, 0, (g.rows * CELL) / 2 + PAD];
-      var tall = 0; for (var s = 0; s < st; s++) { var hh = 0; g.items.slice(s * STACK, s * STACK + STACK).forEach(function (n) { hh += n.h[1] * 2 + 10; }); tall = Math.max(tall, hh); }
-      g.h[1] = Math.max(110, tall / 2 + PAD * .7);
     });
     G.sort(function (a, b) { return (a.extra ? 1 : 0) - (b.extra ? 1 : 0) || b.items.length - a.items.length; });
     // Links between topics: a finding in one topic about an idea in another, or two findings that support or go
@@ -123,10 +119,25 @@
     TL.min = TL.length > 18 ? TL[17].n : 1;   // at most about 18 lines: the pairs sharing the most findings
     TL = TL.filter(function (t) { return t.n >= TL.min; }); TL.min = TL.length ? TL[TL.length - 1].n : 0;
   }
+  function shape(g, list) {   // a box just big enough for its stacks of cubes
+    g.list = list; g.deep = close ? 3 : STACK;
+    var st = Math.ceil(list.length / g.deep); g.cols = Math.ceil(Math.sqrt(st)); g.rows = Math.ceil(st / g.cols);
+    g.h = [(g.cols * CELL) / 2 + PAD, 0, (g.rows * CELL) / 2 + PAD];
+    var tall = 0; for (var s = 0; s < st; s++) { var hh = 0; list.slice(s * g.deep, s * g.deep + g.deep).forEach(function (n) { hh += n.h[1] * 2 + 10; }); tall = Math.max(tall, hh); }
+    g.h[1] = Math.max(close ? 60 : 110, tall / 2 + PAD * .7);
+  }
+  // Drawn close: when a question, a search or a filter is on, only the boxes that match are there, each just big enough for the cubes that match, so they can be large and their names have room.
+  function setClose() { close = !!kept && !light && G.some(function (g) { return !g.extra && g.left > 0; }); return close; }
+  function again() {   // true when the boxes were laid out again, so the view has to be fitted to them
+    var was = close, n = lent.length; if (!setClose() && !was) return false;
+    if (n) lend(null); cols0 = 0; place(); if (n && sel) lend(sel); return true;
+  }
   function place() {   // the topic boxes on the floor in a grid, the three extra boxes in a row behind; cubes in stacks inside
     var cols = W < 600 ? 2 : W > H * 1.7 ? 5 : W < 1000 ? 3 : 4; if (cols === cols0) return; cols0 = cols;
-    var topics = G.filter(function (g) { return !g.extra; }), extras = G.filter(function (g) { return g.extra; });
-    var colW = [], rowD = [], z0 = 0;
+    G.forEach(function (g) { if (!close || g.left > 0 || g.extra) shape(g, close ? g.items.filter(function (n) { return kept.has(n); }) : g.items); });
+    var topics = G.filter(function (g) { return !g.extra && (!close || g.left > 0); }), extras = G.filter(function (g) { return g.extra; });
+    if (close) { topics.sort(function (a, b) { return b.left - a.left; }); if (W < 600 && topics.length < 4) cols = 1; }
+    var colW = [], rowD = [], z0 = 0, GAPX = close ? 90 : GAPW;
     topics.forEach(function (g, i) { var c = i % cols, r = Math.floor(i / cols); colW[c] = Math.max(colW[c] || 0, g.h[0] * 2); rowD[r] = Math.max(rowD[r] || 0, g.h[2] * 2); });
     var xAt = function (c) { var x = 0; for (var j = 0; j < c; j++) x += colW[j] + GAPX; return x + colW[c] / 2; }, zAt = function (r) { var z = 0; for (var j = 0; j < r; j++) z += rowD[j] + GAPX; return z + rowD[r] / 2; };
     var totW = colW.reduce(function (a, b) { return a + b + GAPX; }, -GAPX);
@@ -136,17 +147,18 @@
     extras.forEach(function (g) { g.x = x + g.h[0]; g.z = z0 + g.h[2]; x += g.h[0] * 2 + GAPX; });
     G.forEach(function (g) {
       g.y = -g.h[1];   // sitting on the floor (y is down)
-      var st = Math.ceil(g.items.length / STACK);
+      if (close && !g.extra && !(g.left > 0)) return;
+      var st = Math.ceil(g.list.length / g.deep);
       for (var s = 0; s < st; s++) {
         var c = s % g.cols, r = Math.floor(s / g.cols), cx = g.x - g.h[0] + PAD + c * CELL + CELL / 2, cz = g.z - g.h[2] + PAD + r * CELL + CELL / 2, yb = 0;
-        g.items.slice(s * STACK, s * STACK + STACK).forEach(function (n) { n.x = cx; n.z = cz; n.y = yb - n.h[1] - 4; yb -= n.h[1] * 2 + 10; });
+        g.list.slice(s * g.deep, s * g.deep + g.deep).forEach(function (n) { n.x = cx; n.z = cz; n.y = yb - n.h[1] - 4; yb -= n.h[1] * 2 + 10; });
       }
     });
     // the same middles as before, from z = 0
     var lo = Math.min.apply(null, topics.map(function (g) { return g.z - g.h[2]; })), hi = Math.max.apply(null, G.filter(vis).map(function (g) { return g.z + g.h[2]; }));
     var mid = (lo + hi) / 2; G.forEach(function (g) { g.z -= mid; g.items.forEach(function (n) { n.z -= mid; }); });
   }
-  function vis(g) { return !g.extra || show[g.extra]; }
+  function vis(g) { return (!g.extra || show[g.extra]) && (!close || g.left > 0); }
 
   /* ---------- camera ---------- */
   function proj(x, y, z, c) {   // y is down on the screen, as in the notes map
@@ -177,9 +189,10 @@
     var tall = H > W * 1.2, some = G.filter(live); return fit(some.length ? some : G.filter(vis), tall ? 0.05 : 0.45, tall ? 1.2 : 0.78, W < 600 ? 10 : 24);
   }
   function keep(set) {   // the search and filters: cubes that don't fit go away, and each topic says how many are left
-    kept = set || null;
+    kept = set || null; 
     G.forEach(function (g) { g.left = kept ? g.items.filter(function (n) { return kept.has(n) && (n.kind === "finding" || g.extra || !g.findings); }).length : 0; });
-    if (!calmQ.matches && !sel && !G.some(function (g) { return g.open; })) goal = whole();   // with less motion asked for, the view stays where it is
+    var moved = again(), o = G.filter(function (g) { return g.open; })[0];
+    if ((!calmQ.matches || moved) && !sel && !o) goal = whole(); else if (moved && !sel && o && vis(o)) goal = fit([o], cam.yaw, clamp(cam.pitch, .35, .7), W < 600 ? 10 : 30);   // with less motion asked for, the view stays where it is
     go();
   }
   function home(now) {
@@ -197,7 +210,7 @@
   function lend(n) {
     lent.forEach(function (o) { o.n.x = o.x; o.n.y = o.y; o.n.z = o.z; }); lent = [];
     if (!n || n.kind === "group") return;
-    var away = n.links.map(function (e) { return other(e, n); }).filter(function (o) { return !vis(o.g); });
+    var away = n.links.map(function (e) { return other(e, n); }).filter(function (o) { return !vis(o.g) || close && !kept.has(o); });
     var a = axes(), r = 200 + away.length * 70;
     away.forEach(function (o, i) {
       lent.push({ n: o, x: o.x, y: o.y, z: o.z });
@@ -318,7 +331,7 @@
       var alpha = !related ? .1 : out(n) && n !== sel ? .35 : 1, c = cube(n, alpha, inFront);   // a cube between the camera and the chosen one is drawn as an outline, so it can't hide it
       if (!c) return; hits.push({ o: n, box: bbox(c), d: n.P.d });
       if (inFront) return;
-      if (n !== sel && related && (n === hov || near.has(n) || (light && light.nodes.has(n)) || !focusSet)) labels.push(n);
+      if (n !== sel && related && (n === hov || near.has(n) || (light && light.nodes.has(n)) || !focusSet && (!close || cubes.length < 13 || open.length))) labels.push(n);
     });
     // Names and link words never cover each other: each one is placed at the nearest free spot, moving up or down a
     // little, and left off when there is none (the lists and the panel name everything). The chosen cube's title is
@@ -343,7 +356,7 @@
     lines.forEach(function (t) { if (t.mid) { var w = size(String(t.n), 12) + 6, at = spot(t.mid.x, t.mid.y, w, 20, false); if (at) { pill(String(t.n), at.x, at.y, null); taken.push({ x: at.x, y: at.y, w: w, h: 20 }); } } });
     // topic names: the chosen one and the biggest first; a name that would lie on another is left off (the list carries it)
     boxNames.sort(function (a, b) { return (b.g === sel) - (a.g === sel) || (kept ? b.g.left - a.g.left : 0) || (b.g.findings || 0) - (a.g.findings || 0); }).forEach(function (o) {
-      var args = [o.g.label, (o.b.x0 + o.b.x1) / 2, (o.b.y0 + o.b.y1) / 2, W < 600 ? 15 : 16, false, Math.max(90, (o.b.x1 - o.b.x0) * .9), count(o.g), o.g === sel, !live(o.g)];
+      var args = [o.g.label, (o.b.x0 + o.b.x1) / 2, close ? o.b.y0 - 6 : (o.b.y0 + o.b.y1) / 2, W < 600 ? 15 : 16, false, Math.max(close ? 170 : 90, (o.b.x1 - o.b.x0) * .9), count(o.g), o.g === sel, !live(o.g)];
       var r = tag.apply(null, args.concat([true]));   // measured first
       if (o.g === sel || o.g === hov || free(r.x, r.y, r.w, r.h)) taken.push(tag.apply(null, args));
     });
@@ -355,6 +368,7 @@
     });
     if (light && light.pills) light.edges.forEach(function (e) { if (e.a.P && e.b.P) linkWords(e, e.a.P, e.b.P, false); });
     if (chosen) sel.links.forEach(function (e) { var o = other(e, sel); if (o.P) linkWords(e, sel.P, o.P, false); });
+    names = taken;
     // a link's words go at the first free spot along its line, else nearby, else are left off
     function linkWords(e, a, b, must) {
       var model = function (n) { return n.kind === "finding" && n.links.some(function (l) { return l.rel === "studied-in" && l.a === n && l.b.m.participant === "AI model"; }); };
@@ -481,7 +495,7 @@
     var w0 = W; roomH = room(); W = Math.max(240, wrap.clientWidth); H = roomH ? Math.max(280, roomH - 60) : Math.round(W < 600 ? Math.max(420, Math.min(innerHeight * 0.72, W * 1.3)) : Math.max(480, Math.min(innerHeight * 0.78, 860)));
     DPR = window.devicePixelRatio || 1; FOCAL = Math.min(W, H) * 1.1;
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cv.style.width = W + "px"; cv.style.height = H + "px";
-    var c0 = cols0; place(); if (c0 && c0 !== cols0 && !sel && !G.some(function (g) { return g.open; })) home(true);
+    var c0 = cols0, was = close; if (N.length && setClose() !== was) cols0 = 0; place(); if (was !== close) c0 = -1; if (c0 && c0 !== cols0 && !sel && !G.some(function (g) { return g.open; })) home(true);
     else if ((sel || G.some(function (g) { return g.open; })) && Math.abs(w0 - W) > 100) {   // the details opened or closed beside the cubes: what is chosen is brought back into view
       var o = G.filter(function (g) { return g.open; })[0];
       if (sel && sel.kind !== "group") { goal = fit([sel].concat(sel.links.map(function (e) { return other(e, sel); })), cam.yaw, cam.pitch, W < 600 ? 34 : 60); goal.dist = Math.max(goal.dist, 420); } else goal = o ? fit([o], cam.yaw, clamp(cam.pitch, .35, .7), W < 600 ? 10 : 30) : whole();
@@ -493,16 +507,19 @@
     if (!G.some(function (g) { return g.open; }) && !sel) home(); else draw();
   }
   function setLight(l, fly) {   // light up a set of cubes (and links): l = { nodes: Set, edges: [], must, pills } or null
-    light = l && l.nodes.size ? l : null;
+    light = l && l.nodes.size ? l : null; again();
     if (light && fly) { goal = fit(Array.from(light.nodes), cam.yaw, cam.pitch, W < 600 ? 30 : 60); goal.dist = Math.max(goal.dist, 420); }
     go();
   }
-  window.Graph3D = { isReady: function () { return isReady; }, light: setLight, keep: keep, drawn: function () { return drawn.filter(function (n) { return n.kind === "finding" && (!kept || kept.has(n)); }).map(function (n) { return n.id; }); }, left: function () { return kept ? G.filter(function (g) { return !g.extra; }).map(function (g) { return [g.label, count(g)]; }) : null; }, meta: function () { return META; }, minLink: function () { return TL.min; }, allLinks: function (on) { allLinks = on; draw(); }, chosen: function () { return sel; }, openTopic: function () { return G.filter(function (g) { return g.open; })[0] || null; }, shown: function (k) { return show[k]; }, choose: choose, home: home, open: function (label) { if (gBy[label]) openGroup(gBy[label]); }, show: setShow,
+  window.Graph3D = { isReady: function () { return isReady; }, plain: function () { return PLAIN; }, names: function () { return names; }, boxes: function () { return drawn.filter(function (n) { return n.P; }).map(function (n) { var b = bbox(corners(n)); return b ? b.x1 - b.x0 : 0; }); }, showing: function () { return G.filter(vis).map(function (g) { return g.label; }); }, light: setLight, keep: keep, drawn: function () { return drawn.filter(function (n) { return n.kind === "finding" && (!kept || kept.has(n)); }).map(function (n) { return n.id; }); }, left: function () { return kept ? G.filter(function (g) { return !g.extra; }).map(function (g) { return [g.label, count(g)]; }) : null; }, meta: function () { return META; }, minLink: function () { return TL.min; }, allLinks: function (on) { allLinks = on; draw(); }, chosen: function () { return sel; }, openTopic: function () { return G.filter(function (g) { return g.open; })[0] || null; }, shown: function (k) { return show[k]; }, choose: choose, home: home, open: function (label) { if (gBy[label]) openGroup(gBy[label]); }, show: setShow,
     byId: function (id) { return by[id]; }, nodes: function () { return N; }, edges: function () { return E; }, groups: function () { return G; }, LINK: LINK, KIND: KIND };
 
   var src = (new URLSearchParams(location.search).get("data") || cv.dataset.src || "graph.json");
   if (!/^[\w.-]+\.json$/.test(src)) src = "graph.json";   // only a file beside this page
-  fetch(src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+  // The questions and plain words come in with the data. Without them the page still works: it only has no questions.
+  var words = fetch("plain.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  Promise.all([fetch(src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }), words]).then(function (both) {
+    var data = both[0]; PLAIN = both[1];
     colours(); load(data); size(); home(true);
     var topics = G.filter(function (g) { return !g.extra; }).length;
     var findings = N.filter(function (n) { return n.kind === "finding"; }).length, papers = N.filter(function (n) { return n.kind === "paper" && n.m.read !== "none"; }).length;   // in words a visitor knows: findings and papers we read

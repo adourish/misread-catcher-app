@@ -1,0 +1,756 @@
+{
+ "about": "The questions on the research graph page, each with an answer that adds the studies up, in plain words. Every part names the findings it rests on (ids in research/graph.json). check_page.py fails if an id is missing, if two findings said to agree or disagree have no such link in the graph, or if an answer uses a topic with a caution (medicine): those stay as evidence only. 'side' says which way a group of studies points. 'say' holds a plainer sentence for a finding that is hard to read; the first wording stays under 'The details, for researchers'. 'words' explains hard words when a finding uses them. 'labels' holds everyday names for a few boxes and tags.",
+ "note": "AI wrote this answer from the studies below. No scientist has checked it. The ideas to try are things to judge for yourself, not advice.",
+ "groups": [
+  "Read with less effort",
+  "Miss less",
+  "Remember more",
+  "Help a child"
+ ],
+ "questions": [
+  {
+   "id": "fonts",
+   "group": 0,
+   "tags": [
+    "fonts"
+   ],
+   "ask": "Do special fonts or bigger print help?",
+   "answer": "Special fonts for dyslexia: the studies add up to no clear gain. Bigger print: there are signs that it's easier on the eyes, and people like it.",
+   "adds": [
+    {
+     "side": "no difference",
+     "text": "15 studies put together found that dyslexia fonts made no clear difference to how fast or how correctly people read. We also read two single studies in full, and neither found a gain. At least one of the two is among the 15.",
+     "ids": [
+      "f-azzarello2026-1",
+      "f-franzen2021-2",
+      "f-rello2013-6"
+     ]
+    },
+    {
+     "side": "unclear",
+     "text": "The 15 didn't all say the same. Their results varied more than luck would explain.",
+     "ids": [
+      "f-azzarello2026-2"
+     ]
+    },
+    {
+     "side": "for",
+     "text": "Bigger print did better. In two studies by one team, people's eyes rested for less time on each spot in large print, and most people picked one of the two largest sizes.",
+     "ids": [
+      "f-rello2012-2",
+      "f-rello2015-2",
+      "f-rello2015-3"
+     ]
+    }
+   ],
+   "links": [],
+   "sure": "Somewhat sure about the fonts. The paper on 15 studies carries the most weight, because it covers the most people, mostly children. We could read only part of it. Less sure about bigger print: those studies are small, and they measured how long the eyes rest, not speed or understanding.",
+   "try": [
+    {
+     "text": "Make the text bigger on your screen and see if it feels easier. People in these studies mostly picked 22 or 26 point.",
+     "ids": [
+      "f-rello2012-2",
+      "f-rello2015-3"
+     ]
+    }
+   ],
+   "skip": [
+    {
+     "text": "Looking for a special font so that you can read faster. If you just like how one looks, that's a different thing: in one study, liking a font had almost nothing to do with reading speed.",
+     "ids": [
+      "f-azzarello2026-1",
+      "f-rello2013-8"
+     ]
+    }
+   ],
+   "unknown": "Whether a special font helps some people and not others. Whether bigger print helps people read faster or understand more.",
+   "findings": [
+    "f-azzarello2026-1",
+    "f-franzen2021-2",
+    "f-rello2013-6",
+    "f-azzarello2026-2",
+    "f-rello2012-2",
+    "f-rello2015-2",
+    "f-rello2015-3",
+    "f-rello2013-8"
+   ]
+  },
+  {
+   "id": "bold",
+   "group": 0,
+   "tags": [],
+   "ask": "Does bold text help?",
+   "answer": "Bold first letters don't make reading faster: three studies agree. Bold key words might help people with dyslexia understand more, but that rests on one weak study.",
+   "adds": [
+    {
+     "side": "no difference",
+     "text": "Three studies tested text with the first letters of every word in bold. Two were in a lab, and one was online with adults who have dyslexia or think they do. None of them found faster reading.",
+     "ids": [
+      "f-parker2026-4",
+      "f-beelders2025-1",
+      "f-zhao2025-3"
+     ]
+    },
+    {
+     "side": "for",
+     "text": "One study made only the key words bold. Readers with dyslexia got every question right, which was more than on plain text. It didn't make them faster.",
+     "ids": [
+      "f-rello2014-3",
+      "f-rello2014-2"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "kind": "agree",
+     "a": "f-parker2026-4",
+     "b": "f-beelders2025-1",
+     "text": "These two agree. Single sentences took the same time with and without bold first letters, and so did a longer story."
+    },
+    {
+     "kind": "agree",
+     "a": "f-zhao2025-3",
+     "b": "f-beelders2025-1",
+     "text": "These two agree too, though the people were different: one had adults with dyslexia, the other didn't ask."
+    }
+   ],
+   "sure": "Quite sure about bold first letters and speed, for adults who read well. The study of 90 adults carries the most weight, because its authors wrote down what they would test before they started. Not sure at all about bold key words: that study used two short texts with three questions each, and some of its numbers don't add up.",
+   "try": [
+    {
+     "text": "When you write notes, make a few key words bold and see if it helps you. In that study, people with and without dyslexia said it helped them a little.",
+     "ids": [
+      "f-rello2014-4",
+      "f-rello2014-3"
+     ]
+    }
+   ],
+   "skip": [
+    {
+     "text": "Apps that make the first letters of every word bold, if what you want is to read faster.",
+     "ids": [
+      "f-parker2026-4",
+      "f-beelders2025-1",
+      "f-zhao2025-3"
+     ]
+    }
+   ],
+   "unknown": "Whether bold first letters help children with dyslexia read faster: we found no study. Whether weeks of practice would change anything: these studies each tested it in one short session.",
+   "findings": [
+    "f-parker2026-4",
+    "f-beelders2025-1",
+    "f-zhao2025-3",
+    "f-rello2014-3",
+    "f-rello2014-2",
+    "f-rello2014-4"
+   ]
+  },
+  {
+   "id": "small-words",
+   "group": 1,
+   "tags": [
+    "missed"
+   ],
+   "ask": "Why do people miss small words?",
+   "answer": "People often miss mistakes in small words, even when they're looking for them. The best explanation so far is that these words are so common that we see what we expect to see.",
+   "adds": [
+    {
+     "side": "for",
+     "text": "Four studies agree that it happens. People missed a doubled “the” about half of the time. In whole news articles, the typical reader found only 1 of 9 small mistakes.",
+     "ids": [
+      "f-staub2018-1",
+      "f-bentley2026-3",
+      "f-staubmcmurray2024-1",
+      "f-staub2024-1"
+     ]
+    },
+    {
+     "side": "for",
+     "text": "Being common seems to matter more than being small. When other words were just as common, people missed them just as often.",
+     "ids": [
+      "f-bentley2026-4"
+     ]
+    },
+    {
+     "side": "unclear",
+     "text": "The studies disagree on whether words that are easy to guess get missed more. One says yes. Another found little difference.",
+     "ids": [
+      "f-staubmcmurray2024-4",
+      "f-bentley2026-5"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "kind": "agree",
+     "a": "f-bentley2026-3",
+     "b": "f-staub2018-1",
+     "text": "These two agree almost exactly on how often a doubled “the” is missed. One was online and one was in a lab."
+    },
+    {
+     "kind": "agree",
+     "a": "f-staub2024-1",
+     "b": "f-staub2018-1",
+     "text": "Both found that small mistakes slip past. People missed even more in a whole article, maybe because nobody asked them about each sentence."
+    },
+    {
+     "kind": "limit",
+     "a": "f-bentley2026-4",
+     "b": "f-staub2018-1",
+     "text": "The first study puts a limit on the second. Small words are missed more than other words mainly when the other words are less common."
+    }
+   ],
+   "sure": "Quite sure that it happens: all four studies came out the same way, in a lab and online. But one researcher took part in all four, so it isn't four separate teams agreeing. Much less sure why it happens.",
+   "try": [
+    {
+     "text": "When it matters, read the text again just to look for mistakes, and take your time. People who were asked to read for meaning caught fewer misspellings than people who were asked to look for them. People who spent longer tended to find more, though that doesn't prove the time was the reason.",
+     "ids": [
+      "f-harris2016-5",
+      "f-burgoyne2023-6"
+     ]
+    }
+   ],
+   "skip": [
+    {
+     "text": "Counting on one quick read to catch small mistakes, or blaming yourself for not looking. Even when people's eyes landed on both copies of a doubled “the”, they missed about a third of them.",
+     "ids": [
+      "f-staub2018-2"
+     ]
+    }
+   ],
+   "unknown": "Whether people with dyslexia or ADHD miss mistakes in small words more often, less often or about the same. We found no study.",
+   "findings": [
+    "f-staub2018-1",
+    "f-bentley2026-3",
+    "f-staubmcmurray2024-1",
+    "f-staub2024-1",
+    "f-bentley2026-4",
+    "f-staubmcmurray2024-4",
+    "f-bentley2026-5",
+    "f-harris2016-5",
+    "f-burgoyne2023-6",
+    "f-staub2018-2"
+   ]
+  },
+  {
+   "id": "skipping",
+   "group": 1,
+   "tags": [
+    "dyslexia"
+   ],
+   "ask": "Do people with dyslexia skip words?",
+   "answer": "They skip fewer words than other readers, not more. They read more slowly because they look at more of the words, and for longer.",
+   "adds": [
+    {
+     "side": "for",
+     "text": "Three studies found fewer skipped words with dyslexia. Between them they tested reading in German, Dutch and English.",
+     "ids": [
+      "f-hawelka2010-2",
+      "f-deco2026-2",
+      "f-franzen2021-5"
+     ]
+    },
+    {
+     "side": "unclear",
+     "text": "Two papers looked at the same Danish readers, so we count them as one study. Both saw fewer skipped words, but one says the difference could be chance. The other worked out that most of the extra reading time comes from looking longer at each word.",
+     "ids": [
+      "f-reich2024-3",
+      "f-rydeljohnston2025-1",
+      "f-rydeljohnston2025-5"
+     ]
+    },
+    {
+     "side": "unclear",
+     "text": "The studies disagree on understanding. In one, adults with dyslexia got about as many answers right as others. In another, they got fewer.",
+     "ids": [
+      "f-franzen2021-3",
+      "f-deco2026-1"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "kind": "agree",
+     "a": "f-deco2026-2",
+     "b": "f-franzen2021-5",
+     "text": "These two agree on skipping. One used a whole novel, and the other used short paragraphs."
+    },
+    {
+     "kind": "disagree",
+     "a": "f-deco2026-1",
+     "b": "f-franzen2021-3",
+     "text": "The same two disagree on understanding, maybe because the questions were different. The novel study also compared its readers with a group from an earlier study."
+    }
+   ],
+   "sure": "Quite sure for adults and older teenagers. The German study and the novel study carry the most weight, because the difference was large and clear in both. But each had fewer than 20 people with dyslexia.",
+   "try": [],
+   "skip": [
+    {
+     "text": "Worrying that you skip words because you have dyslexia. On average, these readers skipped fewer than others.",
+     "ids": [
+      "f-hawelka2010-2",
+      "f-deco2026-2"
+     ]
+    }
+   ],
+   "unknown": "Whether this is true for children: we found no study of skipped words in children with dyslexia. How often words are misread: looking at a word isn't the same as reading it right.",
+   "findings": [
+    "f-hawelka2010-2",
+    "f-deco2026-2",
+    "f-franzen2021-5",
+    "f-reich2024-3",
+    "f-rydeljohnston2025-1",
+    "f-rydeljohnston2025-5",
+    "f-franzen2021-3",
+    "f-deco2026-1"
+   ]
+  },
+  {
+   "id": "marking",
+   "group": 2,
+   "tags": [
+    "marks"
+   ],
+   "ask": "Do highlighting and headings help?",
+   "answer": "Highlighting helps only sometimes, and marking less may work better than marking a lot. Headings written as questions helped students understand more in one small study.",
+   "adds": [
+    {
+     "side": "for",
+     "text": "In one study, people could highlight only about 1 word in 10. The next day they got more answers right than people who could highlight as much as they liked, or not at all.",
+     "ids": [
+      "f-joshi2024-1"
+     ]
+    },
+    {
+     "side": "no difference",
+     "text": "Two studies found no clear gain from text that was already marked, by an expert in one and by AI in the other. In the first, highlighting it yourself didn't help either.",
+     "ids": [
+      "f-mason2024-1",
+      "f-zhao2025-2"
+     ]
+    },
+    {
+     "side": "against",
+     "text": "An older study found that marks in the wrong places lowered test scores.",
+     "ids": [
+      "f-silvers1997-1"
+     ]
+    },
+    {
+     "side": "for",
+     "text": "With headings written as questions, students got nearly twice as many of the harder questions right. It didn't clearly help them remember details.",
+     "ids": [
+      "f-prinzweiss2023-1",
+      "f-prinzweiss2023-2"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "kind": "agree",
+     "a": "f-zhao2025-2",
+     "b": "f-mason2024-1",
+     "text": "These two agree: marks made by someone else, or by AI, didn't clearly raise scores."
+    }
+   ],
+   "sure": "Not very sure. No single study here is strong. A paper by Ponce, Mayer and Méndez that put many studies together did find a gain from marks made for the reader. We've read only its summary, and it isn't in our list yet, so this answer may change. The highlighting studies may disagree because only one set a limit on how much people could mark. In that one, people could also see their marks during the test. In the headings study, the headings were much like the questions that came later. We read only the summary of the older study.",
+   "try": [
+    {
+     "text": "Highlight less. Set a small limit for yourself, about 1 word in 10, and see if you remember more.",
+     "ids": [
+      "f-joshi2024-1"
+     ]
+    },
+    {
+     "text": "Write a question above each part of your notes, and see if it helps you follow the ideas.",
+     "ids": [
+      "f-prinzweiss2023-1"
+     ]
+    }
+   ],
+   "skip": [
+    {
+     "text": "Highlighting nearly everything, or trusting marks that someone else left in a book.",
+     "ids": [
+      "f-joshi2024-1",
+      "f-silvers1997-1"
+     ]
+    }
+   ],
+   "unknown": "Whether marks chosen by a tool help with misread words. Nobody we found has tested that, and it includes our own tool. We also found no study of people with dyslexia or ADHD doing their own highlighting.",
+   "findings": [
+    "f-joshi2024-1",
+    "f-mason2024-1",
+    "f-zhao2025-2",
+    "f-silvers1997-1",
+    "f-prinzweiss2023-1",
+    "f-prinzweiss2023-2"
+   ]
+  },
+  {
+   "id": "skimming",
+   "group": 2,
+   "tags": [
+    "skimming"
+   ],
+   "ask": "Does skimming work?",
+   "answer": "Yes, for the main idea when time is short. It costs a little understanding, and it doesn't help with small details.",
+   "adds": [
+    {
+     "side": "for",
+     "text": "In two of four tests by one team, people who skimmed a whole text remembered its main ideas better than people who read only half of it.",
+     "ids": [
+      "f-duggan2009-1",
+      "f-duggan2009-8"
+     ]
+    },
+    {
+     "side": "no difference",
+     "text": "In the other two tests, skimming was no better. In one, it was hard to move between the pages. In the other, people read half of every paragraph instead, and that worked about as well.",
+     "ids": [
+      "f-duggan2009-9",
+      "f-duggan2009-5"
+     ]
+    },
+    {
+     "side": "no difference",
+     "text": "Skimming was no better than reading half the text for small details.",
+     "ids": [
+      "f-duggan2009-2"
+     ]
+    },
+    {
+     "side": "against",
+     "text": "People told to skim took about half the time, but got a few more simple questions wrong: 86 in 100 right, against 91 when they read normally.",
+     "ids": [
+      "f-fitzsimmons2020-1",
+      "f-jayes2022-7"
+     ]
+    }
+   ],
+   "links": [],
+   "sure": "Somewhat sure. Every test here is small, with about 30 people. The two papers on time and simple questions used the same recordings, so we count them as one study. No study carries much more weight than the others.",
+   "try": [
+    {
+     "text": "When time is short, skim all of a text instead of reading only half of it. Or read just the first half of each paragraph. Then see if you can say what the main point was.",
+     "ids": [
+      "f-duggan2009-1",
+      "f-duggan2009-5"
+     ]
+    }
+   ],
+   "skip": [
+    {
+     "text": "Skimming when the small details matter.",
+     "ids": [
+      "f-duggan2009-2"
+     ]
+    }
+   ],
+   "unknown": "How well skimming works for people with dyslexia or ADHD. We found no study of how much they understand when they skim.",
+   "findings": [
+    "f-duggan2009-1",
+    "f-duggan2009-8",
+    "f-duggan2009-9",
+    "f-duggan2009-5",
+    "f-duggan2009-2",
+    "f-fitzsimmons2020-1",
+    "f-jayes2022-7"
+   ]
+  },
+  {
+   "id": "listening",
+   "group": 3,
+   "tags": [
+    "listening",
+    "children"
+   ],
+   "ask": "Is it easier to listen than to read?",
+   "answer": "Hearing the words while seeing them seems to help children understand a little more. Two studies agree, but both are small.",
+   "adds": [
+    {
+     "side": "for",
+     "text": "Two studies, with 70 and 10 children, found more right answers when a voice read the text along with them. In the larger one, children with and without dyslexia gained about the same.",
+     "ids": [
+      "f-bonifacci2022-1",
+      "f-keelor2020-1"
+     ]
+    },
+    {
+     "side": "for",
+     "text": "College students with dyslexia remembered more of a short lesson when they heard it than when they read it. Other students remembered about the same both ways.",
+     "ids": [
+      "f-kim2018-2",
+      "f-kim2018-1"
+     ]
+    },
+    {
+     "side": "unclear",
+     "text": "With children, only the study of 10 tested listening without seeing the words, and it couldn't tell which was better.",
+     "ids": [
+      "f-keelor2020-3"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "kind": "agree",
+     "a": "f-bonifacci2022-1",
+     "b": "f-keelor2020-1",
+     "text": "These two agree that a voice helps children who find reading hard. One used a recorded person, and the other used a computer voice."
+    },
+    {
+     "kind": "disagree",
+     "a": "f-bonifacci2022-1",
+     "b": "f-kim2018-1",
+     "text": "These two disagree on who gains. In one, a voice helped children with and without dyslexia about the same. In the other, it closed the gap between students with dyslexia and the rest. Maybe that's because one tested children with stories, and the other tested college students with one short, timed lesson."
+    }
+   ],
+   "sure": "Somewhat sure. The study of 70 children carries the most weight, and its gain was small: about 6 more right answers in 100. The study of 10 children is too small to count for much on its own.",
+   "try": [
+    {
+     "text": "Let a child hear a story while they follow the words, then talk about it, and see if they follow more. A read-aloud button or an audiobook next to the book can do this. In one study, children with dyslexia also said they felt more focused with the voice on.",
+     "ids": [
+      "f-bonifacci2022-1",
+      "f-bonifacci2022-2"
+     ]
+    }
+   ],
+   "skip": [
+    {
+     "text": "Choosing a read-aloud tool just because it highlights each word or reads faster. In the study of 10 children, neither made a difference, but that study is tiny.",
+     "ids": [
+      "f-keelor2020-2"
+     ]
+    }
+   ],
+   "unknown": "Whether a voice helps a child become a better reader over months. These studies each tested only a story or two. Whether listening alone works as well for children as hearing and seeing the words together.",
+   "findings": [
+    "f-bonifacci2022-1",
+    "f-keelor2020-1",
+    "f-kim2018-2",
+    "f-kim2018-1",
+    "f-keelor2020-3",
+    "f-bonifacci2022-2",
+    "f-keelor2020-2"
+   ]
+  },
+  {
+   "id": "adhd",
+   "group": 3,
+   "tags": [
+    "adhd"
+   ],
+   "ask": "What do we know about ADHD and reading?",
+   "answer": "People with ADHD often understand less of what they read, but not always. A lot depends on how they're tested.",
+   "adds": [
+    {
+     "side": "for",
+     "text": "One review looked at 34 studies of children, teenagers and adults. In 24 of them, the group with ADHD did worse on at least one test of understanding.",
+     "ids": [
+      "f-parks2022-1"
+     ]
+    },
+    {
+     "side": "no difference",
+     "text": "In the other 10 studies, there was no clear difference on any test.",
+     "ids": [
+      "f-parks2022-1"
+     ]
+    },
+    {
+     "side": "unclear",
+     "text": "The kind of test mattered. All 5 studies that asked people to retell a story or give its main idea found a gap. With questions after reading, 15 of 24 studies did.",
+     "ids": [
+      "f-parks2022-7",
+      "f-parks2022-3"
+     ]
+    },
+    {
+     "side": "against",
+     "text": "In one study of 76 students, those with ADHD got more answers right than the others. The authors think that's because of how the two groups were chosen.",
+     "ids": [
+      "f-moussaoui2025-1"
+     ]
+    }
+   ],
+   "links": [],
+   "sure": "Somewhat sure. The review carries nearly all the weight, but we could read only its summary and tables. It counts small and large studies the same, so “24 of 34” isn't a score.",
+   "try": [
+    {
+     "text": "An app that shows one word at a time in the middle of the screen, to see if it helps you follow. In one study of students, those with ADHD got a few more answers right that way. We found no other study of it with ADHD.",
+     "ids": [
+      "f-moussaoui2025-2",
+      "f-moussaoui2025-3"
+     ]
+    }
+   ],
+   "skip": [
+    {
+     "text": "Judging how well a child with ADHD reads from one test. Another kind of test may say something different.",
+     "ids": [
+      "f-parks2022-7"
+     ]
+    }
+   ],
+   "unknown": "Whether showing one word at a time helps children, or helps with everyday reading. This page gives no answer about medicine: that's a question for a doctor.",
+   "findings": [
+    "f-parks2022-1",
+    "f-parks2022-7",
+    "f-parks2022-3",
+    "f-moussaoui2025-1",
+    "f-moussaoui2025-2",
+    "f-moussaoui2025-3"
+   ]
+  }
+ ],
+ "say": {
+  "f-sherigar2023-1": "A search for studies of how children with ADHD move their eyes found only 12 good enough to use, and all of them were small.",
+  "f-sherigar2023-2": "When children with ADHD were told to look away from something, they looked at it by mistake much more often than other children did.",
+  "f-sherigar2023-3": "We can't tell if children with ADHD are slower to look at something new. The studies disagree a lot.",
+  "f-sherigar2023-4": "When children had to look at a spot they remembered, those with ADHD looked too early more often than other children.",
+  "f-sherigar2023-5": "When the job was just to look at something, children with ADHD did about as well as other children.",
+  "f-sherigar2023-6": "In one study, children with ADHD read more slowly than other children, and their eyes stopped more often on the way.",
+  "f-sherigar2023-7": "When children tried to keep their eyes still, those with ADHD moved them by accident more often than other children.",
+  "f-sherigar2023-8": "Apart from looking the wrong way more often, there is little firm proof that children with ADHD have trouble moving their eyes. The studies are few, and their results differ a lot.",
+  "f-moussaoui2025-2": "Showing one word at a time in the middle of the screen helped students with ADHD, compared with other students and with two other ways of showing the text.",
+  "f-parker2026-4": "Sentences took the same time to read with bold letters in every word, at the start or in the middle, as in plain text. The researchers chose which letters were bold.",
+  "f-parker2026-6": "More people found plain text the easiest to read (43 of 90) than text with bold first letters (31) or bold middle letters (16). How much they liked a style had no link with how fast they read it.",
+  "f-staubmcmurray2024-1": "When a small word was left out or printed twice in a sentence, people missed the mistake more than a third of the time.",
+  "f-hawelka2010-2": "Readers with dyslexia skipped far fewer words, and looked at far more words more than once.",
+  "f-rydeljohnston2025-1": "Reading Danish texts, people with dyslexia read more slowly, skipped fewer words and looked at each word for longer. They got about as many answers right as other readers.",
+  "f-franzen2021-2": "A font made for dyslexia (OpenDyslexic) didn't change how long people took to read, with or without dyslexia.",
+  "f-rello2013-6": "Two fonts made for dyslexia didn't help or hurt reading, compared with ordinary fonts.",
+  "f-rello2012-2": "In large print, people's eyes rested for much less time on each spot than in small print. Most picked the largest size.",
+  "f-rello2014-2": "Printing the key words in bold didn't change how long people took to read, with or without dyslexia.",
+  "f-staubmcmurray2024-4": "People missed a mistake in a small word more often when the word was easy to guess from the words before it.",
+  "f-bentley2026-4": "When grammar words and other words were equally short and equally common, people missed both kinds of doubled word more than 40% of the time.",
+  "f-bentley2026-5": "People often missed doubled common words even when the words were hard to guess. Being easy to guess made little difference.",
+  "f-azzarello2026-1": "Put together, 15 studies found that fonts made for dyslexia made no clear difference to reading speed or to mistakes, compared with ordinary fonts.",
+  "f-azzarello2026-2": "The 15 studies of dyslexia fonts gave very different results, more than luck would explain. A new study could find anything from a clear harm to a clear help.",
+  "f-rello2015-2": "In larger print, people's eyes rested for less time on each spot, with and without dyslexia. The two largest sizes clearly beat the smallest.",
+  "f-beelders2025-1": "Adults read a story at the same speed with and without bold first letters.",
+  "f-zhao2025-3": "Adults with dyslexia, or who think they have it, took about the same time to read a text with AI marks, with bold first letters, or with neither.",
+  "f-zhao2025-2": "Adults with dyslexia, or who think they have it, got about the same number of questions right after a text with AI marks, with bold first letters, or with neither.",
+  "f-rello2014-3": "Readers with dyslexia got every question right when the key words were bold, more than on plain text. Readers without dyslexia showed no clear change.",
+  "f-bentley2026-3": "People missed a doubled small word, such as “the”, about half of the time. They missed other doubled words in the same sentences about 1 time in 10.",
+  "f-staub2018-1": "Told to look out for mistakes, people still noticed a doubled “the” in fewer than half of the sentences. They noticed a missing “the” in about two thirds, and a doubled noun in 9 out of 10.",
+  "f-staub2018-2": "Even when people's eyes landed on both copies of a doubled “the”, they missed it about a third of the time. When they looked at only one copy, they missed it more.",
+  "f-harris2016-5": "People told to read for meaning caught far fewer misspellings than people in the other tests, who were asked to look for them.",
+  "f-burgoyne2023-6": "Students who spent longer checking a text, and whose eyes stopped more often, tended to find more of the mistakes. Two of the six checks fell just short.",
+  "f-deco2026-1": "After each chapter of a novel, students with dyslexia got fewer questions right than an earlier group without dyslexia.",
+  "f-franzen2021-3": "People with and without dyslexia did about as well on one simple question after each short text.",
+  "f-reich2024-3": "Readers with dyslexia skipped fewer words than others who read in their own language, but the difference could be chance.",
+  "f-rydeljohnston2025-5": "Readers with dyslexia took longer on each word. About two thirds of the extra time came from looking longer, and about one third from skipping fewer words.",
+  "f-joshi2024-1": "People who could highlight at most 150 words of a story got more questions right the next day than people who couldn't highlight, or who could highlight as much as they liked. Everyone chose their own highlights.",
+  "f-prinzweiss2023-1": "Students whose texts had questions as headings got more of the harder questions right, the ones where you have to join ideas together.",
+  "f-mason2024-1": "Highlighting a text yourself, or reading one that was already highlighted, didn't lead to better scores than plain reading.",
+  "f-duggan2009-1": "When there was only time for half of a text, people who skimmed all of it remembered the main ideas better than people who read one half normally.",
+  "f-duggan2009-8": "On a website where it was easy to move between pages, people who skimmed again remembered the main ideas better than people who read half of the text.",
+  "f-duggan2009-9": "On a website where it was hard to move between pages, people who skimmed remembered no more than people who read half of the text.",
+  "f-duggan2009-2": "Skimming didn't help people remember small details, or work out things the text only hinted at, any better than reading half of it.",
+  "f-bonifacci2022-1": "Children got more questions right when a voice read the text while each word lit up than when they read silently. Children with and without dyslexia gained about the same.",
+  "f-bonifacci2022-2": "Children said they felt more focused with the voice on. That came mainly from the children with dyslexia.",
+  "f-keelor2020-3": "Children got the fewest questions right after reading silently on their own. Just listening, reading aloud, and reading with a voice all came out about the same as each other.",
+  "f-keelor2020-2": "Lighting up each word, or making the voice faster, made no difference to children's scores.",
+  "f-kim2018-1": "When a short lesson was written, students with dyslexia remembered less than other students. When it was spoken, there was no clear gap.",
+  "f-kim2018-2": "Students with dyslexia who heard a lesson with pictures remembered more than those who read it with pictures. Hearing and reading it together gave a smaller gain that could be chance.",
+  "f-parks2022-1": "Taken together, the studies suggest that people with ADHD understand less of what they read. But about a third of the studies found no clear gap on any test.",
+  "f-parks2022-3": "When people answered questions after reading, most studies found that the group with ADHD did worse. More than a third didn't.",
+  "f-parks2022-7": "Whether people with ADHD seem to understand less depends on how it is measured, the authors say.",
+  "f-moussaoui2025-1": "In this study, students with ADHD got more questions right than the other students. The authors think that is because of how the two groups were chosen.",
+  "f-moussaoui2025-3": "Students with ADHD did better when words came up one at a time in the middle of the screen. The other students may have done a little worse with it, but that could be chance."
+ },
+ "words": [
+  [
+   "fixations?|fixated|fixating",
+   "fixation",
+   "a short stop of the eyes while reading"
+  ],
+  [
+   "saccades?",
+   "saccade",
+   "a quick jump of the eyes from one spot to the next"
+  ],
+  [
+   "antisaccade",
+   "antisaccade task",
+   "a test where you must look away from something, not at it"
+  ],
+  [
+   "function words?",
+   "function word",
+   "a small grammar word, such as “the”, “of” or “to”"
+  ],
+  [
+   "content words?",
+   "content word",
+   "a word that carries the meaning, such as “dog” or “run”"
+  ],
+  [
+   "pooled|meta-analysis",
+   "pooled",
+   "the results of several studies added together"
+  ],
+  [
+   "controls",
+   "controls",
+   "the people in a study it compares with, here people without the condition"
+  ],
+  [
+   "go-past time",
+   "go-past time",
+   "the time from first landing on a word until the eyes move past it"
+  ],
+  [
+   "surprisal",
+   "surprisal",
+   "how unexpected a word is where it stands"
+  ],
+  [
+   "corpus",
+   "corpus",
+   "a large collection of texts or recordings"
+  ],
+  [
+   "Bionic Reading|Bionic",
+   "Bionic Reading",
+   "text with the first letters of each word in bold"
+  ],
+  [
+   "preprint",
+   "preprint",
+   "a paper that other scientists haven't checked yet"
+  ],
+  [
+   "predictability",
+   "predictability",
+   "how easy a word is to guess from the words before it"
+  ],
+  [
+   "N400|P300",
+   "N400 and P300",
+   "waves in a recording of the brain, named by when they come"
+  ],
+  [
+   "noisy[- ]channel",
+   "noisy channel",
+   "the idea that people read what the writer probably meant"
+  ],
+  [
+   "inferential|inferences?",
+   "inference",
+   "something you work out, because the text doesn't say it"
+  ]
+ ],
+ "labels": {
+  "m-meta-analysis": "Many studies added together",
+  "m-self-paced-reading": "People press a key for each word",
+  "m-thought-probes": "Asked what they were thinking about",
+  "m-eye-tracking": "A camera that follows the eyes, in a lab",
+  "m-webcam-eye-tracking": "A webcam that follows the eyes",
+  "ms-pooled-effect": "Size of the effect, many studies together",
+  "ms-model-estimate": "A computer model's estimate",
+  "eye": "Following the eyes",
+  "noeffect": "Made no clear difference"
+ }
+}
