@@ -5,6 +5,7 @@ a `SKILL.md` that says when and how to use it, and `scripts/` it can run. Many a
 commands can use them: copy the folder to where your assistant looks for skills, or just ask it to read the `SKILL.md`.
 
 - **[reading-research-graph](reading-research-graph/SKILL.md):** search our research data, and find how studies connect.
+  How to set it up with Claude Code: https://adourish.github.io/misread-catcher/help/
 - **[misread-check](misread-check/SKILL.md):** find words in a text that a reader could misread without noticing, and the
   things the text asks for.
 - **[find-connections](find-connections/SKILL.md):** look across many studies from ten angles for what the authors may have

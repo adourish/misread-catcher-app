@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misread Catcher: help with the research data</title>
+<script>/* Follow the device's dark or light setting. */ if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "paper-light";</script>
+<link rel="stylesheet" href="../styleguide.css">
+<style>
+  body { margin: 0; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px 16px 40px; }
+  h1 { font-size: calc(var(--sg-scale-xl) * 1rem); margin: 8px 0 12px; }
+  h2 { font-size: calc(var(--sg-scale-lg) * 1rem); margin: 28px 0 8px; }
+  a { color: var(--cyan-ink); }
+  li { margin: 0 0 6px; }
+  .honest { border-left: 5px solid var(--cyan); padding: 4px 0 4px 14px; margin: 0 0 16px; font-size: 1.05rem; }
+  .level { font-weight: var(--sg-weight-bold); }
+  footer { max-width: 760px; margin: 0 auto; padding: 16px 16px 32px; color: var(--dim); border-top: var(--sg-outline-normal) solid var(--line); }
+  pre { background: var(--panel); border: var(--sg-outline-normal) solid var(--plain-line); border-left: 5px solid var(--cyan); padding: 12px; margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  h1, code { overflow-wrap: anywhere; }
+  main > ol > li { margin-bottom: 12px; }
+</style>
+<link rel="stylesheet" href="../site.css">
+<script src="../reading.js"></script>
+</head>
+<body class="sg-page">
+<!-- menu -->
+<a class="skip" href="#main">Skip to the main part</a>
+<nav class="site-menu" aria-label="Misread Catcher pages"><ul>
+<li class="brand"><a href="../">Misread Catcher</a></li>
+<li class="reading"><button type="button" id="reading-open" aria-expanded="false" aria-controls="reading-panel">Reading</button></li>
+<li><a href="../try/">Try it</a></li>
+<li><a href="../research/">Research</a></li>
+<li><a href="../graph/">Explore</a></li>
+<li><a href="../design/">Design</a></li>
+<li><a href="../help/" aria-current="page">Help</a></li>
+<li><a href="https://github.com/adourish/misread-catcher-app" rel="noopener">Code</a></li>
+</ul></nav>
+<!-- /menu -->
+<main id="main">
+  <h1>How to use the research data</h1>
+  <p class="honest">You can look through it here, download it, or ask an AI assistant such as Claude Code to search it
+    for you. It's free to use.</p>
+  <ul>
+    <li><a href="#what">What it is</a></li>
+    <li><a href="#look">Look without downloading</a></li>
+    <li><a href="#download">Download it</a></li>
+    <li><a href="#claude">Use it with Claude Code</a></li>
+    <li><a href="#trust">Before you rely on it</a></li>
+    <li><a href="#credit">Give credit</a></li>
+  </ul>
+
+  <h2 id="what">What it is</h2>
+  <p>We call it the research graph: single findings from studies on dyslexia, reading mistakes, marked words, skimming
+    and related topics, and how they connect. Each finding says who took part, its limits, and where it is in the paper.</p>
+  <p>It holds <b>findings, in our own words</b>. It doesn't hold the papers, or the studies' raw data.</p>
+
+  <h2 id="look">Look without downloading</h2>
+  <p><a href="../graph/">Open the research graph</a>. Search for a word, or pick a topic. Open a finding to see its
+    details and a link to the paper.</p>
+
+  <h2 id="download">Download it</h2>
+  <ol>
+    <li><a href="../graph/">Open the research graph</a>.</li>
+    <li>Open "Download the data", near the bottom.</li>
+    <li>Choose everything, or only what your search shows.</li>
+    <li>Press the button for the file you want:</li>
+  </ol>
+  <ul>
+    <li><b>Spreadsheet (CSV):</b> one row for each finding. Opens in Excel.</li>
+    <li><b>All the data (JSON):</b> for programs and AI assistants.</li>
+    <li><b>Papers (BibTeX or RIS):</b> for Zotero, EndNote and other reference managers.</li>
+    <li><b>Connections (CSV or GraphML):</b> how findings link. GraphML opens in Gephi, Cytoscape and R's igraph.</li>
+  </ul>
+  <p>Or <a href="../graph/graph.json" download="misread-catcher-graph.json">download the whole file (JSON, about 4 MB)</a>.
+    <a href="https://github.com/adourish/misread-catcher-app/blob/main/research/GRAPH-FIELDS.md" rel="noopener">What each field means</a>.</p>
+
+  <h2 id="claude">Use it with Claude Code</h2>
+  <p>Claude Code is an AI assistant that works with files on your computer. Our add-on (called a "skill") shows it how
+    to search the graph. You need <a href="https://code.claude.com/docs/en/quickstart" rel="noopener">Claude Code</a> and Python 3.9 or later.</p>
+
+  <h3>The easy way</h3>
+  <p>Open Claude Code and paste this:</p>
+  <pre id="ask">Get the "reading-research-graph" skill from https://github.com/adourish/misread-catcher-app (it's in the folder skills/reading-research-graph). Read its files first and tell me what they do. If I agree, copy the folder into my personal Claude Code skills folder. Then run its "about" command to check that it works.</pre>
+
+  <h3>By hand</h3>
+  <ol>
+    <li><a href="https://github.com/adourish/misread-catcher-app/archive/refs/heads/main.zip" rel="noopener">Download our files (ZIP)</a>
+      and unzip them.</li>
+    <li>Find the folder <b>skills</b>, then <b>reading-research-graph</b>.</li>
+    <li>Copy that whole folder into your Claude Code skills folder. Make the skills folder if it isn't there.
+      <ul>
+        <li>Windows: <code>%USERPROFILE%\.claude\skills</code></li>
+        <li>Mac and Linux: <code>~/.claude/skills</code></li>
+      </ul></li>
+    <li>Open Claude Code and type <code>/reading-research-graph about</code>. If it isn't found, close Claude Code and
+      open it again.</li>
+  </ol>
+  <p>The first search downloads the data once and keeps it beside the add-on. To get newer data later, delete
+    <code>graph.json</code> from the add-on's <code>scripts</code> folder.</p>
+
+  <h3>Things to ask</h3>
+  <p>Type <code>/reading-research-graph</code> and then your question, or just ask:</p>
+  <ul>
+    <li>"What does the reading research graph say about missed swapped words? Give me the paper for each finding."</li>
+    <li>"Which findings about bold text go against each other?"</li>
+    <li>"What did these papers not measure in adults with dyslexia?"</li>
+    <li>"Here is my result. Which findings in the graph are closest to it, and which disagree?"</li>
+  </ul>
+  <p>The search program sends nothing anywhere. It only downloads our data file. But Claude Code is an online service, so
+    what you ask it, and the files it reads, go to its maker. Check your own rules before you use it with
+    private data, such as data about people who took part in a study.</p>
+
+  <h3>With another AI assistant</h3>
+  <p>If it can read files and run commands, ask it to read <code>SKILL.md</code> in the same folder. If it can only take
+    uploads, give it the spreadsheet.</p>
+
+  <h2 id="trust">Before you rely on it</h2>
+  <ul>
+    <li><b>AI read the papers.</b> Other AI agents checked every finding. No person has checked them all, so some are
+      probably wrong.</li>
+    <li><b>Open the paper</b> before you use a number from here.</li>
+    <li><b>It holds only some of the research.</b> "Nothing found" means nothing in this file.</li>
+    <li><b>Ideas are only ideas.</b> The ones marked as ours have not been tested.</li>
+  </ul>
+
+  <h2 id="credit">Give credit</h2>
+  <p>You may use, share and change the data, even in paid work, if you give credit
+    (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">Creative Commons Attribution 4.0</a>). You can
+    write:</p>
+  <pre>Misread Catcher research graph, https://adourish.github.io/misread-catcher/graph/ (CC BY 4.0)</pre>
+  <p>For a finding, cite the paper it came from as well. The papers keep their own licences.</p>
+
+  <h2>Stuck, or found a mistake?</h2>
+  <p><a href="https://github.com/adourish/misread-catcher-app/issues/new/choose" rel="noopener">Tell us on GitHub</a>
+    (needs a free account; what you write there is public). If we got your paper wrong, we'd really like to know.</p>
+</main>
+<footer>Last checked 24 December 2026.</footer>
+</body>
+</html>

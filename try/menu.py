@@ -1,5 +1,5 @@
 """Puts the one shared menu at the top of every public page: the name "Misread Catcher" (the way home), then Try it,
-Research, Explore, Design, Code (and Get the extension, once try/site-links.json says it is live). Ideas is reached
+Research, Explore, Design, Help, Code (and Get the extension, once try/site-links.json says it is live). Ideas is reached
 from Research. Design shows only once its page (try/design/index.html) exists, so the menu never has a dead link. The menu sits between <!-- menu --> and <!-- /menu --> right
 after <body ...>; this script writes it, so every page's menu is the same. Run it after changing site-links.json or
 the menu, and after make_research.py or make_ideas.py (they call it themselves).
@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # belongs to. The landing page is try/home/index.html, served at the top; the try-it page is try/index.html, served at /try/.
 PAGES = {"home/index.html": ("", "home"), "index.html": ("../", "try"), "research/index.html": ("../", "research"),
          "map/index.html": ("../", "research"), "graph/index.html": ("../", "explore"), "ideas/index.html": ("../", "research"),
-         "design/index.html": ("../", "design"), "accessibility/index.html": ("../", None),
+         "design/index.html": ("../", "design"), "accessibility/index.html": ("../", None), "help/index.html": ("../", "help"),
          "../extension/store/privacy/index.html": ("../", None)}   # the privacy page, served at /privacy/: its text stays as the store links to it
 BLOCK = re.compile(r"<!-- menu -->.*?<!-- /menu -->\n?", re.S)
 
@@ -24,6 +24,7 @@ def menu(root, here):
     items = [("try", "Try it", root + "try/"), ("research", "Research", root + "research/"), ("explore", "Explore", root + "graph/")]
     if os.path.exists(os.path.join(HERE, "design", "index.html")):
         items.append(("design", "Design", root + "design/"))
+    items.append(("help", "Help", root + "help/"))   # how to download the research data and use it with an AI assistant
     items.append(("code", "Code", links["code"]))
     home = ' aria-current="page"' if here == "home" else ""
     out = ['<li class="brand"><a href="%s"%s>Misread Catcher</a></li>' % (root or "./", home)]
