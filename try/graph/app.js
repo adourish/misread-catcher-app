@@ -121,6 +121,7 @@
   function leftSay(g) { return !litSet || !g.findings ? count(g) : left(g) ? left(g) + " of " + count(g) : "none of " + count(g); }   // "3 of 32 findings"
 
   /* ---------- the panel ---------- */
+  function topicNote(g, d) { var t = g && (G3.meta().topicNotes || {})[g.label]; if (t) d.appendChild(el("p", { "class": "caution", text: t })); }   // a caution for a whole topic: on the topic and on each box in it
   function panel() {
     var d = $("detail"), x = sel || topic, act = d.contains(document.activeElement) && document.activeElement.dataset.act; d.textContent = "";
     $("dclose").hidden = !x && !full; peek(); waiting(); if (wide.matches && ready) layout();
@@ -130,6 +131,7 @@
       d.appendChild(el("p", { "class": "kind", text: x.extra ? "Box" : "Topic" }));
       d.appendChild(el("h2", { text: x.label }));
       d.appendChild(el("p", { text: leftSay(x) + (litSet && x.findings ? " fit your search and filters." : ".") }));
+      topicNote(x, d);
       if (mode === "3d" && !x.open) d.appendChild(el("button", { type: "button", "class": "sg-btn", on: function () { G3.open(x.label); } }, ["Open this topic"]));
       var ideas = x.items.filter(function (n) { return n.kind === "concept"; });
       if (ideas.length) { d.appendChild(el("h3", { text: "Subjects in this topic" })); d.appendChild(el("ul", { "class": "links" }, ideas.map(function (n) { return el("li", {}, [go(n)]); }))); }
@@ -137,7 +139,7 @@
     }
     var m = x.m, paper = paperOf(x);
     d.appendChild(el("p", { "class": "kind", text: word(x) + (x.g && !x.g.extra ? " · " + x.g.label : "") }));
-    d.appendChild(el("h2", { text: x.label }));
+    d.appendChild(el("h2", { text: x.label })); topicNote(x.g, d);
     if (m.text) d.appendChild(el("p", { text: m.text }));
     if (x.kind === "gap") d.appendChild(el("p", { "class": "small", text: "This means we found no finding on it, not that none exists." }));
     // what you can do with it
