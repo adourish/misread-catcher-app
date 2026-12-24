@@ -64,6 +64,16 @@ REG = {
                 "strategy to read text. https://doi.org/10.1038/s41598-021-84945-9",
         "what": "67 adults, one question on understanding after each text, plus eye movements per text",
     },
+    "d-johnson2023": {
+        "osf": "yad93", "page": "https://osf.io/yad93/",
+        # The researchers' page also has three spreadsheets of wrong words said or written, the sentence list and R scripts.
+        # They are not fetched: the tables do not need them (see data-layout.md).
+        "files": ["/Expt1-ACCdata.csv", "/Expt2-ACCdata.csv", "/Expt1-eyetrackingdata.csv"],
+        "cite": "Johnson, R. L., Koch, C. and Wootten, M. (2024). Keep clam and carry on: Misperceptions of transposed-letter "
+                "neighbours. https://doi.org/10.1177/17470218231196409",
+        "what": "87 students in two experiments: was a word like 'clam' misread, and was it read as its twin 'calm'? Eye "
+                "movements for the first 40",
+    },
     # Sources on the UK Data Service ReShare: one zip on the researchers' page, of which only one file is taken out.
     "d-jayes2022": {
         "ukds": "855044", "page": "https://reshare.ukdataservice.ac.uk/855044/",
@@ -389,10 +399,47 @@ def load_fitzsimmons(folder):
     return out
 
 
-LOADERS.update({"d-bentley2026": load_bentley, "d-staub2024": load_staub, "d-elsherif2026": load_elsherif,
+JOHN_COLS = ["dataset", "experiment", "person", "item", "word", "kind", "frequency", "answer", "right"]
+JOHN_KIND = {"1": "has a swapped-letter twin", "2": "matched word, no twin", "TL": "has a swapped-letter twin", "control": "matched word, no twin"}
+JOHN_FREQ = {"1": "rarer of the pair", "2": "commoner of the pair"}  # the researchers' R scripts: 1 low, 2 high; a matched word has its twin word's code
+JOHN_ACC, JOHN_EYE = ("Expt1-ACCdata.csv", "Expt2-ACCdata.csv"), "Expt1-eyetrackingdata.csv"
+
+
+def load_johnson(folder):
+    out = []
+    for f, exp, who in ((JOHN_ACC[0], "Experiment 1 (read aloud)", "SUBJECT"), (JOHN_ACC[1], "Experiment 2 (read silently, own report)", "SUBJ")):
+        for r in rows_of(need(folder, f)):
+            # ERROR: any mistake on the word. nonTLERROR: a mistake other than saying the twin. So 1 and 0 is the twin itself.
+            ans = "" if r["ERROR"] == "0" else "read as its twin" if r["nonTLERROR"] == "0" else "another mistake"
+            out.append(dict(dataset="d-johnson2023", experiment=exp, person=r[who], item=r["ITEM"], word=r["WORD"], kind=JOHN_KIND[r["COND"]],
+                            frequency=JOHN_FREQ[r["freqcond"]], answer=ans, right=str(1 - int(r["ERROR"]))))
+    return out
+
+
+def johnson_extra(folder):
+    """One row per target word with eye measures. The eye file numbers people 1 to 40; the answers file uses other numbers for the
+    same 40. Put in order, they are the same people: every row's word kind, frequency and mistake agree, and we stop if not."""
+    acc = {(r["SUBJECT"], r["ITEM"]): r for r in rows_of(need(folder, JOHN_ACC[0]))}
+    code = {str(i): p for i, p in enumerate(sorted({k[0] for k in acc}, key=int), 1)}
+    gone = lambda v: "" if v == "-1" else v
+    out = []
+    for r in rows_of(need(folder, JOHN_EYE)):
+        a = acc.get((code.get(r["subj"]), r["item"]))
+        if a is None or (a["COND"], a["ERROR"], a["freqcond"]) != (r["cond"], r["error"], r["freqcond"]):
+            fail("The eye file and the answers file no longer fit together: the researchers may have changed them. No eye table was written.")
+        out.append(dict(dataset="d-johnson2023", experiment="Experiment 1 (read aloud)", person=a["SUBJECT"], item=r["item"], word=a["WORD"],
+                        kind=JOHN_KIND[r["cond"]], frequency=JOHN_FREQ[r["freqcond"]], right=str(1 - int(r["error"])), skipped=str(1 - int(r["PF"])),
+                        first_fixation_ms=gone(r["FF"]), first_pass_ms=gone(r["FP"]), total_ms=gone(r["TT"]), looked_back_in=gone(r["RI"]),
+                        second_pass_ms=gone(r["2ND"]), after_first_fixation_ms=gone(r["Ffpost"]), after_first_pass_ms=gone(r["Fppost"]),
+                        after_total_ms=gone(r["Ttpost"]), after_looked_back_out=gone(r["Ropost"])))
+    out.sort(key=lambda r: (int(r["person"]), int(r["item"])))
+    return {"-eyes": (list(out[0]), out)}
+
+
+LOADERS.update({"d-johnson2023": load_johnson, "d-bentley2026": load_bentley, "d-staub2024": load_staub, "d-elsherif2026": load_elsherif,
                 "d-franzen2021": load_franzen, "d-jayes2022": load_jayes, "d-fitzsimmons2020": load_fitzsimmons})
-LAYOUTS = {"d-fitzsimmons2020": FITZ_COLS}  # every other dataset uses LAYOUT
-EXTRAS = {"d-franzen2021": franzen_extra}   # more tables written beside the main one
+LAYOUTS = {"d-fitzsimmons2020": FITZ_COLS, "d-johnson2023": JOHN_COLS}  # every other dataset uses LAYOUT
+EXTRAS = {"d-franzen2021": franzen_extra, "d-johnson2023": johnson_extra}   # more tables written beside the main one
 
 
 # ---------------------------------------------------------------- published numbers to check against
@@ -501,7 +548,32 @@ def fitzsimmons_checks(rows, side=lambda s: []):
     return out
 
 
-CHECKS = {"d-franzen2021": franzen_checks, "d-jayes2022": jayes_checks, "d-fitzsimmons2020": fitzsimmons_checks,
+def johnson_checks(rows, side=lambda s: []):
+    P = "Johnson et al. 2024, "
+    twin, plain = JOHN_KIND["1"], JOHN_KIND["2"]
+    def pc(e, k, f=None, ans=None):
+        v = [r for r in rows if r["experiment"].startswith("Experiment %d" % e) and r["kind"] == k and f in (None, r["frequency"])]
+        return 100 * sum(r["right"] == "0" and ans in (None, r["answer"]) for r in v) / len(v)
+    n = lambda e: len({r["person"] for r in rows if r["experiment"].startswith("Experiment %d" % e)})
+    out = [(P + "Exp 1, people", 40, n(1), 0), (P + "Exp 2, people", 47, n(2), 0),
+           (P + "Exp 1, % misread, words with a twin", 7.6, pc(1, twin), 0.05), (P + "Exp 1, % misread, matched words", 1.7, pc(1, plain), 0.05),
+           (P + "Exp 1, % read as the twin", 3.5, pc(1, twin, ans="read as its twin"), 0.05), (P + "Exp 1, % other mistakes, words with a twin", 4.1, pc(1, twin, ans="another mistake"), 0.05),
+           (P + "Exp 2, % misread, words with a twin", 11.3, pc(2, twin), 0.05), (P + "Exp 2, % misread, matched words", 3.8, pc(2, plain), 0.05),
+           (P + "Exp 2, % read as the twin", 6.6, pc(2, twin, ans="read as its twin"), 0.05)]
+    for e, k, f, want in ((1, twin, "1", 8.9), (1, twin, "2", 6.5), (1, plain, "1", 2.0), (1, plain, "2", 1.4), (2, twin, "1", 15.5), (2, twin, "2", 7.9),
+                          (2, plain, "1", 5.4), (2, plain, "2", 2.5)):
+        out.append((P + "Exp %d, %% misread, %s, %s" % (e, "words with a twin" if k == twin else "matched words", JOHN_FREQ[f]), want, pc(e, k, JOHN_FREQ[f]), 0.051))
+    eyes = side("-eyes")
+    for col, what, a, b, m in (("skipped", "% skipped", 11.6, 11.9, 100), ("first_fixation_ms", "first look, ms", 292, 290, 1), ("first_pass_ms", "first pass, ms", 336, 328, 1),
+                               ("total_ms", "total time, ms", 431, 385, 1), ("looked_back_in", "% looked back to", 19.7, 14.2, 100), ("second_pass_ms", "second pass, ms", 87, 51, 1),
+                               ("after_total_ms", "total time on the words after, ms", 545, 511, 1)):
+        for k, want in ((twin, a), (plain, b)) if eyes else ():
+            v = [m * int(r[col]) for r in eyes if r["kind"] == k and r[col] != ""]
+            out.append((P + "Table 3, %s, %s" % (what, "words with a twin" if k == twin else "matched words"), want, statistics.mean(v), 0.5 if m == 1 else 0.05))
+    return out
+
+
+CHECKS = {"d-johnson2023": johnson_checks, "d-franzen2021": franzen_checks, "d-jayes2022": jayes_checks, "d-fitzsimmons2020": fitzsimmons_checks,
           "d-bentley2026": bentley_checks, "d-staub2024": staub_checks, "d-elsherif2026": elsherif_checks}
 
 
@@ -736,7 +808,7 @@ def cmd_check(a):
     side = lambda suffix: list(csv.DictReader(open(stem + suffix + ".csv", encoding="utf-8", newline=""))) if os.path.isfile(stem + suffix + ".csv") else []
     bad = 0
     print("%-92s %9s %9s  %s" % ("number printed by the researchers (or in our earlier check)", "printed", "table", ""))
-    for what, want, got, tol in CHECKS[a.id](rows, side) if a.id in ("d-franzen2021", "d-jayes2022", "d-fitzsimmons2020") else CHECKS[a.id](rows):
+    for what, want, got, tol in CHECKS[a.id](rows, side) if a.id in ("d-franzen2021", "d-jayes2022", "d-fitzsimmons2020", "d-johnson2023") else CHECKS[a.id](rows):
         ok = abs(want - got) <= tol
         bad += not ok
         print("%-92s %9s %9.4g  %s" % (what, want, got, "same" if ok else "DIFFERENT"))

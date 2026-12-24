@@ -52,7 +52,7 @@ and nothing else.
 
 What each column and code means, and where that comes from, is in `data-layout.md`.
 `get` keeps files exactly as published and writes their checksums (`SHA256SUMS.txt`). Datasets whose researchers clearly allow sharing
-(CC BY) also have a held copy of our tables in `research/open-data/` of the repository (see `INDEX.md` there).
+(by a CC BY licence, or by telling us so) also have a held copy of our tables in `research/open-data/` of the repository (see `INDEX.md` there).
 
 Four rules:
 1. **Never pool people from different datasets as if they were one group.** Each study had its own people, task and

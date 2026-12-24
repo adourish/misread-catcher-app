@@ -135,3 +135,33 @@ word_type, frequency, skipped, first_fixation_ms, first_run_dwell_ms, total_dwel
   filled in (1,661 rows), the word was passed over first and looked at later.
 - **The same 32 people** are in Experiment 2 of `d-jayes2022`.
 - **Checked against the paper:** all eight skipping percentages of Table 1 match.
+
+## d-johnson2023: Johnson, Koch and Wootten, 2024 (OSF `yad93`)
+
+No licence is on the page. The author gave permission by email, 24 December 2026: free to download and use, cite the source.
+
+A layout of its own, one row per target word and person: `dataset, experiment, person, item, word, kind, frequency, answer,
+right`.
+
+- **Files used:** `Expt1-ACCdata.csv` (4,800 rows, 40 people) and `Expt2-ACCdata.csv` (5,640 rows, 47 people). The people in the
+  two experiments are different, so count people by experiment and number together.
+- **`experiment`:** Experiment 1 was read aloud. In Experiment 2 people read silently and marked words they noticed they had misread.
+- **`item`:** the researchers' item number. In Experiment 1 one item number stands for two words, one for each version of the
+  list, so use `word` to tell words apart.
+- **`kind`:** `has a swapped-letter twin` (their code 1 or `TL`: swapping two letters next to each other makes another word, like clam and
+  calm) or `matched word, no twin` (their code 2 or `control`).
+- **`frequency`:** `rarer of the pair` (their code 1) or `commoner of the pair` (2): which word of the pair is printed. A matched word has
+  the code of the word it is matched with. Source of both codes: the researchers' R scripts.
+- **`right`:** 1 if the word was read right, 0 for any mistake (their `ERROR`, turned round).
+- **`answer`:** only for mistakes: `read as its twin` or `another mistake`. Worked out from their `ERROR` and `nonTLERROR` (a mistake other than
+  saying the twin). Someone who began the twin and then put it right counts as `another mistake`, as in the paper. The words
+  people said are in spreadsheets on the researchers' page, which this program does not fetch.
+- **`-eyes` table** (Experiment 1, 4,507 rows, 40 people; the researchers took out the other 293 readings). It repeats the first columns and
+  adds the researchers' eye measures, in milliseconds: `skipped` (1 if the word was passed over the first time; their `PF` turned
+  round), `first_fixation_ms` (`FF`, the first look), `first_pass_ms` (`FP`, all looks before moving on), `total_ms` (`TT`),
+  `looked_back_in` (`RI`, 1 if the eyes came back to the word), `second_pass_ms` (`2ND`, time after coming back; 0 if they didn't), and the same for the words just
+  after it: `after_first_fixation_ms`, `after_first_pass_ms`, `after_total_ms`, `after_looked_back_out` (1 if the eyes went back from
+  there). Empty means no value (their -1).
+- **Person numbers in the `-eyes` table** are those of the answers file. The researchers' eye file numbers the same people 1 to 40. In order
+  they match: the kind of word, frequency and mistake agree in every row, and the program stops if they don't.
+- **Checked against the paper:** 31 of 31 printed numbers are the same (run `check`).

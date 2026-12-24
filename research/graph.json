@@ -15,7 +15,7 @@
      "head": "The first 354 findings (rounds 1 to 4)",
      "text": "In a later spot check, another AI agent re-read 60 of them at random and found none wrong and 14 with small slips (now fixed). Up to about 5 in 100 could still be wrong.",
      "items": [
-      "15 findings could not be re-checked, because we don't have the full paper (Azzarello 2026, Mason 2024, Silvers 1997)."
+      "15 of them could not be re-checked then, because we didn't have the full papers (Azzarello 2026, Mason 2024, Silvers 1997). We have since read all three in full: see the next to last part."
      ]
     },
     {
@@ -44,6 +44,10 @@
      ]
     },
     {
+     "head": "Marks made for the reader, and fonts (7 papers, 32 findings)",
+     "text": "Silvers 1997, Gier 2009, 2010 and 2011, Mason 2024 and Azzarello 2026 were read in full. Of Ponce 2022, only the published summary. Another AI agent checked all 32 findings against the papers and found none wrong and 8 with small slips (now fixed). Up to about 9 in 100 could still be wrong, because 32 is a small number to check."
+    },
+    {
      "head": "What went wrong and what we changed",
      "items": [
       "A middle model's first pass made clearly more errors than a strong model's: in findings, about twice as many in one round. Papers our claims rest on now get a strong model's first pass.",
@@ -54,15 +58,15 @@
     }
    ],
    "checked": {
-    "findings": 756,
-    "byAgent": 756,
+    "findings": 773,
+    "byAgent": 773,
     "byPerson": 0,
-    "errors": "28 of 756",
-    "smallSlips": 206,
+    "errors": "28 of 773",
+    "smallSlips": 213,
     "links": {
-     "checked": 83,
+     "checked": 96,
      "wrong": 8,
-     "changed": 42
+     "changed": 46
     },
     "note": "'errors' counts findings the checker found wrong (a wrong number, group, direction or claim), 'smallSlips' those with a slip that did not change the meaning; all were fixed afterwards. Links between findings: 'wrong' ones were removed, 'changed' ones corrected. checkNote says what was checked."
    },
@@ -688,11 +692,12 @@
      "venue": "Annals of Dyslexia (accepted manuscript); volume 76(3), pages 635-657 (from Crossref)",
      "doi": "10.1007/s11881-026-00389-8",
      "url": "https://doi.org/10.1007/s11881-026-00389-8",
-     "read": "part",
+     "read": "full",
      "cite": "Azzarello, C., Paek, S. H., Hodge, C., Jameson, M., & Lewis, J. (2026). Does font improve reading in dyslexic children? Meta-analysis of dyslexia-friendly fonts and dyslexic children's reading performance. Annals of Dyslexia. https://doi.org/10.1007/s11881-026-00389-8",
      "openalex": "W7172006060",
      "data": "no statement found",
-     "dataNote": "no data statement in the paper; only a CC BY 4.0 note on the flow chart figure (p. 8) Looked at: paper text; Strathprints record of the accepted manuscript (no data link, manuscript is CC BY 4.0); web search for OSF/PROSPERO gave nothing; Springer page redirected to a sign-in step and was not read."
+     "dataNote": "no data statement in the paper; only a CC BY 4.0 note on the flow chart figure (p. 8) Looked at: paper text; Strathprints record of the accepted manuscript (no data link, manuscript is CC BY 4.0); web search for OSF/PROSPERO gave nothing; Springer page redirected to a sign-in step and was not read.",
+     "readNote": "the free accepted manuscript, text, tables and figures; not the journal's typeset copy"
     }
    },
    "f-azzarello2026-1": {
@@ -707,15 +712,15 @@
      "linkTested": "2026-12-23",
      "sectionLink": "page",
      "n": 688,
-     "who": "stated N = 688 across 15 studies, mostly children: mean age 11.38 (SD 3.03), range 8 to 15, plus one older study (mean 20.96, SD 9.98); dyslexia as defined by each study (76 effects from formally diagnosed samples, 14 not); English 72 effects, other languages 18; countries include the Netherlands, USA, England, Russia, Morocco, Spain, Czech Republic, Australia, Bosnia and Herzegovina",
-     "language": "mixed (mostly English)",
+     "who": "stated N = 688 across 15 studies, mostly children: mean age 11.38 (SD 3.03), range 8 to 15, plus one older study (mean 20.96, SD 9.98); dyslexia as defined by each study (76 effects from formally diagnosed samples, 14 not); English 72 effects, other languages 18 by Table 2; countries include the Netherlands, USA, England, Russia, Morocco, Spain, Czech Republic, Australia, Bosnia and Herzegovina",
+     "language": "mixed; the paper's Table 2 counts 72 of 90 effects as English, but by our count only 47 of 108 in its Table 1 come from English-speaking countries",
      "design": "meta-analysis, random-effects model (DerSimonian-Laird) in SPSS, Hedges' g for dyslexia font minus standard font (Arial, Times New Roman, Calibri)",
-     "limits": "Counts do not add up: Table 1 lists 16 rows with 108 effects and 749 people (our sum; Rello and Baeza-Yates' 48 people appear twice), not 15, 91 and 688; the heterogeneity test uses 81 degrees of freedom. Effects from the same study were not handled as linked (no multilevel model), so the interval is probably too narrow (the authors say so). Mostly short sessions on paper.",
+     "limits": "Counts do not add up: Table 1 lists 16 rows with 108 effects and 749 people (our sum; Rello and Baeza-Yates' 48 people appear twice), not 15, 91 and 688; the heterogeneity test uses 81 degrees of freedom. Effects from the same study were not handled as linked (no multilevel model), so the interval is probably too narrow (the authors say so). Mostly short sessions on paper. The included studies were small apart from one of 272 children. Understanding was measured in a few studies but has no result of its own. The authors warn that studies with poor results may be missing.",
      "strength": "some",
      "strengthBy": "ours",
      "year": 2026,
      "checked": "agent",
-     "checkNote": "g = -0.04, SE 0.06, CI [-0.15, 0.07], z -0.67, p .50 (page 13; abstract page 2). Our own recount of Table 1 confirms 16 rows, 108 effects and 749 people (Rello and Baeza-Yates' 48 counted twice). Ages, diagnosis and language counts, and countries all match. The authors do say the missing multilevel model is a weakness (page 20)."
+     "checkNote": "Checked again against the full paper. Small slip found and fixed: p. 13 and abstract p. 2 match; 108 effects and 749 people in Table 1 is right. Slip: 'mixed (mostly English)', used in all eight findings, rests on Table 2 (72 of 90 effects, p. 15) and does not fit Table 1 (p. 11-13), where only 47 of 108 effects come from studies in English-speaking countries and the largest study is Dutch (30 effects, 272 children). Write 'mixed; the paper codes 72 of 90 effects as English, which its Table 1 does not bear out'."
     }
    },
    "f-azzarello2026-2": {
@@ -731,14 +736,14 @@
      "sectionLink": "page",
      "n": 688,
      "who": "studies of mostly children with dyslexia aged 8 to 15, as in finding 1",
-     "language": "mixed (mostly English)",
+     "language": "mixed; the paper's Table 2 counts 72 of 90 effects as English, but by our count only 47 of 108 in its Table 1 come from English-speaking countries",
      "design": "meta-analysis, heterogeneity statistics",
      "limits": "Linked effects (one study gives 30 of them) were treated as separate, which affects these statistics.",
      "strength": "some",
      "strengthBy": "ours",
      "year": 2026,
      "checked": "agent",
-     "checkNote": "Q chi-square(81) = 269.844, I squared 73.3%, prediction interval -0.87 to 0.79 (page 17). Kuster's 30 effects are confirmed in Table 1."
+     "checkNote": "Checked again against the full paper. p. 17: chi2(81) = 269.844, I2 73.3%, prediction interval -0.87 to 0.79. Limit on linked effects is true (p. 20). Language field: see finding 1."
     }
    },
    "f-azzarello2026-3": {
@@ -754,14 +759,14 @@
      "sectionLink": "page",
      "n": 688,
      "who": "studies of mostly children with dyslexia aged 8 to 15, as in finding 1",
-     "language": "mixed (mostly English)",
+     "language": "mixed; the paper's Table 2 counts 72 of 90 effects as English, but by our count only 47 of 108 in its Table 1 come from English-speaking countries",
      "design": "subgroup analysis, one moderator at a time, weighted regression",
      "limits": "Confidence limits and p values in the text and in Table 2 do not match; small number of studies per font.",
      "strength": "some",
      "strengthBy": "ours",
      "year": 2026,
      "checked": "agent",
-     "checkNote": "The text values (page 14) and Table 2 values (page 15) for Dyslexie, OpenDyslexic and other fonts are all copied correctly, and the mismatch between them is flagged."
+     "checkNote": "Checked again against the full paper. p. 14 text and Table 2 p. 15 (page picture): both sets of limits and p values are copied correctly. Language field: see finding 1."
     }
    },
    "f-azzarello2026-4": {
@@ -777,14 +782,14 @@
      "sectionLink": "page",
      "n": 688,
      "who": "studies of mostly children with dyslexia aged 8 to 15, as in finding 1",
-     "language": "mixed (mostly English)",
+     "language": "mixed; the paper's Table 2 counts 72 of 90 effects as English, but by our count only 47 of 108 in its Table 1 come from English-speaking countries",
      "design": "subgroup analysis by outcome type",
      "limits": "Comprehension was not pooled; text and Table 2 differ for accuracy.",
      "strength": "some",
      "strengthBy": "ours",
      "year": 2026,
      "checked": "agent",
-     "checkNote": "Speed m 34, g 0.00, p .97; accuracy m 56, g -0.08, text CI [-0.22, 0.07] p .30 vs Table CI [-0.19, 0.03] p .15 (pages 14-16)."
+     "checkNote": "Checked again against the full paper. p. 14 and Table 2 p. 15-16: speed m = 34, g = 0.00; accuracy m = 56, g = -0.08, both sets of limits right. Comprehension has no row of its own. Language field: see finding 1."
     }
    },
    "f-azzarello2026-5": {
@@ -800,14 +805,14 @@
      "sectionLink": "page",
      "n": 688,
      "who": "studies of mostly children with dyslexia aged 8 to 15; one older study averaging about 21 years",
-     "language": "mixed (mostly English)",
+     "language": "mixed; the paper's Table 2 counts 72 of 90 effects as English, but by our count only 47 of 108 in its Table 1 come from English-speaking countries",
      "design": "subgroup analysis by age group",
      "limits": "The paper does not explain why a significant subgroup sits beside a non-significant moderator test; 'mixed' is not defined; almost no adult data. The note under Table 2 says every subgroup effect was non-significant, which contradicts the mixed-age row, so it is unclear whether this benefit is real.",
      "strength": "weak",
      "strengthBy": "ours",
      "year": 2026,
      "checked": "agent",
-     "checkNote": "Small slip found and fixed: The numbers match the text (page 14) and Table 2 (page 15). But the finding states a 'small benefit' for mixed-age samples without saying that the paper's own note under Table 2 (page 16) says all subgroup effects were non-significant with intervals including zero. That contradicts the mixed-age row (CI 0.09 to 0.33), and readers should be told."
+     "checkNote": "Checked again against the full paper. p. 14 and Table 2 p. 15: 0.21 [0.09, 0.33], school age p = 0.10 against .22, 18 years m = 2, unavailable m = 37, -0.09 [-0.23, 0.05]. Contradicting note is on p. 16. Weak is fair. Language field: see finding 1."
     }
    },
    "f-azzarello2026-6": {
@@ -823,14 +828,14 @@
      "sectionLink": "page",
      "n": 688,
      "who": "studies of mostly children with dyslexia aged 8 to 15, as in finding 1",
-     "language": "mixed (mostly English)",
+     "language": "mixed; the paper's Table 2 counts 72 of 90 effects as English, but by our count only 47 of 108 in its Table 1 come from English-speaking countries",
      "design": "subgroup analyses, one moderator at a time",
      "limits": "QM with 6 degrees of freedom does not fit a two-group comparison; the text says the language g values range 'from approximately -0.14 to 0.00', which does not match the two values in Table 2.",
      "strength": "some",
      "strengthBy": "ours",
      "year": 2026,
      "checked": "agent",
-     "checkNote": "Diagnosed and not-diagnosed values, QM(6) = 1.26 p .973, language g values -0.05/-0.04, and comparison fonts 0.02/-0.06/-0.13 match pages 13-15. Both oddities (6 degrees of freedom, and the 'about -0.14 to 0.00' range) are correctly flagged."
+     "checkNote": "Checked again against the full paper. p. 13-14 and Table 2 p. 15: all values match, including QM(6) = 1.26, p = .973 and the comparison fonts 23, 57 and 10 effects. Language field: see finding 1."
     }
    },
    "f-azzarello2026-7": {
@@ -846,14 +851,14 @@
      "sectionLink": "page",
      "n": 688,
      "who": "studies of mostly children with dyslexia aged 8 to 15, as in finding 1",
-     "language": "mixed (mostly English)",
+     "language": "mixed; the paper's Table 2 counts 72 of 90 effects as English, but by our count only 47 of 108 in its Table 1 come from English-speaking countries",
      "design": "funnel plot, Egger's regression, Duval and Tweedie trim-and-fill",
      "limits": "Trim-and-fill rests on assumptions (the authors say so); 81 plus 33 is 114, not 115 (our sum); the 81 does not match the stated 91 effects.",
      "strength": "weak",
      "strengthBy": "ours",
      "year": 2026,
      "checked": "agent",
-     "checkNote": "Egger beta -0.07, SE 0.17, t -0.43, p .67; 33 effects imputed '81 to 115'; adjusted g -0.20, p < .001 (pages 17-18). 81 + 33 = 114 is correct."
+     "checkNote": "Checked again against the full paper. p. 17-18: Egger -0.07, SE 0.17, p = .67; 33 added, 'from 81 to 115'; -0.20, p < .001. 81 + 33 = 114 is right. The authors' caution is on p. 18. Language field: see finding 1."
     }
    },
    "p-baeza": {
@@ -10507,11 +10512,11 @@
      "venue": "Journal of Computer Assisted Learning, 40(2), 637-653 (first published online 9 November 2023)",
      "doi": "10.1111/jcal.12903",
      "url": "https://doi.org/10.1111/jcal.12903",
-     "read": "part",
-     "readNote": "methods and results, and the first part of the discussion (section from the Wiley full-text page); the rest of the discussion and the limits section could not be captured",
+     "read": "full",
+     "readNote": "the free journal copy, all 17 pages with every table; the extra files published beside the paper were not opened",
      "cite": "Mason, L., Ronconi, A., Carretti, B., Nardin, S., & Tarchi, C. (2024). Highlighting and highlighted information in text comprehension and learning from digital reading. Journal of Computer Assisted Learning, 40(2), 637-653. https://doi.org/10.1111/jcal.12903",
      "data": "on request",
-     "dataNote": "The full article (open PDF on the University of Florence repository) says the data are available from the corresponding author on reasonable request; our web copy stopped before that statement. Looked at: paper text (web copy, cut short); the open PDF on the University of Florence repository, found by the checker"
+     "dataNote": "The paper says the data are available from the corresponding author on reasonable request. Looked at: the full paper."
     }
    },
    "f-mason2024-1": {
@@ -10519,9 +10524,9 @@
     "metadata": {
      "type": "finding",
      "text": "Neither highlighting the text oneself nor reading a ready-highlighted text gave better understanding scores than plain reading.",
-     "numbers": "Immediate literal score out of 17 (Table 1): ready-highlighted 12.52 (SD 2.83), own highlighting 12.61 (2.69), plain 12.50 (2.64); inferential out of 8: 6.12, 6.18, 5.82. Model (Table 3): ready-highlighted 0.31, 95% CI [-0.18, 0.79], p = 0.214; own highlighting -0.23, [-0.70, 0.24], p = 0.339 (literal); inferential p = 0.549 and 0.515. Scores fell at 2 weeks (literal beta = -0.96, p < 0.001).",
+     "numbers": "Immediate literal score out of 17 (Table 1): ready-highlighted 12.52 (SD 2.83), own highlighting 12.61 (2.69), plain 12.50 (2.64); inferential out of 8: 6.12, 6.18, 5.82. Model (Table 3), each group against the average of the three: ready-highlighted 0.31, 95% CI [-0.18, 0.79], p = 0.214; own highlighting -0.23, [-0.70, 0.24], p = 0.339 (literal); inferential p = 0.549 and 0.515. Scores fell at 2 weeks (literal beta = -0.96, p < 0.001).",
      "section": "4.1.1 Literal text comprehension; 4.2 Inferential text comprehension; Tables 1 and 3",
-     "page": "4.1.1-4.2 (section headings; no page numbers on the web page)",
+     "page": "7, 9-10 (as numbered in the early copy, 1 to 17)",
      "sectionUrl": "https://onlinelibrary.wiley.com/doi/full/10.1111/jcal.12903#jcal12903-sec-0031",
      "linkTested": "2026-12-23",
      "sectionLink": "anchor",
@@ -10529,22 +10534,22 @@
      "who": "192 university students in Italy (154 women, 35 men, 3 non-binary; mean age 25.40, SD 8.72; 98% native speakers), mostly psychology (61.7%) or primary-teacher students (31.8%); 170 did both tests; dyslexia and ADHD not asked; 23 controls who highlighted or took notes on their own were dropped",
      "language": "Italian",
      "design": "online experiment on Qualtrics, between-subjects: random assignment to highlighting the text themselves (yellow, n = 76), reading a text already highlighted by an expert (n = 66) or plain reading (n = 50); one 1,028-word Italian text on stem cells shown on screen; 17 literal and 8 inferential four-option questions and 4 open transfer questions right after and 2 weeks later; mixed models with prior knowledge, cognitive reflection and reading self-efficacy as covariates",
-     "limits": "Test reliability low (omega 0.54 to 0.68); one text; groups of unequal size; hypotheses not pre-registered.",
+     "limits": "Test reliability low (omega 0.54 to 0.68); one text; groups of unequal size; hypotheses not registered beforehand. All but one of the questions were about parts that were highlighted in the ready-made version, so the test gave ready-made highlighting a good chance. The authors add that reading skill was not measured and that some plain readers may have used a strategy without saying so.",
      "strength": "some",
      "strengthBy": "ours",
      "year": 2024,
      "checked": "agent",
-     "checkNote": "Table 1 immediate scores and Table 3 condition rows (lines 239-241) and the time effect match. Reliability 0.54-0.68 (line 127) and 'not pre-registered' (line 98) match. The 8-word run in 'design' is only the list of covariate names."
+     "checkNote": "Checked again against the full paper. Small slip found and fixed: Table 1 (p. 7) and Table 3 (p. 9, page picture) match, signs included. Slip: the model numbers 0.31 and -0.23 are not against plain reading. The paper used effect coding, 'comparison of each category to the overall mean' (p. 8), so say 'against the average of the three groups'. The conclusion holds: 'condition did not significantly differentiate either level of text comprehension' (p. 12). Table 1 means are for all 192, the model for 170."
     }
    },
    "f-mason2024-2": {
-    "label": "Ready highlights help reflective readers",
+    "label": "Reflective readers scored higher with ready highlights",
     "metadata": {
      "type": "finding",
      "text": "With a ready-highlighted text, students who were better at stopping a quick wrong answer scored higher on the literal questions; this link was not found in the other two groups.",
      "numbers": "Condition x cognitive reflection on literal score: chi2(2) = 7.99, p = 0.018. Slope of cognitive reflection: ready-highlighted beta = 0.58, SE 0.19, 95% CI [0.21, 0.95]; own highlighting -0.18, SE 0.20, [-0.57, 0.21]; plain 0.34, SE 0.21, [-0.08, 0.76]. Ready vs own highlighting beta = 0.75, SE 0.27, p = 0.018; neither differed from plain reading (p = 0.228, 1.00).",
      "section": "4.1.1 Literal text comprehension",
-     "page": "4.1.1 (section heading)",
+     "page": "9-10 (as numbered in the early copy, 1 to 17)",
      "sectionUrl": "https://onlinelibrary.wiley.com/doi/full/10.1111/jcal.12903#jcal12903-sec-0031",
      "linkTested": "2026-12-23",
      "sectionLink": "anchor",
@@ -10557,7 +10562,7 @@
      "strengthBy": "ours",
      "year": 2024,
      "checked": "agent",
-     "checkNote": "chi2(2) 7.99, p 0.018 (line 233) and all slopes and pairwise comparisons (line 261) match."
+     "checkNote": "Checked again against the full paper. Small slip found and fixed: p. 10: chi2(2) = 7.99, p = .018; slopes 0.58, -0.18, 0.34 and 0.75, p = .018 all match with signs. The text is right, but the label 'Ready highlights help reflective readers' claims more: the slope did not differ from plain reading (p. 10: 'did not emerge when comparing ... with the control condition'). Better: 'Reflective readers scored higher with ready highlights'."
     }
    },
    "f-mason2024-3": {
@@ -10567,7 +10572,7 @@
      "text": "Highlighting did not improve answers that needed the new ideas applied, and the ready-highlighted group lost more of this by two weeks later.",
      "numbers": "Transfer (out of 12), immediate / delayed (Table 1): ready-highlighted 6.20 / 5.34; own highlighting 5.95 / 5.88; plain 6.36 / 6.37. Condition x time chi2(1) = 12.33, p = 0.002; drop in ready-highlighted beta = -1.03, SE 0.24, p < 0.001; own highlighting -0.04, p = 0.847; plain -0.10, p = 0.719.",
      "section": "4.3 Transfer of knowledge; Tables 1 and 4",
-     "page": "4.3 (section heading)",
+     "page": "7, 10-11 (as numbered in the early copy, 1 to 17)",
      "sectionUrl": "https://onlinelibrary.wiley.com/doi/full/10.1111/jcal.12903#jcal12903-sec-0033",
      "linkTested": "2026-12-23",
      "sectionLink": "anchor",
@@ -10575,12 +10580,12 @@
      "who": "192 university students in Italy (154 women, 35 men, 3 non-binary; mean age 25.40, SD 8.72; 98% native speakers), mostly psychology (61.7%) or primary-teacher students (31.8%); 170 did both tests; dyslexia and ADHD not asked; 23 controls who highlighted or took notes on their own were dropped",
      "language": "Italian",
      "design": "online experiment on Qualtrics, between-subjects: random assignment to highlighting the text themselves (yellow, n = 76), reading a text already highlighted by an expert (n = 66) or plain reading (n = 50); one 1,028-word Italian text on stem cells shown on screen; 17 literal and 8 inferential four-option questions and 4 open transfer questions right after and 2 weeks later; mixed models with prior knowledge, cognitive reflection and reading self-efficacy as covariates",
-     "limits": "Four open questions; the authors note a larger sample might show a condition effect.",
+     "limits": "Four open questions; the authors note a larger sample might show a condition effect. The authors read the later drop as a possible harm of ready-made highlighting in the long run, and call that a guess. The test is printed with 1 degree of freedom, though three conditions were compared.",
      "strength": "weak",
      "strengthBy": "ours",
      "year": 2024,
      "checked": "agent",
-     "checkNote": "Table 1 transfer scores, chi2(1) 12.33, p 0.002 as printed (line 273) and the simple effects (line 302) match. The limit matches line 386. ms-recall-score covers 'use after reading'."
+     "checkNote": "Checked again against the full paper. Table 1 (p. 7): 6.20/5.34, 5.95/5.88, 6.36/6.37; p. 10: chi2(1) = 12.33, p = .002, drops -1.03, -0.04, -0.10. 12.33 gives p = .002 only with 2 degrees of freedom, so the limit is right. Larger-sample remark and 'speculate' are on p. 13, which the page field could add."
     }
    },
    "f-mason2024-4": {
@@ -10590,7 +10595,7 @@
      "text": "Students who highlighted the text themselves spent longer reading it than the other two groups.",
      "numbers": "Reading time in seconds, mean (SD) (Table 1): own highlighting 763.78 (385.71), ready-highlighted 487.69 (282.84), plain 549.97 (360.59). Condition F(2,164) = 12.38, p < 0.001; ratios 0.64, 95% CI [0.511, 0.811], p < 0.001 (vs ready-highlighted) and 0.68, [0.532, 0.880], p = 0.001 (vs plain), described as 36% and 32% more time.",
      "section": "4.1 Preliminary analyses; Table 1",
-     "page": "4.1 (section heading)",
+     "page": "7-8 (as numbered in the early copy, 1 to 17)",
      "sectionUrl": "https://onlinelibrary.wiley.com/doi/full/10.1111/jcal.12903#jcal12903-sec-0030",
      "linkTested": "2026-12-23",
      "sectionLink": "anchor",
@@ -10602,17 +10607,17 @@
      "strengthBy": "ours",
      "year": 2024,
      "checked": "agent",
-     "checkNote": "The means, F and ratios match lines 140-164 and 209, and the '36% more' limit is a fair reading. But n is given as 192: the means use 192, while the test's F(2,164) fits about 170 people (164 + 5 predictors + 1)."
+     "checkNote": "Checked again against the full paper. Table 1 (p. 7) times match; p. 8: F(2,164) = 12.38, ratios 0.64 and 0.68 with limits, '36% more' and '32% more'. The limit about the wording is right (1/0.64 is 56% more)."
     }
    },
    "f-mason2024-5": {
-    "label": "Highlighting the right parts helped",
+    "label": "Better-chosen marks went with higher scores",
     "metadata": {
      "type": "finding",
      "text": "Among students who highlighted, those whose marks matched more of the expert's key parts scored higher on literal and transfer questions, but not on inferential ones.",
      "numbers": "Share of expert units highlighted, mean 0.62 (SD 0.17) (level 1: 0.59, level 2: 0.65, level 3: 0.62). Quality predicted literal score beta = 5.42, 95% CI [1.88, 8.95], p = 0.003 and transfer beta = 3.17, [0.46, 5.89], p = 0.022; not inferential beta = 1.02, [-0.94, 2.97], p = 0.306 (Tables 6-7).",
      "section": "RQ2. Contribution of active highlighting to text comprehension; Tables 6 and 7",
-     "page": "RQ2 results (section heading)",
+     "page": "7, 10-13 (as numbered in the early copy, 1 to 17)",
      "sectionUrl": "https://onlinelibrary.wiley.com/doi/full/10.1111/jcal.12903#jcal12903-sec-0034",
      "linkTested": "2026-12-23",
      "sectionLink": "anchor",
@@ -10620,22 +10625,22 @@
      "who": "68 Italian university students in the own-highlighting group who did both tests (dyslexia not asked)",
      "language": "Italian",
      "design": "online experiment on Qualtrics, between-subjects: random assignment to highlighting the text themselves (yellow, n = 76), reading a text already highlighted by an expert (n = 66) or plain reading (n = 50); one 1,028-word Italian text on stem cells shown on screen; 17 literal and 8 inferential four-option questions and 4 open transfer questions right after and 2 weeks later; mixed models with prior knowledge, cognitive reflection and reading self-efficacy as covariates",
-     "limits": "Correlational within one group; better readers may both mark well and score well.",
+     "limits": "Correlational within one group; better readers may both mark well and score well. The measure is the share of the expert's parts that were marked, so marking nearly everything would also count as good.",
      "strength": "some",
      "strengthBy": "ours",
      "year": 2024,
      "checked": "agent",
-     "checkNote": "Table 1 proportions and the Table 6 and 7 quality rows (lines 337, 360) match. n = 68 matches line 199."
+     "checkNote": "Checked again against the full paper. Small slip found and fixed: p. 10-11 and Tables 6-7 (p. 12-13): 5.42 [1.88, 8.95], 3.17 [0.46, 5.89], 1.02 [-0.94, 2.97] match; text is right. The label 'Highlighting the right parts helped' says cause, but this is a link inside one group; better 'Better-chosen marks went with higher scores'. Missing limit: the measure is only the share of the expert's parts that were marked (p. 6), so marking almost everything would also score high. Weak or some are both defensible."
     }
    },
    "f-mason2024-6": {
     "label": "Everyone underrated their own score",
     "metadata": {
      "type": "finding",
-     "text": "Students in all groups thought they had done worse than they had; highlighting made no difference, and students more confident in their reading misjudged less.",
+     "text": "Students in all groups thought they had done worse than they had; highlighting made no clear difference, and students more confident in their reading misjudged less.",
      "numbers": "Calibration bias (self-estimate minus actual), mean -21.07 (SD 19.69) overall; ready-highlighted -21.36, own highlighting -23.23, plain -17.41 (Table 1). Condition F(2,184) = 1.22, p = 0.297; self-efficacy beta = 0.49, 95% CI [0.15, 0.83], p = 0.005; R2 = 0.063 (Table 5).",
      "section": "4.4 Metacognitive calibration of performance; Table 5",
-     "page": "4.4 (section heading)",
+     "page": "7, 10, 12 (as numbered in the early copy, 1 to 17)",
      "sectionUrl": "https://onlinelibrary.wiley.com/doi/full/10.1111/jcal.12903#jcal12903-sec-0034",
      "linkTested": "2026-12-23",
      "sectionLink": "anchor",
@@ -10648,7 +10653,7 @@
      "strengthBy": "ours",
      "year": 2024,
      "checked": "agent",
-     "checkNote": "-21.07 (19.69) (Table 2 line 225), the group means, F(2,184) 1.22, the self-efficacy beta and R2 0.063 match lines 310-327."
+     "checkNote": "Checked again against the full paper. Small slip found and fixed: Table 2 (p. 9) -21.07 (19.69); Table 1 -21.36, -23.23, -17.41; p. 10 F(2,184) = 1.22, p = .297; 0.49 [0.15, 0.83]; R2 .063 match. 'Highlighting made no difference' is firmer than a non-significant test ('not significant', p. 10); write 'made no clear difference'."
     }
    },
    "p-moussaoui2025": {
@@ -15188,51 +15193,53 @@
      "venue": "Reading Research and Instruction, 36(3), 217-223",
      "doi": "10.1080/19388079709558240",
      "url": "https://doi.org/10.1080/19388079709558240",
-     "read": "summary",
-     "readNote": "only the published summary was available; the full paper is paywalled",
+     "read": "full",
+     "readNote": "the authors' copy, all 7 journal pages",
      "cite": "Silvers, V. L., & Kreiner, D. S. (1997). The effects of pre-existing inappropriate highlighting on reading comprehension. Reading Research and Instruction, 36(3), 217-223. https://doi.org/10.1080/19388079709558240",
      "data": "no statement found",
-     "dataNote": "No text copy available; no data statement could be checked in the paper. Looked at: Web search found only the abstract and citation records (Taylor and Francis DOI page, Scribd/ERIC-style listings); no full text, no dataset or repository. A 1997 print article is unlikely to have a data statement."
+     "dataNote": "The full paper (a copy from an author) has no data statement; it is from 1997. A web search found no data."
     }
    },
    "f-silvers1997-1": {
     "label": "Wrong highlights hurt test scores",
     "metadata": {
      "type": "finding",
-     "text": "Text that came already highlighted in the wrong places lowered students' scores on a reading test.",
-     "numbers": "No numbers in the summary.",
-     "section": "Abstract (summary only)",
-     "page": "217-223 (article pages; summary only)",
+     "text": "Students whose reading test came already highlighted in the wrong places got fewer questions right than students whose test had no highlighting, or had it in fitting places.",
+     "numbers": "Right answers out of 38, mean (SD), Table 1: no highlighting 33.237 (3.357), fitting 33.632 (3.097), wrong 24.289 (5.125). F(2,111) = 67.53, p < .05; Scheffe tests: wrong against none, and wrong against fitting, both at the .0001 level. The gap to no highlighting is 8.9 questions (our subtraction).",
+     "section": "Experiment 1: Results; Table 1",
+     "page": "219",
      "sectionLink": "none",
-     "who": "students in higher education (ERIC subject term); number, ages and country not given in the summary; dyslexia not asked",
-     "language": "English (assumed; not stated in the summary)",
-     "design": "two experiments in which students read a text already highlighted in unhelpful places and then took a reading test; the comparison condition and other details are not given in the summary",
-     "limits": "Only the published summary was read: no numbers, group sizes, test details or methods could be checked; the full paper is paywalled.",
-     "strength": "weak",
+     "n": 114,
+     "who": "114 students in the summer session of a state university in the United States, volunteers, most of them for extra credit; age and sex not given; dyslexia not asked",
+     "language": "English",
+     "design": "separate groups, one test each, by where people chose to sit (papers were laid out in random order): no highlighting, only fitting material highlighted, or only unfitting material highlighted; the Nelson-Denny reading test, seven short passages with 38 multiple-choice questions, 20 minutes; a separate panel of 15 students agreed which highlighting was fitting",
+     "limits": "Short passages in a timed test, not a textbook or a study session. The amount highlighted is not given. A summer-session group, and the authors say such students may differ from others. Group sizes are not printed.",
+     "strength": "some",
      "strengthBy": "ours",
      "year": 1997,
      "checked": "agent",
-     "checkNote": "The summary says inappropriate highlighting interfered with performance on a reading test in experiment 1. The finding says no more and copies no sentence."
+     "checkNote": "Table 1 (p. 219, page picture): 33.237 (3.357), 33.632 (3.097), 24.289 (5.125); F and Scheffe results match p. 219; 114 summer-session students p. 218. The printed means and spreads with 38 to a group give F = 67.5, so this F is right here. 'United States' comes from the authors' address, not the participants section."
     }
    },
    "f-silvers1997-2": {
     "label": "Warning readers did not remove the harm",
     "metadata": {
      "type": "finding",
-     "text": "Telling students beforehand that the old highlighting could mislead them did not remove its effect on their scores.",
-     "numbers": "No numbers in the summary.",
-     "section": "Abstract (summary only)",
-     "page": "217-223 (article pages; summary only)",
+     "text": "When a note told students that the highlighting might help or harm and that they might try to ignore it, those with highlighting in the wrong places still scored lower than those with none.",
+     "numbers": "Right answers out of 38, mean (SD), Table 2: no highlighting 30.742 (2.435), fitting 31.436 (3.455), wrong 25.469 (6.476); wrong against none, and wrong against fitting, both at the .0001 level (Scheffe). The gap to no highlighting is 5.3 questions (our subtraction).",
+     "section": "Experiment 2: Results; Table 2",
+     "page": "220-221",
      "sectionLink": "none",
-     "who": "students in higher education (ERIC subject term); number, ages and country not given in the summary; dyslexia not asked",
-     "language": "English (assumed; not stated in the summary)",
-     "design": "two experiments in which students read a text already highlighted in unhelpful places and then took a reading test; the comparison condition and other details are not given in the summary",
-     "limits": "Only the published summary was read: no numbers, group sizes, test details or methods could be checked; the full paper is paywalled.",
-     "strength": "weak",
+     "n": 111,
+     "who": "111 students in the spring session of a state university in the United States, volunteers, most of them for extra credit; age and sex not given; dyslexia not asked",
+     "language": "English",
+     "design": "separate groups, one test each, by where people chose to sit (papers were laid out in random order): no highlighting, only fitting material highlighted, or only unfitting material highlighted; the Nelson-Denny reading test, seven short passages with 38 multiple-choice questions, 20 minutes; a separate panel of 15 students agreed which highlighting was fitting; both highlighted groups had a warning sheet stapled to the test, the group without highlighting did not",
+     "limits": "No group had wrong highlighting without a warning in this experiment, so it can't show whether the warning helped a little. The printed F(2,111) = 67.53 is the same as in Experiment 1 and its second number does not fit 111 people; from the printed means and spreads we get about 20 with equal groups, which is still a clear difference.",
+     "strength": "some",
      "strengthBy": "ours",
      "year": 1997,
      "checked": "agent",
-     "checkNote": "The text ('did not stop it lowering their scores') fits the summary ('did not eliminate the effect'). But the label 'Warning readers did not help' is stronger: the summary leaves open that a warning reduced the harm somewhat."
+     "checkNote": "Table 2 (p. 221): 30.742 (2.435), 31.436 (3.455), 25.469 (6.476); warning sheet for both highlighted groups only, p. 220; 111 students p. 220. Recalculated F with 37 to a group is 19.8, so 'about 20' is right. The limit about no unwarned wrong-highlighting group is true."
     }
    },
    "p-smithspark2017": {
@@ -19658,23 +19665,23 @@
     "label": "Data from Johnson 2024",
     "metadata": {
      "type": "dataset",
-     "text": "The data behind this study, shared openly.",
+     "text": "How often students misread words like 'clam' that become another word when two letters swap, with eye movements for the first experiment.",
      "url": "https://osf.io/yad93/",
-     "licence": "not stated",
+     "licence": "no licence on the page; the author gave permission by email, 24 December 2026: free to download and use, cite the source",
      "access": "open",
      "contents": [
       "per answer",
-      "per word",
-      "materials only"
+      "per word"
      ],
      "n": "40 in Experiment 1, 47 in Experiment 2, 30 in a pilot",
      "groups": "one group of college students",
      "language": "English",
-     "dataSize": "six data files (accuracy, eye-tracking and reading-aloud mistakes), about 0.76 MB together; plus the sentence list and R scripts",
-     "terms": "not stated",
-     "opened": "page only",
+     "dataSize": "0.5 MB for the three data files; the page also has three spreadsheets of the wrong words, the sentence list and R scripts",
+     "terms": "cite the source; the graphs in the paper belong to the journal",
+     "opened": "files",
      "checked": "agent",
-     "checkNote": "paper text; OSF project yad93 file list Checked: OSF yad93 no licence; 6 data files total 755,615 bytes, Sentences.xlsx, R scripts. Paper: 40, 47, pilot 30. (Label says 2024 = issue year; key says 2023 = online year; harmless.)"
+     "checkNote": "all 10 files on OSF project yad93 opened on 24 December 2026; 31 of 31 numbers from the paper match (rates of misreading in both experiments, and Table 3) Checked: OSF yad93 no licence; 6 data files total 755,615 bytes, Sentences.xlsx, R scripts. Paper: 40, 47, pilot 30. (Label says 2024 = issue year; key says 2023 = online year; harmless.)",
+     "skipping": "whether each target word was skipped the first time is marked"
     }
    },
    "d-mason2024": {
@@ -22407,7 +22414,7 @@
      "concept": "c-judging-own-learning",
      "people": "g-adults-dyslexia",
      "measure": "ms-judgement-accuracy",
-     "text": "We found no finding on judging your own learning in adults with dyslexia that measured guess of own score, though 2 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
+     "text": "We found no finding on judging your own learning in adults with dyslexia that measured guess of own score, though 5 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
     }
    },
    "gap-judging-own-learning-children-dyslexia-judgement-accuracy": {
@@ -22417,7 +22424,7 @@
      "concept": "c-judging-own-learning",
      "people": "g-children-dyslexia",
      "measure": "ms-judgement-accuracy",
-     "text": "We found no finding on judging your own learning in children with dyslexia that measured guess of own score, though 2 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
+     "text": "We found no finding on judging your own learning in children with dyslexia that measured guess of own score, though 5 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
     }
    },
    "gap-judging-own-learning-adults-adhd-judgement-accuracy": {
@@ -22427,7 +22434,7 @@
      "concept": "c-judging-own-learning",
      "people": "g-adults-adhd",
      "measure": "ms-judgement-accuracy",
-     "text": "We found no finding on judging your own learning in adults with ADHD that measured guess of own score, though 2 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
+     "text": "We found no finding on judging your own learning in adults with ADHD that measured guess of own score, though 5 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
     }
    },
    "gap-letter-position-children-dyslexia-fixation-duration": {
@@ -23497,7 +23504,7 @@
      "concept": "c-reader-highlighting",
      "people": "g-adults-dyslexia",
      "measure": "ms-comprehension-score",
-     "text": "We found no finding on highlighting while reading in adults with dyslexia that measured questions answered right, though 2 of our papers measured it in adults taking part online, students (reading conditions not asked). This is about our papers only, not all research."
+     "text": "We found no finding on highlighting while reading in adults with dyslexia that measured questions answered right, though 4 of our papers measured it in adults taking part online, students (reading conditions not asked). This is about our papers only, not all research."
     }
    },
    "gap-reader-highlighting-children-dyslexia-comprehension-score": {
@@ -23507,7 +23514,7 @@
      "concept": "c-reader-highlighting",
      "people": "g-children-dyslexia",
      "measure": "ms-comprehension-score",
-     "text": "We found no finding on highlighting while reading in children with dyslexia that measured questions answered right, though 2 of our papers measured it in adults taking part online, students (reading conditions not asked). This is about our papers only, not all research."
+     "text": "We found no finding on highlighting while reading in children with dyslexia that measured questions answered right, though 4 of our papers measured it in adults taking part online, students (reading conditions not asked). This is about our papers only, not all research."
     }
    },
    "gap-reader-highlighting-adults-adhd-comprehension-score": {
@@ -23517,7 +23524,7 @@
      "concept": "c-reader-highlighting",
      "people": "g-adults-adhd",
      "measure": "ms-comprehension-score",
-     "text": "We found no finding on highlighting while reading in adults with ADHD that measured questions answered right, though 2 of our papers measured it in adults taking part online, students (reading conditions not asked). This is about our papers only, not all research."
+     "text": "We found no finding on highlighting while reading in adults with ADHD that measured questions answered right, though 4 of our papers measured it in adults taking part online, students (reading conditions not asked). This is about our papers only, not all research."
     }
    },
    "gap-reader-highlighting-adults-dyslexia-marks-made": {
@@ -24237,7 +24244,7 @@
      "concept": "c-text-emphasis",
      "people": "g-adults-dyslexia",
      "measure": "ms-comprehension-score",
-     "text": "We found no finding on bold and coloured words in adults with dyslexia that measured questions answered right, though 5 of our papers measured it in adults without a reading condition, young people and adults with dyslexia, people of mixed ages, no condition, adults taking part online, students (reading conditions not asked). This is about our papers only, not all research."
+     "text": "We found no finding on bold and coloured words in adults with dyslexia that measured questions answered right, though 8 of our papers measured it in adults without a reading condition, young people and adults with dyslexia, people of mixed ages, no condition, adults taking part online, students (reading conditions not asked). This is about our papers only, not all research."
     }
    },
    "gap-text-emphasis-children-dyslexia-comprehension-score": {
@@ -24247,7 +24254,7 @@
      "concept": "c-text-emphasis",
      "people": "g-children-dyslexia",
      "measure": "ms-comprehension-score",
-     "text": "We found no finding on bold and coloured words in children with dyslexia that measured questions answered right, though 5 of our papers measured it in adults without a reading condition, young people and adults with dyslexia, people of mixed ages, no condition, adults taking part online, students (reading conditions not asked). This is about our papers only, not all research."
+     "text": "We found no finding on bold and coloured words in children with dyslexia that measured questions answered right, though 8 of our papers measured it in adults without a reading condition, young people and adults with dyslexia, people of mixed ages, no condition, adults taking part online, students (reading conditions not asked). This is about our papers only, not all research."
     }
    },
    "gap-text-emphasis-adults-adhd-comprehension-score": {
@@ -24257,7 +24264,7 @@
      "concept": "c-text-emphasis",
      "people": "g-adults-adhd",
      "measure": "ms-comprehension-score",
-     "text": "We found no finding on bold and coloured words in adults with ADHD that measured questions answered right, though 5 of our papers measured it in adults without a reading condition, young people and adults with dyslexia, people of mixed ages, no condition, adults taking part online, students (reading conditions not asked). This is about our papers only, not all research."
+     "text": "We found no finding on bold and coloured words in adults with ADHD that measured questions answered right, though 8 of our papers measured it in adults without a reading condition, young people and adults with dyslexia, people of mixed ages, no condition, adults taking part online, students (reading conditions not asked). This is about our papers only, not all research."
     }
    },
    "gap-text-emphasis-adults-adhd-fixation-duration": {
@@ -27473,6 +27480,559 @@
      "people": "g-adults-adhd",
      "measure": "ms-correlation",
      "text": "We found no finding on ADHD and dyslexia together in adults with ADHD that measured how two measures go together, though 2 of our papers measured it in children with ADHD, children with ADHD and dyslexia. This is about our papers only, not all research."
+    }
+   },
+   "f-azzarello2026-8": {
+    "label": "The biggest font study found nothing either",
+    "metadata": {
+     "type": "finding",
+     "text": "The largest study in the pool, of Dutch children, also came out near zero, while the two results furthest from zero came from studies of 11 and of 3 people.",
+     "numbers": "Average effect per study (Table 1): Kuster 2017, 272 children, 30 effects, g = -.04; Wery and Diliberto 2017, 11 people, 12 effects, g = .29; Benmarrakchi and El Kafi 2021, 3 people, 12 effects, g = -.46. Study sizes run from 2 to 272 people.",
+     "section": "Results: Table 1; Limitations",
+     "page": "11-13, 20",
+     "sectionUrl": "https://strathprints.strath.ac.uk/97732/1/Azzarello-etal-AD-2026-Does-font-improve-reading-in-dyslexic-children-meta-analysis.pdf#page=12",
+     "linkTested": "2026-12-23",
+     "sectionLink": "page",
+     "n": 272,
+     "who": "272 children in the Netherlands, aged 7.75 to 12.83 (mean 10.33, SD 1.18), in the largest study; the other studies had 2 to 75 people",
+     "language": "mixed; the paper's Table 2 counts 72 of 90 effects as English, but by our count only 47 of 108 in its Table 1 come from English-speaking countries",
+     "design": "meta-analysis; the average effect printed for each study in its Table 1 (dyslexia font minus standard font)",
+     "limits": "Table 1 prints no ranges for the single studies; Figure 2 draws them without numbers. Bigger studies count for more in the pooled result, so this one study carries much of it. We did not read the single study itself.",
+     "strength": "some",
+     "strengthBy": "ours",
+     "year": 2026,
+     "checked": "agent",
+     "checkNote": "Small slip found and fixed: Table 1 (p. 11-13): 272/30/-.04, 11/12/.29, 3/12/-.46, sizes 2 to 272 match; authors on p. 20: 'also reported null effects'. The limit 'Table 1 prints no ranges for the single studies' is true but misleading: Figure 2 (p. 16) draws a range for every study. Say 'Table 1 prints no ranges; Figure 2 draws them without numbers'."
+    }
+   },
+   "p-gier2009": {
+    "label": "Gier 2009",
+    "metadata": {
+     "type": "paper",
+     "text": "What wrong highlighting already in a text does to understanding, and to readers' sense of how well they understood.",
+     "authors": "Gier, Vicki Silvers, Kreiner, David S. and Natz-Gonzalez, Amelia",
+     "year": 2009,
+     "title": "Harmful Effects of Preexisting Inappropriate Highlighting on Reading Comprehension and Metacognitive Accuracy",
+     "venue": "The Journal of General Psychology, 136(3), 287-300 (Crossref lists 287-302)",
+     "doi": "10.3200/GENP.136.3.287-302",
+     "url": "https://doi.org/10.3200/GENP.136.3.287-302",
+     "read": "full",
+     "readNote": "the authors' copy, pages 287-300, with both appendices",
+     "cite": "Gier, V. S., Kreiner, D. S., & Natz-Gonzalez, A. (2009). Harmful effects of preexisting inappropriate highlighting on reading comprehension and metacognitive accuracy. The Journal of General Psychology, 136(3), 287-300. https://doi.org/10.3200/GENP.136.3.287-302",
+     "openalex": "W2046221622",
+     "data": "no statement found",
+     "dataNote": "No data statement in the paper. Looked at: the full paper (a copy from an author)."
+    }
+   },
+   "f-gier2009-1": {
+    "label": "Wrong highlights lowered understanding again",
+    "metadata": {
+     "type": "finding",
+     "text": "Students given passages with the wrong sentences highlighted scored lower on questions about them than students given no highlighting or well-placed highlighting.",
+     "numbers": "Score out of 18, mean (SD), Table 1: none 11.43 (2.70), well placed 11.30 (3.04), wrong 7.03 (3.11). F(2,174) = 51.71, p < .001, partial eta squared .37; wrong below both others (Bonferroni).",
+     "section": "Results; Table 1",
+     "page": "292",
+     "sectionLink": "none",
+     "n": 180,
+     "who": "180 undergraduates at a university in the south-east of the United States (119 women, 61 men; mean age 23.80, SD 6.62, range 18 to 50), for extra credit; reading level not measured; dyslexia not asked",
+     "language": "English",
+     "design": "six separate groups, by shuffled test packets: no highlighting, sentences that the questions were about highlighted, or other sentences highlighted, each in an easier or a harder version; six passages from a graduate-school exam guide, six multiple-choice questions after each; not timed",
+     "limits": "The score is unusual: 3 points for a right answer, 0 for a wrong but related one, minus 1 for an unrelated one. 'Wrong' means the marked sentences had nothing to do with the questions, so the harm is partly by design. Reading time was not measured. Whole sentences were marked, not single words. Same first two authors as the 1997 study.",
+     "strength": "some",
+     "strengthBy": "ours",
+     "year": 2009,
+     "checked": "agent",
+     "checkNote": "p. 292 and Table 1 (page picture): 11.43 (2.70), 11.30 (3.04), 7.03 (3.11), F(2,174) = 51.71, partial eta squared .37. Scoring rule p. 292; people p. 290; not timed p. 291; reading level and time not measured p. 297."
+    }
+   },
+   "f-gier2009-2": {
+    "label": "Harm in easy and hard texts",
+    "metadata": {
+     "type": "finding",
+     "text": "Wrong highlighting went with lower scores in both the easier and the harder texts, and the gap was larger in the easier ones, against what the authors expected.",
+     "numbers": "Score out of 18, mean (SD), none / well placed / wrong: easier 13.33 (2.44) / 12.13 (3.04) / 7.63 (3.94); harder 9.53 (1.17) / 10.47 (2.85) / 6.43 (1.83). Highlighting by difficulty F(2,174) = 4.06, p = .019, partial eta squared .04; difficulty F(1,174) = 30.76, p < .001.",
+     "section": "Results; Table 1",
+     "page": "292-293",
+     "sectionLink": "none",
+     "n": 180,
+     "who": "180 undergraduates at a university in the south-east of the United States (119 women, 61 men; mean age 23.80, SD 6.62, range 18 to 50), for extra credit; reading level not measured; dyslexia not asked",
+     "language": "English",
+     "design": "six separate groups, by shuffled test packets: no highlighting, sentences that the questions were about highlighted, or other sentences highlighted, each in an easier or a harder version; six passages from a graduate-school exam guide, six multiple-choice questions after each; not timed",
+     "limits": "Only two levels of difficulty (school grade 9.80 and 11.71 by a formula). No separate tests are printed for each level. The score is unusual: 3 points for a right answer, 0 for a wrong but related one, minus 1 for an unrelated one.",
+     "strength": "some",
+     "strengthBy": "ours",
+     "year": 2009,
+     "checked": "agent",
+     "checkNote": "Table 1 (p. 292): all six cells match; interaction F = 4.06, p = .019 and difficulty F = 30.76 match. Larger gap in the easier texts p. 293; against the authors' hypothesis p. 295. Grade levels 11.71 and 9.80 p. 290."
+    }
+   },
+   "f-gier2009-3": {
+    "label": "Well-placed ready-made highlights: no gain",
+    "metadata": {
+     "type": "finding",
+     "text": "Highlighting the very sentences the questions were about did not clearly raise scores over plain text.",
+     "numbers": "Score out of 18, mean (SD): well placed 11.30 (3.04), none 11.43 (2.70); not significant (Bonferroni; no p value printed). Slightly lower in the easier texts (12.13 against 13.33) and slightly higher in the harder ones (10.47 against 9.53).",
+     "section": "Results; Discussion",
+     "page": "292-293, 295",
+     "sectionLink": "none",
+     "n": 180,
+     "who": "180 undergraduates at a university in the south-east of the United States (119 women, 61 men; mean age 23.80, SD 6.62, range 18 to 50), for extra credit; reading level not measured; dyslexia not asked",
+     "language": "English",
+     "design": "six separate groups, by shuffled test packets: no highlighting, sentences that the questions were about highlighted, or other sentences highlighted, each in an easier or a harder version; six passages from a graduate-school exam guide, six multiple-choice questions after each; not timed",
+     "limits": "Not finding a clear difference is not proof of none. The authors read the harder-text pattern as a possible benefit, but print no test for it on its own.",
+     "strength": "some",
+     "strengthBy": "ours",
+     "year": 2009,
+     "checked": "agent",
+     "checkNote": "p. 292: 'no significant difference in comprehension scores between the no-highlighting and appropriate-highlighting conditions'; means match Table 1. The authors' possible-benefit reading for harder texts is on p. 295, with no separate test."
+    }
+   },
+   "f-gier2009-4": {
+    "label": "Wrong highlights misled readers' own judgement",
+    "metadata": {
+     "type": "finding",
+     "text": "With the wrong sentences highlighted, passages that students thought they had understood better tended to be the ones they scored worse on; with no highlighting it was the other way round.",
+     "numbers": "Mean gamma (a link from -1 to 1 between a person's rating and score across six passages), Table 2: none .37 (SD .38), well placed .27 (.46), wrong -.36 (.51). F(2,174) = 27.17, p < .001, partial eta squared .24; all three differ (Bonferroni).",
+     "section": "Results; Table 2",
+     "page": "294",
+     "sectionLink": "none",
+     "n": 180,
+     "who": "180 undergraduates at a university in the south-east of the United States (119 women, 61 men; mean age 23.80, SD 6.62, range 18 to 50), for extra credit; reading level not measured; dyslexia not asked",
+     "language": "English",
+     "design": "six separate groups, by shuffled test packets: no highlighting, sentences that the questions were about highlighted, or other sentences highlighted, each in an easier or a harder version; six passages from a graduate-school exam guide, six multiple-choice questions after each; not timed; after each passage people marked on a line how well they had understood it",
+     "limits": "Each person's value rests on only six passages, so single values are rough. The authors' explanation is that people did understand what was marked, but were not tested on it.",
+     "strength": "some",
+     "strengthBy": "ours",
+     "year": 2009,
+     "checked": "agent",
+     "checkNote": "Table 2 (p. 294): .37 (.38), .27 (.46), -.36 (.51); F = 27.17, partial eta squared .24, all three differ. The authors' explanation in the limits is on p. 296, a page the finding does not list."
+    }
+   },
+   "f-gier2009-5": {
+    "label": "Surer answers were not better ones",
+    "metadata": {
+     "type": "finding",
+     "text": "Even after answering the questions, students who had read wrongly highlighted passages tended to be surer where they had scored worse.",
+     "numbers": "Mean gamma between confidence and score, Table 3: none .37 (SD .37), well placed .19 (.37), wrong -.16 (.46). F(2,174) = 46.71, p < .001, partial eta squared .35; wrong differs from both, none and well placed do not differ clearly. Confidence itself was also lower with wrong highlighting than with none (F(2,174) = 3.91, p = .022; means not printed).",
+     "section": "Results; Table 3",
+     "page": "293-295",
+     "sectionLink": "none",
+     "n": 180,
+     "who": "180 undergraduates at a university in the south-east of the United States (119 women, 61 men; mean age 23.80, SD 6.62, range 18 to 50), for extra credit; reading level not measured; dyslexia not asked",
+     "language": "English",
+     "design": "six separate groups, by shuffled test packets: no highlighting, sentences that the questions were about highlighted, or other sentences highlighted, each in an easier or a harder version; six passages from a graduate-school exam guide, six multiple-choice questions after each; not timed; after answering the questions people marked on a line how sure they were",
+     "limits": "The method section says 0 on this line meant very confident and 100 not very confident, and does not say whether the marks were turned round before the analysis. In Table 3 the harder-text value for wrong highlighting (-.37) does not fit the row and column totals and is the same as in Table 2, so it may be a copying slip.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2009,
+     "checked": "agent",
+     "checkNote": "Table 3 (p. 294): .37 (.37), .19 (.37), -.16 (.46); F = 46.71; pairs p. 294-295; confidence F = 3.91, p = .022 p. 293. Reversed line ends '0 (very confident) and 100 (not very confident)' p. 291. Weak is fair."
+    }
+   },
+   "f-gier2009-6": {
+    "label": "Readers did not clearly feel the harm",
+    "metadata": {
+     "type": "finding",
+     "text": "Averaged over easier and harder texts, students did not clearly rate their own understanding lower when the highlighting was wrong, though their scores were much lower.",
+     "numbers": "Own rating of understanding (percent of a line): highlighting F(2,174) = 2.64, p = .074, partial eta squared .03; difficulty F(1,174) = 2.18, p = .141; the two together F(2,174) = 4.97, p = .008. In harder texts ratings were higher with well-placed highlighting than with wrong highlighting or with none. No means are printed.",
+     "section": "Results",
+     "page": "293",
+     "sectionLink": "none",
+     "n": 180,
+     "who": "180 undergraduates at a university in the south-east of the United States (119 women, 61 men; mean age 23.80, SD 6.62, range 18 to 50), for extra credit; reading level not measured; dyslexia not asked",
+     "language": "English",
+     "design": "six separate groups, by shuffled test packets: no highlighting, sentences that the questions were about highlighted, or other sentences highlighted, each in an easier or a harder version; six passages from a graduate-school exam guide, six multiple-choice questions after each; not timed; after each passage people marked on a line how well they had understood it",
+     "limits": "p = .074 is near the usual cut-off, so a small drop in ratings is possible. The interaction shows the pattern differs between easier and harder texts.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2009,
+     "checked": "agent",
+     "checkNote": "p. 293, second paragraph: F = 2.64, p = .074; F = 2.18, p = .141; interaction F = 4.97, p = .008. Could add: in harder texts ratings were also 'substantially higher with appropriate highlighting than with no highlighting' (p. 293)."
+    }
+   },
+   "p-gier2010": {
+    "label": "Gier 2010",
+    "metadata": {
+     "type": "paper",
+     "text": "Whether tracing with a finger or adding your own marks protects you from wrong highlighting in a text.",
+     "authors": "Gier, Vicki S., Herring, Daniel, Hudnell, Jason, Montoya, Jodi and Kreiner, David S.",
+     "year": 2010,
+     "title": "Active Reading Procedures for Moderating the Effects of Poor Highlighting",
+     "venue": "Reading Psychology, 31(1), 69-81",
+     "doi": "10.1080/02702710903397082",
+     "url": "https://doi.org/10.1080/02702710903397082",
+     "read": "full",
+     "readNote": "the authors' copy, all 13 journal pages",
+     "cite": "Gier, V. S., Herring, D., Hudnell, J., Montoya, J., & Kreiner, D. S. (2010). Active reading procedures for moderating the effects of poor highlighting. Reading Psychology, 31(1), 69-81. https://doi.org/10.1080/02702710903397082",
+     "openalex": "W1997419553",
+     "data": "no statement found",
+     "dataNote": "No data statement in the paper. Looked at: the full paper (a copy from an author)."
+    }
+   },
+   "f-gier2010-1": {
+    "label": "Finger tracing: no clear harm from wrong highlights",
+    "metadata": {
+     "type": "finding",
+     "text": "When students ran a finger over the parts they thought important, wrong highlighting already in the text made no clear difference to their scores.",
+     "numbers": "Right answers out of 12, mean (SD), Table 1: none 5.77 (2.49), well placed 6.03 (1.79), wrong 5.70 (2.37); F(2,58) = 0.32, p = .73, partial eta squared .01.",
+     "section": "Experiment 1: Results; Table 1",
+     "page": "75",
+     "sectionLink": "none",
+     "n": 30,
+     "who": "30 third- and fourth-year students at a university in the south-east of the United States, for extra credit; ages 20 to 65 (mean 26.80, SD 9.96); dyslexia not asked",
+     "language": "English",
+     "design": "each person read six passages, two with no highlighting, two with the sentences the questions were about highlighted in yellow, two with other sentences highlighted; which passage had which was balanced over people; after reading all six, six multiple-choice questions on each; people ran a finger over what they thought important, as if marking it",
+     "limits": "Nobody in this study read wrong highlighting without marking, so the harm being gone rests on a comparison with the team's earlier studies, which also used another procedure. 30 people is few, and scores were about half right. The paper does not report what people traced.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2010,
+     "checked": "agent",
+     "checkNote": "Small slip found and fixed: Table 1 (p. 75): 5.77 (2.49), 6.03 (1.79), 5.70 (2.37); F(2,58) = 0.32, p = .73 match; people p. 73. Slip in limits: 'What people traced was not recorded' is stated as fact, but the paper only does not report it; write 'The paper does not report what people traced'. In design, 'ran a finger over it' has nothing for 'it' to point to; write 'ran a finger over what they thought important'."
+    }
+   },
+   "f-gier2010-2": {
+    "label": "Own blue marks: no clear harm",
+    "metadata": {
+     "type": "finding",
+     "text": "When students added their own marks in blue, wrong yellow highlighting already in the text did not clearly lower their scores compared with no highlighting.",
+     "numbers": "Right answers out of 12, mean (SD), Table 3: none 5.80 (2.33), wrong 5.70 (1.72); no significant difference (Bonferroni; no p value printed).",
+     "section": "Experiment 2: Results; Table 3",
+     "page": "77-78",
+     "sectionLink": "none",
+     "n": 30,
+     "who": "30 third- and fourth-year undergraduates, volunteers, by authors at universities in the United States; ages 20 to 54 (mean 26.50, SD 7.89); dyslexia not asked",
+     "language": "English",
+     "design": "each person read six passages, two with no highlighting, two with the sentences the questions were about highlighted in yellow, two with other sentences highlighted; which passage had which was balanced over people; after reading all six, six multiple-choice questions on each; people marked what they thought important with a blue highlighter",
+     "limits": "Nobody in this study read wrong highlighting without marking, so the harm being gone rests on a comparison with the team's earlier studies, which also used another procedure. 30 people is few. The paper does not report what people marked.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2010,
+     "checked": "agent",
+     "checkNote": "Table 3 (p. 77): 5.80 (2.33) and 5.70 (1.72); p. 78 top: 'no significant difference between accuracy in the inappropriate and no-highlighting conditions'. People p. 77; the paper does not say where they studied, and the finding says so."
+    }
+   },
+   "f-gier2010-3": {
+    "label": "Good highlights plus own marks: higher scores",
+    "metadata": {
+     "type": "finding",
+     "text": "Students who added their own blue marks got more questions right when the yellow highlighting already there was well placed than when it was wrong or missing.",
+     "numbers": "Right answers out of 12, mean (SD), Table 3: well placed 6.57 (1.81), none 5.80 (2.33), wrong 5.70 (1.72); F(2,58) = 3.67, p = .03, partial eta squared .11; well placed above both others (Bonferroni).",
+     "section": "Experiment 2: Results; Table 3",
+     "page": "77",
+     "sectionLink": "none",
+     "n": 30,
+     "who": "30 third- and fourth-year undergraduates, volunteers, by authors at universities in the United States; ages 20 to 54 (mean 26.50, SD 7.89); dyslexia not asked",
+     "language": "English",
+     "design": "each person read six passages, two with no highlighting, two with the sentences the questions were about highlighted in yellow, two with other sentences highlighted; which passage had which was balanced over people; after reading all six, six multiple-choice questions on each; people marked what they thought important with a blue highlighter",
+     "limits": "The gain is under one question in 12. It was not found with finger tracing in Experiment 1. The well-placed marks were on the sentences the questions were about. The paper says the 2009 study found such a gain too, but that study reports no clear difference.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2010,
+     "checked": "agent",
+     "checkNote": "p. 77: F(2,58) = 3.67, p = .03, partial eta squared .11, appropriate above both others; Table 3 6.57 (1.81). Limits true."
+    }
+   },
+   "f-gier2010-4": {
+    "label": "Own judgement poor with wrong highlights",
+    "metadata": {
+     "type": "finding",
+     "text": "In passages with wrong highlighting, none of the students' own judgements of how well they had done was clearly linked to their real scores.",
+     "numbers": "Correlations with score. Finger (Table 2), wrong: rating of understanding .06, prediction .18, confidence .35, none significant; the only clear one was confidence with no highlighting, .62 (p < .001). Blue marker (Table 4), wrong: .28, .26, .09, none significant; clear only with well-placed highlighting: understanding .44, prediction .40. The ratings themselves did not differ between kinds of highlighting (all p from .11 to .33).",
+     "section": "Experiment 1: Results, Table 2; Experiment 2: Results, Table 4",
+     "page": "75-78",
+     "sectionLink": "none",
+     "n": 60,
+     "who": "60 third- and fourth-year students in two experiments of 30, by authors at universities in the United States; ages 20 to 65; dyslexia not asked",
+     "language": "English",
+     "design": "each person read six passages, two with no highlighting, two with the sentences the questions were about highlighted in yellow, two with other sentences highlighted; which passage had which was balanced over people; after reading all six, six multiple-choice questions on each; people also rated their understanding, predicted their score and said how many they thought they got right",
+     "limits": "Correlations over 30 people, so only strong links would show. Judgements were often poor without wrong highlighting too: with no highlighting only one of six was clear.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2010,
+     "checked": "agent",
+     "checkNote": "Tables 2 (p. 75) and 4 (p. 78): .06/.18/.35 and .28/.26/.09 with wrong highlighting, .62 with none, .44 and .40 well placed; six rating tests p = .28, .18, .27, .24, .11, .33 (p. 75, 78). One of six with no highlighting is right."
+    }
+   },
+   "p-gier2011": {
+    "label": "Gier 2011",
+    "metadata": {
+     "type": "paper",
+     "text": "Whether using an electronic highlighter protects you from wrong highlighting in a text.",
+     "authors": "Gier, Vicki, Kreiner, David, Hudnell, Jason, Montoya, Jodi and Herring, Daniel",
+     "year": 2011,
+     "title": "Using an Electronic Highlighter to Eliminate the Negative Effects of Pre-Existing, Inappropriate Highlighting",
+     "venue": "Journal of College Reading and Learning, 41(2), 37-52",
+     "doi": "10.1080/10790195.2011.10850341",
+     "url": "https://doi.org/10.1080/10790195.2011.10850341",
+     "read": "full",
+     "readNote": "the authors' copy, all 16 journal pages, with the appendices",
+     "cite": "Gier, V., Kreiner, D., Hudnell, J., Montoya, J., & Herring, D. (2011). Using an electronic highlighter to eliminate the negative effects of pre-existing, inappropriate highlighting. Journal of College Reading and Learning, 41(2), 37-52. https://doi.org/10.1080/10790195.2011.10850341",
+     "openalex": "W2117705077",
+     "data": "no statement found",
+     "dataNote": "No data statement in the paper. Looked at: the full paper (a copy from an author)."
+    }
+   },
+   "f-gier2011-1": {
+    "label": "Own marking: harm no longer clear",
+    "metadata": {
+     "type": "finding",
+     "text": "When students ran an electronic highlighter over what they thought important, those with wrong highlighting in the text did not score clearly lower than those with none, but still scored lower than those with well-placed highlighting.",
+     "numbers": "Percent right, mean (SD): well placed 82.59 (10.16), none 80.00 (11.40), wrong 75.39 (9.97). F(2,87) = 3.59, p < .03, partial eta squared .08; well placed against wrong significant, the other two pairs not (Bonferroni).",
+     "section": "Results",
+     "page": "44",
+     "sectionLink": "none",
+     "n": 90,
+     "who": "90 third- and fourth-year students at a university in the south-east of the United States, 30 texts of each kind, for extra credit; mean age 28.5, range 20 to 50; dyslexia not asked",
+     "language": "English",
+     "design": "separate groups, by chance: no highlighting, sentences the questions were about highlighted in yellow, or as much other text highlighted; everyone was told to ignore old highlighting and to run an electronic highlighter (a scanning pen) over what they thought important; six passages, then six multiple-choice questions on each",
+     "limits": "Nobody read wrong highlighting without using the pen, so the harm being gone rests on a comparison with the team's earlier studies. The gap to no highlighting was 4.6 points in the same direction as before; with 30 to a group a gap that size can be missed, so 'reduced' fits better than the title's 'eliminate' (our reading). The pen left no mark on the paper. What people marked was not looked at.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2011,
+     "checked": "agent",
+     "checkNote": "p. 44: 82.59 (10.16), 80.00 (11.40), 75.39 (9.97), F(2,87) = 3.59, partial eta squared .08, only appropriate against inappropriate significant. People p. 42; 30 copies of each kind and 'equivalent amount' p. 43; pen leaves no mark and scans not analysed p. 42. The printed 'p < .03' is slightly off: F gives .032."
+    }
+   },
+   "f-gier2011-2": {
+    "label": "Felt understanding lower than with good highlights",
+    "metadata": {
+     "type": "finding",
+     "text": "Students with wrong highlighting rated their understanding lower than those with well-placed highlighting, but not clearly lower than those with none; their predictions and confidence did not clearly differ.",
+     "numbers": "Own rating of understanding, percent, mean (SD): well placed 73.76 (13.84), none 69.35 (15.89), wrong 63.24 (17.30); F(2,87) = 3.37, p < .04, partial eta squared .07; only well placed against wrong significant. Predicted score F(2,87) = 1.51, p = .23; confidence F(2,87) = 1.22, p = .30.",
+     "section": "Results",
+     "page": "44",
+     "sectionLink": "none",
+     "n": 90,
+     "who": "90 third- and fourth-year students at a university in the south-east of the United States, 30 texts of each kind, for extra credit; mean age 28.5, range 20 to 50; dyslexia not asked",
+     "language": "English",
+     "design": "separate groups, by chance: no highlighting, sentences the questions were about highlighted in yellow, or as much other text highlighted; everyone was told to ignore old highlighting and to run an electronic highlighter (a scanning pen) over what they thought important; six passages, then six multiple-choice questions on each; people rated their understanding, predicted their score, and said how many they got right",
+     "limits": "The means for predictions and confidence are not printed. The authors note that asking for three ratings each time may change how people read.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2011,
+     "checked": "agent",
+     "checkNote": "Small slip found and fixed: p. 44: 73.76 (13.84), 69.35 (15.89), 63.24 (17.30), F = 3.37; prediction and confidence tests match; text is right. The label 'Wrong highlights: lower sense of understanding' reads as if compared with plain text, but p. 44 says 'no significant difference between the inappropriate highlighting ... and no highlighting conditions'. Better label: 'Felt understanding lower than with good highlights'."
+    }
+   },
+   "f-gier2011-3": {
+    "label": "Own marking: judgement not clearly worse",
+    "metadata": {
+     "type": "finding",
+     "text": "When students did their own marking, how well their judgements matched their scores did not clearly depend on the highlighting already there.",
+     "numbers": "Gamma between judgement and score, by kind of highlighting: rating of understanding F(2,86) = 2.25, p = .11, partial eta squared .05; prediction F(2,76) = 0.64, p = .53; confidence F(2,73) = 0.34, p = .72. The values themselves are not printed.",
+     "section": "Results",
+     "page": "44",
+     "sectionLink": "none",
+     "n": 90,
+     "who": "90 third- and fourth-year students at a university in the south-east of the United States, 30 texts of each kind, for extra credit; mean age 28.5, range 20 to 50; dyslexia not asked",
+     "language": "English",
+     "design": "separate groups, by chance: no highlighting, sentences the questions were about highlighted in yellow, or as much other text highlighted; everyone was told to ignore old highlighting and to run an electronic highlighter (a scanning pen) over what they thought important; six passages, then six multiple-choice questions on each; people rated their understanding, predicted their score, and said how many they got right",
+     "limits": "Nobody read wrong highlighting without using the pen, so the harm being gone rests on a comparison with the team's earlier studies. Without the printed values it can't be seen how good the judgements were. The degrees of freedom drop to 73 to 86, so some people had no value.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2011,
+     "checked": "agent",
+     "checkNote": "p. 44, last paragraph: F(2,86) = 2.25, p = .11; F(2,76) = 0.64, p = .53; F(2,73) = 0.34, p = .72; values not printed. Limits true."
+    }
+   },
+   "p-ponce2022": {
+    "label": "Ponce 2022",
+    "metadata": {
+     "type": "paper",
+     "text": "A meta-analysis (a study that pools earlier studies) of highlighting, made for the reader or by the reader.",
+     "authors": "Ponce, Héctor R., Mayer, Richard E. and Méndez, Ester E.",
+     "year": 2022,
+     "title": "Effects of Learner-Generated Highlighting and Instructor-Provided Highlighting on Learning from Text: A Meta-Analysis",
+     "venue": "Educational Psychology Review, 34(2), 989-1024",
+     "doi": "10.1007/s10648-021-09654-1",
+     "url": "https://doi.org/10.1007/s10648-021-09654-1",
+     "read": "summary",
+     "readNote": "only the published summary was available; the full paper is paywalled",
+     "cite": "Ponce, H. R., Mayer, R. E., & Méndez, E. E. (2022). Effects of learner-generated highlighting and instructor-provided highlighting on learning from text: A meta-analysis. Educational Psychology Review, 34(2), 989-1024. https://doi.org/10.1007/s10648-021-09654-1",
+     "openalex": "W4205468342",
+     "data": "no statement found",
+     "dataNote": "Only the published summary was read, and it says nothing about the data."
+    }
+   },
+   "f-ponce2022-1": {
+    "label": "Ready-made highlights: pooled gain",
+    "metadata": {
+     "type": "finding",
+     "text": "Pooled over earlier experiments, students did better on memory and on understanding when the important parts of a text were already highlighted for them.",
+     "numbers": "Average effect sizes: memory 0.44, understanding 0.44; college students 0.41, school students 0.48. The 36 articles and 85 effect sizes cover ready-made and own highlighting together.",
+     "section": "Abstract (summary only)",
+     "page": "989-1024 (article pages; summary only)",
+     "sectionLink": "none",
+     "who": "college students and school students; the summary doesn't say how many people, their ages or countries, or whether any had dyslexia",
+     "language": "not given in the summary",
+     "design": "a meta-analysis (a study that pools earlier studies) of controlled experiments on learning from a school or college text, with and without highlighting; 36 published articles from 1938 to 2019, 85 effect sizes",
+     "limits": "Only the published summary was read. It gives no ranges, no count of people, no spread between studies, no check for missing studies, and no split between marked and unmarked parts. Only published articles were pooled.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2022,
+     "checked": "agent",
+     "checkNote": "ERIC summary: instructor-provided 'improved both memory and comprehension, both with an average effect size of 0.44'; 0.41 college, 0.48 school; 36 articles 1938-2019, 85 effect sizes. Nothing beyond the summary in the claim; the article page numbers are not in the ERIC fields read."
+    }
+   },
+   "f-ponce2022-2": {
+    "label": "Own highlighting: memory, not understanding",
+    "metadata": {
+     "type": "finding",
+     "text": "Pooled over earlier experiments, students who were asked to highlight for themselves remembered more, but their understanding did not clearly improve.",
+     "numbers": "Average effect sizes: memory 0.36, understanding 0.20 (reported as no improvement); college students 0.39, school students 0.24 (reported as no improvement).",
+     "section": "Abstract (summary only)",
+     "page": "989-1024 (article pages; summary only)",
+     "sectionLink": "none",
+     "who": "college students and school students; the summary doesn't say how many people, their ages or countries, or whether any had dyslexia",
+     "language": "not given in the summary",
+     "design": "a meta-analysis (a study that pools earlier studies) of controlled experiments on learning from a school or college text, with and without highlighting; 36 published articles from 1938 to 2019, 85 effect sizes",
+     "limits": "Only the published summary was read. It gives no ranges, no count of people, no spread between studies, no check for missing studies, and no split between marked and unmarked parts. Only published articles were pooled.",
+     "strength": "weak",
+     "strengthBy": "ours",
+     "year": 2022,
+     "checked": "agent",
+     "checkNote": "ERIC summary: learner-generated 'improved memory but not comprehension', 0.36 and 0.20; 'for college students but not for school students', 0.39 and 0.24. Matches."
+    }
+   },
+   "f-silvers1997-3": {
+    "label": "Fitting ready-made highlights gave no gain",
+    "metadata": {
+     "type": "finding",
+     "text": "Highlighting that was already in the fitting places did not clearly raise scores over no highlighting, in either experiment.",
+     "numbers": "Right answers out of 38, fitting against none: Experiment 1, 33.632 against 33.237; Experiment 2, 31.436 against 30.742; both reported as not significant (no p value printed).",
+     "section": "Experiment 1: Results and Discussion; Experiment 2: Results",
+     "page": "219-221",
+     "sectionLink": "none",
+     "n": 225,
+     "who": "225 students in two experiments (114 and 111) at a state university in the United States; age and sex not given; dyslexia not asked",
+     "language": "English",
+     "design": "separate groups, one test each, by where people chose to sit (papers were laid out in random order): no highlighting, only fitting material highlighted, or only unfitting material highlighted; the Nelson-Denny reading test, seven short passages with 38 multiple-choice questions, 20 minutes; a separate panel of 15 students agreed which highlighting was fitting; in Experiment 2 the highlighted groups were warned",
+     "limits": "Not finding a clear difference is not proof of none. Scores without highlighting were already high in Experiment 1 (33 of 38), which leaves little room for a gain.",
+     "strength": "some",
+     "strengthBy": "ours",
+     "year": 1997,
+     "checked": "agent",
+     "checkNote": "p. 219: 'the results showed no significant difference'; p. 221: 'no significant difference between the control group and the appropriate group'. Means match Tables 1 and 2. n = 225 counts all three groups in each experiment, not only the two compared."
+    }
+   },
+   "gap-judging-own-learning-adults-dyslexia-confidence": {
+    "label": "Judging your own learning, how sure readers were: none in adults with dyslexia",
+    "metadata": {
+     "type": "gap",
+     "concept": "c-judging-own-learning",
+     "people": "g-adults-dyslexia",
+     "measure": "ms-confidence",
+     "text": "We found no finding on judging your own learning in adults with dyslexia that measured how sure readers were, though 2 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
+    }
+   },
+   "gap-judging-own-learning-children-dyslexia-confidence": {
+    "label": "Judging your own learning, how sure readers were: none in children with dyslexia",
+    "metadata": {
+     "type": "gap",
+     "concept": "c-judging-own-learning",
+     "people": "g-children-dyslexia",
+     "measure": "ms-confidence",
+     "text": "We found no finding on judging your own learning in children with dyslexia that measured how sure readers were, though 2 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
+    }
+   },
+   "gap-judging-own-learning-adults-adhd-confidence": {
+    "label": "Judging your own learning, how sure readers were: none in adults with ADHD",
+    "metadata": {
+     "type": "gap",
+     "concept": "c-judging-own-learning",
+     "people": "g-adults-adhd",
+     "measure": "ms-confidence",
+     "text": "We found no finding on judging your own learning in adults with ADHD that measured how sure readers were, though 2 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
+    }
+   },
+   "gap-reader-highlighting-adults-dyslexia-judgement-accuracy": {
+    "label": "Highlighting while reading, guess of own score: none in adults with dyslexia",
+    "metadata": {
+     "type": "gap",
+     "concept": "c-reader-highlighting",
+     "people": "g-adults-dyslexia",
+     "measure": "ms-judgement-accuracy",
+     "text": "We found no finding on highlighting while reading in adults with dyslexia that measured guess of own score, though 2 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
+    }
+   },
+   "gap-reader-highlighting-children-dyslexia-judgement-accuracy": {
+    "label": "Highlighting while reading, guess of own score: none in children with dyslexia",
+    "metadata": {
+     "type": "gap",
+     "concept": "c-reader-highlighting",
+     "people": "g-children-dyslexia",
+     "measure": "ms-judgement-accuracy",
+     "text": "We found no finding on highlighting while reading in children with dyslexia that measured guess of own score, though 2 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
+    }
+   },
+   "gap-reader-highlighting-adults-adhd-judgement-accuracy": {
+    "label": "Highlighting while reading, guess of own score: none in adults with ADHD",
+    "metadata": {
+     "type": "gap",
+     "concept": "c-reader-highlighting",
+     "people": "g-adults-adhd",
+     "measure": "ms-judgement-accuracy",
+     "text": "We found no finding on highlighting while reading in adults with ADHD that measured guess of own score, though 2 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
+    }
+   },
+   "gap-text-emphasis-adults-dyslexia-confidence": {
+    "label": "Bold and coloured words, how sure readers were: none in adults with dyslexia",
+    "metadata": {
+     "type": "gap",
+     "concept": "c-text-emphasis",
+     "people": "g-adults-dyslexia",
+     "measure": "ms-confidence",
+     "text": "We found no finding on bold and coloured words in adults with dyslexia that measured how sure readers were, though 2 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
+    }
+   },
+   "gap-text-emphasis-children-dyslexia-confidence": {
+    "label": "Bold and coloured words, how sure readers were: none in children with dyslexia",
+    "metadata": {
+     "type": "gap",
+     "concept": "c-text-emphasis",
+     "people": "g-children-dyslexia",
+     "measure": "ms-confidence",
+     "text": "We found no finding on bold and coloured words in children with dyslexia that measured how sure readers were, though 2 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
+    }
+   },
+   "gap-text-emphasis-adults-adhd-confidence": {
+    "label": "Bold and coloured words, how sure readers were: none in adults with ADHD",
+    "metadata": {
+     "type": "gap",
+     "concept": "c-text-emphasis",
+     "people": "g-adults-adhd",
+     "measure": "ms-confidence",
+     "text": "We found no finding on bold and coloured words in adults with ADHD that measured how sure readers were, though 2 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
+    }
+   },
+   "gap-text-emphasis-adults-dyslexia-judgement-accuracy": {
+    "label": "Bold and coloured words, guess of own score: none in adults with dyslexia",
+    "metadata": {
+     "type": "gap",
+     "concept": "c-text-emphasis",
+     "people": "g-adults-dyslexia",
+     "measure": "ms-judgement-accuracy",
+     "text": "We found no finding on bold and coloured words in adults with dyslexia that measured guess of own score, though 3 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
+    }
+   },
+   "gap-text-emphasis-children-dyslexia-judgement-accuracy": {
+    "label": "Bold and coloured words, guess of own score: none in children with dyslexia",
+    "metadata": {
+     "type": "gap",
+     "concept": "c-text-emphasis",
+     "people": "g-children-dyslexia",
+     "measure": "ms-judgement-accuracy",
+     "text": "We found no finding on bold and coloured words in children with dyslexia that measured guess of own score, though 3 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
+    }
+   },
+   "gap-text-emphasis-adults-adhd-judgement-accuracy": {
+    "label": "Bold and coloured words, guess of own score: none in adults with ADHD",
+    "metadata": {
+     "type": "gap",
+     "concept": "c-text-emphasis",
+     "people": "g-adults-adhd",
+     "measure": "ms-judgement-accuracy",
+     "text": "We found no finding on bold and coloured words in adults with ADHD that measured guess of own score, though 3 of our papers measured it in students (reading conditions not asked). This is about our papers only, not all research."
     }
    }
   },
@@ -90633,125 +91193,11 @@
     }
    },
    {
-    "source": "f-silvers1997-1",
-    "target": "m-comprehension-questions",
-    "relation": "uses-method",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours"
-    }
-   },
-   {
-    "source": "f-silvers1997-1",
-    "target": "g-students-mixed",
-    "relation": "studied-in",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours"
-    }
-   },
-   {
-    "source": "f-silvers1997-1",
-    "target": "c-text-emphasis",
-    "relation": "about",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours",
-     "main": true
-    }
-   },
-   {
-    "source": "f-silvers1997-1",
-    "target": "c-comprehension",
-    "relation": "about",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours"
-    }
-   },
-   {
-    "source": "f-silvers1997-1",
-    "target": "ms-comprehension-score",
-    "relation": "measures",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours",
-     "value": null,
-     "valueText": "lower with unhelpful highlighting (no numbers given)",
-     "unit": "reading test score",
-     "group": "university students (dyslexia not asked)",
-     "condition": "text pre-highlighted in the wrong places",
-     "comparable": false
-    }
-   },
-   {
     "source": "f-silvers1997-2",
     "target": "p-silvers1997",
     "relation": "in-paper",
     "metadata": {
      "source": "authors"
-    }
-   },
-   {
-    "source": "f-silvers1997-2",
-    "target": "m-comprehension-questions",
-    "relation": "uses-method",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours"
-    }
-   },
-   {
-    "source": "f-silvers1997-2",
-    "target": "g-students-mixed",
-    "relation": "studied-in",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours"
-    }
-   },
-   {
-    "source": "f-silvers1997-2",
-    "target": "c-text-emphasis",
-    "relation": "about",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours",
-     "main": true
-    }
-   },
-   {
-    "source": "f-silvers1997-2",
-    "target": "c-comprehension",
-    "relation": "about",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours"
-    }
-   },
-   {
-    "source": "f-silvers1997-2",
-    "target": "ms-comprehension-score",
-    "relation": "measures",
-    "metadata": {
-     "strength": "weak",
-     "weight": 1,
-     "source": "ours",
-     "value": null,
-     "valueText": "harm remained after a warning (no numbers given)",
-     "unit": "reading test score",
-     "group": "university students (dyslexia not asked)",
-     "condition": "pre-highlighted text, readers warned first",
-     "comparable": false
     }
    },
    {
@@ -101750,30 +102196,6 @@
      "source": "ours",
      "checked": "agent",
      "checkNote": "True: the reason restates the finding's own caveat (a group comparison, not bold against plain text). Background role fair."
-    }
-   },
-   {
-    "source": "i-marks-on-misread-words",
-    "target": "f-silvers1997-1",
-    "relation": "idea-from",
-    "metadata": {
-     "role": "for",
-     "reason": "Highlighting already in the wrong places lowered test scores, so marks on the wrong words can harm (from the published summary only).",
-     "source": "ours",
-     "checked": "agent",
-     "checkNote": "Supports 'marks on the wrong words can hurt understanding'; the reason matches the summary and flags that it is summary only."
-    }
-   },
-   {
-    "source": "i-marks-on-misread-words",
-    "target": "f-silvers1997-2",
-    "relation": "idea-from",
-    "metadata": {
-     "role": "for",
-     "reason": "Warning readers about the wrong highlighting did not remove the harm (from the published summary only).",
-     "source": "ours",
-     "checked": "agent",
-     "checkNote": "'Did not remove the harm' matches the summary ('did not eliminate the effect'). Role 'for' is fair."
     }
    },
    {
@@ -119543,6 +119965,2316 @@
    {
     "source": "gap-adhd-dyslexia-together-adults-adhd-correlation",
     "target": "ms-correlation",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-azzarello2026-8",
+    "target": "p-azzarello2026",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-azzarello2026-8",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-azzarello2026-8",
+    "target": "g-children-dyslexia",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-azzarello2026-8",
+    "target": "c-fonts",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-azzarello2026-8",
+    "target": "c-reading-speed",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-azzarello2026-8",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": -0.04,
+     "valueText": "g = -.04",
+     "unit": "Hedges' g (dyslexia-friendly font minus standard font)",
+     "group": "272 Dutch children",
+     "condition": "Dyslexie against Arial, 30 effects",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-1",
+    "target": "p-gier2009",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-gier2009-1",
+    "target": "m-comprehension-questions",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-1",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-1",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-gier2009-1",
+    "target": "c-comprehension",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-1",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 11.43,
+     "valueText": "11.43 of 18",
+     "unit": "score out of 18 (3, 0 or -1 per question)",
+     "group": "university students (dyslexia not asked)",
+     "condition": "no highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-1",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 11.3,
+     "valueText": "11.30 of 18",
+     "unit": "score out of 18 (3, 0 or -1 per question)",
+     "group": "university students (dyslexia not asked)",
+     "condition": "well-placed highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-1",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 7.03,
+     "valueText": "7.03 of 18",
+     "unit": "score out of 18 (3, 0 or -1 per question)",
+     "group": "university students (dyslexia not asked)",
+     "condition": "wrong sentences highlighted",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-2",
+    "target": "p-gier2009",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-gier2009-2",
+    "target": "m-comprehension-questions",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-2",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-2",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-gier2009-2",
+    "target": "c-comprehension",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-2",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 13.33,
+     "valueText": "13.33 of 18",
+     "unit": "score out of 18 (3, 0 or -1 per question)",
+     "group": "university students (dyslexia not asked)",
+     "condition": "easier text, no highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-2",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 7.63,
+     "valueText": "7.63 of 18",
+     "unit": "score out of 18 (3, 0 or -1 per question)",
+     "group": "university students (dyslexia not asked)",
+     "condition": "easier text, wrong sentences highlighted",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-2",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 9.53,
+     "valueText": "9.53 of 18",
+     "unit": "score out of 18 (3, 0 or -1 per question)",
+     "group": "university students (dyslexia not asked)",
+     "condition": "harder text, no highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-2",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 6.43,
+     "valueText": "6.43 of 18",
+     "unit": "score out of 18 (3, 0 or -1 per question)",
+     "group": "university students (dyslexia not asked)",
+     "condition": "harder text, wrong sentences highlighted",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-3",
+    "target": "p-gier2009",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-gier2009-3",
+    "target": "m-comprehension-questions",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-3",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-3",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-gier2009-3",
+    "target": "c-comprehension",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-3",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 11.3,
+     "valueText": "11.30 of 18",
+     "unit": "score out of 18 (3, 0 or -1 per question)",
+     "group": "university students (dyslexia not asked)",
+     "condition": "well-placed highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-3",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 11.43,
+     "valueText": "11.43 of 18",
+     "unit": "score out of 18 (3, 0 or -1 per question)",
+     "group": "university students (dyslexia not asked)",
+     "condition": "no highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-4",
+    "target": "p-gier2009",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-gier2009-4",
+    "target": "m-comprehension-questions",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-4",
+    "target": "m-questionnaire",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-4",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-4",
+    "target": "c-judging-own-learning",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-gier2009-4",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-4",
+    "target": "ms-judgement-accuracy",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 0.37,
+     "valueText": "gamma .37",
+     "unit": "gamma between own rating and score",
+     "group": "university students (dyslexia not asked)",
+     "condition": "no highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-4",
+    "target": "ms-judgement-accuracy",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 0.27,
+     "valueText": "gamma .27",
+     "unit": "gamma between own rating and score",
+     "group": "university students (dyslexia not asked)",
+     "condition": "well-placed highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-4",
+    "target": "ms-judgement-accuracy",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": -0.36,
+     "valueText": "gamma -.36",
+     "unit": "gamma between own rating and score",
+     "group": "university students (dyslexia not asked)",
+     "condition": "wrong sentences highlighted",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-5",
+    "target": "p-gier2009",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-gier2009-5",
+    "target": "m-comprehension-questions",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-5",
+    "target": "m-questionnaire",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-5",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-5",
+    "target": "c-judging-own-learning",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-gier2009-5",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-5",
+    "target": "ms-judgement-accuracy",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.37,
+     "valueText": "gamma .37",
+     "unit": "gamma between confidence and score",
+     "group": "university students (dyslexia not asked)",
+     "condition": "no highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-5",
+    "target": "ms-judgement-accuracy",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.19,
+     "valueText": "gamma .19",
+     "unit": "gamma between confidence and score",
+     "group": "university students (dyslexia not asked)",
+     "condition": "well-placed highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-5",
+    "target": "ms-judgement-accuracy",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": -0.16,
+     "valueText": "gamma -.16",
+     "unit": "gamma between confidence and score",
+     "group": "university students (dyslexia not asked)",
+     "condition": "wrong sentences highlighted",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-6",
+    "target": "p-gier2009",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-gier2009-6",
+    "target": "m-questionnaire",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-6",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-6",
+    "target": "c-judging-own-learning",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-gier2009-6",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2009-6",
+    "target": "ms-confidence",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": null,
+     "valueText": "no clear difference in own ratings (F = 2.64, p = .074; no means printed)",
+     "unit": "own rating of understanding, percent",
+     "group": "university students (dyslexia not asked)",
+     "condition": "all three kinds of highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "p-gier2009",
+    "target": "p-silvers1997",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-gier2010-1",
+    "target": "p-gier2010",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-gier2010-1",
+    "target": "m-comprehension-questions",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2010-1",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2010-1",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-gier2010-1",
+    "target": "c-reader-highlighting",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2010-1",
+    "target": "c-comprehension",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2010-1",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 5.77,
+     "valueText": "5.77 of 12",
+     "unit": "right answers out of 12",
+     "group": "university students (dyslexia not asked)",
+     "condition": "tracing with a finger, no highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2010-1",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 6.03,
+     "valueText": "6.03 of 12",
+     "unit": "right answers out of 12",
+     "group": "university students (dyslexia not asked)",
+     "condition": "tracing with a finger, well-placed highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2010-1",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 5.7,
+     "valueText": "5.70 of 12",
+     "unit": "right answers out of 12",
+     "group": "university students (dyslexia not asked)",
+     "condition": "tracing with a finger, wrong highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2010-2",
+    "target": "p-gier2010",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-gier2010-2",
+    "target": "m-comprehension-questions",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2010-2",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2010-2",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-gier2010-2",
+    "target": "c-reader-highlighting",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2010-2",
+    "target": "c-comprehension",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2010-2",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 5.8,
+     "valueText": "5.80 of 12",
+     "unit": "right answers out of 12",
+     "group": "university students (dyslexia not asked)",
+     "condition": "own blue marks, no earlier highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2010-2",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 5.7,
+     "valueText": "5.70 of 12",
+     "unit": "right answers out of 12",
+     "group": "university students (dyslexia not asked)",
+     "condition": "own blue marks, wrong yellow highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2010-3",
+    "target": "p-gier2010",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-gier2010-3",
+    "target": "m-comprehension-questions",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2010-3",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2010-3",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-gier2010-3",
+    "target": "c-reader-highlighting",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2010-3",
+    "target": "c-comprehension",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2010-3",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 6.57,
+     "valueText": "6.57 of 12",
+     "unit": "right answers out of 12",
+     "group": "university students (dyslexia not asked)",
+     "condition": "own blue marks, well-placed yellow highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2010-4",
+    "target": "p-gier2010",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-gier2010-4",
+    "target": "m-comprehension-questions",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2010-4",
+    "target": "m-questionnaire",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2010-4",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2010-4",
+    "target": "c-judging-own-learning",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-gier2010-4",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2010-4",
+    "target": "ms-judgement-accuracy",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.06,
+     "valueText": "r = .06 (not significant)",
+     "unit": "correlation between own rating of understanding and score",
+     "group": "university students (dyslexia not asked)",
+     "condition": "tracing with a finger, wrong highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2010-4",
+    "target": "ms-judgement-accuracy",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.28,
+     "valueText": "r = .28 (not significant)",
+     "unit": "correlation between own rating of understanding and score",
+     "group": "university students (dyslexia not asked)",
+     "condition": "own blue marks, wrong highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "p-gier2010",
+    "target": "p-silvers1997",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "p-gier2010",
+    "target": "p-gier2009",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-gier2011-1",
+    "target": "p-gier2011",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-gier2011-1",
+    "target": "m-comprehension-questions",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2011-1",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2011-1",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-gier2011-1",
+    "target": "c-reader-highlighting",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2011-1",
+    "target": "c-comprehension",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2011-1",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 82.59,
+     "valueText": "82.59%",
+     "unit": "percent of questions right",
+     "group": "university students (dyslexia not asked)",
+     "condition": "own marking with a pen, well-placed highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2011-1",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 80.0,
+     "valueText": "80.00%",
+     "unit": "percent of questions right",
+     "group": "university students (dyslexia not asked)",
+     "condition": "own marking with a pen, no highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2011-1",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 75.39,
+     "valueText": "75.39%",
+     "unit": "percent of questions right",
+     "group": "university students (dyslexia not asked)",
+     "condition": "own marking with a pen, wrong highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2011-2",
+    "target": "p-gier2011",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-gier2011-2",
+    "target": "m-questionnaire",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2011-2",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2011-2",
+    "target": "c-judging-own-learning",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-gier2011-2",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2011-2",
+    "target": "ms-confidence",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 73.76,
+     "valueText": "73.76%",
+     "unit": "own rating of understanding, percent",
+     "group": "university students (dyslexia not asked)",
+     "condition": "well-placed highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2011-2",
+    "target": "ms-confidence",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 69.35,
+     "valueText": "69.35%",
+     "unit": "own rating of understanding, percent",
+     "group": "university students (dyslexia not asked)",
+     "condition": "no highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2011-2",
+    "target": "ms-confidence",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 63.24,
+     "valueText": "63.24%",
+     "unit": "own rating of understanding, percent",
+     "group": "university students (dyslexia not asked)",
+     "condition": "wrong highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2011-3",
+    "target": "p-gier2011",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-gier2011-3",
+    "target": "m-comprehension-questions",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2011-3",
+    "target": "m-questionnaire",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2011-3",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2011-3",
+    "target": "c-judging-own-learning",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-gier2011-3",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2011-3",
+    "target": "c-reader-highlighting",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-gier2011-3",
+    "target": "ms-judgement-accuracy",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": null,
+     "valueText": "no clear difference between kinds of highlighting (values not printed)",
+     "unit": "gamma between own judgement and score",
+     "group": "university students (dyslexia not asked)",
+     "condition": "own marking with a pen, all three kinds of highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "p-gier2011",
+    "target": "p-silvers1997",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "p-gier2011",
+    "target": "p-gier2009",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "p-gier2011",
+    "target": "p-gier2010",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "p-mason2024",
+    "target": "p-ponce2022",
+    "relation": "cites",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-1",
+    "target": "p-ponce2022",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-1",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-1",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-1",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-1",
+    "target": "c-comprehension",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-1",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.44,
+     "valueText": "average effect 0.44",
+     "unit": "average effect size (kind not named in the summary)",
+     "group": "college and school students",
+     "condition": "ready-made highlighting, memory",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-1",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.44,
+     "valueText": "average effect 0.44",
+     "unit": "average effect size (kind not named in the summary)",
+     "group": "college and school students",
+     "condition": "ready-made highlighting, understanding",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-1",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.41,
+     "valueText": "average effect 0.41",
+     "unit": "average effect size (kind not named in the summary)",
+     "group": "college students",
+     "condition": "ready-made highlighting, all learning",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-1",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.48,
+     "valueText": "average effect 0.48",
+     "unit": "average effect size (kind not named in the summary)",
+     "group": "school students",
+     "condition": "ready-made highlighting, all learning",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-2",
+    "target": "p-ponce2022",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-ponce2022-2",
+    "target": "m-meta-analysis",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-2",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-2",
+    "target": "c-reader-highlighting",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-ponce2022-2",
+    "target": "c-comprehension",
+    "relation": "about",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-ponce2022-2",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.36,
+     "valueText": "average effect 0.36",
+     "unit": "average effect size (kind not named in the summary)",
+     "group": "college and school students",
+     "condition": "own highlighting, memory",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-2",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.2,
+     "valueText": "average effect 0.20",
+     "unit": "average effect size (kind not named in the summary)",
+     "group": "college and school students",
+     "condition": "own highlighting, understanding",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-2",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.39,
+     "valueText": "average effect 0.39",
+     "unit": "average effect size (kind not named in the summary)",
+     "group": "college students",
+     "condition": "own highlighting, all learning",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-ponce2022-2",
+    "target": "ms-pooled-effect",
+    "relation": "measures",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "source": "ours",
+     "value": 0.24,
+     "valueText": "average effect 0.24",
+     "unit": "average effect size (kind not named in the summary)",
+     "group": "school students",
+     "condition": "own highlighting, all learning",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-silvers1997-1",
+    "target": "m-comprehension-questions",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-silvers1997-1",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-silvers1997-1",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-silvers1997-1",
+    "target": "c-comprehension",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-silvers1997-1",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 33.237,
+     "valueText": "33.237 of 38",
+     "unit": "right answers out of 38",
+     "group": "university students (dyslexia not asked)",
+     "condition": "no highlighting",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-silvers1997-1",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 33.632,
+     "valueText": "33.632 of 38",
+     "unit": "right answers out of 38",
+     "group": "university students (dyslexia not asked)",
+     "condition": "fitting material highlighted",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-silvers1997-1",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 24.289,
+     "valueText": "24.289 of 38",
+     "unit": "right answers out of 38",
+     "group": "university students (dyslexia not asked)",
+     "condition": "wrong material highlighted",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-silvers1997-2",
+    "target": "m-comprehension-questions",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-silvers1997-2",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-silvers1997-2",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-silvers1997-2",
+    "target": "c-comprehension",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-silvers1997-2",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 30.742,
+     "valueText": "30.742 of 38",
+     "unit": "right answers out of 38",
+     "group": "university students (dyslexia not asked)",
+     "condition": "no highlighting, no warning",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-silvers1997-2",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 31.436,
+     "valueText": "31.436 of 38",
+     "unit": "right answers out of 38",
+     "group": "university students (dyslexia not asked)",
+     "condition": "fitting material highlighted, readers warned",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-silvers1997-2",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 25.469,
+     "valueText": "25.469 of 38",
+     "unit": "right answers out of 38",
+     "group": "university students (dyslexia not asked)",
+     "condition": "wrong material highlighted, readers warned",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-silvers1997-3",
+    "target": "p-silvers1997",
+    "relation": "in-paper",
+    "metadata": {
+     "source": "authors"
+    }
+   },
+   {
+    "source": "f-silvers1997-3",
+    "target": "m-comprehension-questions",
+    "relation": "uses-method",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-silvers1997-3",
+    "target": "g-students-mixed",
+    "relation": "studied-in",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-silvers1997-3",
+    "target": "c-text-emphasis",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "main": true
+    }
+   },
+   {
+    "source": "f-silvers1997-3",
+    "target": "c-comprehension",
+    "relation": "about",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours"
+    }
+   },
+   {
+    "source": "f-silvers1997-3",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 33.632,
+     "valueText": "33.632 of 38",
+     "unit": "right answers out of 38",
+     "group": "university students (dyslexia not asked)",
+     "condition": "Experiment 1, fitting material highlighted",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-silvers1997-3",
+    "target": "ms-comprehension-score",
+    "relation": "measures",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "source": "ours",
+     "value": 31.436,
+     "valueText": "31.436 of 38",
+     "unit": "right answers out of 38",
+     "group": "university students (dyslexia not asked)",
+     "condition": "Experiment 2, fitting material highlighted",
+     "comparable": false
+    }
+   },
+   {
+    "source": "f-gier2009-1",
+    "target": "f-silvers1997-1",
+    "relation": "supports",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "reason": "The authors say this repeats their 1997 result: students in the United States scored lower on understanding questions when the wrong parts were already highlighted than when nothing was, with other passages and another test. It is the same team, so this is not independent support.",
+     "source": "authors",
+     "checked": "agent",
+     "checkNote": "Checked: 2009, p. 295: 'replicating the findings of Silvers and Kreiner (1997)'. By authors is right; same team is said."
+    }
+   },
+   {
+    "source": "f-gier2009-3",
+    "target": "f-silvers1997-3",
+    "relation": "supports",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "reason": "In both studies, students given well-placed ready-made highlighting did not clearly outscore students given plain text. It is the same team, so this is not independent support.",
+     "source": "ours",
+     "checked": "agent",
+     "checkNote": "Changed after the check: Both results are true and it is the same team, but the 2009 authors do not say 'as in 1997'. On p. 295 they cite 1997 only for the idea that 'students need to be dynamic, active learners'. Their 2010 paper even says the benefit of good highlighting 'was also reported in' the 2009 study 'but not in' 1997 (p. 78), against the 2009 result on p. 292. Set by to 'ours' and drop 'The authors note that'."
+    }
+   },
+   {
+    "source": "f-gier2010-1",
+    "target": "f-gier2009-1",
+    "relation": "narrows",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "reason": "The authors say the harm from wrong highlighting was not seen when students traced the important parts with a finger, on the easier versions of the same passages. No group here read without tracing, so it rests on comparing two studies by the same team.",
+     "source": "authors",
+     "checked": "agent",
+     "checkNote": "Checked: 2010, p. 76: 'Unlike the prior studies ... there was no effect of preexisting highlighting'; revised (easier) passages p. 74. By authors, same team and the between-study limit are right."
+    }
+   },
+   {
+    "source": "f-gier2010-2",
+    "target": "f-gier2009-1",
+    "relation": "narrows",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "reason": "The authors say the harm from wrong highlighting was not seen when students added their own blue marks, on the easier versions of the same passages. No group here read without marking, so it rests on comparing two studies by the same team.",
+     "source": "authors",
+     "checked": "agent",
+     "checkNote": "Checked: 2010, p. 78-79: own blue marks, 'no effect of the preexisting inappropriate highlighting'; same revised passages p. 77. Right."
+    }
+   },
+   {
+    "source": "f-gier2011-1",
+    "target": "f-gier2009-1",
+    "relation": "narrows",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "reason": "The authors say using an electronic highlighter removed the harm: students with wrong highlighting were 4.6 points below those with none, which was not a clear difference with 30 to a group. No group read without the pen, so it rests on comparing two studies by the same team.",
+     "source": "authors",
+     "checked": "agent",
+     "checkNote": "Checked: 2011, p. 45: the pen 'can reduce or eliminate the negative effects'; the abstract says 'eliminated'. Gap 80.00 - 75.39 = 4.6 is right. 'Reduced or removed' would be closer than 'removed'."
+    }
+   },
+   {
+    "source": "f-gier2011-1",
+    "target": "f-gier2010-2",
+    "relation": "supports",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "reason": "The authors set this beside their 2010 study: in both, students who marked the text themselves did not score clearly lower with wrong highlighting than with none. It is the same team, so this is not independent support. Neither had a group that didn't mark.",
+     "source": "authors",
+     "checked": "agent",
+     "checkNote": "Checked: 2011, p. 45: 'The present results are similar to those of the Gier et al. (2010) study'. By authors and same team right."
+    }
+   },
+   {
+    "source": "f-gier2011-3",
+    "target": "f-gier2009-4",
+    "relation": "narrows",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "reason": "Wrong highlighting turned students' sense of understanding against their scores in 2009, when they only read. The authors say this was not seen in 2011, when students ran a highlighter pen over the text. Same team, no group without the pen, and the 2011 values are not printed.",
+     "source": "authors",
+     "checked": "agent",
+     "checkNote": "Changed after the check: The reason is true, but by should be 'authors', not 'ours': 2011, p. 45 sets it against the 2009 study, saying wrong highlighting 'did not significantly decrease ... any of the measures of how well metacomprehension ratings predicted comprehension performance'."
+    }
+   },
+   {
+    "source": "f-gu2024-4",
+    "target": "f-gier2009-1",
+    "relation": "supports",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "reason": "Another team also found that marking chosen badly lowers scores on understanding questions about exam passages: fading words by how common they are scored below plain text in 18 adults. The marks differ, faded words in one and highlighted sentences in the other, so this is only loose support.",
+     "source": "ours",
+     "checked": "agent",
+     "checkNote": "Checked: p = .045 and 18 adults match the finding given, and the 2009 side is right. 'About exam passages' is not in the Gu finding supplied, so I could not check that phrase; the Gu paper was not among my files."
+    }
+   },
+   {
+    "source": "f-mason2024-1",
+    "target": "f-gier2009-3",
+    "relation": "supports",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "reason": "Two separate teams, in Italy and the United States, both found that college students given well-placed ready-made highlighting did not clearly outscore students given plain text on understanding questions, on screen in one and on paper in the other.",
+     "source": "ours",
+     "checked": "agent",
+     "checkNote": "Checked: Both true: Mason p. 12 no effect of condition; Gier 2009 p. 292 no significant difference. Italy on screen, United States on paper. Neither paper cites the other; ours is right."
+    }
+   },
+   {
+    "source": "f-mason2024-1",
+    "target": "f-ponce2022-1",
+    "relation": "goes-against",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "reason": "The pooled summary reports that ready-made highlighting improved students' understanding of a text; in this later study of 170 students reading on screen it did not clearly do so. One study with no clear gain does not overturn a pooled result, and we have read only the summary of the pooled one.",
+     "source": "ours",
+     "checked": "agent",
+     "checkNote": "Checked: True: Mason's first hypothesis, built on Ponce, 'was not confirmed' (p. 12). Worth adding that the authors do not call it a contradiction: they say their result for reflective readers 'parallels' Ponce 'very partially' (p. 13), and that all but one of the pooled studies used paper (p. 4)."
+    }
+   },
+   {
+    "source": "f-gier2009-3",
+    "target": "f-ponce2022-1",
+    "relation": "goes-against",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "reason": "The pooled summary reports that ready-made highlighting improved understanding across students, and learning in college students; here well-placed highlighting did not clearly raise understanding scores in 180 college students. We don't know if this study is among those pooled, and we have read only the summary of the pooled one.",
+     "source": "ours",
+     "checked": "agent",
+     "checkNote": "Changed after the check: Relation is fair, but the reason misreads the summary. It gives understanding (0.44) for all students together and college students (0.41) for all learning together; it never says understanding improved in college students. Write 'improved understanding across students, and learning in college students'."
+    }
+   },
+   {
+    "source": "f-azzarello2026-1",
+    "target": "f-franzen2021-2",
+    "relation": "supports",
+    "metadata": {
+     "strength": "some",
+     "weight": 2,
+     "reason": "The pooled studies, mostly of children with dyslexia, found no overall gain from fonts made for dyslexia. This separate study of 67 adults, 35 of them with dyslexia, is not in the pool, and found that texts took about as long to read in OpenDyslexic as in Times New Roman.",
+     "source": "ours",
+     "checked": "agent",
+     "checkNote": "Changed after the check: Relation and ours are right, and Franzen 2021 is not in Table 1 (p. 11-13), only in the reference list. But the pool is of readers with dyslexia, while only 35 of the 67 adults had dyslexia; say '67 adults, 35 of them with dyslexia'."
+    }
+   },
+   {
+    "source": "f-gier2010-3",
+    "target": "f-silvers1997-3",
+    "relation": "narrows",
+    "metadata": {
+     "strength": "weak",
+     "weight": 1,
+     "reason": "The authors set this beside their 1997 study: well-placed highlighting gave no clear gain when students only read, but students who added their own blue marks scored higher with it. Same team, other passages, and a gain of under one question in 12. The authors suggest the materials may matter; that marking it yourself made the difference is our reading.",
+     "source": "authors",
+     "checked": "agent",
+     "checkNote": "Proposed by the checker from the paper, p. 78, where the authors set the gain beside their 1997 study."
+    }
+   },
+   {
+    "source": "i-marks-on-misread-words",
+    "target": "f-silvers1997-1",
+    "relation": "idea-from",
+    "metadata": {
+     "role": "for",
+     "reason": "Highlighting already in the wrong places lowered test scores, so marks on the wrong words can harm.",
+     "source": "ours",
+     "checked": "agent",
+     "checkNote": "Supports 'marks on the wrong words can hurt understanding'; the full paper shows it (Table 1, p. 219)."
+    }
+   },
+   {
+    "source": "i-marks-on-misread-words",
+    "target": "f-silvers1997-2",
+    "relation": "idea-from",
+    "metadata": {
+     "role": "for",
+     "reason": "Warning readers about the wrong highlighting did not remove the harm.",
+     "source": "ours",
+     "checked": "agent",
+     "checkNote": "'Did not remove the harm' matches the full paper (Table 2, p. 221). Role 'for' is fair."
+    }
+   },
+   {
+    "source": "gap-judging-own-learning-adults-dyslexia-confidence",
+    "target": "c-judging-own-learning",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-judging-own-learning-adults-dyslexia-confidence",
+    "target": "g-adults-dyslexia",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-judging-own-learning-adults-dyslexia-confidence",
+    "target": "ms-confidence",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-judging-own-learning-children-dyslexia-confidence",
+    "target": "c-judging-own-learning",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-judging-own-learning-children-dyslexia-confidence",
+    "target": "g-children-dyslexia",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-judging-own-learning-children-dyslexia-confidence",
+    "target": "ms-confidence",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-judging-own-learning-adults-adhd-confidence",
+    "target": "c-judging-own-learning",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-judging-own-learning-adults-adhd-confidence",
+    "target": "g-adults-adhd",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-judging-own-learning-adults-adhd-confidence",
+    "target": "ms-confidence",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-reader-highlighting-adults-dyslexia-judgement-accuracy",
+    "target": "c-reader-highlighting",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-reader-highlighting-adults-dyslexia-judgement-accuracy",
+    "target": "g-adults-dyslexia",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-reader-highlighting-adults-dyslexia-judgement-accuracy",
+    "target": "ms-judgement-accuracy",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-reader-highlighting-children-dyslexia-judgement-accuracy",
+    "target": "c-reader-highlighting",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-reader-highlighting-children-dyslexia-judgement-accuracy",
+    "target": "g-children-dyslexia",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-reader-highlighting-children-dyslexia-judgement-accuracy",
+    "target": "ms-judgement-accuracy",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-reader-highlighting-adults-adhd-judgement-accuracy",
+    "target": "c-reader-highlighting",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-reader-highlighting-adults-adhd-judgement-accuracy",
+    "target": "g-adults-adhd",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-reader-highlighting-adults-adhd-judgement-accuracy",
+    "target": "ms-judgement-accuracy",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-adults-dyslexia-confidence",
+    "target": "c-text-emphasis",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-adults-dyslexia-confidence",
+    "target": "g-adults-dyslexia",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-adults-dyslexia-confidence",
+    "target": "ms-confidence",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-children-dyslexia-confidence",
+    "target": "c-text-emphasis",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-children-dyslexia-confidence",
+    "target": "g-children-dyslexia",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-children-dyslexia-confidence",
+    "target": "ms-confidence",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-adults-adhd-confidence",
+    "target": "c-text-emphasis",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-adults-adhd-confidence",
+    "target": "g-adults-adhd",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-adults-adhd-confidence",
+    "target": "ms-confidence",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-adults-dyslexia-judgement-accuracy",
+    "target": "c-text-emphasis",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-adults-dyslexia-judgement-accuracy",
+    "target": "g-adults-dyslexia",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-adults-dyslexia-judgement-accuracy",
+    "target": "ms-judgement-accuracy",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-children-dyslexia-judgement-accuracy",
+    "target": "c-text-emphasis",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-children-dyslexia-judgement-accuracy",
+    "target": "g-children-dyslexia",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-children-dyslexia-judgement-accuracy",
+    "target": "ms-judgement-accuracy",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-adults-adhd-judgement-accuracy",
+    "target": "c-text-emphasis",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-adults-adhd-judgement-accuracy",
+    "target": "g-adults-adhd",
+    "relation": "gap-in",
+    "metadata": {
+     "source": "ours"
+    }
+   },
+   {
+    "source": "gap-text-emphasis-adults-adhd-judgement-accuracy",
+    "target": "ms-judgement-accuracy",
     "relation": "gap-in",
     "metadata": {
      "source": "ours"

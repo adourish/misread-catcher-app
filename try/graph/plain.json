@@ -19,18 +19,20 @@
    "adds": [
     {
      "side": "no difference",
-     "text": "15 studies put together found that dyslexia fonts made no clear difference to how fast or how correctly people read. We also read two single studies in full, and neither found a gain. At least one of the two is among the 15.",
+     "text": "15 studies put together found that dyslexia fonts made no clear difference to how fast or how correctly people read. The biggest of them, with 272 children, found nothing either. We also read two single studies in full, and neither found a gain. One of those two is among the 15.",
      "ids": [
       "f-azzarello2026-1",
+      "f-azzarello2026-8",
       "f-franzen2021-2",
       "f-rello2013-6"
      ]
     },
     {
      "side": "unclear",
-     "text": "The 15 didn't all say the same. Their results varied more than luck would explain.",
+     "text": "The 15 didn't all say the same. Their results varied more than luck would explain. The authors also warn that studies with poor results may be missing, so the fonts could be a little worse than they look.",
      "ids": [
-      "f-azzarello2026-2"
+      "f-azzarello2026-2",
+      "f-azzarello2026-7"
      ]
     },
     {
@@ -44,7 +46,7 @@
     }
    ],
    "links": [],
-   "sure": "Somewhat sure about the fonts. The paper on 15 studies carries the most weight, because it covers the most people, mostly children. We could read only part of it. Less sure about bigger print: those studies are small, and they measured how long the eyes rest, not speed or understanding.",
+   "sure": "Fairly sure that these fonts give no clear gain in speed or correct reading for most children with dyslexia. We've now read the paper on 15 studies in full. It covers the most people, but some of its own numbers don't match each other, and most of its studies were small and short. Less sure about adults, because it has very few. Less sure about bigger print too: those studies are small, and they measured how long the eyes rest, not speed or understanding.",
    "try": [
     {
      "text": "Make the text bigger on your screen and see if it feels easier. People in these studies mostly picked 22 or 26 point.",
@@ -63,12 +65,14 @@
      ]
     }
    ],
-   "unknown": "Whether a special font helps some people and not others. Whether bigger print helps people read faster or understand more.",
+   "unknown": "Whether a special font helps some people and not others. Whether it helps people understand more, or helps after months of use. Whether bigger print helps people read faster or understand more.",
    "findings": [
     "f-azzarello2026-1",
+    "f-azzarello2026-8",
     "f-franzen2021-2",
     "f-rello2013-6",
     "f-azzarello2026-2",
+    "f-azzarello2026-7",
     "f-rello2012-2",
     "f-rello2015-2",
     "f-rello2015-3",
@@ -311,28 +315,62 @@
     "marks"
    ],
    "ask": "Do highlighting and headings help?",
-   "answer": "Highlighting helps only sometimes, and marking less may work better than marking a lot. Headings written as questions helped students understand more in one small study.",
+   "answer": "Marks in the wrong places can make you understand less, and a warning didn't fix that. Good marks made by someone else help in some studies and not in others. If you mark a text yourself, marking less may work better than marking a lot. Headings written as questions helped in one small study.",
    "adds": [
     {
-     "side": "for",
-     "text": "In one study, people could highlight only about 1 word in 10. The next day they got more answers right than people who could highlight as much as they liked, or not at all.",
+     "side": "against",
+     "text": "Marks in the wrong places lowered scores in two studies by the same team. In one, students with wrong marks scored about 7 out of 18. Students with no marks scored about 11. The wrong marks also fooled them: the parts they felt they understood best were often the parts they got wrong.",
      "ids": [
-      "f-joshi2024-1"
+      "f-silvers1997-1",
+      "f-gier2009-1",
+      "f-gier2009-4"
+     ]
+    },
+    {
+     "side": "against",
+     "text": "Another team saw something like it. When a program faded the wrong words in a text, 18 people scored lower than with plain text.",
+     "ids": [
+      "f-gu2024-4"
+     ]
+    },
+    {
+     "side": "against",
+     "text": "A warning wasn't enough. Students were told that the marks might help or harm, and those with wrong marks still scored lower.",
+     "ids": [
+      "f-silvers1997-2"
+     ]
+    },
+    {
+     "side": "unclear",
+     "text": "Marking the text yourself may protect you. When students traced with a finger, added marks in their own colour, or used a highlighter pen, wrong marks no longer clearly lowered their scores. But nobody in those studies only read, so we can't be sure why.",
+     "ids": [
+      "f-gier2010-1",
+      "f-gier2010-2",
+      "f-gier2011-1"
      ]
     },
     {
      "side": "no difference",
-     "text": "Two studies found no clear gain from text that was already marked, by an expert in one and by AI in the other. In the first, highlighting it yourself didn't help either.",
+     "text": "Good marks made by someone else gave no clear gain in three studies of students. Marks made by AI gave no clear gain in a fourth study.",
      "ids": [
+      "f-silvers1997-3",
+      "f-gier2009-3",
       "f-mason2024-1",
       "f-zhao2025-2"
      ]
     },
     {
-     "side": "against",
-     "text": "An older study found that marks in the wrong places lowered test scores.",
+     "side": "for",
+     "text": "But a paper that put 36 older articles on highlighting together did find a gain from good marks made for the reader.",
      "ids": [
-      "f-silvers1997-1"
+      "f-ponce2022-1"
+     ]
+    },
+    {
+     "side": "for",
+     "text": "In one study, people could highlight only about 1 word in 10. The next day they got more answers right than people who could highlight as much as they liked, or not at all.",
+     "ids": [
+      "f-joshi2024-1"
      ]
     },
     {
@@ -347,17 +385,42 @@
    "links": [
     {
      "kind": "agree",
+     "a": "f-gu2024-4",
+     "b": "f-gier2009-1",
+     "text": "Two different teams both found lower scores when the wrong parts of a text stood out. The marks were not the same kind, so they agree only loosely."
+    },
+    {
+     "kind": "agree",
+     "a": "f-mason2024-1",
+     "b": "f-gier2009-3",
+     "text": "Two different teams both found no clear gain from good marks that someone else had made."
+    },
+    {
+     "kind": "disagree",
+     "a": "f-mason2024-1",
+     "b": "f-ponce2022-1",
+     "text": "The paper that put many studies together found a gain from good marks made for the reader. This later study didn't."
+    },
+    {
+     "kind": "agree",
      "a": "f-zhao2025-2",
      "b": "f-mason2024-1",
      "text": "These two agree: marks made by someone else, or by AI, didn't clearly raise scores."
     }
    ],
-   "sure": "Not very sure. No single study here is strong. A paper by Ponce, Mayer and Méndez that put many studies together did find a gain from marks made for the reader. We've read only its summary, and it isn't in our list yet, so this answer may change. The highlighting studies may disagree because only one set a limit on how much people could mark. In that one, people could also see their marks during the test. In the headings study, the headings were much like the questions that came later. We read only the summary of the older study.",
+   "sure": "Fairly sure that wrong marks can do harm. It showed up each time students only read a text with wrong marks, and the drop was large. But most of the work on wrong marks comes from one group, with college students in the United States. They marked whole sentences or longer parts, and the questions were often about the parts left unmarked. Not sure about good marks. The studies disagree, and we've read only the summary of the paper that put many together. The study with a limit on marking is just one study, and people could see their marks during the test. In the headings study, the headings were much like the questions that came later.",
    "try": [
     {
      "text": "Highlight less. Set a small limit for yourself, about 1 word in 10, and see if you remember more.",
      "ids": [
       "f-joshi2024-1"
+     ]
+    },
+    {
+     "text": "If a text already has someone else's marks, choose the main points yourself. Mark them in another colour, or trace them with a finger.",
+     "ids": [
+      "f-gier2010-1",
+      "f-gier2010-2"
      ]
     },
     {
@@ -369,19 +432,35 @@
    ],
    "skip": [
     {
-     "text": "Highlighting nearly everything, or trusting marks that someone else left in a book.",
+     "text": "Highlighting nearly everything.",
      "ids": [
-      "f-joshi2024-1",
-      "f-silvers1997-1"
+      "f-joshi2024-1"
+     ]
+    },
+    {
+     "text": "Trusting marks that someone else left in a book, or counting on yourself to ignore them.",
+     "ids": [
+      "f-silvers1997-1",
+      "f-silvers1997-2"
      ]
     }
    ],
-   "unknown": "Whether marks chosen by a tool help with misread words. Nobody we found has tested that, and it includes our own tool. We also found no study of people with dyslexia or ADHD doing their own highlighting.",
+   "unknown": "Whether marks chosen by a tool help with misread words. Nobody we found has tested that, and it includes our own tool. A wrong mark from our tool could do harm too, because it may pull your eyes from what matters. So fewer marks, and only where the tool has good reason, looks safer than many. We don't know if one wrongly marked word does as much harm as a whole wrong sentence. None of the studies of wrong marks asked who had dyslexia or ADHD.",
    "findings": [
-    "f-joshi2024-1",
+    "f-silvers1997-1",
+    "f-gier2009-1",
+    "f-gier2009-4",
+    "f-gu2024-4",
+    "f-silvers1997-2",
+    "f-gier2010-1",
+    "f-gier2010-2",
+    "f-gier2011-1",
+    "f-silvers1997-3",
+    "f-gier2009-3",
     "f-mason2024-1",
     "f-zhao2025-2",
-    "f-silvers1997-1",
+    "f-ponce2022-1",
+    "f-joshi2024-1",
     "f-prinzweiss2023-1",
     "f-prinzweiss2023-2"
    ]
@@ -658,7 +737,19 @@
   "f-parks2022-3": "When people answered questions after reading, most studies found that the group with ADHD did worse. More than a third didn't.",
   "f-parks2022-7": "Whether people with ADHD seem to understand less depends on how it is measured, the authors say.",
   "f-moussaoui2025-1": "In this study, students with ADHD got more questions right than the other students. The authors think that is because of how the two groups were chosen.",
-  "f-moussaoui2025-3": "Students with ADHD did better when words came up one at a time in the middle of the screen. The other students may have done a little worse with it, but that could be chance."
+  "f-moussaoui2025-3": "Students with ADHD did better when words came up one at a time in the middle of the screen. The other students may have done a little worse with it, but that could be chance.",
+  "f-silvers1997-1": "Students whose reading test was already highlighted in the wrong places got about 24 of 38 questions right. Students with no highlighting got about 33.",
+  "f-silvers1997-2": "A note told students that the highlighting might help or harm. Those with highlighting in the wrong places still scored lower than those with none.",
+  "f-silvers1997-3": "Highlighting that was already in the right places didn't clearly raise scores.",
+  "f-gier2009-1": "Students who read texts with the wrong sentences highlighted scored about 7 out of 18. With no highlighting they scored about 11.",
+  "f-gier2009-3": "Even when the very sentences they would be asked about were highlighted, students didn't clearly score higher than with plain text.",
+  "f-gier2009-4": "With the wrong sentences highlighted, the texts that students felt they understood best were often the ones they scored worse on.",
+  "f-gier2010-1": "When students traced the important parts with a finger, wrong highlighting in the text didn't clearly change their scores.",
+  "f-gier2010-2": "When students added their own marks in blue, wrong yellow highlighting in the text didn't clearly lower their scores.",
+  "f-gier2011-1": "When students marked the text themselves with a highlighter pen, wrong highlighting no longer clearly lowered their scores compared with none. They still scored lower than students with good highlighting.",
+  "f-ponce2022-1": "Many studies put together found that students remembered and understood more when the important parts were already highlighted for them.",
+  "f-azzarello2026-7": "Studies where dyslexia fonts did badly may be missing. With a guess at those added, the fonts came out slightly worse than ordinary ones. The authors say to be careful with this.",
+  "f-azzarello2026-8": "The biggest study of dyslexia fonts, with 272 Dutch children, found almost no difference."
  },
  "words": [
   [

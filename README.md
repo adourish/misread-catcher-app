@@ -76,7 +76,7 @@ We looked for earlier studies before trusting the idea, and kept the ones that g
 
 - **[Public research page](https://adourish.github.io/misread-catcher/research/):** the same research, for anyone to read.
 - **[A map of the research](https://adourish.github.io/misread-catcher/map/):** how each feature connects to the studies, flat or in 3D.
-- **[The research graph](https://adourish.github.io/misread-catcher/graph/):** search 691 findings from 100 papers (41 of the findings, from 9 papers, are about AI models, not people), see how they connect and where nothing was found, and download the data. The file: [research/graph.json](research/graph.json) (CC BY 4.0).
+- **[The research graph](https://adourish.github.io/misread-catcher/graph/):** search 773 findings from more than 100 papers (41 of the findings, from 9 papers, are about AI models, not people), see how they connect and where nothing was found, and download the data. The file: [research/graph.json](research/graph.json) (CC BY 4.0).
 - **[Ideas to test](https://adourish.github.io/misread-catcher/ideas/):** questions for reading researchers.
 - **[How we design for easy reading](https://adourish.github.io/misread-catcher/design/):** the rules we follow, how
   sure we are of each, and the standards we aim to meet.
@@ -127,5 +127,5 @@ It started on 22 December 2026, so it is very new. The website's
 The program is under the [MIT licence](LICENSE). The word lists and tables are shared under Creative Commons
 Attribution-ShareAlike 4.0, with thanks to the writers of Wikibooks and Tatoeba ([details](TABLES-LICENCE.md)). The research graph
 (`research/graph.json`) is under Creative Commons Attribution 4.0: use it freely, and give credit. The data in
-`research/open-data/` belongs to the researchers who made it. Each set is under the licence they chose (CC BY 4.0 for
-the three held here): credit them as each README there says.
+`research/open-data/` belongs to the researchers who made it. Three sets are under the licence they chose, CC BY 4.0.
+The fourth (Johnson 2024) is here with the author's permission: free to download and use, cite the source. Credit them as each README there says.
