@@ -39,15 +39,15 @@
  ],
  "next_note": "In this order, as things pass our tests. No dates, no promises.",
  "next": [
-  "Calm view in the browser.",
+  "Calm view in the browser: in testing now, not released.",
   "A small group of testers for the Android app.",
-  "A fair test of whether it helps people read, after an ethics review.",
+  "A fair test of whether it helps people read, led by a researcher, after an ethics review. Neither is arranged yet.",
   "Other languages, if people ask."
  ],
  "went_wrong": [
   "Marks we called more useful than they were. Our first judging of the marks in the version sent to the store was too kind: one AI judge, which also wrote the rule, called about 7 in 10 useful. Two stricter AI judges, on other pages, agreed on only 13 of 80. Later, in the tests of breaking up text, two judges agreed so closely that one may have copied the other: with a judge who worked alone, 68% of marks were useful, not 81%.",
   "A test version of the Android calm view left out a paragraph. Our tests missed it: we saw it when using it on a real phone. It was never released. Every word is now compared with the original.",
-  "Research findings with mistakes. Before the fixes, 30 of the first 623 findings checked had an error, such as a wrong number or a result called clear when it was not. Later checks found more. Each was fixed against the paper, and no person has checked them yet."
+  "Research findings with mistakes. A second AI agent checked all 691 findings against the papers. It found 23 wrong, such as a wrong number or a result called clear when it was not, and 180 with small slips. All were fixed. No person has checked them yet."
  ],
  "went_wrong_link": {
   "text": "How good are the marks?, on the research page",

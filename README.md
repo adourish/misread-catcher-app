@@ -123,4 +123,5 @@ It started on 22 December 2026, so it is very new. The website's
 The program is under the [MIT licence](LICENSE). The word lists and tables are shared under Creative Commons
 Attribution-ShareAlike 4.0, with thanks to the writers of Wikibooks and Tatoeba ([details](TABLES-LICENCE.md)). The research graph
 (`research/graph.json`) is under Creative Commons Attribution 4.0: use it freely, and give credit. The data in
-`research/open-data/` belongs to the researchers who made it, under the same kind of licence: credit them as each README there says.
+`research/open-data/` belongs to the researchers who made it. Each set is under the licence they chose (CC BY 4.0 for
+the three held here): credit them as each README there says.

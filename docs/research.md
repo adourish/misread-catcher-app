@@ -103,16 +103,16 @@ We are planning a reading test. If it shows that the marks don't help, we will s
 
 1. Warde, B. A. (2005). Reading Miscues of College Students with and without Learning Disabilities. *Journal of
    College Reading and Learning*, 36(1), 21-36. https://doi.org/10.1080/10790195.2005.10850178
-2. Johnson, R. L., Koch, C., & Wootten, M. (2023). Keep clam and carry on: Misperceptions of transposed-letter
+2. Johnson, R. L., Koch, C., & Wootten, M. (2024). Keep clam and carry on: Misperceptions of transposed-letter
    neighbours. *Quarterly Journal of Experimental Psychology*, 77(7), 1363-1374.
    https://doi.org/10.1177/17470218231196409
 3. Gregg, J., & Inhoff, A. W. (2016). Misperception of orthographic neighbors during silent and oral reading. *Journal
    of Experimental Psychology: Human Perception and Performance*, 42(6), 799-820. https://doi.org/10.1037/xhp0000193
 4. De Rom, M., & Van Reybroeck, M. (2024). Guessing errors made by children with dyslexia in word and text reading.
    *Frontiers in Psychology*, 15. https://doi.org/10.3389/fpsyg.2024.1195696
-5. Staub, A., Chen, A., Peck, E., & Taylor, N. (2024). Estimating the rate of failure to notice function word errors
+5. Staub, A., Chen, A., Peck, E., & Taylor, N. (2025). Estimating the rate of failure to notice function word errors
    in natural reading. *Psychonomic Bulletin & Review*, 32, 847-854. https://doi.org/10.3758/s13423-024-02586-1
-6. Staub, A., Dodge, S., & Cohen, A. L. (2018). Failure to detect function word repetitions and omissions in reading.
+6. Staub, A., Dodge, S., & Cohen, A. L. (2019). Failure to detect function word repetitions and omissions in reading.
    *Psychonomic Bulletin & Review*, 26(1), 340-346. https://doi.org/10.3758/s13423-018-1492-z
 7. Bentley, K., & Staub, A. (2026). Which Word Repetitions Do Readers Fail to Notice? Exploring Effects of Word Length,
    Word Class, Predictability, and Frequency. *Quarterly Journal of Experimental Psychology*.

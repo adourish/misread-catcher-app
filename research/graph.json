@@ -71,14 +71,7 @@
      "doi": "10.1007/s10936-021-09799-8",
      "url": "https://doi.org/10.1007/s10936-021-09799-8",
      "read": "full",
-     "cite": "Albu, E., Tsaregorodtseva, O., & Kaup, B. (2021). Contrary to expectations: Does context influence the processing cost associated with negation? Journal of Psycholinguistic Research. https://doi.org/10.1007/s10936-021-09799-8",
-     "differ": [
-      {
-       "what": "The Experiment 5/6 comparison says reading was faster in the denial context in Experiment 6 and also that Experiment 6 was faster without the denial (it contradicts itself); the General Discussion says that in Experiment 6 the denial context made working out the unstated expectation harder",
-       "here": "Experiment 5/6 comparison paragraph (text copy line 126)",
-       "there": "General Discussion (line 131)"
-      }
-     ]
+     "cite": "Albu, E., Tsaregorodtseva, O., & Kaup, B. (2021). Contrary to expectations: Does context influence the processing cost associated with negation? Journal of Psycholinguistic Research. https://doi.org/10.1007/s10936-021-09799-8"
     }
    },
    "f-albu2021-1": {
@@ -683,41 +676,9 @@
      "venue": "Annals of Dyslexia (accepted manuscript); volume 76(3), pages 635-657 (from Crossref)",
      "doi": "10.1007/s11881-026-00389-8",
      "url": "https://doi.org/10.1007/s11881-026-00389-8",
-     "read": "full",
+     "read": "part",
      "cite": "Azzarello, C., Paek, S. H., Hodge, C., Jameson, M., & Lewis, J. (2026). Does font improve reading in dyslexic children? Meta-analysis of dyslexia-friendly fonts and dyslexic children's reading performance. Annals of Dyslexia. https://doi.org/10.1007/s11881-026-00389-8",
      "openalex": "W7172006060",
-     "differ": [
-      {
-       "what": "The text and Table 2 give different confidence limits and p values for each dyslexia font (Dyslexie: text [-0.27, 0.07], p = 0.25 vs table [-0.23, 0.03], p = .13; OpenDyslexic: [-0.05, 0.18], p = 0.254 vs [-0.08, 0.22], p = .36; other fonts: [-0.36, 0.15], p = 0.415 vs [-0.32, 0.10], p = .30)",
-       "here": "Overall Effect Size, p. 14 (fonts2026.txt lines 833-836)",
-       "there": "Table 2, p. 15 (lines 945-964)"
-      },
-      {
-       "what": "The text and Table 2 give different confidence limits and p values for reading accuracy (text [-0.22, 0.07], p = 0.30; table [-0.19, 0.03], p = .15)",
-       "here": "Overall Effect Size, p. 14 (lines 839-840)",
-       "there": "Table 2, p. 16 (lines 1002-1007)"
-      },
-      {
-       "what": "The text and Table 2 give different p values for school-age samples (p = 0.10 in the text, .22 in the table)",
-       "here": "Overall Effect Size, p. 14 (lines 827-828)",
-       "there": "Table 2, p. 15 (lines 895-900)"
-      },
-      {
-       "what": "The note under Table 2 says every subgroup effect was non-significant with a confidence interval including zero, but the table's mixed-age row has g = 0.21, CI [0.09, 0.33], p = .01",
-       "here": "Table 2 note, p. 16 (lines 986-987)",
-       "there": "Table 2, p. 15 (lines 909-914)"
-      },
-      {
-       "what": "The abstract counts 91 effect sizes, but the heterogeneity test has 81 degrees of freedom and the trim-and-fill paragraph starts 'from 81'",
-       "here": "Abstract, p. 2 (line 31)",
-       "there": "Heterogeneity Analyses, p. 17 (line 1023); Publication Bias Analysis, p. 18 (lines 1059-1060)"
-      },
-      {
-       "what": "The text says language effects ranged from about -0.14 to 0.00, but Table 2 gives -0.05 (English) and -0.04 (other languages)",
-       "here": "Overall Effect Size, p. 13 (lines 756-757)",
-       "there": "Table 2, p. 15 (lines 881-894)"
-      }
-     ],
      "data": "no statement found",
      "dataNote": "no data statement in the paper; only a CC BY 4.0 note on the flow chart figure (p. 8) Looked at: paper text; Strathprints record of the accepted manuscript (no data link, manuscript is CC BY 4.0); web search for OSF/PROSPERO gave nothing; Springer page redirected to a sign-in step and was not read."
     }
@@ -897,38 +858,6 @@
      "read": "full",
      "readNote": "the authors' manuscript copy; the chart text and a block of raw spreadsheet numbers printed on pp. 14-16 were skimmed, not used",
      "cite": "Baeza-Yates, R., & Rello, L. (2017). The impact of misspellings on reading comprehension for people with dyslexia [Authors' manuscript; year from the authors' publications site, not printed in the copy].",
-     "differ": [
-      {
-       "what": "The text says Errors I used half as many errors as Errors II, but the method tables give Errors I 24 errors (12 per text) and Errors II 12 errors (6 per text)",
-       "here": "3.4.1 Texts and Misspellings, p. 6 (lines 258-259)",
-       "there": "Table 1, p. 6 (line 237) and Table 2, p. 7 (line 295)"
-      },
-      {
-       "what": "The Table 3 caption says scores are scaled so that readers without dyslexia reading error-free text score 100%, but the table gives that cell a mean of 88.64",
-       "here": "Table 3 caption, p. 12 (lines 936-938)",
-       "there": "Table 3, p. 12 (line 928)"
-      },
-      {
-       "what": "The text calls the lower comprehension of readers without dyslexia on announced 16% error texts significant, but prints p = 0.080",
-       "here": "4.2 Comprehension, p. 12 (lines 970-972)",
-       "there": "same sentence"
-      },
-      {
-       "what": "The error awareness section says no effect was found, yet prints chi-square(4) = 21.65, p < 0.001 and chi-square(3) = 17.67, p = 0.001",
-       "here": "4.5 Error Awareness, p. 15 (lines 2103-2105)",
-       "there": "same sentence"
-      },
-      {
-       "what": "The conclusions say readers with dyslexia showed significant differences in number of fixations in both experiments, but the results found no significant effect on any eye measure for them in Errors I",
-       "here": "5 Conclusions, p. 15 (lines 2118-2120)",
-       "there": "4.1 Readability, p. 10 (lines 722-724)"
-      },
-      {
-       "what": "The conclusions say readers with dyslexia had a lower error awareness rate, but the results say the distribution of error awareness did not differ between groups",
-       "here": "5 Conclusions, p. 17 (lines 2267-2269)",
-       "there": "4.5 Error Awareness, p. 15 (lines 2105-2106)"
-      }
-     ],
      "data": "no statement found",
      "dataNote": "no data statement in the paper; misspellings are listed in an appendix (p. 18), which is materials only Looked at: paper text; web search found the same manuscript as a 2017 International Dyslexia Association conference paper on changedyslexia.org; no journal version found and no dataset link found."
     }
@@ -1107,13 +1036,6 @@
      "url": "https://doi.org/10.1016/j.ijpsycho.2025.113209",
      "read": "full",
      "cite": "Bechler-Sivan, I., Menashe, S., & Shaul, S. (2025). Phonological, orthographic, and semantic processing during sentence reading in adults with dyslexia: Behavioral and neural correlates. International Journal of Psychophysiology, 214, 113209. https://doi.org/10.1016/j.ijpsycho.2025.113209",
-     "differ": [
-      {
-       "what": "The discussion first says readers with dyslexia made more errors than the other readers on endings that fit, then later says there was no accuracy difference between the groups on those endings (the chart shows roughly 66% against 74%).",
-       "here": "Discussion 4.1, p. 10 (lines 830-831)",
-       "there": "Discussion 4.1, p. 11 (lines 946-948)"
-      }
-     ],
      "data": "no statement found",
      "dataNote": "no data statement in the paper Looked at: paper text; DOI went to a redirect to the Elsevier page, which could not be read; University of Haifa research record and web search showed no data link, Mendeley Data or OSF entry."
     }
@@ -1279,13 +1201,6 @@
      "read": "full",
      "cite": "Beelders, T. R. (2025). Guiding the gaze: How Bionic reading influences eye movements. Journal of Eye Movement Research, 18(5), 49. https://doi.org/10.3390/jemr18050049",
      "openalex": "W4414690114",
-     "differ": [
-      {
-       "what": "The method says all but 8 of the 53 readers gave English as their main reading language, but the discussion explains the results by describing the readers as not first-language English speakers",
-       "here": "Participants, p. 5 (beelders.txt lines 233-234)",
-       "there": "7 Discussion, p. 16 (lines 568 and 584)"
-      }
-     ],
      "data": "on request",
      "dataNote": "the paper says data are available from the author on request (p. 18) Looked at: paper text; PMC copy of the article confirms the same sentence; no repository link on the page or in web search."
     }
@@ -1573,14 +1488,7 @@
      "url": "https://doi.org/10.1145/3706598.3714097",
      "read": "full",
      "readNote": "arXiv copy, no printed page numbers, so pages are PDF pages; appendix pictures of questions and advice not in the text",
-     "cite": "Bo, J. Y., Wan, S., & Anderson, A. (2025). To rely or not to rely? Evaluating interventions for appropriate reliance on large language models. In Proceedings of ACM Conference on Human Factors in Computing Systems (CHI '25). ACM. https://doi.org/10.1145/3706598.3714097",
-     "differ": [
-      {
-       "what": "Figure 10a (LSAT time) carries three significance marks, which with Figure 10b's two marks means Reliance Disclaimer is marked significantly longer than Control on LSAT; Figure 10b and the Conclusion's 'without significantly increasing the time' say the disclaimer did not add significant time",
-       "here": "Figure 10 and its text (Section 4.5, lines 1295-1297)",
-       "there": "Conclusion (lines 1525-1526)"
-      }
-     ]
+     "cite": "Bo, J. Y., Wan, S., & Anderson, A. (2025). To rely or not to rely? Evaluating interventions for appropriate reliance on large language models. In Proceedings of ACM Conference on Human Factors in Computing Systems (CHI '25). ACM. https://doi.org/10.1145/3706598.3714097"
     }
    },
    "f-bo2025-1": {
@@ -1781,13 +1689,6 @@
      "read": "full",
      "cite": "Bonifacci, P., Colombini, E., Marzocchi, M., Tobia, V., & Desideri, L. (2022). Text-to-speech applications to reduce mind wandering in students with dyslexia. Journal of Computer Assisted Learning, 38(2), 440-454. https://doi.org/10.1111/jcal.12624",
      "openalex": "W3212744045",
-     "differ": [
-      {
-       "what": "The results text says reading was faster overall in the self-paced condition, but the means it prints are higher (faster) with text-to-speech (3.46 vs 3.03 and 3.40 syllables per second).",
-       "here": "Results 6.2, p. 447 (text)",
-       "there": "same paragraph, p. 447 (means)"
-      }
-     ],
      "data": "public",
      "dataNote": "The data availability statement (p. 13) says the data are openly available on OSF, with a link to one OSF file. Looked at: paper text; the linked OSF file record (b56gr) and its OSF project 9jvgy, read through the OSF public listing"
     }
@@ -2248,13 +2149,6 @@
      "url": "https://doi.org/10.1007/s00426-022-01699-3",
      "read": "full",
      "cite": "Burgoyne, A. P., Saba-Sadiya, S., Harris, L. J., Becker, M. W., Brascamp, J. W., & Hambrick, D. Z. (2023). Revisiting the self-generation effect in proofreading. Psychological Research. https://doi.org/10.1007/s00426-022-01699-3 (published online 2022)",
-     "differ": [
-      {
-       "what": "The discussion says fluid intelligence correlated with proofreading with rs from .21 to .45, but the results report .26 and .41 and the table has no .45 for the overall score",
-       "here": "Discussion, p. 14",
-       "there": "Results, pp. 7 and 9, and Table 2, p. 7"
-      }
-     ],
      "data": "on request",
      "dataNote": "Data and materials will be made available upon request"
     }
@@ -2680,24 +2574,7 @@
      "url": "https://doi.org/10.1016/j.actpsy.2025.106062",
      "read": "full",
      "readNote": "the published open-access article; the printed page numbers are the same as the PDF page numbers",
-     "cite": "de Chambrier, A.-F., Terrier, P., Ruggeri, P., Müller, D., Atzemian, M., Thevenot, C., & Pedrotti, M. (2026). Eye movements when reading Arabic numbers in sentences. Acta Psychologica, 262, 106062. https://doi.org/10.1016/j.actpsy.2025.106062",
-     "differ": [
-      {
-       "what": "The text says the two order-of-magnitude questions after silent reading were answered wrongly 26% of the time; Table 3 gives 24.5% (24 of 98 answers)",
-       "here": "3.2 Error rate of comprehension questions, p. 5",
-       "there": "Table 3, p. 6"
-      },
-      {
-       "what": "The text says reading aloud versus silently made no significant difference to the number of leftward saccades (p > 0.01); the reading-condition row of Table 8 shows an estimate of 0.152, t = 14.322, p < 0.001",
-       "here": "3.7 Saccade direction, p. 7",
-       "there": "Table 8, p. 9"
-      },
-      {
-       "what": "The percentages in the read-aloud error table do not match its counts: 5 of 196 is printed as 2.7%, 21 of 196 as 11.4% and 22 of 196 as 12% (our sums: 2.6%, 10.7% and 11.2%); the total, 48 of 784 = 6.1%, does match",
-       "here": "Table 2, p. 5",
-       "there": "Table 2 counts, p. 5"
-      }
-     ]
+     "cite": "de Chambrier, A.-F., Terrier, P., Ruggeri, P., Müller, D., Atzemian, M., Thevenot, C., & Pedrotti, M. (2026). Eye movements when reading Arabic numbers in sentences. Acta Psychologica, 262, 106062. https://doi.org/10.1016/j.actpsy.2025.106062"
     }
    },
    "f-de2026-1": {
@@ -2869,35 +2746,18 @@
     }
    },
    "p-deco2026": {
-    "label": "DECO 2027",
+    "label": "Boeve 2026 (DECO)",
     "metadata": {
      "type": "paper",
      "text": "DECO: eye movements of Dutch adults with dyslexia reading a whole novel, in Dutch and English.",
      "authors": "Boeve, Sam, François, Lore, Salgado Figueroa, Ella, Badaya, Esperanza, Bogaerts, Louisa and Dirix, Nicolas",
-     "year": 2027,
+     "year": 2026,
      "title": "Dyslexia Eye Tracking COrpus (DECO): First- and second-language book reading in adults with dyslexia",
      "venue": "Behavior Research Methods, 59, article 4 (volume dated 2027; accepted 9 October 2026)",
      "doi": "10.3758/s13428-026-03232-5",
      "url": "https://doi.org/10.3758/s13428-026-03232-5",
      "read": "full",
-     "cite": "Boeve, S., François, L., Salgado Figueroa, E., Badaya, E., Bogaerts, L., & Dirix, N. (2027). Dyslexia Eye Tracking COrpus (DECO): First- and second-language book reading in adults with dyslexia. Behavior Research Methods, 59, 4. https://doi.org/10.3758/s13428-026-03232-5",
-     "differ": [
-      {
-       "what": "The text says one participant was left out of all later analyses, leaving 19, and Table 3's paired tests have 18 degrees of freedom, but Table 5's paired tests have 19 degrees of freedom, which fits 20 readers",
-       "here": "Results, p. 7 (lines 631-635); Table 3, p. 10",
-       "there": "Table 5, p. 11 (lines 878-879)"
-      },
-      {
-       "what": "Whether first-fixation times were slower in Dutch",
-       "here": "Discussion: says first-fixation times were slower in Dutch",
-       "there": "Table 4: shows no difference in first-fixation time"
-      },
-      {
-       "what": "Whether English brought extra skipping cost",
-       "here": "Discussion: says no extra skipping cost in English",
-       "there": "Table 5: shows significantly less skipping in English"
-      }
-     ],
+     "cite": "Boeve, S., François, L., Salgado Figueroa, E., Badaya, E., Bogaerts, L., & Dirix, N. (2026). Dyslexia Eye Tracking COrpus (DECO): First- and second-language book reading in adults with dyslexia. Behavior Research Methods, 59, 4. https://doi.org/10.3758/s13428-026-03232-5",
      "data": "public",
      "dataNote": "The data availability and code availability notes (p. 13) say materials, data and preprocessing and analysis code are on GitHub; the GitHub link is also on p. 1. Looked at: paper text; GitHub repository landing page, folder lists and readme (read through the GitHub public listing)"
     }
@@ -2920,7 +2780,7 @@
      "limits": "Few questions per chapter (one to five); GECO group tested years earlier; one low scorer was dropped first.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2027,
+     "year": 2026,
      "checked": "agent",
      "checkNote": "70%, 66.58% and both difference tests match lines 636-644. The sample details match lines 421-454 and 505. Measures: plain percentages, comparable true."
     }
@@ -2942,7 +2802,7 @@
      "limits": "Words lost to blinks count as skipped (10.84% of data lost to blinks or tracking loss, 12.62% in the first set-up); two set-ups used; groups from different studies.",
      "strength": "strong",
      "strengthBy": "ours",
-     "year": 2027,
+     "year": 2026,
      "checked": "agent",
      "checkNote": "The difference tests (lines 785-788) and Table 5 means and SDs (lines 878, 881) match. 0.19/0.39 and 0.16/0.32 are about half. Blink and data-loss figures match lines 682-694. Units are proportions, correctly not '%'."
     }
@@ -2964,7 +2824,7 @@
      "limits": "Descriptive only for the group gap; blinks were not filtered out.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2027,
+     "year": 2026,
      "checked": "agent",
      "checkNote": "Table 5 refixation values match (lines 879, 882), and the paper gives no group test. But 'about twice as often' holds only for Dutch (0.21 vs 0.10). English is 0.24 vs 0.15, about 1.6 times."
     }
@@ -2986,7 +2846,7 @@
      "limits": "GECO means not printed in this paper; skipped words and fixations under 100 ms removed; two set-ups.",
      "strength": "strong",
      "strengthBy": "ours",
-     "year": 2027,
+     "year": 2026,
      "checked": "agent",
      "checkNote": "Every Table 4 difference and test statistic (lines 844-850) and the Table 3 means (lines 832-833) match. Text matches lines 736-739."
     }
@@ -3008,7 +2868,7 @@
      "limits": "Small dyslexia group; students with good English; no evidence of a difference is not proof of none; the p values look one-sided.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2027,
+     "year": 2026,
      "checked": "agent",
      "checkNote": "All five t and p values match lines 750-752. The limit that the p values look one-sided is a fair reading (for example t -1.36 with p .91)."
     }
@@ -3031,7 +2891,7 @@
      "limits": "Different halves of the novel in each language (counterbalanced); look-back numbers not in the main text.",
      "strength": "strong",
      "strengthBy": "ours",
-     "year": 2027,
+     "year": 2026,
      "checked": "agent",
      "checkNote": "Table 3 means and t values (lines 830-834) and Table 5 DECO t values (lines 878-879) match. Regressions are higher in L2 (lines 791-792). Measures: plain ms levels."
     }
@@ -3054,7 +2914,7 @@
      "limits": "Averaged over two groups of about 10 who read the same half.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2027,
+     "year": 2026,
      "checked": "agent",
      "checkNote": "Table 6 values match lines 982-986 (page 12). The limit matches lines 808-816."
     }
@@ -3076,7 +2936,7 @@
      "limits": "The one-minute test was not given to GECO; one person scored at the 25th percentile.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2027,
+     "year": 2026,
      "checked": "agent",
      "checkNote": "The Table 2 rows (lines 559-560) and the 1-minute test figures (lines 481-486, 496-497) match. But the measure unit says 'single words aloud', and the paper never says the test is read aloud; it says 'correctly read words per minute'."
     }
@@ -3093,14 +2953,7 @@
      "doi": "10.3389/fpsyg.2019.02346",
      "url": "https://doi.org/10.3389/fpsyg.2019.02346",
      "read": "full",
-     "cite": "de-Dios-Flores, I. (2019). Processing sentences with multiple negations: Grammatical structures that are perceived as unacceptable. Frontiers in Psychology, 10, 2346. https://doi.org/10.3389/fpsyg.2019.02346",
-     "differ": [
-      {
-       "what": "Both first-word-after-'never' coefficients (A vs B b = -0.08, t = 3.02; B vs C b = -0.08, t = 2.88) are printed with a minus sign, but their t values are positive and the text says single negation was read fastest and double negation slower than multiple",
-       "here": "Experiment 2: Self-Paced Reading, first word after 'never' (lines 946-971)",
-       "there": "The same results paragraph and Discussion (lines 1086-1098)"
-      }
-     ]
+     "cite": "de-Dios-Flores, I. (2019). Processing sentences with multiple negations: Grammatical structures that are perceived as unacceptable. Frontiers in Psychology, 10, 2346. https://doi.org/10.3389/fpsyg.2019.02346"
     }
    },
    "f-dediosflores2019-1": {
@@ -3231,18 +3084,6 @@
      "url": "https://doi.org/10.3389/fpsyg.2024.1195696",
      "read": "full",
      "cite": "De Rom, M., & Van Reybroeck, M. (2024). Guessing errors made by children with dyslexia in word and text reading. Frontiers in Psychology, 15, 1195696. https://doi.org/10.3389/fpsyg.2024.1195696",
-     "differ": [
-      {
-       "what": "The text and Table 1 give different mean ages for the children with dyslexia (111.89 months in the text, 112.46 in Table 1)",
-       "here": "Participants, p. 3 (line 198)",
-       "there": "Table 1, p. 3 (line 260)"
-      },
-      {
-       "what": "For unclassifiable errors in the meaningless text, Table 2 gives the dyslexia group and the reading-level group exactly the same mean and SD (0.96, 0.96), while the text reports that the dyslexia group made significantly more of them (p = 0.013, d = 0.65)",
-       "here": "Table 2, p. 5 (line 467)",
-       "there": "Results, p. 6 (lines 477-480)"
-      }
-     ],
      "data": "on request",
      "dataNote": "the paper says the datasets are available on request to the corresponding author (p. 7) Looked at: paper text; Frontiers article page confirms the same wording and shows no supplementary data or repository link."
     }
@@ -3398,14 +3239,7 @@
      "url": "https://researchportal.bath.ac.uk/en/publications/d2624fd6-934a-49c3-a3a3-1ab03560a42c",
      "read": "full",
      "readNote": "the authors' accepted manuscript, the peer-reviewed version held by the University of Bath, not the journal's copy of record; 'page' below is the manuscript page number printed in its header, and the PDF page is one higher because of a cover sheet",
-     "cite": "Duggan, G. B., & Payne, S. J. (2009). Text skimming: The process and effectiveness of foraging through text under time pressure. Journal of Experimental Psychology: Applied, 15(3), 228-242. https://doi.org/10.1037/a0016995",
-     "differ": [
-      {
-       "what": "Results report a bias difference between skim and half-text in Experiment 3A; the Discussion says there was no difference on any memory-for-meaning measure",
-       "here": "Experiment 3A Results, Bias, p. 31",
-       "there": "Experiments 3A and 3B Discussion, p. 34"
-      }
-     ]
+     "cite": "Duggan, G. B., & Payne, S. J. (2009). Text skimming: The process and effectiveness of foraging through text under time pressure. Journal of Experimental Psychology: Applied, 15(3), 228-242. https://doi.org/10.1037/a0016995"
     }
    },
    "f-duggan2009-1": {
@@ -4065,34 +3899,7 @@
      "doi": "",
      "url": "https://osf.io/preprints/psyarxiv/awu7z_v1/download",
      "read": "full",
-     "cite": "Elsherif, M. M., & Paterson, K. B. (2026). Word order processing in dyslexic adults: Evidence from grammaticality decision tasks [Preprint, not peer reviewed]. PsyArXiv. https://osf.io/preprints/psyarxiv/awu7z_v1/",
-     "differ": [
-      {
-       "what": "The text says the dyslexic group did worse on the irregular-word reading test (TIWRE) and, a few lines later, that the groups did not differ on it; the table shows a clear difference (p < .001)",
-       "here": "text, p. 19 (both lists)",
-       "there": "Table 3, p. 20"
-      },
-      {
-       "what": "For the third experiment (words appearing across the screen one at a time) the text says swapped sentences did not take longer to judge than control sentences, but the model table shows a credible swapped-word cost, and the discussion says the cost appeared in the whole-sentence and the progressive displays",
-       "here": "Results text, p. 26",
-       "there": "Table 5, p. 23, and Discussion, p. 28"
-      },
-      {
-       "what": "The combined results say the accuracy cost of swapped words was larger in the whole-sentence display than in either one-word-at-a-time display; the discussion says the progressive display showed the bigger accuracy cost, not the whole-sentence display",
-       "here": "Results, p. 27",
-       "there": "Discussion, p. 29"
-      },
-      {
-       "what": "The removal counts per group already leave 62 per group in each experiment; the five dyslexic adults also said to be removed for failing the manipulation check do not fit the final 372",
-       "here": "Participants, p. 10-11",
-       "there": "Participants, p. 11"
-      },
-      {
-       "what": "The abstract says readers without dyslexia showed a larger swapped-word cost with the whole sentence shown than with words one at a time; the accuracy means show about the same raw cost in all three displays for them, and the conclusion describes the dyslexic pattern the other way round",
-       "here": "Abstract, p. 3",
-       "there": "Table 4, p. 22; Table 6, p. 24; conclusion, p. 32"
-      }
-     ]
+     "cite": "Elsherif, M. M., & Paterson, K. B. (2026). Word order processing in dyslexic adults: Evidence from grammaticality decision tasks [Preprint, not peer reviewed]. PsyArXiv. https://osf.io/preprints/psyarxiv/awu7z_v1/"
     }
    },
    "f-elsherif2026-1": {
@@ -4306,7 +4113,7 @@
     "label": "Pooled: bigger swap cost with dyslexia",
     "metadata": {
      "type": "finding",
-     "text": "Pooling all three displays, the model gives a slightly larger accuracy cost of swapped words for the dyslexic group than for the group without dyslexia, but the paper's text never reports this result and its printed interval does not fit its own estimate and error.",
+     "text": "In the pooled model table, the accuracy cost of swapped words looks slightly larger for the dyslexic group. The paper's text does not discuss this row, and the printed interval may be a misprint, so this is our reading only.",
      "numbers": "Table 6, accuracy (logit): TW vs. Group -0.340 (SE 0.165), printed 95% CrI [-0.664, -0.114], P(<0) = 0.979. Our sum: -0.340 plus or minus 1.96 x 0.165 gives about [-0.66, -0.02]. Raw gaps, control minus swapped (our sums from Table 4): dyslexia 0.10, 0.16, 0.17; no dyslexia 0.11, 0.10, 0.11 (whole sentence, centre, across screen). The sign is read from the single-experiment results (centre display: -0.3499 where the dyslexic gap was larger); the paper does not state its coding.",
      "section": "Results: Combined analyses of experiments 1-3; Table 6",
      "page": "24",
@@ -4338,14 +4145,7 @@
      "url": "https://doi.org/10.1016/j.brainres.2008.07.099",
      "read": "full",
      "readNote": "authors' accepted manuscript, 47 pages; its tables are at the end and the figures are charts only",
-     "cite": "Ferguson, H. J., Sanford, A. J., & Leuthold, H. (2008). Eye-movements and ERPs reveal the time-course of processing negation and remitting counterfactual worlds. Brain Research. https://doi.org/10.1016/j.brainres.2008.07.099",
-     "differ": [
-      {
-       "what": "The discussion says that at the post-critical region the negated-context items that clashed with the context had longer first-pass reading times than those that fitted it; the results report only a context effect on first-pass time there (negated slower than real-world) and no consistency effect",
-       "here": "Discussion, manuscript pp. 20-21",
-       "there": "2.1.2 First-pass reading times, manuscript p. 14, and Table 1, p. 37"
-      }
-     ]
+     "cite": "Ferguson, H. J., Sanford, A. J., & Leuthold, H. (2008). Eye-movements and ERPs reveal the time-course of processing negation and remitting counterfactual worlds. Brain Research. https://doi.org/10.1016/j.brainres.2008.07.099"
     }
    },
    "f-ferguson2008-1": {
@@ -4522,13 +4322,6 @@
      "url": "https://doi.org/10.1371/journal.pone.0239134",
      "read": "full",
      "cite": "Fitzsimmons, G., Jayes, L. T., Weal, M. J., & Drieghe, D. (2020). The impact of skim reading and navigation when reading hyperlinks on the web. PLOS ONE, 15(9), e0239134. https://doi.org/10.1371/journal.pone.0239134",
-     "differ": [
-      {
-       "what": "The general discussion says skim reading raised skipping across both experiments, but the Experiment 2 results found no effect of any factor, task included, on skipping",
-       "here": "General discussion, p. 19 (lines 923-925)",
-       "there": "Experiment Two: Word skipping, p. 15 (line 743)"
-      }
-     ],
      "data": "public",
      "dataNote": "The data availability statement on p. 1 says the data are held by the UK Data Service, DOI 10.5255/UKDA-SN-854153. Looked at: paper text; UK Data Service ReShare record 854153 landing page"
     }
@@ -4730,18 +4523,6 @@
      "url": "https://doi.org/10.1038/s41598-021-84945-9",
      "read": "full",
      "cite": "Franzen, L., Stark, Z., & Johnson, A. P. (2021). Individuals with dyslexia use a different visual sampling strategy to read text. Scientific Reports, 11, 6449. https://doi.org/10.1038/s41598-021-84945-9",
-     "differ": [
-      {
-       "what": "The text gives median reading speeds of 178.09 (dyslexia) and 248.18 (controls) words per minute; Table 2 gives medians of 180.91 and 252.85 for reading speed (the two may be summarised in different ways)",
-       "here": "Results: Behavioral results, p. 3 (lines 130-131)",
-       "there": "Table 2, p. 4 (line 183)"
-      },
-      {
-       "what": "Methods say each question had three options with one correct, but scores were tested against a chance level of 50%",
-       "here": "Methods: Stimuli, p. 12 (lines 604-606)",
-       "there": "Methods: Statistical analysis, p. 14 (lines 747-748)"
-      }
-     ],
      "data": "public",
      "dataNote": "The data availability section (p. 14) says the data and code for selected figures and analyses are on the project's OSF page. Looked at: paper text; OSF project 3r8gx landing page and file list"
     }
@@ -5496,39 +5277,7 @@
      "url": "https://academicworks.cuny.edu/hc_sas_etds/1234/",
      "read": "full",
      "readNote": "main text (pp. 1-145) and the statistics tables in Appendices C1 and D1; the reference list and the stimulus lists and screen images in the appendices were skimmed, not read word by word",
-     "cite": "Glasser, G. (2024). Dyslexia and proofreading: Examining error detection and cognitive compensation [Master's thesis, Hunter College, City University of New York]. CUNY Academic Works. https://academicworks.cuny.edu/hc_sas_etds/1234",
-     "differ": [
-      {
-       "what": "The participant table and the text give different mean ages: the table gives typical readers 43.10 (range 24-65) and dyslexic readers 37.88 (range 18-63); the text gives typical 42.90 (SD 10.36) and dyslexic 37.55 (SD 11.24)",
-       "here": "Table 1, p. 39",
-       "there": "2.1 Methods text, pp. 38-39"
-      },
-      {
-       "what": "For Same-Different response times, the text gives the real-word versus made-up-word effect as chi-square(1) = 5.78, p = .016 (the same values as the score effect), but Table C1.8 gives 92.544, p < .001",
-       "here": "2.4.3.1.2 Response Time, p. 73",
-       "there": "Table C1.8, p. 174"
-      },
-      {
-       "what": "For Same-Different accuracy, the text gives the score x real/made-up word interaction as chi-square(1) = 0.79, Table C1.1 as 0.079 (both p = .778)",
-       "here": "2.4.3.1.1 Accuracy, p. 66",
-       "there": "Table C1.1, p. 171"
-      },
-      {
-       "what": "The compensator section gives Same-Different response times in milliseconds (means 1.33 to 2.13 ms), while Table 6 gives this task's times in seconds of the same size",
-       "here": "2.4.4 Compensators, p. 124",
-       "there": "Table 6, p. 68"
-      },
-      {
-       "what": "Compensator accuracy is a proportion (0.99, 0.98, 0.93 and 0.96, 0.94, 0.85) but is printed with SDs of 1.14, 2.13, 5.13 and 3.49, 5.46, 11.26, impossible for a proportion; the first three match the commission-error SDs (1.14, 2.14, 5.13) for the same three groups",
-       "here": "2.4.4 Compensators, pp. 123-124",
-       "there": "2.4.4 Compensators, commission errors, p. 125"
-      },
-      {
-       "what": "Predictability is coded +1 (high) / -1 (low), so the high-minus-low gap is twice the table estimate. For swapped-letter errors the estimate is -0.332 (gap about -0.66), but the text gives -0.33 (odds x 0.72). For changed-letter errors the text doubles the estimate (-0.219 to 0.44) but gives the odds change as 0.55, where exp(0.44) is about 1.55",
-       "here": "Results text, pp. 91 and 97",
-       "there": "Tables D1.2 and D1.6, Appendix D1"
-      }
-     ]
+     "cite": "Glasser, G. (2024). Dyslexia and proofreading: Examining error detection and cognitive compensation [Master's thesis, Hunter College, City University of New York]. CUNY Academic Works. https://academicworks.cuny.edu/hc_sas_etds/1234"
     }
    },
    "f-glasser2024-1": {
@@ -5946,13 +5695,6 @@
      "url": "https://doi.org/10.1037/xhp0000193",
      "read": "full",
      "cite": "Gregg, J., & Inhoff, A. W. (2016). Misperception of orthographic neighbors during silent and oral reading. Journal of Experimental Psychology: Human Perception and Performance, 42(6), 799-820. https://doi.org/10.1037/xhp0000193",
-     "differ": [
-      {
-       "what": "The text and Table 1 give different average word frequencies for the Experiment 1 word pairs: the text says 142.20 and 9.79 per million, Table 1 says 139.9 and 10.3.",
-       "here": "Method: Materials, Experiment 1, p. 801 (PDF page 3)",
-       "there": "Table 1, p. 801 (PDF page 3)"
-      }
-     ],
      "data": "no statement found",
      "dataNote": "no data statement in the paper; materials only in appendices A-C Looked at: paper text; web search for OSF, data or supplement found only the abstract listing; APA PsycNet page not opened."
     }
@@ -6339,14 +6081,7 @@
      "doi": "10.3389/fpsyg.2016.00096",
      "url": "https://doi.org/10.3389/fpsyg.2016.00096",
      "read": "full",
-     "cite": "Harris, L. N., & Perfetti, C. A. (2016). Lexical stress and linguistic predictability influence proofreading behavior. Frontiers in Psychology, 7, 96. https://doi.org/10.3389/fpsyg.2016.00096",
-     "differ": [
-      {
-       "what": "Table 2 prints r = -0.368 (Baroff) and -0.269 (Hart) for omissions accuracy against spelling d', but the Discussion treats spelling skill as a positive predictor of finding omissions",
-       "here": "Individual Differences Correlations, sectionId sec12 (Table 2)",
-       "there": "Discussion, sectionId sec13"
-      }
-     ]
+     "cite": "Harris, L. N., & Perfetti, C. A. (2016). Lexical stress and linguistic predictability influence proofreading behavior. Frontiers in Psychology, 7, 96. https://doi.org/10.3389/fpsyg.2016.00096"
     }
    },
    "f-harris2016-1": {
@@ -6524,38 +6259,6 @@
      "read": "full",
      "readNote": "the authors' own manuscript copy, before typesetting; page numbers are the manuscript's, not the journal's, and the printed version may differ slightly",
      "cite": "Harris, J. A., Rich, S., & Rigby, I. (2021). Contextual constraint and lexical competition: Revisiting biased misperception during reading. Journal of Experimental Psychology: Human Perception and Performance, 47(1), 81-102. https://doi.org/10.1037/xhp0000878",
-     "differ": [
-      {
-       "what": "For Experiment 1 first fixations on the target, the text says words with a common look-alike got longer first fixations (diff = 4 ms, t = 1.87); Table 4 gives the estimate as -3.42 with t = -1.87, and the Table 3 means are shorter for those words in every context (234 vs 239, 236 vs 239, 225 vs 239 ms).",
-       "here": "Experiment 1 Results, 'General penalty for words with a HFON', manuscript p. 22 (PDF page 21)",
-       "there": "Table 3 (PDF page 66) and Table 4 (PDF page 68)"
-      },
-      {
-       "what": "For Experiment 1 second-pass times, the text and Table 4 say a context favouring the look-alike raised the extra rereading for look-alike words (by 206 ms in the pre-target region), but the Table 3 means show less rereading for those words than for controls in that context (pre-target 422 vs 497 ms, target 90 vs 103, spillover 126 vs 129) and a smaller gap than in the neutral context; the text also says that context gave 160 ms longer pre-target rereading overall, while the Table 3 means for it are lower than for the neutral context (497 and 422 vs 664 and 703 ms).",
-       "here": "Experiment 1 Results, manuscript pp. 24-25 (PDF pages 23-24); Table 4 (PDF pages 69-70)",
-       "there": "Table 3 (PDF page 66)"
-      },
-      {
-       "what": "For Experiment 3 the text and Table 10 give different test values for the same effects: first-pass time on the target t = -2.28 (text) vs -3.28 (table); go-past time on the spillover region t = -4.88 vs -4.72; looks back out of the spillover region z = -6.39 vs -5.93.",
-       "here": "Experiment 3 Results, 'Prior to disambiguation', manuscript p. 39 (PDF page 38)",
-       "there": "Table 10 (PDF page 76)"
-      },
-      {
-       "what": "The example item and the rating-study example label the contexts the other way round: in example (2) 'The geometry teacher...' is the context favouring the look-alike and 'The doctor...' favours the shown word, but in example (3) 'The doctor...' is labelled as favouring the look-alike and 'The geometry teacher...' as favouring the shown word; (3) also calls 'angle' the experimental word, although (2) shows 'ankle' as the experimental word and 'angle' as its look-alike.",
-       "here": "example (2), manuscript p. 17 (PDF page 16)",
-       "there": "example (3) and the rating-study text, manuscript p. 18 (PDF page 17)"
-      },
-      {
-       "what": "The cloze results give Experiment 2 a context 'supporting' the shown word and Experiment 3 contexts biased toward the look-alike, but the method says Experiment 2 compared neutral contexts with contexts favouring the look-alike and Experiment 3 compared neutral contexts with contexts favouring the shown word.",
-       "here": "Norming studies, second cloze variant, manuscript p. 32 (PDF page 31)",
-       "there": "Materials and method, manuscript pp. 28-29 (PDF pages 27-28)"
-      },
-      {
-       "what": "For Experiment 2 the results say that, once cloze values were added, the general effect of context was no longer significant in those models; the Experiment 3 discussion says the effect of context stayed significant in these models.",
-       "here": "Experiment 2, 'Predictability effects', manuscript pp. 35-36 (PDF pages 34-35)",
-       "there": "Experiment 3 Discussion, manuscript pp. 41-42 (PDF pages 40-41)"
-      }
-     ],
      "data": "not public",
      "dataNote": "No data statement; the item lists are in the online supplementary materials (p. 16, p. 28), which is materials only Looked at: paper text; web search for OSF found none; found the authors' preprint on a personal site (jesseharris.netlify.app) and a later related paper, but no data repository."
     }
@@ -7032,34 +6735,7 @@
      "url": "https://doi.org/10.1002/dys.1545",
      "read": "full",
      "readNote": "text copy from PubMed Central XML, without figures or reference list; tables read from the XML",
-     "cite": "Holmqvist Olander, M., Wennås Brante, E., & Nyström, M. (2017). The effect of illustration on improving text comprehension in dyslexic adults. Dyslexia. https://doi.org/10.1002/dys.1545 (published online 2016)",
-     "differ": [
-      {
-       "what": "The text and Table 4 give different inspection times: text, dyslexia 58.3 s (text only) and 61.2 s (with picture), controls 40.6 s and 39.6 s; Table 4, dyslexia 59.6 s and 63.2 s, controls 41.9 s and 40.5 s",
-       "here": "Inspection time, section dys1545-sec-0017",
-       "there": "Table 4"
-      },
-      {
-       "what": "Familiarity with the art genres is said to be rated on a scale of 1 to 4 in the procedure, but results give means of 3.36 and 3.70 on a scale from 1 to 7",
-       "here": "Experiment, section dys1545-sec-0009",
-       "there": "Pictures' effect on learning, section dys1545-sec-0021"
-      },
-      {
-       "what": "The abstract and discussion say a picture lowered scores and learning for readers with dyslexia, but the results give only a marginal drop in correct answers (p = 0.07) for that group, and the learning model shows no significant effect of the picture or of reading skill",
-       "here": "Abstract and Discussion, section dys1545-sec-0026",
-       "there": "Comprehension and Learning sections (dys1545-sec-0022, dys1545-sec-0023) and Table 5"
-      },
-      {
-       "what": "The abstract says controls spent 1.7% and dyslexic readers 1% of their time on the picture; the text gives these as shares of fixations (26.6 of 1,581; 20.6 of 2,072), and Table 4 gives dwell time on the picture as 6.2% and 3.0%",
-       "here": "Abstract and 'View paths for different stimuli', section dys1545-sec-0025",
-       "there": "Table 4"
-      },
-      {
-       "what": "The text says higher reading skill went with more dwell time on the picture and less on the text, but Table 5 gives the picture model the same estimate (-0.006267, SE 0.001644, t = -3.811) as the text model, with the same negative sign",
-       "here": "Proportion of total dwell time, section dys1545-sec-0018",
-       "there": "Table 5"
-      }
-     ]
+     "cite": "Holmqvist Olander, M., Wennås Brante, E., & Nyström, M. (2017). The effect of illustration on improving text comprehension in dyslexic adults. Dyslexia. https://doi.org/10.1002/dys.1545 (published online 2016)"
     }
    },
    "f-holmqvist2017-1": {
@@ -7282,19 +6958,7 @@
      "url": "https://doi.org/10.48550/arXiv.2509.24597",
      "read": "full",
      "readNote": "arXiv v3, the ICLR 2026 version; printed page numbers match PDF pages); the year 2025 is the first arXiv year, the ICLR version is dated 2026",
-     "cite": "Honarmand, M., Sharma, A., AlKhamissi, B., Mehrer, J., & Schrimpf, M. (2026). Inducing dyslexia in vision language models. In International Conference on Learning Representations (ICLR 2026). arXiv:2509.24597. https://arxiv.org/abs/2509.24597",
-     "differ": [
-      {
-       "what": "The figure caption and the text give different p-values for the same drop in ROAR reading accuracy after switching off the word-selective units: p < 0.012 in the caption, p << 0.01 in the text.",
-       "here": "Figure 4 caption, p. 5",
-       "there": "Results text, pp. 7-8"
-      },
-      {
-       "what": "The appendix says all model results are averages over 20 random seeds, but the font figure says 10 seeds and the other-models and brain-alignment figures say 5 seeds.",
-       "here": "Appendix A.4, p. 17",
-       "there": "Figure 7 caption, p. 8; Figure 8 caption, p. 16"
-      }
-     ]
+     "cite": "Honarmand, M., Sharma, A., AlKhamissi, B., Mehrer, J., & Schrimpf, M. (2026). Inducing dyslexia in vision language models. In International Conference on Learning Representations (ICLR 2026). arXiv:2509.24597. https://arxiv.org/abs/2509.24597"
     }
    },
    "f-honarmand2025-1": {
@@ -8083,14 +7747,7 @@
      "doi": "10.1016/j.cognition.2021.104846",
      "url": "https://doi.org/10.1016/j.cognition.2021.104846",
      "read": "full",
-     "cite": "Huang, K.-J., & Staub, A. (2021). Using eye tracking to investigate failure to notice word transpositions in reading. Cognition, 216, 104846. https://doi.org/10.1016/j.cognition.2021.104846",
-     "differ": [
-      {
-       "what": "The abstract says the open- or closed-class status of the transposed words had no reliable effect, but Experiment 1 finds that word length, word class and fixation pattern all mattered, with the open-open condition reliably different from open-closed; the general discussion limits the null to open-closed versus closed-open",
-       "here": "Abstract (text copy line 22)",
-       "there": "Experiment 1 results, Table 5 (lines 435-437); general discussion (line 1002)"
-      }
-     ]
+     "cite": "Huang, K.-J., & Staub, A. (2021). Using eye tracking to investigate failure to notice word transpositions in reading. Cognition, 216, 104846. https://doi.org/10.1016/j.cognition.2021.104846"
     }
    },
    "f-huang2021b-1": {
@@ -8488,13 +8145,6 @@
      "url": "https://doi.org/10.1371/journal.pone.0263669",
      "read": "full",
      "cite": "Jayes, L. T., Fitzsimmons, G., Weal, M. J., Kaakinen, J. K., & Drieghe, D. (2022). The impact of hyperlinks, skim reading and perceived importance when reading on the Web. PLoS ONE, 17(2), e0263669. https://doi.org/10.1371/journal.pone.0263669",
-     "differ": [
-      {
-       "what": "The text gives two different averages for first-pass reading time per character when reading to understand: 25.49 ms in one paragraph and 34.17 ms in the next; the second sits in the paragraph on total time per character, so it may be the total-time average under the wrong name",
-       "here": "text, Experiment 2 Results, p. 18 (25.49, SD 14.64)",
-       "there": "text, Experiment 2 Results, p. 19 (34.17, SD 13.48)"
-      }
-     ],
      "data": "public",
      "dataNote": "The data availability statement on p. 1 says the data are held by the UK Data Service (no DOI printed). Looked at: paper text; web search found the UK Data Service record (DOI 10.5255/UKDA-SN-855044) through the Southampton repository; ReShare record 855044 landing page"
     }
@@ -9310,18 +8960,6 @@
      "url": "https://www.atia.org/atob",
      "read": "full",
      "cite": "Keelor, J. L., Creaghead, N., Silbert, N., & Horowitz-Kraus, T. (2020). Text-to-speech technology: Enhancing reading comprehension for students with reading difficulty. Assistive Technology Outcomes and Benefits, 14, 19-35.",
-     "differ": [
-      {
-       "what": "The text and the table give different standard deviations for the same total scores: 2.01 vs 1.42 without the voice, and 1.08 vs 1.03 with it",
-       "here": "text, Comparison of No TTS and TTS conditions, p. 25",
-       "there": "Table 2, pp. 25-26"
-      },
-      {
-       "what": "The text gives SD 0.48 for the scores in the three voice versions, while the table gives SD 0.70 for each of them; with three equal means of 2.4, the scores taken together would also have an SD near 0.70 (our check)",
-       "here": "text, Comparison of TTS conditions, p. 26",
-       "there": "Table 2, p. 26"
-      }
-     ],
      "data": "no statement found",
      "dataNote": "no data statement in the paper Looked at: paper text; web search by title found the journal PDF on the ATIA site and a university record, no dataset or repository"
     }
@@ -9424,13 +9062,6 @@
      "read": "full",
      "cite": "Kim, S., Wiseheart, R., & Walden, P. R. (2018). Do multimedia instructional designs enhance comprehension in college students with dyslexia? Journal of Postsecondary Education and Disability, 31(4), 351-365.",
      "openalex": "W2950466607",
-     "differ": [
-      {
-       "what": "The gaze-time result gives Pillai's V = .07 and a partial eta squared of .70 for the same test; for this test the two should be about the same size (.70 looks like a slip for about .07).",
-       "here": "Results, Group Comparison of Eye Gaze Patterns, p. 356 (V = .07)",
-       "there": "same sentence, p. 356 (partial eta squared = .70)"
-      }
-     ],
      "data": "no statement found",
      "dataNote": "no data statement in the paper Looked at: paper text; web search by title found the ERIC full text only, no dataset or repository"
     }
@@ -9809,14 +9440,7 @@
      "url": "https://doi.org/10.1002/dys.1721",
      "read": "full",
      "readNote": "text copy from PubMed Central XML, without the introduction or reference list; tables read from the XML, where Table 7 is partly garbled",
-     "cite": "Kirkby, J. A., Barrington, R. S., Drieghe, D., & Liversedge, S. P. (2022). Parafoveal processing and transposed-letter effects in dyslexic reading. Dyslexia, 28(3), 359-374. https://doi.org/10.1002/dys.1721",
-     "differ": [
-      {
-       "what": "The text says average saccade amplitude was measured in character spaces, but the Table 3 caption gives saccade amplitude in degrees",
-       "here": "Global measures paragraph (text copy line 39)",
-       "there": "Table 3 caption (line 84)"
-      }
-     ]
+     "cite": "Kirkby, J. A., Barrington, R. S., Drieghe, D., & Liversedge, S. P. (2022). Parafoveal processing and transposed-letter effects in dyslexic reading. Dyslexia, 28(3), 359-374. https://doi.org/10.1002/dys.1721"
     }
    },
    "f-kirkby2022-1": {
@@ -10126,18 +9750,6 @@
      "read": "full",
      "readNote": "9 pages; the appendix Tables 3 and 4 and the search appendix are online supplementary material, not in this copy",
      "cite": "Larmené-Beld, K. H. M., Alting, E. K., & Taxis, K. (2018). A systematic literature review on strategies to avoid look-alike errors of labels. European Journal of Clinical Pharmacology, 74, 985-993. https://doi.org/10.1007/s00228-018-2471-z",
-     "differ": [
-      {
-       "what": "The results count Schell [22] (university students) among the six experiments where Tall Man letters gave significantly fewer errors, but the discussion names Schell [22] as the one Tall Man study that did not show a lower error rate.",
-       "here": "Results, Error rate, p. 987",
-       "there": "Discussion, p. 991"
-      },
-      {
-       "what": "The results count Or [29] among the experiments done by healthcare professionals, but Table 1 lists the participants of Or [29] as non-healthcare professionals (Table 2 gives engineering and pharmacy students).",
-       "here": "Results, Error rate, p. 987",
-       "there": "Table 1, p. 988"
-      }
-     ],
      "data": "no statement found",
      "dataNote": "No data statement; p. 1 says there is online supplementary material for subscribers (a systematic review, so no participant responses) Looked at: paper text; the Springer page sent us to a sign-in step, so the supplement was not seen"
     }
@@ -10443,18 +10055,6 @@
      "read": "full",
      "readNote": "the PNAS Early Edition copy, pages 1-5 of 5; the online supporting information appendix, which holds the complete results and model details, is not in the copy",
      "cite": "Levy, R., Bicknell, K., Slattery, T., & Rayner, K. (2009). Eye movement evidence that readers maintain and act on uncertainty about past linguistic input. Proceedings of the National Academy of Sciences, 106(50), 21086-21090. https://doi.org/10.1073/pnas.0907664106",
-     "differ": [
-      {
-       "what": "The text and the figure caption swap which result was significant: the text gives p = 0.087 for looking back to the small word and p < 0.05 for the comprehension questions, while the caption says looking back to the small word was p < 0.05 and the comprehension questions p = 0.087.",
-       "here": "Results text, p. 3 (PDF page 3)",
-       "there": "Fig. 2 caption, p. 3 (PDF page 3)"
-      },
-      {
-       "what": "The caption and the chart panels label A and B the other way round: the caption calls A the share of trials with a regression and B go-past time, while the panel titles show A as go-past time and B as regressions out.",
-       "here": "Fig. 2 caption, p. 3",
-       "there": "Fig. 2 panel titles, p. 3"
-      }
-     ],
      "data": "not public",
      "dataNote": "No data statement; the online SI Appendix holds the full stimuli and model details (pp. 1 to 4), which is materials only Looked at: paper text; PNAS page blocked (403); web search found no OSF/GitHub/Zenodo data for this paper. SI looks like materials and model details only."
     }
@@ -10587,13 +10187,6 @@
      "url": "https://doi.org/10.1080/23273798.2023.2288319",
      "read": "full",
      "cite": "Luke, S. G., Brown, T., Smith, C., Gutierrez, A., Tolley, C., & Ford, O. (2024). Dyslexics exhibit an orthographic, not a phonological deficit in lexical decision. Language, Cognition and Neuroscience, 39(3), 330-340. https://doi.org/10.1080/23273798.2023.2288319",
-     "differ": [
-      {
-       "what": "The abstract says the two groups did not differ in response time or accuracy on the homophone and pseudo-homophone items; the Results report a significant group effect on response time for both sets and on accuracy for pseudo-homophones (only the group-by-condition interactions were not significant)",
-       "here": "Abstract",
-       "there": "Results: Homophones and Pseudo-Homophones"
-      }
-     ],
      "data": "public",
      "dataNote": "The data and code are available on the Open Science Framework, https://osf.io/gjp4e/"
     }
@@ -10749,13 +10342,6 @@
      "url": "https://doi.org/10.1177/17470218241229442",
      "read": "full",
      "cite": "Man, H., Parker, A. J., & Taylor, J. S. H. (2024). Flexible letter-position coding in Chinese-English L2 bilinguals: Evidence from eye movements. Quarterly Journal of Experimental Psychology. https://doi.org/10.1177/17470218241229442",
-     "differ": [
-      {
-       "what": "Table 2 puts 31 of 54 readers in the advanced English band and 15 in the upper intermediate band, but the text says most readers were in the upper intermediate band",
-       "here": "Table 2 (man2024.txt line 134)",
-       "there": "Categorising proficiency (line 71) and Discussion (line 119)"
-      }
-     ],
      "data": "public",
      "dataNote": "Pre-registered; the pre-registration, data and analysis code are on OSF, https://osf.io/2va7x/"
     }
@@ -10909,7 +10495,7 @@
      "venue": "Journal of Computer Assisted Learning, 40(2), 637-653 (first published online 9 November 2023)",
      "doi": "10.1111/jcal.12903",
      "url": "https://doi.org/10.1111/jcal.12903",
-     "read": "full",
+     "read": "part",
      "readNote": "methods and results, and the first part of the discussion (section from the Wiley full-text page); the rest of the discussion and the limits section could not be captured",
      "cite": "Mason, L., Ronconi, A., Carretti, B., Nardin, S., & Tarchi, C. (2024). Highlighting and highlighted information in text comprehension and learning from digital reading. Journal of Computer Assisted Learning, 40(2), 637-653. https://doi.org/10.1111/jcal.12903",
      "data": "on request",
@@ -11067,13 +10653,6 @@
      "read": "full",
      "cite": "Moussaoui, S., Siddiqi, A. A., Cheung, T. C. K., & Niemeier, M. (2025). Reading without eye movements: Improving reading comprehension in young adults with attention-deficit/hyperactivity disorder (ADHD). Journal of the International Neuropsychological Society, 31, 731-742. https://doi.org/10.1017/S1355617725101628",
      "openalex": "W4416567907",
-     "differ": [
-      {
-       "what": "The method says the eye-strain survey (CISS) was given to the ADHD group, but Table 1 also lists a CISS average for the comparison group (27.80, SD 10.80).",
-       "here": "Stimuli and procedures, p. 733 (PDF page 3)",
-       "there": "Table 1, p. 736 (PDF page 6)"
-      }
-     ],
      "data": "no statement found",
      "dataNote": "p. 9 points to supplementary material at the journal DOI; no data statement seen Looked at: paper text; Cambridge page (first part): supplement lists tables S1-S8 and supplementary tables 2 and 9 (survey questions, model details, readability values), which are results tables, not raw responses. Rest of the page not read. Web search found no OSF repository for this study."
     }
@@ -11230,23 +10809,6 @@
      "read": "full",
      "readNote": "7 pages; Figures 2 to 4 seen as pictures",
      "cite": "Barela, J. A., Mazzolani, R. C., Garrett, I. H., Barela, A. M. F., Hospital, M. A., & Figueiredo, G. A. (2025). Effect of overlay but not electronic blue filters on reading time and eye movements of children with developmental dyslexia. Frontiers in Language Sciences, 4, 1508098. https://doi.org/10.3389/flang.2025.1508098",
-     "differ": [
-      {
-       "what": "The method says each text had about 35 words and 150 characters, then in the next sentence says the texts had 35-37 words and 162-167 characters.",
-       "here": "2.2 Procedures, p. 2 (first sentence)",
-       "there": "2.2 Procedures, p. 2 (next sentence)"
-      },
-      {
-       "what": "The fixation and saccade analyses print the same Wilks' Lambda (0.588) and degrees of freedom (4, 25) for the filter effect but different F values (3.32 and 4.38); with the same Lambda and degrees of freedom the F should be the same.",
-       "here": "Results, fixation MANOVA, p. 4",
-       "there": "Results, saccade MANOVA, p. 5"
-      },
-      {
-       "what": "The saccade analysis prints Wilks' Lambda 0.048 for the group effect with F = 13.92, nearly the same F as the fixation analysis gives for its Lambda of 0.492 (F = 13.95); the two Lambdas cannot both give that F.",
-       "here": "Results, saccade MANOVA, p. 5",
-       "there": "Results, fixation MANOVA, p. 4"
-      }
-     ],
      "data": "on request",
      "dataNote": "p. 6: raw data will be made available by the authors without undue reservation (Frontiers wording) Looked at: paper text; Frontiers article page confirms same wording and no repository link; no repository found."
     }
@@ -11357,18 +10919,6 @@
      "read": "full",
      "cite": "Palani, S., Fourney, A., Williams, S., Larson, K., Spiridonova, I., & Morris, M. R. (2020). An eye tracking study of web search by people with and without dyslexia. In Proceedings of the 43rd International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '20). ACM. https://doi.org/10.1145/3397271.3401103",
      "openalex": "W3026079948",
-     "differ": [
-      {
-       "what": "The table and the text give different averages and spreads for returns to the same results page: 4.33 (SD 3.16) vs 2.35 (SD 1.37) in the table, 4.33 (SD 2.35) vs 2.30 (SD 2.00) in the text",
-       "here": "Table 4, p. 7",
-       "there": "text, 4.3 Phase 2 Results, p. 7"
-      },
-      {
-       "what": "The paper gives 12 teenagers and 15 adults, but its own split by group (7 teenagers with dyslexia and 6 without; 7 adults with dyslexia and 7 without) adds up to 13 teenagers and 14 adults",
-       "here": "3.1 Participants, p. 3 (12 aged 13-17, 15 aged 18 or over)",
-       "there": "3.1 Participants, p. 3 (group split by age)"
-      }
-     ],
      "data": "not public",
      "dataNote": "p. 5 points to supplementary materials at a tinyurl link (areas of interest pictures) Looked at: tinyurl redirects to a Google Drive PDF named Supplementary_EyeGaze_WebSearch.pdf; landing page needed sign-in so contents not seen. By the paper's description it is materials only. No repository found."
     }
@@ -11616,19 +11166,7 @@
      "url": "https://doi.org/10.1098/rsos.250177",
      "read": "full",
      "readNote": "the published PDF; printed page numbers match the PDF pages; the long Table 1 of hypotheses was read in its broken-up text form; figures are charts only",
-     "cite": "Parker, A. J., Wang, H., Lee, H., & Joseph, H. (2026). Does the selective bolding of characters within words improve reading performance in skilled adult readers? Evidence from eye movements. Royal Society Open Science, 13, 250177. https://doi.org/10.1098/rsos.250177",
-     "differ": [
-      {
-       "what": "Table 1 (p. 14) says the priors in Table 2 are taken from pilot study 2, but the prior means it lists for comprehension accuracy (-1.51, -0.28, -0.35, -0.44, -0.29) are the pilot 2 estimates for word skipping, and those it lists for skipping (0.25, 0.42, 0.31, -0.98, -0.12) are the pilot 2 estimates for comprehension; the two rows look swapped",
-       "here": "Table 2, p. 26 (parker2026.txt lines 1622-1631); Table 1, p. 14 (lines 734-737)",
-       "there": "3.2.1 Reading comprehension and 3.2.2 Word skipping, pp. 10-12 (lines 536-576)"
-      },
-      {
-       "what": "The Discussion says the majority rated unbolded text most readable, but the counts are 43 of 90 (48%), fewer than half",
-       "here": "5 Discussion, p. 32 (parker2026.txt line 1959)",
-       "there": "4.3.3 Exploratory analyses, p. 29 (lines 1780-1782)"
-      }
-     ]
+     "cite": "Parker, A. J., Wang, H., Lee, H., & Joseph, H. (2026). Does the selective bolding of characters within words improve reading performance in skilled adult readers? Evidence from eye movements. Royal Society Open Science, 13, 250177. https://doi.org/10.1098/rsos.250177"
     }
    },
    "f-parker2026-1": {
@@ -11947,18 +11485,6 @@
      "url": "https://www.lrec-conf.org/proceedings/lrec2010/pdf/122_Paper.pdf",
      "read": "full",
      "cite": "Pedler, J., & Mitton, R. (2010). A large list of confusion sets for spellchecking assessed against a corpus of real-word errors. In Proceedings of the Seventh International Conference on Language Resources and Evaluation (LREC'10) (pp. 755-762). https://aclanthology.org/L10-1077/",
-     "differ": [
-      {
-       "what": "Table 7 and Table 8 give different counts for the same pairs: 'a' written for 'an' is 18 in Table 7 but 19 in Table 8, and 'their' written for 'there' is 19 in Table 7 but 18 (as the reverse count) in Table 8. Table 14 lists 'a, an' 17 times.",
-       "here": "Table 7, p. 758 (PDF page 4)",
-       "there": "Table 8, p. 759 (PDF page 5); Table 14, p. 761 (PDF page 7)"
-      },
-      {
-       "what": "The text says inflection errors are 20% of all error pairs, but Table 13 gives 23% of error pairs (types) as undetectable inflection errors alone, which should be a part of that 20%.",
-       "here": "text, section 2.4.4, p. 760 (PDF page 6)",
-       "there": "Table 13, p. 761 (PDF page 7)"
-      }
-     ],
      "data": "not public",
      "dataNote": "The paper (p. 3) says the confusion-set list and the corpus of dyslexic real-word errors (about 12,000 words, 833 errors) can be had from the first author's Birkbeck web page. Looked at: paper text; the Birkbeck page the paper names now moves to a new address that returns 'not found' (404); web search found only the paper and the 2007 thesis, no copy of the corpus; the web archive could not be reached"
     }
@@ -12107,14 +11633,7 @@
      "doi": "10.7334/psicothema2015.167",
      "url": "https://doi.org/10.7334/psicothema2015.167",
      "read": "full",
-     "cite": "Perea, M., Marcet, A., & Gómez, P. (2016). How do Scrabble players encode letter position during reading? Psicothema, 28(1), 7-12. https://doi.org/10.7334/psicothema2015.167",
-     "differ": [
-      {
-       "what": "The Discussion gives average correct decision times to non-words of 834 ms for Scrabble players and 873 ms for the non-experts (a gap of 39 ms), but the Results say the players were 106 ms faster, and the four Table 1 cells average about 866 and 973 ms (our averages)",
-       "here": "Discussion, p. 10 (perea2016.txt lines 421-423)",
-       "there": "Results, combined analyses, p. 10 (lines 354-356), and Table 1, p. 9"
-      }
-     ]
+     "cite": "Perea, M., Marcet, A., & Gómez, P. (2016). How do Scrabble players encode letter position during reading? Psicothema, 28(1), 7-12. https://doi.org/10.7334/psicothema2015.167"
     }
    },
    "f-perea2016-1": {
@@ -12267,14 +11786,7 @@
      "doi": "10.3390/neurolint16020022",
      "url": "https://doi.org/10.3390/neurolint16020022",
      "read": "full",
-     "cite": "Premeti, A., Isel, F., & Bucci, M. P. (2024). Visuo-attentional and phonological deficits explored in French students with dyslexia: Eye movements recorded during a phonological lexical decision task. Neurology International, 16(2). https://doi.org/10.3390/neurolint16020022",
-     "differ": [
-      {
-       "what": "The results give the dyslexia group more fixations for every kind of string (no group by stimulus interaction), and the discussion's main finding says the same; later the discussion says it is surprising that the groups did not differ in fixations on strings needing letter-to-sound conversion (pseudowords, pseudohomophones)",
-       "here": "3.2 Mean Number of Fixations and 4. Discussion, third paragraph (premeti2024.txt lines 53 and 64)",
-       "there": "4. Discussion, second-last paragraph (line 74)"
-      }
-     ]
+     "cite": "Premeti, A., Isel, F., & Bucci, M. P. (2024). Visuo-attentional and phonological deficits explored in French students with dyslexia: Eye movements recorded during a phonological lexical decision task. Neurology International, 16(2). https://doi.org/10.3390/neurolint16020022"
     }
    },
    "f-premeti2024-1": {
@@ -12451,23 +11963,6 @@
      "url": "https://doi.org/10.3390/brainsci15070693",
      "read": "full",
      "cite": "Premeti, A., Isel, F., & Bucci, M. P. (2025). Eye movements of French dyslexic adults while reading texts: Evidence of word length, lexical frequency, consistency and grammatical category. Brain Sciences, 15(7), 693. https://doi.org/10.3390/brainsci15070693",
-     "differ": [
-      {
-       "what": "For the meaningless text, the text gives correlations of word frequency with the number of forward fixations of r = -0.319 (controls) and -0.317 (dyslexia), but Table 4 gives -0.672 and -0.764 for the same pairs",
-       "here": "3.3.2 Alouette Text, p. 13 (lines 793-795)",
-       "there": "Table 4, p. 14 (line 815)"
-      },
-      {
-       "what": "For the meaningless text, the text gives the word-length correlation for the dyslexia group as r = 0.746, Table 4 as 0.768",
-       "here": "3.3.2, p. 14 (lines 799-800)",
-       "there": "Table 4, p. 14 (line 821)"
-      },
-      {
-       "what": "The text says there was no main effect of text on the duration of fixations after a backward eye jump, but prints F(2,76) = 6.779, p = 0.002 for it (the same F value it then gives, with p = 0.004, for grammatical category)",
-       "here": "3.2.3, p. 12 (lines 661-663)",
-       "there": "same paragraph"
-      }
-     ],
      "data": "on request",
      "dataNote": "p. 20: data available from the corresponding author on reasonable request, because of privacy Looked at: paper text; MDPI page gives the same wording; no repository found."
     }
@@ -12823,14 +12318,7 @@
      "url": "https://aclanthology.org/2024.lrec-main.1187.pdf",
      "read": "full",
      "readNote": "a short paper; printed pages 13586-13594 match PDF pages 1-9",
-     "cite": "Reich, D. R., Deng, S., Björnsdóttir, M., Jäger, L. A., & Hollenstein, N. (2024). Reading does not equal reading: Comparing, simulating and exploiting reading behavior across populations. In Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024) (pp. 13586-13594). ELRA and ICCL. https://aclanthology.org/2024.lrec-main.1187",
-     "differ": [
-      {
-       "what": "The text and the appendix give different units for saccade length: the text says forward and backward saccade lengths are counted in characters, the appendix defines them in degrees of visual angle.",
-       "here": "Section 3, p. 13588",
-       "there": "Appendix B, p. 13593"
-      }
-     ]
+     "cite": "Reich, D. R., Deng, S., Björnsdóttir, M., Jäger, L. A., & Hollenstein, N. (2024). Reading does not equal reading: Comparing, simulating and exploiting reading behavior across populations. In Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024) (pp. 13586-13594). ELRA and ICCL. https://aclanthology.org/2024.lrec-main.1187"
     }
    },
    "f-reich2024-1": {
@@ -13014,34 +12502,7 @@
      "url": "https://doi.org/10.1145/2207016.2207048",
      "read": "full",
      "readNote": "authors' manuscript; it carries no printed page numbers, so 'page' below is the manuscript page, the same as the PDF page",
-     "cite": "Rello, L., Kanvinde, G., & Baeza-Yates, R. (2012). Layout guidelines for web text and a web service to improve accessibility for dyslexics. In Proceedings of the International Cross-Disciplinary Conference on Web Accessibility (W4A '12). ACM. https://doi.org/10.1145/2207016.2207048",
-     "differ": [
-      {
-       "what": "The text gives the average fixation time for the 26-point font as 0.200 s, but Table 1 gives 0.209 s",
-       "here": "5.3 Font Size, p. 6",
-       "there": "Table 1, p. 5"
-      },
-      {
-       "what": "Section 6 and Table 2 pick 26 points as the size both read best and liked most, but Section 7 says the chosen size was neither the best read nor the best liked",
-       "here": "Section 7, p. 7",
-       "there": "Section 6 and Table 2, p. 6"
-      },
-      {
-       "what": "Section 7 says +7% character spacing was most readable in the eye-tracking data, but Table 1 shows shorter fixations for +14% (0.205 s) than for +7% (0.219 s)",
-       "here": "Section 7, p. 6",
-       "there": "Table 1, p. 5"
-      },
-      {
-       "what": "The text says 14 users (65.91%) chose two-line paragraph spacing, but Table 1 gives 63.64% for that choice (14 of 22 is 63.64%, our sum)",
-       "here": "5.4 Character, Line and Paragraph Spacing, p. 6",
-       "there": "Table 1, p. 5"
-      },
-      {
-       "what": "The text says six colour pairs were chosen as favourites, with light mucky green/dark brown chosen by 1 person; Table 1 lists seven chosen pairs, with light mucky green/dark brown at 1.50% and dark mucky green/brown at 4.55%",
-       "here": "5.2 Colors, p. 5",
-       "there": "Table 1, p. 5"
-      }
-     ]
+     "cite": "Rello, L., Kanvinde, G., & Baeza-Yates, R. (2012). Layout guidelines for web text and a web service to improve accessibility for dyslexics. In Proceedings of the International Cross-Disciplinary Conference on Web Accessibility (W4A '12). ACM. https://doi.org/10.1145/2207016.2207048"
     }
    },
    "f-rello2012-1": {
@@ -13241,29 +12702,7 @@
      "url": "https://doi.org/10.1145/2513383.2513447",
      "read": "full",
      "readNote": "authors' manuscript; it carries no printed page numbers, so 'page' below is the manuscript page, the same as the PDF page",
-     "cite": "Rello, L., & Baeza-Yates, R. (2013). Good fonts for dyslexia. In Proceedings of the 15th International ACM SIGACCESS Conference on Computers and Accessibility (ASSETS '13). ACM. https://doi.org/10.1145/2513383.2513447",
-     "differ": [
-      {
-       "what": "The introduction and conclusions name Helvetica, Courier, Arial, Verdana and Computer Modern as the good fonts; the discussion, working from its own ordering of the results, names Helvetica, Computer Modern and Arial, then Verdana and Times as next best (Courier is not in that list)",
-       "here": "Section 1 and Section 7, pp. 1 and 6",
-       "there": "Section 6 Discussion, p. 7"
-      },
-      {
-       "what": "The text gives the average preference rating of the three italic fonts together as 3.73 (roman 3.21), but Table 1 gives the three italic fonts 2.90, 2.86 and 2.43 and the roman ones higher on average",
-       "here": "5.2.2 Fonts Subsets, p. 6",
-       "there": "Table 1, p. 5"
-      },
-      {
-       "what": "The abstract and conclusions say sans serif, monospaced and roman fonts significantly improved reading performance, but the results find no significant reading-time effect for any of the three (only shorter fixations), and the discussion calls the conclusion weaker",
-       "here": "Abstract (p. 1) and Section 7 (p. 6)",
-       "there": "5.1.2-5.1.4 (pp. 4-6) and Section 6 (p. 6)"
-      },
-      {
-       "what": "The discussion says Arial differed significantly (in reading time) only from OpenDyslexic Italic and Arial Italic, but the reading-time results list only Arial Italic as slower than Arial",
-       "here": "Section 6 Discussion, p. 7",
-       "there": "5.1.1 Font Type, p. 4"
-      }
-     ]
+     "cite": "Rello, L., & Baeza-Yates, R. (2013). Good fonts for dyslexia. In Proceedings of the 15th International ACM SIGACCESS Conference on Computers and Accessibility (ASSETS '13). ACM. https://doi.org/10.1145/2513383.2513447"
     }
    },
    "f-rello2013-1": {
@@ -13487,18 +12926,6 @@
      "read": "full",
      "readNote": "Tables 1 and 2 and the appendix are pictures; the tables were read from the PDF page",
      "cite": "Rello, L., Baeza-Yates, R., Dempere-Marco, L., & Saggion, H. (2013). Frequent words improve readability and short words improve understandability for people with dyslexia. In P. Kotzé et al. (Eds.), Human-Computer Interaction - INTERACT 2013 (LNCS 8120, pp. 203-219). Springer. https://doi.org/10.1007/978-3-642-40498-6_15",
-     "differ": [
-      {
-       "what": "Table 2 puts the comprehension score of 88.64% under longer words and 65.91% under shorter words for readers with dyslexia, but the text says shorter words gave 88.64% and longer words 65.91%",
-       "here": "Table 2, p. 212 (PDF p. 10)",
-       "there": "Results, Comprehension Score, p. 213 (lines 434-437)"
-      },
-      {
-       "what": "The four base texts are said to average 60.63 words, but the texts are also said to have 93 words (two texts) and 33 words (two texts), which averages 63 (our sum)",
-       "here": "4.3 Materials, p. 208 (lines 249-250)",
-       "there": "p. 209 (lines 273-275)"
-      }
-     ],
      "data": "no statement found",
      "dataNote": "No data statement in the paper; the word pairs used are listed in an appendix (p. 8), which is materials only. Looked at: Paper text; web search of title (HAL record hal-01510517, Springer DOI page, UEA copy) showed the article only, no dataset attached. Did not check Springer page directly."
     }
@@ -13678,18 +13105,6 @@
      "read": "full",
      "readNote": "Tables 1-3 and Fig. 2 are pictures; read from the PDF pages",
      "cite": "Rello, L., Bautista, S., Baeza-Yates, R., Gervás, P., Hervás, R., & Saggion, H. (2013). One half or 50%? An eye-tracking study of number representation readability. In P. Kotzé et al. (Eds.), Human-Computer Interaction - INTERACT 2013 (LNCS 8120, pp. 229-245). Springer. https://doi.org/10.1007/978-3-642-40498-6_17",
-     "differ": [
-      {
-       "what": "The text calls the fixation-time difference for readers with dyslexia (digits vs words) statistically significant, but prints p < 0.054",
-       "here": "4.1 Digits vs. Words, p. 236 (lines 316-318)",
-       "there": "same sentence"
-      },
-      {
-       "what": "The abstract says fractions help understanding, but the results find no significant difference in understanding between percentages and fractions for either group (p < 0.170, p < 0.474)",
-       "here": "Abstract, p. 229 (lines 21-22)",
-       "there": "4.3 Percentages vs. Fractions, p. 237 (lines 343-345)"
-      }
-     ],
      "data": "no statement found",
      "dataNote": "No data statement in the paper; the number stimuli (called 'the data used') are in an appendix (p. 3, p. 15), which is materials only. Looked at: Paper text; no web search hit for a dataset. Springer page not opened."
     }
@@ -13942,61 +13357,19 @@
     }
    },
    "p-rello2015": {
-    "label": "Rello 2015",
+    "label": "Rello 2017",
     "metadata": {
      "type": "paper",
      "text": "Which text settings (size, font spacing, colours, spacing, column width) make reading easier for people with dyslexia, measured with eye tracking.",
      "authors": "Rello, Luz and Baeza-Yates, Ricardo",
-     "year": 2015,
+     "year": 2017,
      "title": "How to present more readable text for people with dyslexia",
      "venue": "Universal Access in the Information Society, 16(1), 29-49 (published online 20 November 2015; print issue 2017) (volume, pages and dates from Crossref; our copy is the authors' manuscript, which prints none of them)",
      "doi": "10.1007/s10209-015-0438-8",
      "url": "https://doi.org/10.1007/s10209-015-0438-8",
      "read": "full",
      "readNote": "the authors' manuscript from the Universitat Pompeu Fabra repository, not the journal's typeset version; page numbers are the manuscript's own and match the PDF pages; text pulled out of the charts was not used",
-     "cite": "Rello, L., & Baeza-Yates, R. (2017). How to present more readable text for people with dyslexia. Universal Access in the Information Society, 16(1), 29-49. https://doi.org/10.1007/s10209-015-0438-8 (published online 2015)",
-     "differ": [
-      {
-       "what": "The participants table and the participants text give different ages: the table gives the dyslexia group 11-45 (mean 20.70, SD 7.87) and the other group 13-37 (mean 23.50, SD 8.16); the text gives the dyslexia group 13-37 (mean 23.50, SD 8.16) and the other group 13-43 (mean 20.70, SD 7.87)",
-       "here": "Table 1, p. 6",
-       "there": "4.2 Participants, p. 7"
-      },
-      {
-       "what": "The methods table names the eye tracker as a Tobii 1750, the equipment section as a Tobii T50",
-       "here": "Table 1, p. 6",
-       "there": "4.4 Equipment and Software, p. 8"
-      },
-      {
-       "what": "The character spacing results call the spacing x group interaction significant, but print F(3, 368) = 0.52, p = 0.665",
-       "here": "5.5 Character Spacing, p. 12",
-       "there": "same sentence"
-      },
-      {
-       "what": "The discussion says 18, 22 and 26 point all gave significantly shorter fixations than 14 point for both groups, but the results give p = 0.054 for 18 vs 14 point (pooled) and, within the dyslexia group, list only 22 and 26 point as significant",
-       "here": "6 Discussion (Font Size), p. 14",
-       "there": "5.4 Font Size, p. 11"
-      },
-      {
-       "what": "The conclusions give the helpful font size range as 18 to 24 points, while the contributions list, Table 3 and the final recommendations give 18 to 26 points",
-       "here": "9 Conclusions, p. 17",
-       "there": "Section 1, p. 2; Table 3, p. 16; Section 9 recommendations, p. 17"
-      },
-      {
-       "what": "The abstract, contributions and discussion say readers read significantly faster, but the limitations section says reading time was not measured (only fixation duration)",
-       "here": "Abstract, p. 1; Section 1, p. 2; 6 Discussion, p. 13",
-       "there": "7 Limitations of the Study, p. 15"
-      },
-      {
-       "what": "The discussion says an effect of paragraph spacing on readability and preferences was found; 5.7 and Table 3 report no effect",
-       "here": "6 Discussion (Paragraph Spacing), p. 15",
-       "there": "5.7 Paragraph Spacing, pp. 12-13; Table 3, p. 16"
-      },
-      {
-       "what": "The discussion puts text grey scale in the 10%-or-more group and paragraph spacing in the 5%-or-less group, but Table 2 gives the dyslexia group 7.62% (grey text) and 5.90% (paragraph spacing) extra time",
-       "here": "6 Discussion, p. 13",
-       "there": "Table 2, p. 10"
-      }
-     ]
+     "cite": "Rello, L., & Baeza-Yates, R. (2017). How to present more readable text for people with dyslexia. Universal Access in the Information Society, 16(1), 29-49. https://doi.org/10.1007/s10209-015-0438-8 (published online 2015)"
     }
    },
    "f-rello2015-1": {
@@ -14017,7 +13390,7 @@
      "limits": "Authors' manuscript copy. Only fixation duration was measured: no reading errors (silent reading) and no reading time (fragments differed in length). Fragments were very short and each setting was shown on a different fragment; settings were tested one at a time, never combined; verse and prose were mixed across experiments. One group spans teenagers and adults; Spanish only. Everyone read the same fragments, so the group gap is the clearest result here; it says nothing about which setting helps.",
      "strength": "strong",
      "strengthBy": "ours",
-     "year": 2015,
+     "year": 2017,
      "checked": "agent",
      "checkNote": "All eight group F values and means match 5.1-5.8 (lines 1564-1572, 1590/1648-1652, 2041-2053, 2437-2443, 2845-2853, 5.6-5.8 on pages 12-13). n 89 = 45 + 44 (line 1170-1171; Table 2 caption). Who, design and language right. One slip shared by every finding's limits: the paper gives two separate reasons - reading errors were not used because reading was silent, reading time because the texts differed in length (lines 4245-4250); the limits put both down to length."
     }
@@ -14040,7 +13413,7 @@
      "limits": "Authors' manuscript copy. Only fixation duration was measured: no reading errors (silent reading) and no reading time (fragments differed in length). Fragments were very short and each setting was shown on a different fragment; settings were tested one at a time, never combined; verse and prose were mixed across experiments. One group spans teenagers and adults; Spanish only. The 18 point comparison did not reach p < 0.05, although the discussion and Table 3 count 18 point as helping; sizes above 26 point were not tried.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2015,
+     "year": 2017,
      "checked": "agent",
      "checkNote": "Numbers match 5.4 (lines 2437-2461) and Table 2. But the text says that 'for readers with dyslexia ... 18 point was only borderline'. The borderline p = 0.054 for 18 vs 14 pt is the pooled post-hoc test of both groups together (line 2445-2447); within the dyslexia group the paper reports only 22 and 26 pt as different from 14 pt and gives no 18 pt result at all (lines 2452-2459). So the borderline result is put on the wrong group."
     }
@@ -14063,7 +13436,7 @@
      "limits": "Authors' manuscript copy. Only fixation duration was measured: no reading errors (silent reading) and no reading time (fragments differed in length). Fragments were very short and each setting was shown on a different fragment; settings were tested one at a time, never combined; verse and prose were mixed across experiments. One group spans teenagers and adults; Spanish only. Preferences were given while viewing all versions together, after reading.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2015,
+     "year": 2017,
      "checked": "agent",
      "checkNote": "chi-square(3) = 9.051, p = 0.03 and 20.789, p < 0.01 (lines 2464-2466 and page 12 continuation); Table 2 preference values; 24 and 26 readers chose 26 pt (discussion, page 14); nobody chose 14 pt. Pages right."
     }
@@ -14086,7 +13459,7 @@
      "limits": "Authors' manuscript copy. Only fixation duration was measured: no reading errors (silent reading) and no reading time (fragments differed in length). Fragments were very short and each setting was shown on a different fragment; settings were tested one at a time, never combined; verse and prose were mixed across experiments. One group spans teenagers and adults; Spanish only. The main effect is modest (p = 0.037) and vanishes within each group; the paper calls the interaction significant although its p is 0.665.",
      "strength": "weak",
      "strengthBy": "ours",
-     "year": 2015,
+     "year": 2017,
      "checked": "agent",
      "checkNote": "F(3, 368) = 2.86, p = 0.037; interaction 0.52, p = 0.665 called significant; post-hoc p = 0.035, 0.013, 0.140 printed as '1%'; within groups 1.896, p = 0.132 and 1.283, p = 0.282 (lines 2845-2864); Table 2 means. Text and weak strength fit."
     }
@@ -14109,7 +13482,7 @@
      "limits": "Authors' manuscript copy. Only fixation duration was measured: no reading errors (silent reading) and no reading time (fragments differed in length). Fragments were very short and each setting was shown on a different fragment; settings were tested one at a time, never combined; verse and prose were mixed across experiments. One group spans teenagers and adults; Spanish only.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2015,
+     "year": 2017,
      "checked": "agent",
      "checkNote": "chi-square 2.025, p = 0.567 and 21.542, p < 0.001 (5.5 preferences); Table 2 values; 32, 17 and 15 users (lines 4213-4217, page 14-15)."
     }
@@ -14132,7 +13505,7 @@
      "limits": "Authors' manuscript copy. Only fixation duration was measured: no reading errors (silent reading) and no reading time (fragments differed in length). Fragments were very short and each setting was shown on a different fragment; settings were tested one at a time, never combined; verse and prose were mixed across experiments. One group spans teenagers and adults; Spanish only. A null result from short fragments: no difference found, which is not proof of none.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2015,
+     "year": 2017,
      "checked": "agent",
      "checkNote": "Grey text F values (lines 1567-1578) and grey background (page 9-10, lines 1594-1597, 1644-1652) all match; measures match Table 2 (0.24/0.24, 0.19/0.20)."
     }
@@ -14155,7 +13528,7 @@
      "limits": "Authors' manuscript copy. Only fixation duration was measured: no reading errors (silent reading) and no reading time (fragments differed in length). Fragments were very short and each setting was shown on a different fragment; settings were tested one at a time, never combined; verse and prose were mixed across experiments. One group spans teenagers and adults; Spanish only. Only grey shades were offered against full contrast; full contrast is also the most familiar screen look, as the authors note.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2015,
+     "year": 2017,
      "checked": "agent",
      "checkNote": "chi-square 15.128, p = 0.002; 39.869; 11.101, p = 0.011; 21.790 (lines 1580-1583, 1655-1660, 2036); Table 2 60.00/93.88 and 55.32/58.33. 'Fewer readers with dyslexia' fits the discussion's own reading ('only 60% of the participants with dyslexia')."
     }
@@ -14178,7 +13551,7 @@
      "limits": "Authors' manuscript copy. Only fixation duration was measured: no reading errors (silent reading) and no reading time (fragments differed in length). Fragments were very short and each setting was shown on a different fragment; settings were tested one at a time, never combined; verse and prose were mixed across experiments. One group spans teenagers and adults; Spanish only. Eight pairs with one short fragment each; a null result. All texts were 20 point.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2015,
+     "year": 2017,
      "checked": "agent",
      "checkNote": "All F and chi-square values match 5.3 (lines 2041-2053, 2430-2431); Table 2 black/yellow 32.61% and 0.23 s, black/creme 15.22% and 0.21 s, off-black/off-white 4.35%; the discussion calls black/yellow the highest mean. But the concept tag c-coloured-overlays does not fit: the paper tests text and background colours on screen, not overlays (overlays appear only in the background section)."
     }
@@ -14201,7 +13574,7 @@
      "limits": "Authors' manuscript copy. Only fixation duration was measured: no reading errors (silent reading) and no reading time (fragments differed in length). Fragments were very short and each setting was shown on a different fragment; settings were tested one at a time, never combined; verse and prose were mixed across experiments. One group spans teenagers and adults; Spanish only. Null results from short fragments (seven lines for line spacing, three paragraphs for paragraph spacing).",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2015,
+     "year": 2017,
      "checked": "agent",
      "checkNote": "Line spacing F(3, 372) = 0.238, p = 0.870, within p = 0.849 and 0.993, preferences p = 0.539 and 0.365; paragraph 0.453, p = 0.715, 0.652, 0.995, 0.502, 0.421; column 0.155, p = 0.927, 0.913, 0.895, chi-square 0.845, p = 0.839 and 14.750, p = 0.002; Table 2 54.55% and 31.81%. Seven lines and three paragraphs right (lines 443-449)."
     }
@@ -14224,7 +13597,7 @@
      "limits": "Authors' manuscript copy. Only fixation duration was measured: no reading errors (silent reading) and no reading time (fragments differed in length). Fragments were very short and each setting was shown on a different fragment; settings were tested one at a time, never combined; verse and prose were mixed across experiments. One group spans teenagers and adults; Spanish only. No test of whether the swings differ between groups; percentages compare the single best and worst level. The paper's own grouping does not match Table 2 for grey text (7.62%, below 10%) or paragraph spacing (5.90%, above 5%). Only font size and character spacing had significant main effects.",
      "strength": "weak",
      "strengthBy": "ours",
-     "year": 2015,
+     "year": 2017,
      "checked": "agent",
      "checkNote": "Added by the checker, written from the paper, after the first pass missed it."
     }
@@ -14243,18 +13616,6 @@
      "read": "full",
      "readNote": "the authors' manuscript, not the typeset article, so page numbers are manuscript pages; the year, journal and DOI come from another paper's reference list, not this copy; supplementary Tables s1 to s7 are not in the copy; Figures 1 and 2 not read for numbers",
      "cite": "Rivero-Contreras, M., Engelhardt, P. E., & Saldaña, D. (2021). An experimental eye-tracking study of text adaptation for readers with dyslexia: Effects of visual support and word frequency. Annals of Dyslexia, 71(1), 170-187. https://doi.org/10.1007/s11881-021-00217-1",
-     "differ": [
-      {
-       "what": "Footnote 1 says the dyslexia group took about 25% longer to read the sentences, but the group means in the results (3820 ms controls vs 5279 ms dyslexia) make it about 38% longer (our sum).",
-       "here": "Footnote 1, p. 29",
-       "there": "Results, Text Reading Time, p. 18"
-      },
-      {
-       "what": "Table 1 gives the dyslexia group's vocabulary (PPVT) score an SD of 2.33 together with a range of 82-120; for 20 people these two cannot both be right.",
-       "here": "Table 1, p. 11 (SD)",
-       "there": "Table 1, p. 11 (range)"
-      }
-     ],
      "data": "no statement found",
      "dataNote": "No data statement in the authors' manuscript; supplementary tables of means and ANOVA results are mentioned (p. 19), which are summary results, not responses. Looked at: Paper text; web search for OSF/data statement found only the article records (UEA, Seville, Extremadura repositories) with no data link. Springer article page blocked by a redirect, so the journal's data section was not seen."
     }
@@ -14409,19 +13770,7 @@
      "doi": "10.3390/bs16010018",
      "url": "https://doi.org/10.3390/bs16010018",
      "read": "full",
-     "cite": "Rossier-Bisaillon, A., Robidoux, J., Stanké, B., & Jemel, B. (2026). An in-depth investigation of eye movement profile of dyslexic readers using a standardized text-reading aloud task in French. Behavioral Sciences, 16(1), 18. https://doi.org/10.3390/bs16010018 (published online 21 December 2025)",
-     "differ": [
-      {
-       "what": "For the dyslexia group's weaker frequency effect on whether a word is fixated, the text says the effect was 'not significant' but prints the same odds ratio, interval and z value as for the control group, where the effect was strong",
-       "here": "3.2.1 Word Fixation Probability, p. 14 (rossierbisaillon2025.txt lines 639-641)",
-       "there": "same paragraph, control group (lines 636-638)"
-      },
-      {
-       "what": "The caption of Table A3 says the model used 4,829 observations, the same as Table A2, but the table itself lists 4,157",
-       "here": "Table A3 caption, p. 28",
-       "there": "Table A3 body, p. 28"
-      }
-     ]
+     "cite": "Rossier-Bisaillon, A., Robidoux, J., Stanké, B., & Jemel, B. (2026). An in-depth investigation of eye movement profile of dyslexic readers using a standardized text-reading aloud task in French. Behavioral Sciences, 16(1), 18. https://doi.org/10.3390/bs16010018 (published online 21 December 2025)"
     }
    },
    "f-rossierbisaillon2025-1": {
@@ -14690,14 +14039,7 @@
      "url": "https://arxiv.org/pdf/2510.24647",
      "read": "full",
      "readNote": "printed page numbers match the PDF pages",
-     "cite": "Rydel-Johnston, H., & Kafkas, A. (2025). Why dyslexic reading takes longer - and when: Quantifying the effects of word length, frequency, and predictability on dyslexia [Preprint]. arXiv. https://arxiv.org/abs/2510.24647",
-     "differ": [
-      {
-       "what": "The methods and a figure note give opposite directions for the frequency contrast: the methods say the 25th-to-75th percentile shift runs from rarer to more frequent words, while the Figure 2 note says it is a change from high to low frequency.",
-       "here": "Data Preprocessing, p. 11",
-       "there": "note to Figure 2, p. 16"
-      }
-     ]
+     "cite": "Rydel-Johnston, H., & Kafkas, A. (2025). Why dyslexic reading takes longer - and when: Quantifying the effects of word length, frequency, and predictability on dyslexia [Preprint]. arXiv. https://arxiv.org/abs/2510.24647"
     }
    },
    "f-rydeljohnston2025-1": {
@@ -14873,14 +14215,7 @@
      "doi": "",
      "url": "https://iris.univr.it/retrieve/e14ff6e3-a4a7-0209-e053-6605fe0ad24c/03_Scappini-et-al_NCLF32.pdf",
      "read": "full",
-     "cite": "Scappini, M., Delfitto, D., Marzi, C. A., Vespignani, F., & Savazzi, S. (2015). On the non-incremental processing of negation: A pragmatically licensed sentence-picture verification study with Italian (dyslexic) adults. Nouveaux cahiers de linguistique française, 32, 45-58. https://iris.univr.it/retrieve/e14ff6e3-a4a7-0209-e053-6605fe0ad24c/03_Scappini-et-al_NCLF32.pdf",
-     "differ": [
-      {
-       "what": "The results describe the 600-1000 ms window as a polarity effect, the discussion as the polarity-by-truth effect carried on from the first window",
-       "here": "Results 2.1, p. 51",
-       "there": "Discussion 2.2, p. 52"
-      }
-     ]
+     "cite": "Scappini, M., Delfitto, D., Marzi, C. A., Vespignani, F., & Savazzi, S. (2015). On the non-incremental processing of negation: A pragmatically licensed sentence-picture verification study with Italian (dyslexic) adults. Nouveaux cahiers de linguistique française, 32, 45-58. https://iris.univr.it/retrieve/e14ff6e3-a4a7-0209-e053-6605fe0ad24c/03_Scappini-et-al_NCLF32.pdf"
     }
    },
    "f-scappini2015-1": {
@@ -15009,23 +14344,6 @@
      "url": "https://doi.org/10.3390/mti6010002",
      "read": "full",
      "cite": "Schneegass, C., Füseschi, V., Konevych, V., & Draxler, F. (2022). Investigating the use of task resumption cues to support learning in interruption-prone environments. Multimodal Technologies and Interaction, 6(1), 2. https://doi.org/10.3390/mti6010002",
-     "differ": [
-      {
-       "what": "The results give an average word-cloud viewing time of 22.33 s, while the discussion says 'on average eleven' seconds",
-       "here": "4.4.3 Cue View Duration, p. 9",
-       "there": "5.4 Participants Favor Explicit over Implicit Cues, p. 12"
-      },
-      {
-       "what": "The results say 14 of the 15 lab participants would like such cues in learning apps, while the summary and discussion say all participants considered them helpful",
-       "here": "4.4 Results, p. 8",
-       "there": "4.4.2 Post-Hoc Interviews, p. 8, and 5.3, p. 12"
-      },
-      {
-       "what": "The abstract gives the field study as N = 16, while the sample section gives a final sample of 17 (16 is the number in the logged app data)",
-       "here": "Abstract, p. 1",
-       "there": "7.3 Sample, p. 16; 7.4.3, p. 18"
-      }
-     ],
      "data": "not public",
      "dataNote": "The Data Availability Statement says not applicable (p. 23). Looked at: Paper text only; no further search needed."
     }
@@ -15169,12 +14487,12 @@
     }
    },
    "p-schotter2017": {
-    "label": "Schotter 2017",
+    "label": "Schotter 2018",
     "metadata": {
      "type": "paper",
      "text": "What readers take in from a word their eyes were made to rest on.",
      "authors": "Schotter, Elizabeth R., Leinenger, Mallorie and von der Malsburg, Titus",
-     "year": 2017,
+     "year": 2018,
      "title": "When your mind skips what your eyes fixate: How forced fixations lead to comprehension illusions in reading",
      "venue": "Psychonomic Bulletin & Review, 25, 1884-1890 (published online 1 August 2017; print issue 2018)",
      "doi": "10.3758/s13423-017-1356-y",
@@ -15182,13 +14500,6 @@
      "read": "full",
      "cite": "Schotter, E. R., Leinenger, M., & von der Malsburg, T. (2018). When your mind skips what your eyes fixate: How forced fixations lead to comprehension illusions in reading. Psychonomic Bulletin & Review, 25(5), 1884-1890. https://doi.org/10.3758/s13423-017-1356-y (published online 2017)",
      "openalex": "W2740513439",
-     "differ": [
-      {
-       "what": "The text and Table 3 give different z values for the comparison of skipped words with very short looks (50-100 ms): z = 1.97 in the text, 0.197 in the table (the p of .84 printed with both fits the table).",
-       "here": "Results: Fixation duration and word encoding, p. 1889 (PDF page 6)",
-       "there": "Table 3, p. 1889 (PDF page 6)"
-      }
-     ],
      "data": "no statement found",
      "dataNote": "No data statement in the paper; stimuli come from an earlier paper's appendix (p. 3). Looked at: Paper text; web search for OSF/GitHub with the authors' names found no matching project. Springer page blocked by a redirect, so the journal's data section was not seen."
     }
@@ -15211,7 +14522,7 @@
      "limits": "A replication check before the main question; 40% of those tested were excluded; one line of 14-point Courier text.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2017,
+     "year": 2018,
      "checked": "agent",
      "checkNote": "236 vs 212 ms (|t| 5.23), 238 vs 223 ms (|t| 2.88), interaction 5.00, frequency 2.09 match lines 437-451 and Table 2 (lines 397-425); 2,909 trials (86%) and 2,022 single fixations at lines 321-325; 22 of 37 kept, 15 dropped for seeing changes over 20% of the time (lines 154-161); 154 sentences, EyeLink 1000, Latin square all correct. Pages 1887-1888 right."
     }
@@ -15234,7 +14545,7 @@
      "limits": "Descriptive percentages only; very few wrong answers (about 4%), so the 53% rests on a small number of trials that the paper does not count.",
      "strength": "weak",
      "strengthBy": "ours",
-     "year": 2017,
+     "year": 2018,
      "checked": "agent",
      "checkNote": "96% correct (89-100%), positive on 91% of right vs 53% of wrong answers, lines 462-467, page 1888. No test given, as stated."
     }
@@ -15257,7 +14568,7 @@
      "limits": "Expected result (it repeats an earlier study); the 70% figure is given as approximate in the Discussion; per-cell rates only in a chart. This is not misreading: the glimpsed word really was on the screen until the eye moved, so naming it means the reader read correctly what was there. The preview and printed words were chosen to be unlike in spelling, sound and meaning, so this says nothing about look-alike words.",
      "strength": "strong",
      "strengthBy": "ours",
-     "year": 2017,
+     "year": 2018,
      "checked": "agent",
      "checkNote": "Logistic regression, preview coded 1, skipping, rereading and interaction all p < .05, no preview-frequency difference (lines 479-497); about 70% at line 557 (page 1889); only trials rated positive (lines 475-478). Matches."
     }
@@ -15280,7 +14591,7 @@
      "limits": "Descriptive percentages with no counts or tests; the swapped words were both sensible in the sentence, which never happens in normal reading. As in finding 3, the named preview had really been on the screen, so being sure of it is not confidence in a misreading.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2017,
+     "year": 2018,
      "checked": "agent",
      "checkNote": "95% vs 79% (target fixated) and 77% vs 87% (skipped, not reread) at lines 471-475, page 1888. The paper's sentence is a little unclear on whether 'not reread' covers both halves; the finding's reading is the natural one."
     }
@@ -15303,7 +14614,7 @@
      "limits": "The authors call it correlational. Fixations under 100 ms are rare and their count is not given; a non-significant difference (p = .84) is not proof the two are the same; text and table disagree on the z value.",
      "strength": "weak",
      "strengthBy": "ours",
-     "year": 2017,
+     "year": 2018,
      "checked": "agent",
      "checkNote": "All six b, |z| and p values match Table 3 (lines 596-619); the z = 1.97 in the text (line 544) versus 0.197 in the table is correctly flagged; 50-ms bins to 350 ms, not-reread and positive trials only, correlational (lines 513-535). Pages 1888-1889 right. 'About as often' is softened by the limits line."
     }
@@ -15322,13 +14633,6 @@
      "read": "full",
      "cite": "Serrano-Carot, M., Angele, B., Xu, H., & Vasilev, M. R. (2026). Webcams can be used to study eye movements during reading. Behavior Research Methods, 58, Article 331. https://doi.org/10.3758/s13428-026-03199-3",
      "openalex": "W7223107767",
-     "differ": [
-      {
-       "what": "For skipping of target words in the online study, the text says the difference was in the expected direction, but the table shows rare target words skipped slightly more often than common ones (0.53 vs 0.50), the opposite of the direction found in the two lab experiments.",
-       "here": "Experiment 3 results text, p. 22 (PDF page 22)",
-       "there": "Table 9, Experiment 3"
-      }
-     ],
      "data": "public",
      "dataNote": "The open practices statement (p. 30) says data, code and materials from the three studies are on OSF; none was preregistered. Looked at: paper text; OSF project axq7u and its four parts (Materials, Raw data, Software, Data analysis), file lists only"
     }
@@ -15552,24 +14856,7 @@
      "doi": "10.1038/s41433-022-02284-z",
      "url": "https://doi.org/10.1038/s41433-022-02284-z",
      "read": "full",
-     "cite": "Sherigar, S. S., Gamsa, A. H., & Srinivasan, K. (2023). Oculomotor deficits in attention deficit hyperactivity disorder: a systematic review and meta-analysis. Eye, 37. https://doi.org/10.1038/s41433-022-02284-z",
-     "differ": [
-      {
-       "what": "The Results say children with ADHD were less accurate than controls on the memory-guided saccade task (three studies cited); the Discussion says accuracy did not differ significantly, and Table 3 gives p = 0.21 for the one study with a p value",
-       "here": "Results, Memory-guided saccade (MGS), sectionId Sec15",
-       "there": "Discussion, sectionId Sec22"
-      },
-      {
-       "what": "The caption of Figure 3 calls the Mostofsky study's result non-significant, while Table 5 gives p < 0.01 for the same study's direction errors",
-       "here": "Fig. 3 caption (Results, Antisaccade), sectionId Sec17",
-       "there": "Table 5, sectionId Sec17"
-      },
-      {
-       "what": "The Fig. 2 caption calls the Loe et al. result statistically significant with a small interval, while Table 4 gives p = 0.566 for Loe et al. and the text says the intervals of three studies cross the line of no effect",
-       "here": "Fig. 2 caption (Results, visually guided saccade), sectionId Sec16",
-       "there": "Table 4, sectionId Sec16"
-      }
-     ]
+     "cite": "Sherigar, S. S., Gamsa, A. H., & Srinivasan, K. (2023). Oculomotor deficits in attention deficit hyperactivity disorder: a systematic review and meta-analysis. Eye, 37. https://doi.org/10.1038/s41433-022-02284-z"
     }
    },
    "f-sherigar2023-1": {
@@ -15760,19 +15047,7 @@
      "doi": "10.1007/s11881-015-0113-z",
      "url": "https://doi.org/10.1007/s11881-015-0113-z",
      "read": "full",
-     "cite": "Silva, S., Faísca, L., Araújo, S., Casaca, L., Carvalho, L., Petersson, K. M., & Reis, A. (2016). Too little or too much? Parafoveal preview benefits and parafoveal load costs in dyslexic adults. Annals of Dyslexia, 66, 187-201. https://doi.org/10.1007/s11881-015-0113-z (published online 2015)",
-     "differ": [
-      {
-       "what": "The text gives the traditional letter-naming speed as 2.87 items/s for the dyslexia group and 2.03 for the controls, but Table 1 gives 2.03 for the dyslexia group and 2.87 for the controls",
-       "here": "Results, Correlation between traditional RAN and modified RAN, p. 194",
-       "there": "Table 1, p. 191"
-      },
-      {
-       "what": "The text says the dyslexia group scored below the cut-off of 35 on the reading-history questionnaire, but Table 1 gives that group a mean of 65.84 and the controls 31.53",
-       "here": "Participants, p. 191",
-       "there": "Table 1, p. 191"
-      }
-     ]
+     "cite": "Silva, S., Faísca, L., Araújo, S., Casaca, L., Carvalho, L., Petersson, K. M., & Reis, A. (2016). Too little or too much? Parafoveal preview benefits and parafoveal load costs in dyslexic adults. Annals of Dyslexia, 66, 187-201. https://doi.org/10.1007/s11881-015-0113-z (published online 2015)"
     }
    },
    "f-silva2016-1": {
@@ -16070,19 +15345,7 @@
      "url": "https://doi.org/10.1002/dys.1704",
      "read": "full",
      "readNote": "authors' manuscript copy with page markers; the published layout may differ",
-     "cite": "Stark, Z., Franzen, L., & Johnson, A. P. (2022). Insights from a dyslexia simulation font: Can we simulate reading struggles of individuals with dyslexia? Dyslexia. https://doi.org/10.1002/dys.1704",
-     "differ": [
-      {
-       "what": "The text and Table 3 give the Coding test effect size with opposite signs (text -0.5887; table 0.59, with an interval that is below zero; settled: -0.59 is right, the table dropped the minus sign)",
-       "here": "Results, p. 17",
-       "there": "Table 3, p. 21"
-      },
-      {
-       "what": "Methods say only four of five Times New Roman trials were analysed per person in the dyslexia group (35 people, so at most 140), but the count of trials analysed in that group is 156",
-       "here": "Analysis, p. 14",
-       "there": "Eye movement data processing, p. 15"
-      }
-     ]
+     "cite": "Stark, Z., Franzen, L., & Johnson, A. P. (2022). Insights from a dyslexia simulation font: Can we simulate reading struggles of individuals with dyslexia? Dyslexia. https://doi.org/10.1002/dys.1704"
     }
    },
    "f-stark2022-1": {
@@ -16270,12 +15533,12 @@
     }
    },
    "p-staub2018": {
-    "label": "Staub 2018",
+    "label": "Staub 2019",
     "metadata": {
      "type": "paper",
      "text": "Whether eye movements change when readers miss a doubled or left-out small word.",
      "authors": "Staub, Adrian, Dodge, Sophia and Cohen, Andrew L.",
-     "year": 2018,
+     "year": 2019,
      "title": "Failure to detect function word repetitions and omissions in reading: Are eye movements to blame?",
      "venue": "Psychonomic Bulletin & Review, 26, 340-346 (published online 4 June 2018; print issue 2019)",
      "doi": "10.3758/s13423-018-1492-z",
@@ -16304,7 +15567,7 @@
      "limits": "Readers knew they would be asked about errors, so the authors expect real reading to catch fewer; single sentences on one line; 9 trials per condition per person.",
      "strength": "strong",
      "strengthBy": "ours",
-     "year": 2018,
+     "year": 2019,
      "checked": "agent",
      "checkNote": "90.2/67.5/45.8% detected, 3.1% false alarms, ts > 4.4, 459 trials per condition all at lines 157-158 and 172-176 (printed p. 342, PDF p. 3). Sample (lines 92-94), design (lines 96-158) and the authors' own limit (lines 196-198) correct. Measures: right kind, unit and group; comparable true is right for plain detection percentages."
     }
@@ -16327,7 +15590,7 @@
      "limits": "Fixation patterns were not controlled but happened naturally, so the groups of trials differ in size (both fixated on only about a fifth of trials); detection after the sentence was removed.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2018,
+     "year": 2019,
      "checked": "agent",
      "checkNote": "Detection by fixation pattern 34.2/45.5/65.6/44.7% and trial shares 33.1/36.4/20.3/10.3% at lines 242-253 (p. 343, PDF 4); model both-vs-one beta 1.53, SE 0.39, z 3.87 and first-vs-second 0.44, p = .20 at lines 285-288 (p. 344, PDF 5). 'Missed about a third' matches lines 443-445 (34%). Measures correct."
     }
@@ -16350,7 +15613,7 @@
      "limits": "Near-ceiling detection leaves little room for an effect of looking; random item slopes dropped to make the model converge; three of the 36 'nouns' were adjectives.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2018,
+     "year": 2019,
      "checked": "agent",
      "checkNote": "91.6/89.7/89.3%, trial shares 56.9/19.0/22.4%, eight 'neither' trials (lines 263-269); RN model -0.09/-0.02 (lines 288-291); interaction -1.18, SE 0.50, z -2.35, p = .019 (lines 301-302). All p. 344, PDF 5. Three adjectives (lines 164-167) and dropped item slopes (lines 282-284) correct. Measures correct."
     }
@@ -16373,7 +15636,7 @@
      "limits": "Small difference (about 7 points, our sum); fixation patterns arose naturally; readers' guess at what the error was could not be checked.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2018,
+     "year": 2019,
      "checked": "agent",
      "checkNote": "71.2/64.0/64.1%, trial shares 46.2/18.7/34.0%, about 1% neither, beta 0.63 (p = .023) and 0.22 (p = .55) at lines 318-330 (p. 344, PDF 5). 'About 7 points (our sum)' = 71.2 - 64.0/64.1, right. Footnote 2 limit (lines 161-164) correct. Measures correct."
     }
@@ -16396,7 +15659,7 @@
      "limits": "Descriptive only, no test; the authors use it to argue fixations were not caused by noticing the error.",
      "strength": "weak",
      "strengthBy": "ours",
-     "year": 2018,
+     "year": 2019,
      "checked": "agent",
      "checkNote": "All figures right: 53.4 vs 49.5%, 78.0/38.0% (lines 229-238, p. 343, PDF 4), 75.8 vs 72.3% (lines 254-256), lead-in 64.9 vs 63.4% (lines 312-314, p. 344). Two small gaps: the numbers line gives 37.8% and 33.7% without saying they are the repeated-'the' and correct-sentence conditions (lines 237-238); and the measures leave out the lead-in pair (64.9% omitted-'the' vs 63.4% correct), which the text of the finding talks about. ms-fixation-rate is a new id, acceptable."
     }
@@ -16419,18 +15682,18 @@
      "limits": "51 people is small for correlations; non-significant results are not proof of no link.",
      "strength": "weak",
      "strengthBy": "ours",
-     "year": 2018,
+     "year": 2019,
      "checked": "agent",
      "checkNote": "All correlations and means right (lines 177-188, p. 342, PDF 3); text fairly says 'not clearly' for r = .264, p = .06. Measures: the second entry files a correlation (r = .264) under ms-detection-rate; a correlation is not a detection rate (comparable false keeps it out of comparisons, but the id is the wrong kind). Comprehension .93 is correctly a proportion, not %."
     }
    },
    "p-staub2024": {
-    "label": "Staub 2024",
+    "label": "Staub 2025",
     "metadata": {
      "type": "paper",
      "text": "How often readers miss small-word mistakes in long, natural texts.",
      "authors": "Staub, Adrian, Chen, Alan, Peck, Emily and Taylor, Natasha",
-     "year": 2024,
+     "year": 2025,
      "title": "Estimating the rate of failure to notice function word errors in natural reading",
      "venue": "Psychonomic Bulletin & Review, 32, 847-854 (published online 30 September 2024; print issue 2025)",
      "doi": "10.3758/s13423-024-02586-1",
@@ -16459,13 +15722,13 @@
      "limits": "Readers who clicked nowhere (37) were dropped, which may remove some who looked but found nothing; clicks had to land in a small box around the error; online and unsupervised; the authors call it a first, exploratory estimate.",
      "strength": "strong",
      "strengthBy": "ours",
-     "year": 2024,
+     "year": 2025,
      "checked": "agent",
      "checkNote": "2.07 of 9, median 1, mode 0, 24 of 165 (14.5%) at lines 297-304 (p. 851, PDF 5); 14.07 clicks, 2.62 per screen, median 7 / 1.33 at lines 279-292 (pp. 850-851). Sample (lines 151-159, 246-257), design (lines 162-244) and limits (lines 456-482) right. Measures: counts out of 9 correctly comparable false."
     }
    },
    "f-staub2024-2": {
-    "label": "Swapped words caught a bit more",
+    "label": "Swapped words perhaps caught a little more",
     "metadata": {
      "type": "finding",
      "text": "Swapped pairs of small words were found somewhat more often than repeated or missing ones, but mainly in the professional articles; repeated and missing words were found equally rarely.",
@@ -16482,7 +15745,7 @@
      "limits": "Exploratory comparison; only 3 errors of each type per reader; the authors warn that very low detection (a floor effect) limits what can be said about types.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2024,
+     "year": 2025,
      "checked": "agent",
      "checkNote": "0.63/0.63/0.81 (lines 329-331, p. 852, PDF 6); Table 1 values (lines 486-493, p. 853) and probability 0.16 (0.08-0.29) (lines 352-357) right. 'Mainly in the professional articles' matches lines 360-364 and 385-389; floor-effect limit lines 389-393. Measures right."
     }
@@ -16505,7 +15768,7 @@
      "limits": "The amateur texts kept their awkward wording and odd punctuation on purpose, so extra clicks may target real oddities; between-subject comparison.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2024,
+     "year": 2025,
      "checked": "agent",
      "checkNote": "19.13 vs 8.95 (p < .01) and 3.62 vs 1.62 (p < .001) at lines 292-296 (p. 851, PDF 5) right. The punctuation-and-capitals remark is at lines 326-328, which is p. 852 (PDF 6), not p. 851, and the paper says it of non-target clicks in general, not of the amateur texts in particular. ms-marks-made new id, acceptable."
     }
@@ -16528,7 +15791,7 @@
      "limits": "Floor effect; the noisy-channel prediction (fewer errors noticed in amateur text) went the predicted way only in numbers.",
      "strength": "none",
      "strengthBy": "ours",
-     "year": 2024,
+     "year": 2025,
      "checked": "agent",
      "checkNote": "2.32 vs 1.83 (lines 297-300, p. 851) and stimulus_amateur -0.16 [-1.28, 0.99] (line 489, p. 853) right; 'numerical trend ... as predicted' lines 381-385 matches the limit. Strength none is right. Measures right."
     }
@@ -16551,7 +15814,7 @@
      "limits": "Clicking itself adds time, so the time links have no clear direction; readers with fewer than 3 of 5 questions right were excluded, narrowing the range.",
      "strength": "weak",
      "strengthBy": "ours",
-     "year": 2024,
+     "year": 2025,
      "checked": "agent",
      "checkNote": "r = 0.12 p = .11, 0.19 p < .05, 0.30 p < .001, 0.40 p < .001, 92.4 s (SD 49.6), 102/47/16 all right (lines 258-271, 305-328; pp. 849-852; main number PDF 5). Measures: the first entry files a correlation under ms-detection-rate (wrong kind). Reading time per screen correctly comparable false (a screen is not a common unit)."
     }
@@ -16570,13 +15833,6 @@
      "read": "full",
      "readNote": "our copy is a PDF of the published article",
      "cite": "Staub, A., McMurray, H., & Wickett, A. (2024). Perceptual inference corrects function word errors in reading: Errors that are not noticed do not disrupt eye movements. Cognitive Psychology, 154, 101691. https://doi.org/10.1016/j.cogpsych.2024.101691",
-     "differ": [
-      {
-       "what": "The text says nine different function words were used, but lists eight, and the item counts given add up to 72 with those eight",
-       "here": "section 2.3, p. 3 (line 164)",
-       "there": "the same sentence's list"
-      }
-     ],
      "data": "public",
      "dataNote": "the paper says materials, item statistics, eye movement data and analysis scripts are on OSF (section 2.1, p. 3). Looked at: paper text only; the OSF page was not opened."
     }
@@ -16803,14 +16059,7 @@
      "doi": "10.3389/fpsyg.2016.00578",
      "url": "https://doi.org/10.3389/fpsyg.2016.00578",
      "read": "full",
-     "cite": "Tarrasch, R., Berman, Z., & Friedmann, N. (2016). Mindful reading: Mindfulness meditation helps keep readers with dyslexia and ADHD on the lexical track. Frontiers in Psychology, 7, 578. https://doi.org/10.3389/fpsyg.2016.00578",
-     "differ": [
-      {
-       "what": "The abstract lists state anxiety among the measures that improved significantly after the course, but Table 5 gives p = 0.10 for state anxiety and the results text names only mindfulness, stress, rumination, depression and sleep",
-       "here": "Abstract and Table 5 (tarrasch2016.txt lines 4 and 215)",
-       "there": "Results, Psychological Measures (line 136)"
-      }
-     ]
+     "cite": "Tarrasch, R., Berman, Z., & Friedmann, N. (2016). Mindful reading: Mindfulness meditation helps keep readers with dyslexia and ADHD on the lexical track. Frontiers in Psychology, 7, 578. https://doi.org/10.3389/fpsyg.2016.00578"
     }
    },
    "f-tarrasch2016-1": {
@@ -17243,14 +16492,7 @@
      "url": "https://doi.org/10.18653/v1/2025.emnlp-main.313",
      "read": "full",
      "readNote": ", but of the arXiv v1 preprint (Feb 2025), not the EMNLP 2025 published version; pages are PDF pages",
-     "cite": "Tsuji, K., Hiraoka, T., Cheng, Y., Aramaki, E., & Iwakura, T. (2025). Investigating neurons and heads in transformer-based LLMs for typographical errors. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing. Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.emnlp-main.313",
-     "differ": [
-      {
-       "what": "The appendix text says switching off random neurons did not lower typo-input accuracy in any model, but the table shows Llama 3.2 1B falling from 0.69 to 0.61 (and small falls of 0.01 for Llama 3.1 8B and Qwen 2.5 3B).",
-       "here": "Appendix D text, p. 12",
-       "there": "Table 4, p. 14"
-      }
-     ]
+     "cite": "Tsuji, K., Hiraoka, T., Cheng, Y., Aramaki, E., & Iwakura, T. (2025). Investigating neurons and heads in transformer-based LLMs for typographical errors. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing. Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.emnlp-main.313"
     }
    },
    "f-tsuji2025-1": {
@@ -17406,14 +16648,7 @@
      "url": "https://doi.org/10.1038/s41598-024-53353-0",
      "read": "full",
      "readNote": "open-access XML text from Europe PMC; tables and figures not included in the copy",
-     "cite": "Vanek, N., Matić Škorić, A., Košutar, S., Matějka, Š., & Stone, K. (2024). Mental simulation of the factual and the illusory in negation processing: evidence from anticipatory eye movements on a blank screen. Scientific Reports. https://doi.org/10.1038/s41598-024-53353-0",
-     "differ": [
-      {
-       "what": "The text gives the Croatian integration-window mean for sentence negation as 57.2 (with 'nobody' 66.0), but the effect-size sentence that follows gives 67.13 for the same cell; 57.2 is the anticipation-window value; settled: 67.13 is right, since d = 0.73 recomputes from 67.13 vs 35.12",
-       "here": "Results, Experiment 1 (Sec10), average fixation proportions in the integration window",
-       "there": "Results, Experiment 1 (Sec10), effect sizes for the integration window"
-      }
-     ]
+     "cite": "Vanek, N., Matić Škorić, A., Košutar, S., Matějka, Š., & Stone, K. (2024). Mental simulation of the factual and the illusory in negation processing: evidence from anticipatory eye movements on a blank screen. Scientific Reports. https://doi.org/10.1038/s41598-024-53353-0"
     }
    },
    "f-vanek2024-1": {
@@ -17614,23 +16849,6 @@
      "read": "full",
      "readNote": "open-access XML text from Europe PMC; tables and figures not included in the copy",
      "cite": "Vanek, N., Matić Škorić, A., Košutar, S., Matějka, Š., & Stone, K. (2024). Looks at what isn't there: eye movements on a blank screen when processing negation in a first and a second language. Frontiers in Human Neuroscience, 18, 1457038. https://doi.org/10.3389/fnhum.2024.1457038",
-     "differ": [
-      {
-       "what": "The interval given for the 393 ms gap between the two Croatian negation types (400 to 1,000, printed with a '995%' label) does not contain the mean and excludes zero, yet the text says the two onsets did not differ significantly; the likely reading is -400 to 1,000 (a dropped minus), but the discussion also uses the 393 ms gap as support for language-specific cueing, so it cannot be fully settled",
-       "here": "5.4 Results (Croatian), second paragraph on difference distributions, and 7.2 discussion",
-       "there": "5.4 Results, conclusion of the same paragraph"
-      },
-      {
-       "what": "The procedure says each participant did the Croatian round and then the English round less than 3 months later, but the Experiment 2 section says a new group of 32 people took part in the English round (and the abstract says between-group); the limitations also say each participant saw the same pictures 'as many as six times' (three per language), which only works if the same people did both languages",
-       "here": "5.3 Procedure, first paragraph",
-       "there": "6.1 Participants"
-      },
-      {
-       "what": "The printed English onset means and the differences between them do not fit: 5,108 - 4,952 = 156 but 296 is printed; 5,248 - 4,952 = 296 but 314 is printed; 5,248 - 5,108 = 140 but 18 is printed. The mean of a difference distribution should equal the difference of the means (the Croatian data here and both data sets of the earlier paper agree to within 2 ms), so some of these English numbers are misprinted",
-       "here": "5.4 Results (English), paragraph with the onset means",
-       "there": "5.4 Results (English), paragraph with the differences between onsets"
-      }
-     ],
      "data": "public",
      "dataNote": "All data and codes used in the analyses are on OSF, https://osf.io/9m5vd/"
     }
@@ -17999,18 +17217,6 @@
      "read": "full",
      "readNote": "14 pages; Figures 1 and 2 are pictures, and the supporting Tables S1 to S4, including the list of included studies, are online only, not in this copy",
      "cite": "Wilson, H., Irvine, K., Alexander, R. T., & Mengoni, S. E. (2026). Easy Read health information for people with intellectual disabilities: A systematic review of the evidence. Journal of Applied Research in Intellectual Disabilities, 39(1), e70195. https://doi.org/10.1111/jar.70195",
-     "differ": [
-      {
-       "what": "The results first say 19 publications reported on question 3 (communication support), but the section on that question says 18 studies examined it.",
-       "here": "Results, p. 4",
-       "there": "Section 4.4, p. 8"
-      },
-      {
-       "what": "The inclusion rules ask for original research published in a peer-reviewed journal, but the included work cited in the results and reference list includes a doctoral thesis (Chapman 2014), a master's dissertation (Rowlands 2015) and a conference proceedings paper (Yaneva et al. 2016).",
-       "here": "Table 1, p. 4",
-       "there": "Results pp. 7-9 and References pp. 11-14"
-      }
-     ],
      "data": "not public",
      "dataNote": "Systematic review; p. 11 says data sharing is not applicable because no datasets were created or analysed. Looked at: Paper text only."
     }
@@ -18148,12 +17354,12 @@
     }
    },
    "p-wu2023": {
-    "label": "Wu 2023",
+    "label": "Wu 2024",
     "metadata": {
      "type": "paper",
      "text": "How a coloured or bold word changes brain recordings and understanding, in Chinese readers.",
      "authors": "Wu, Yingying, Luo, Cuixin, Wang, Zhenxing, Xie, Hanying, Huang, Yajing and Su, Yankui",
-     "year": 2023,
+     "year": 2024,
      "title": "A further specification of the effects of font emphasis on reading comprehension: Evidence from event-related potentials and neural oscillations",
      "venue": "Memory & Cognition, 52, 225-239 (published online 15 September 2023; print issue 2024)",
      "doi": "10.3758/s13421-023-01457-9",
@@ -18161,13 +17367,6 @@
      "read": "full",
      "cite": "Wu, Y., Luo, C., Wang, Z., Xie, H., Huang, Y., & Su, Y. (2024). A further specification of the effects of font emphasis on reading comprehension: Evidence from event-related potentials and neural oscillations. Memory & Cognition, 52, 225-239. https://doi.org/10.3758/s13421-023-01457-9 (published online 2023)",
      "openalex": "W4386767352",
-     "differ": [
-      {
-       "what": "The text and Table 2 differ on the 300-500 ms window: the text calls the three-way interaction of congruence, anteriority and laterality significant and follows it up, while Table 2 gives it as F = 2.06, p = .091 (not significant).",
-       "here": "Results: ERP results, p. 232 (PDF page 8)",
-       "there": "Table 2, row C x A x L, p. 232 (PDF page 8)"
-      }
-     ],
      "data": "on request",
      "dataNote": "Datasets are available from the corresponding author on reasonable request (p. 13); materials also on request (p. 15); the study was not preregistered. Looked at: Paper text; web search found no public repository for this paper. Springer page blocked by a redirect."
     }
@@ -18190,7 +17389,7 @@
      "limits": "The time windows were chosen from earlier studies and from looking at the data; the 'less familiar' reading is the authors' interpretation; half of all sentences had a red word, so red was not rare overall.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2023,
+     "year": 2024,
      "checked": "agent",
      "checkNote": "Small slip found and fixed: Numbers right: Table 2 main effect 12.98, p .001, .325 (line 797 on); regions 15.99, 10.92, 8.75 at lines 626-629; 28 students, 14 male, 19.61 years (lines 337-342); 160 sets, 80 fillers, 400 + 300 ms, 64 electrodes, 36 trials (lines 344-500). But the section names the Discussion part 'The way font emphasis garners increased attention', which starts on page 234 (line 1097) and runs to 235, and the page field gives only 231-232."
     }
@@ -18213,7 +17412,7 @@
      "limits": "Attention is inferred from the wave, not measured directly, though the authors call it direct evidence (p. 235); windows partly chosen by eye.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2023,
+     "year": 2024,
      "checked": "agent",
      "checkNote": "Main effect 5.48, p .027, .169; emphasis by anteriority 47.98, p < .001; anterior 22.68, central 7.61, posterior 3.04 (p .092) all match Table 2 and lines 642-650; 'direct evidence' is on page 235 (lines 1180-1196)."
     }
@@ -18236,7 +17435,7 @@
      "limits": "Calling the 300-500 ms effect a P300 rather than a smaller N400 rests on looking at the wave shapes; the 500-700 ms window was added after looking at the data.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2023,
+     "year": 2024,
      "checked": "agent",
      "checkNote": "Small slip found and fixed: Numbers right: 300-500 ms 30.25, .528; left-posterior 2.27, p .143 (lines 700-701); 500-700 ms 9.54, .261; midline-posterior 11.95, right-posterior 6.30 (lines 743-764). The P300-and-slow-wave reading is in the Discussion on page 235 (lines 1206-1250), which the page field (231-233) leaves out."
     }
@@ -18259,7 +17458,7 @@
      "limits": "The method text gives the cluster threshold as '0.05%', probably meaning 5%; attention is inferred from the rhythm change.",
      "strength": "some",
      "strengthBy": "ours",
-     "year": 2023,
+     "year": 2024,
      "checked": "agent",
      "checkNote": "Alpha 8-12 Hz, 0.35-0.95 s, p .011; beta 12-18 Hz, 0.3-0.8 s, p .006, right side; nothing at 30-100 Hz (lines 980-1018); 1,000 draws and the '0.05%' threshold at lines 574-577. Pages 233-234 right."
     }
@@ -18282,7 +17481,7 @@
      "limits": "A non-significant interaction in 28 people with 36 trials per condition is not proof that there is no interaction.",
      "strength": "none",
      "strengthBy": "ours",
-     "year": 2023,
+     "year": 2024,
      "checked": "agent",
      "checkNote": "Congruence main effect 11.35, p .002, .296; emphasis by congruence p .546, .541, .631, .900 (Table 2); beta 14-22 Hz 0-1 s p .003 (line 992). The null is labelled as such in limits and strength 'none'."
     }
@@ -18305,7 +17504,7 @@
      "limits": "Follow-up p-values near .05 with no stated correction for several tests; the link to 'more efficient glyph matching' in the abstract is the authors' interpretation.",
      "strength": "weak",
      "strengthBy": "ours",
-     "year": 2023,
+     "year": 2024,
      "checked": "agent",
      "checkNote": "Delta p .023, theta p .009; follow-ups for words that did not fit p .046 and .032; for words that fitted p .214 and the printed 'p > 1' (lines 997-1016), page 233."
     }
@@ -18327,7 +17526,7 @@
      "limits": "Group size and make-up not reported; a materials check, not the main experiment; small difference (0.32 points on a 7-point scale, our sum).",
      "strength": "weak",
      "strengthBy": "ours",
-     "year": 2023,
+     "year": 2024,
      "checked": "agent",
      "checkNote": "Means and SDs 4.92 (1.02), 4.60 (1.24), 3.38 (1.64), 3.52 (1.58); emphasis F 6.21, p .017, .137; interaction 4.55, p .039; simple effects 8.73, p .005 and 1.43, p .239 (lines 418-431, pages 228-229). Group size truly not stated (the first two pretests had 20 each); 0.32 difference correct."
     }
@@ -18345,24 +17544,7 @@
      "url": "https://doi.org/10.1145/3706599.3720113",
      "read": "full",
      "readNote": "arXiv copy, no printed page numbers, so pages are PDF pages",
-     "cite": "Zhao, S., Xiong, S. C., Pang, B., Tang, X., & He, P. (2025). Let AI read first: Enhancing reading abilities for individuals with dyslexia through artificial intelligence. In Extended Abstracts of the CHI Conference on Human Factors in Computing Systems (CHI EA '25). ACM. https://doi.org/10.1145/3706599.3720113",
-     "differ": [
-      {
-       "what": "In Table 3 the row labelled Helpfulness carries the question about continuing to use the presentation, and the row labelled Intention for Future Use carries the question about the marks helping concentration; the labels and questions look swapped.",
-       "here": "Table 3, PDF p. 12",
-       "there": "Appendix C.1 text, PDF p. 9 (same numbers, labels only)"
-      },
-      {
-       "what": "Tables 2 and 3 head their columns Mean (SD) but their notes say standard errors are in parentheses.",
-       "here": "Table 2 and Table 3 headers, PDF pp. 11-12",
-       "there": "notes under Tables 2 and 3"
-      },
-      {
-       "what": "The Figure 3 caption has panels b and c the wrong way round (b retrieve, c recall) and calls recall marginally significant; the text says panel 3b is recall with p = .739 (not significant) and 3c is retrieve with p = .034.",
-       "here": "Figure 3 caption, PDF p. 5",
-       "there": "Section 6.3 text, PDF p. 5"
-      }
-     ]
+     "cite": "Zhao, S., Xiong, S. C., Pang, B., Tang, X., & He, P. (2025). Let AI read first: Enhancing reading abilities for individuals with dyslexia through artificial intelligence. In Extended Abstracts of the CHI Conference on Human Factors in Computing Systems (CHI EA '25). ACM. https://doi.org/10.1145/3706599.3720113"
     }
    },
    "f-zhao2025-1": {
@@ -20891,17 +20073,17 @@
      "type": "dataset",
      "text": "The data behind this study; the paper says the repository holds materials, item statistics, eye movement data and analysis scripts.",
      "url": "https://osf.io/skw52/",
-     "licence": "not checked",
+     "licence": "not stated (none shown on the OSF project, December 2026)",
      "access": "open",
      "contents": [],
      "n": "90",
      "groups": "one group: university students, English as a first language, no reported reading or language disorder (90 after 3 left out)",
      "language": "English",
      "terms": "not checked",
-     "opened": "not opened",
+     "opened": "files",
      "checked": "no",
      "checkNote": "from the paper text only (section 2.1 says the data are on OSF); the OSF page has not been opened, so access, licence and size are as the paper says or not checked.",
-     "dataSize": "not checked"
+     "dataSize": "not stated"
     }
    },
    "p-x-rayner1998-eye-movements-in-reading-and-i": {
@@ -22513,7 +21695,7 @@
      "concept": "c-ai-reading-tools",
      "people": "g-children-dyslexia",
      "measure": "ms-preference",
-     "text": "We found no finding on aI reading and writing tools in children with dyslexia that measured which one people preferred, though 2 of our papers measured it in adults with dyslexia, adults taking part online. This is about our papers only, not all research."
+     "text": "We found no finding on AI reading and writing tools in children with dyslexia that measured which one people preferred, though 2 of our papers measured it in adults with dyslexia, adults taking part online. This is about our papers only, not all research."
     }
    },
    "gap-ai-reading-tools-adults-adhd-preference": {
@@ -22523,7 +21705,7 @@
      "concept": "c-ai-reading-tools",
      "people": "g-adults-adhd",
      "measure": "ms-preference",
-     "text": "We found no finding on aI reading and writing tools in adults with ADHD that measured which one people preferred, though 2 of our papers measured it in adults with dyslexia, adults taking part online. This is about our papers only, not all research."
+     "text": "We found no finding on AI reading and writing tools in adults with ADHD that measured which one people preferred, though 2 of our papers measured it in adults with dyslexia, adults taking part online. This is about our papers only, not all research."
     }
    },
    "gap-ai-reliance-adults-dyslexia-task-success": {
@@ -42004,7 +41186,7 @@
     "target": "p-elsherif2026",
     "relation": "in-paper",
     "metadata": {
-     "source": "authors"
+     "source": "ours"
     }
    },
    {

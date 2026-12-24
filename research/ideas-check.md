@@ -45,7 +45,7 @@ An AI agent wrote this on 2026-12-23. The job was to try to break the ideas in `
 **No direct test was found** (silent misreadings split by "looked at" or "not looked at", in adults with and without dyslexia). The parts are known:
 - **Fewer skips in dyslexia: well supported, and by better studies than Palani.**
   - [Franzen 2021](https://doi.org/10.1038/s41598-021-84945-9) (35 adults with dyslexia, 32 without): fewer words skipped, g = 0.40 (0.24 to 0.56). Simple question scores did not differ (p = .73). *Read: abstract, results on skipping, regressions and questions.*
-  - [DECO 2027 (accepted 2026)](https://doi.org/10.3758/s13428-026-03232-5) (20 adults with dyslexia reading a novel, against an earlier sample): 19% of words skipped against 39%, in Dutch. **But understanding was about 10 points lower**, not higher. *Read: results, discussion, Table 5.*
+  - [Boeve and others 2026 (DECO)](https://doi.org/10.3758/s13428-026-03232-5) (20 adults with dyslexia reading a novel, against an earlier sample): 19% of words skipped against 39%, in Dutch. **But understanding was about 10 points lower**, not higher. *Read: results, discussion, Table 5.*
   - So fewer skips do not bring better understanding overall.
 - **Looking at a word does not protect small words.**
   - Staub 2018 (in the papers folder; repeated "the"): noticed 65.6% of the time when both were looked at, 34.2% and 45.5% when only one was, and 44.7% when neither was. For a repeated noun: about 90% whichever was looked at. *Read: abstract, results, discussion.*

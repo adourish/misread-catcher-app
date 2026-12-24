@@ -3,7 +3,7 @@
 One AI agent joined 81 findings from 12 papers into eight ideas. Another tried to break them, against the full papers and other research. **Six of the eight had to be reworded.** What is left is below. These are ideas to test, not results, and no person has checked them. The whole check, with links and how much was read: [ideas-check.md](ideas-check.md).
 
 ## The one that looks new
-**Where do silent misreadings come from?** Adults with dyslexia skip fewer words than other readers (Franzen 2021, https://doi.org/10.1038/s41598-021-84945-9; DECO 2027 (accepted 2026), https://doi.org/10.3758/s13428-026-03232-5). We don't know if that protects them.
+**Where do silent misreadings come from?** Adults with dyslexia skip fewer words than other readers (Franzen 2021, https://doi.org/10.1038/s41598-021-84945-9 ; Boeve and others 2026, https://doi.org/10.3758/s13428-026-03232-5). We don't know if that protects them.
 - **To test:** split silent misreadings into three kinds: the word was never looked at, looked at briefly, or looked at properly. In adults with and without dyslexia. Small words such as "not" apart from content words.
 - **Our guess:** with dyslexia, fewer of the first kind and more of the third. No guess about the total.
 - **Needs** a lab eye tracker, and a rule set in advance to keep the very short looks that are usually thrown away. A webcam can't do it.
