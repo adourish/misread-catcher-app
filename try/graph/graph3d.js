@@ -484,7 +484,8 @@
   fetch(src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
     colours(); load(data); size(); home(true);
     var topics = G.filter(function (g) { return !g.extra; }).length;
-    $("count").textContent = N.length + " boxes and " + E.length + " links, in " + topics + " topics" + (data.graph && data.graph.metadata && data.graph.metadata.fake ? " (made-up data)" : "") + ".";
+    var findings = N.filter(function (n) { return n.kind === "finding"; }).length, papers = N.filter(function (n) { return n.kind === "paper" && n.m.read !== "none"; }).length;   // in words a visitor knows: findings and papers we read
+    $("count").textContent = findings + " findings from " + papers + " papers, in " + topics + " topics" + (data.graph && data.graph.metadata && data.graph.metadata.fake ? " (made-up data)" : "") + ".";
     isReady = true; document.body.classList.add("ready"); document.dispatchEvent(new CustomEvent("graphready"));
   }).catch(function (err) { $("count").textContent = "The graph could not be loaded (" + err.message + ")."; var gg = $("gapgrid"); if (gg) gg.textContent = "The data could not be loaded, so there is no grid. This says nothing about the research."; });
   document.querySelectorAll("[data-show]").forEach(function (b) {

@@ -589,8 +589,19 @@
     if (cmp.length) h.set("compare", cmp.map(idOf).join(","));
     history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : "") + (h.toString() ? "#" + h : ""));
   }
-  function startMode() {   // a phone with many topics opens on the flat cards: their names can't all fit on the cubes. Cubes are one press away
-    return innerWidth < 600 && G.filter(function (g) { return !g.extra; }).length >= 15 ? "flat" : "3d";
+  function startMode() {   // a phone opens on the topics as flat cards: the cubes' names can't all fit on a small screen. Cubes are one press away
+    return innerWidth < 600 ? "flat" : "3d";
+  }
+  function version() {   // the line at the foot of the page: its numbers come from the data
+    var papers = N.filter(function (n) { return n.kind === "paper" && n.m.read !== "none"; }).length, findings = N.filter(function (n) { return n.kind === "finding"; }).length;
+    $("vcount").textContent = ": " + papers + " papers, " + findings + " findings";
+  }
+  function door(b) {   // the three ways in: two of them open a view of the findings, here on the page
+    b.addEventListener("click", function (ev) {
+      ev.preventDefault(); setMode(b.dataset.door === "search" ? "list" : "flat"); save();
+      $("explore").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      if (b.dataset.door === "search") $("q").focus({ preventScroll: true });
+    });
   }
   function restore() {
     var h = new URLSearchParams(location.hash.slice(1)), v = h.get("view");
@@ -618,11 +629,12 @@
       hay.set(n, [n.label, m.text, m.shortestFixation, m.skipping, m.comprehension, m.groups, m.terms, m.licence, m.dataNote, m.toTest, m.guess, m.needs, m.readNote, m.numbers, m.who, m.n, m.language, m.design, m.limits, m.section, m.checkNote, m.authors, m.year, m.title, m.venue, m.via, p && p.label, n.g && n.g.label, word(n)].concat(linked).filter(function (v) { return v != null && v !== ""; }).join(" ").toLowerCase());
     });
     G.forEach(function (g) { byId[g.id] = g; hay.set(g, (g.label + " topic").toLowerCase()); });
-    fill(); list(); gaps(); trust(); restore(); render();
+    fill(); list(); gaps(); trust(); version(); restore(); render();
   }
   if (G3.isReady()) init(); else document.addEventListener("graphready", init);
   document.querySelectorAll("[data-mode]").forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
   $("start").addEventListener("click", start);
+  document.querySelectorAll("[data-door]").forEach(door);
   var timer = 0; $("q").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(search, 150); });
   $("q").addEventListener("keydown", function (ev) { if (ev.key === "Enter") { var b = document.querySelector("#results .go"); if (b) b.click(); } });
   FIL.forEach(function (k) { $("f-" + k).addEventListener("change", search); });

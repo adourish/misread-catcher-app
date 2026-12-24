@@ -1,0 +1,235 @@
+{
+ "_about": "The reading choices from the style guide's easy-reading chapter, for the live example on this page. Copied, not edited by hand.",
+ "default": "device",
+ "faded_min": 4.5,
+ "mark_line_min": 3.0,
+ "mark_apart_min": 15,
+ "mark_tint_alpha": 0.25,
+ "focus_bar": 5,
+ "sizes": {
+  "default": "medium",
+  "choices": [
+   {
+    "key": "small",
+    "label": "Small",
+    "text": 16
+   },
+   {
+    "key": "medium",
+    "label": "Medium",
+    "text": 18
+   },
+   {
+    "key": "large",
+    "label": "Large",
+    "text": 22
+   }
+  ]
+ },
+ "spacings": {
+  "default": "medium",
+  "choices": [
+   {
+    "key": "close",
+    "label": "Close",
+    "line_height": 1.35,
+    "part_gap": 12
+   },
+   {
+    "key": "medium",
+    "label": "Medium",
+    "line_height": 1.55,
+    "part_gap": 16
+   },
+   {
+    "key": "open",
+    "label": "Open",
+    "line_height": 1.8,
+    "part_gap": 24
+   }
+  ]
+ },
+ "fonts": [
+  "atkinson",
+  "lexend",
+  "inter",
+  "system",
+  "verdana",
+  "mono"
+ ],
+ "marks": [
+  {
+   "key": "not",
+   "label": "Not to do",
+   "spoken": "Not to do:",
+   "means": "an instruction not to do something, marked whole (do not delete the photos)",
+   "colour": "cyan",
+   "line": "dashed",
+   "fill": true
+  },
+  {
+   "key": "do",
+   "label": "To do",
+   "spoken": "To do:",
+   "means": "an instruction to do something",
+   "colour": "yellow",
+   "line": "solid",
+   "fill": false
+  },
+  {
+   "key": "unsure",
+   "label": "Not sure, look twice",
+   "spoken": "Not sure:",
+   "means": "the writer is not sure; look twice",
+   "colour": "magenta",
+   "line": "dotted",
+   "fill": false
+  }
+ ],
+ "marks_any_page": {
+  "cyan": "#128A99",
+  "yellow": "#B08800",
+  "magenta": "#B8308F"
+ },
+ "themes": [
+  {
+   "key": "device",
+   "label": "Follow the device",
+   "light": "light",
+   "dark": "dark"
+  },
+  {
+   "key": "light",
+   "label": "Light",
+   "theme": "paper-light",
+   "faded": "#6F6E69",
+   "focus_back": "#F5F5F5",
+   "light_theme": true,
+   "colours": {
+    "cyan": "#1B6CC0",
+    "cyan_ink": "#145190",
+    "dim": "#6B6A66",
+    "dim_on": "#605E5A",
+    "glow": "#F1F6FB",
+    "glow_strength": 0.0,
+    "ink": "#37352F",
+    "ink_on": "#37352F",
+    "line": "#E9E9E7",
+    "magenta": "#AD1A72",
+    "magenta_ink": "#821456",
+    "nav": "#F7F7F5F5",
+    "night": "#FFFFFF",
+    "panel": "#F7F7F5",
+    "panel_glass": "#F7F7F5EB",
+    "plain_line": "#37352F59",
+    "scrollbar": "#6B6A6659",
+    "scrollbar_hover": "#6B6A6699",
+    "sea": "#F7F7F5",
+    "yellow": "#9A6700",
+    "yellow_ink": "#8B5D00",
+    "faded": "#6F6E69",
+    "focus_back": "#F5F5F5"
+   }
+  },
+  {
+   "key": "dark",
+   "label": "Dark",
+   "theme": "midnight",
+   "faded": "#777E85",
+   "focus_back": "#0F1011",
+   "light_theme": false,
+   "colours": {
+    "cyan": "#1FA8BB",
+    "cyan_ink": "#93D0D9",
+    "dim": "#6C7F90",
+    "dim_on": "#7D8E9E",
+    "glow": "#040E17",
+    "glow_strength": 0.4,
+    "ink": "#C0CCD6",
+    "ink_on": "#C0CCD6",
+    "line": "#6C809247",
+    "magenta": "#BD3A9F",
+    "magenta_ink": "#D9A4CC",
+    "nav": "#010306",
+    "night": "#000000",
+    "panel": "#05090D",
+    "panel_glass": "#000000CC",
+    "plain_line": "#D3DEE852",
+    "scrollbar": "#6C809247",
+    "scrollbar_hover": "#6C7F90",
+    "sea": "#010306",
+    "yellow": "#C9A12A",
+    "yellow_ink": "#D8C68A",
+    "faded": "#777E85",
+    "focus_back": "#0F1011"
+   }
+  },
+  {
+   "key": "warm",
+   "label": "Warm",
+   "theme": "solarized-light",
+   "faded": "#647274",
+   "focus_back": "#FEFBF4",
+   "light_theme": true,
+   "colours": {
+    "cyan": "#2073AF",
+    "cyan_ink": "#1C689E",
+    "dim": "#546A70",
+    "dim_on": "#4D6167",
+    "glow": "#F0F0E2",
+    "glow_strength": 0.0,
+    "ink": "#47595F",
+    "ink_on": "#47595F",
+    "line": "#DDD6C1",
+    "magenta": "#D33682",
+    "magenta_ink": "#9E2862",
+    "nav": "#EEE8D5F5",
+    "night": "#FDF6E3",
+    "panel": "#EEE8D5",
+    "panel_glass": "#EEE8D5EB",
+    "plain_line": "#586E7559",
+    "scrollbar": "#546A7059",
+    "scrollbar_hover": "#546A7099",
+    "sea": "#EEE8D5",
+    "yellow": "#B08500",
+    "yellow_ink": "#8C6A00",
+    "faded": "#647274",
+    "focus_back": "#FEFBF4"
+   }
+  },
+  {
+   "key": "contrast",
+   "label": "High contrast",
+   "theme": "hc-dark",
+   "faded": "#ABABAB",
+   "focus_back": "#1F1F1F",
+   "faded_min": 7.0,
+   "light_theme": false,
+   "colours": {
+    "cyan": "#6FC3DF",
+    "cyan_ink": "#93D2E7",
+    "dim": "#D0D0D0",
+    "dim_on": "#D0D0D0",
+    "glow": "#070C0D",
+    "glow_strength": 0.0,
+    "ink": "#FFFFFF",
+    "ink_on": "#FFFFFF",
+    "line": "#6FC3DFE6",
+    "magenta": "#FF7AD9",
+    "magenta_ink": "#FF9BE2",
+    "nav": "#000000F5",
+    "night": "#000000",
+    "panel": "#000000",
+    "panel_glass": "#000000EB",
+    "plain_line": "#FFFFFF59",
+    "scrollbar": "#D0D0D059",
+    "scrollbar_hover": "#D0D0D099",
+    "sea": "#000000",
+    "yellow": "#FFD700",
+    "yellow_ink": "#FFE140",
+    "faded": "#ABABAB",
+    "focus_back": "#1F1F1F"
+   }
+  }
+ ]
+}

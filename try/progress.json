@@ -1,0 +1,54 @@
+{
+ "_about": "Where the project is, shown on the landing page (try/home/index.html, written by python try/make_home.py). One edit here changes the page: then run make_home.py. Dates are checked against the repository; add none without checking. No names, no private test files, nothing about anyone's health or work.",
+ "updated": "2026-12-24",
+ "stage": {
+  "label": "Early research project",
+  "line": "Early research project. The browser extension and the Android app are alpha versions: early, still changing, and they will make mistakes.",
+  "parts": [
+   {
+    "name": "Browser extension",
+    "stage": "alpha, version 1.2.1 waiting for the store's review"
+   },
+   {
+    "name": "Android app",
+    "stage": "alpha, on our own phone only"
+   }
+  ]
+ },
+ "started": "2026-12-22",
+ "done": [
+  {
+   "date": "2026-12-22",
+   "text": "The project starts. First browser extension, a try-it page and a short word check."
+  },
+  {
+   "date": "2026-12-23",
+   "text": "Research page goes public. By the evening: 691 findings from 100 papers."
+  },
+  {
+   "date": "2026-12-23",
+   "text": "Version 1.2.1 sent to the Chrome store. The code goes public."
+  }
+ ],
+ "now": [
+  "Waiting for the Chrome store's review.",
+  "Testing on our own computer and phone: breaking up walls of text, and a calm view for Android.",
+  "Making it work for people who use a keyboard, a screen reader or very large text."
+ ],
+ "next_note": "In this order, as things pass our tests. No dates, no promises.",
+ "next": [
+  "Calm view in the browser.",
+  "A small group of testers for the Android app.",
+  "A fair test of whether it helps people read, after an ethics review.",
+  "Other languages, if people ask."
+ ],
+ "went_wrong": [
+  "Marks we called more useful than they were. Our first judging of the marks in the version sent to the store was too kind: one AI judge, which also wrote the rule, called about 7 in 10 useful. Two stricter AI judges, on other pages, agreed on only 13 of 80. Later, in the tests of breaking up text, two judges agreed so closely that one may have copied the other: with a judge who worked alone, 68% of marks were useful, not 81%.",
+  "A test version of the Android calm view left out a paragraph. Our tests missed it: we saw it when using it on a real phone. It was never released. Every word is now compared with the original.",
+  "Research findings with mistakes. Before the fixes, 30 of the first 623 findings checked had an error, such as a wrong number or a result called clear when it was not. Later checks found more. Each was fixed against the paper, and no person has checked them yet."
+ ],
+ "went_wrong_link": {
+  "text": "How good are the marks?, on the research page",
+  "href": "research/#how-good-are-the-marks"
+ }
+}

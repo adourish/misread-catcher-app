@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misread Catcher: long text, made easier to read</title>
+<meta name="description" content="Misread Catcher breaks up walls of text and marks what's easy to miss, like &quot;do not&quot; and deadlines. It never changes a word.">
+<script>
+  /* Old addresses: the try-it page used to live here. The extension still links to #word-check, so send those on. */
+  if (/^#(word-check|view-(try|check|send))$/.test(location.hash)) location.replace("try/" + location.hash);
+  /* Follow the device's dark or light setting. */
+  if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "paper-light";
+</script>
+<link rel="stylesheet" href="styleguide.css">
+<style>
+  body { margin: 0; }
+  main { max-width: 960px; margin: 0 auto; padding: 16px 16px 40px; }
+  h1 { font-size: clamp(1.6rem, 6vw, 2.4rem); line-height: 1.15; margin: 4px 0 8px; }
+  h2 { font-size: calc(var(--sg-scale-lg) * 1rem); margin: 0 0 8px; }
+  p, li { max-width: 760px; }
+  .lead { font-size: 1.08rem; margin: 0 0 12px; }
+  a { color: var(--cyan-ink); }
+  /* The before-and-after picture: stacked on a phone, side by side on a computer. Labels are words, not colour. */
+  .ba { margin: 0 0 12px; display: grid; gap: 8px 16px; }
+  @media (min-width: 760px) { .ba { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .ba div { margin: 0; }
+  .ba .label { font-weight: var(--sg-weight-heavy); margin: 0 0 2px; }
+  .ba img { display: block; width: 100%; height: auto; background: #fff; border: var(--sg-outline-normal) solid var(--line); border-radius: 6px; }
+  .ba figcaption { grid-column: 1 / -1; color: var(--dim); font-size: max(var(--sg-smallest), 0.85rem); }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 8px; }
+  .cta .sg-btn { min-height: var(--sg-press); text-decoration: none; }
+  /* The stage label: a word in a dashed box, so it reads as "early" without colour. */
+  .stage { display: inline-block; border: 2px dashed var(--yellow); border-radius: 6px; padding: 0 6px; font-weight: var(--sg-weight-heavy); color: var(--ink); }
+  .stage-line { margin: 0 0 20px; color: var(--ink); }
+  section { margin: 28px 0 0; }
+  .promises { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .promises li { padding-left: 30px; position: relative; font-weight: var(--sg-weight-bold); }
+  .promises svg { position: absolute; left: 0; top: 2px; width: 20px; height: 20px; color: var(--cyan-ink); }
+  .doors { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 760px) { .doors { grid-template-columns: repeat(3, 1fr); } }
+  .door { display: block; height: 100%; box-sizing: border-box; padding: 14px 16px; min-height: var(--sg-press); border: var(--sg-outline-normal) solid var(--cyan); border-radius: var(--sg-radius-card); background: var(--panel); color: var(--ink); text-decoration: none; }
+  .door b { display: block; color: var(--cyan-ink); font-size: 1.08rem; text-decoration: underline; text-underline-offset: 3px; }
+  .door span { display: block; margin-top: 4px; }
+  .door:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  /* Where we are: three groups, each with a word, an icon and its own outline (solid, thick, dashed). */
+  .where-stage { margin: 0 0 12px; }
+  .where-stage ul { margin: 6px 0 0; padding-left: 1.2em; }
+  .groups { display: grid; gap: 12px; }
+  @media (min-width: 760px) { .groups { grid-template-columns: repeat(3, 1fr); } }
+  .group { border-radius: var(--sg-radius-card); padding: 10px 14px; background: var(--panel); }
+  .group h3 { display: flex; gap: 8px; align-items: center; margin: 0 0 6px; font-size: 1rem; }
+  .group h3 svg { width: 20px; height: 20px; flex: none; }
+  .group ul, .group ol { margin: 0; padding-left: 1.4em; }
+  .group li { margin: 0 0 6px; }
+  .group.done { border: 2px solid var(--cyan); }
+  .group.done h3 svg { color: var(--cyan-ink); }
+  .group.now { border: 4px double var(--yellow); }
+  .group.now h3 svg { color: var(--yellow-ink); }
+  .group.next { border: 2px dashed var(--line); border-color: var(--dim); }
+  .group .note { color: var(--dim); margin: 0 0 6px; }
+  .when { font-weight: var(--sg-weight-bold); }
+  details { margin: 12px 0 0; }
+  details > summary { cursor: pointer; font-weight: var(--sg-weight-bold); min-height: var(--sg-press); display: list-item; padding: 10px 0; }
+  details > summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  footer { max-width: 960px; margin: 0 auto; padding: 16px 16px 32px; color: var(--dim); border-top: var(--sg-outline-normal) solid var(--line); }
+  footer ul { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  footer a { display: inline-flex; align-items: center; min-height: var(--sg-press); }
+  [hidden] { display: none !important; }
+</style>
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="sg-page">
+<!-- menu -->
+<a class="skip" href="#main">Skip to the main part</a>
+<nav class="site-menu" aria-label="Misread Catcher pages"><ul>
+<li class="brand"><a href="./" aria-current="page">Misread Catcher</a></li>
+<li><a href="try/">Try it</a></li>
+<li><a href="research/">Research</a></li>
+<li><a href="graph/">Explore</a></li>
+<li><a href="design/">Design</a></li>
+<li><a href="https://github.com/adourish/misread-catcher-app" rel="noopener">Code</a></li>
+</ul></nav>
+<!-- /menu -->
+<main id="main">
+  <h1>Long text, made easier to read.</h1>
+  <p class="lead">Misread Catcher breaks up walls of text and marks what's easy to miss, like "do not" and deadlines.
+    It never changes a word.</p>
+
+  <figure class="ba">
+    <div>
+      <p class="label">Before</p>
+      <img src="img/before.png" width="720" height="179" alt="One long block of text: Everyone will get two boxes and a set of labels, which you can pick up from the front desk. Please pack your things by 4 pm on Wednesday 13 January, and put your name and new desk number on each box. The IT team will move the computers and screens, so do not unplug your computer yourself.">
+    </div>
+    <div>
+      <p class="label">With Misread Catcher</p>
+      <img src="img/after.png" width="720" height="262" alt="The same words in two parts, with a gap between them. Pack your things by 4 pm on Wednesday 13 January, and put your name and new desk number on each box, have a solid underline. Do not unplug your computer yourself has a dashed underline.">
+    </div>
+    <figcaption>From the test version of the browser extension, on a made-up email. The version waiting for the
+      store's review marks words but doesn't break up text yet: that is coming next.</figcaption>
+  </figure>
+
+  <div class="cta">
+    <a class="sg-btn main" href="try/">Try it now</a>
+    <!-- ext -->
+    <!-- /ext -->
+  </div>
+  <!-- stage -->
+<p class="stage-line"><span class="stage">Early research project</span> The browser extension and the Android app are alpha versions: early, still changing, and they will make mistakes.</p>
+  <!-- /stage -->
+
+  <section aria-labelledby="promises-h">
+    <h2 id="promises-h">Three promises</h2>
+    <ul class="promises">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No AI inside: plain rules, the same every time.</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nothing you read is saved or sent.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="miss-h">
+    <h2 id="miss-h">It will miss things</h2>
+    <p>It marks what plain rules can find. A part with no mark can still matter.
+      <a href="design/#cant-know">What it can never know</a></p>
+  </section>
+
+  <section aria-labelledby="doors-h">
+    <h2 id="doors-h">Find out more</h2>
+    <ul class="doors">
+      <li><a class="door" href="research/"><b>What the research says</b><span>We haven't shown yet that it helps people
+        read. We say so.</span></a></li>
+      <li><a class="door" href="design/"><b>How we design for easy reading</b><span>The rules we follow, how sure we
+        are of each, and the standards we aim to meet.</span></a></li>
+      <li><a class="door" href="https://github.com/adourish/misread-catcher-app" rel="noopener"><b>The code</b><span>All
+        of it, free to read and reuse under the MIT licence.</span></a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="where-h" id="where">
+    <h2 id="where-h">Where we are</h2>
+    <!-- progress -->
+<div class="where-stage"><p><span class="stage">Early research project</span> It started on 22 December 2026, so it is very new. "Alpha" means an early version: it works, but it is still changing and will make mistakes.</p><ul><li><b>Browser extension:</b> alpha, version 1.2.1 waiting for the store&#x27;s review</li><li><b>Android app:</b> alpha, on our own phone only</li></ul></div>
+<div class="groups">
+<div class="group done"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Done</h3><ul><li><span class="when">22 December 2026:</span> The project starts. First browser extension, a try-it page and a short word check.</li><li><span class="when">23 December 2026:</span> Research page goes public. By the evening: 691 findings from 100 papers.</li><li><span class="when">23 December 2026:</span> Version 1.2.1 sent to the Chrome store. The code goes public.</li></ul></div>
+<div class="group now"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Now</h3><ul><li>Waiting for the Chrome store&#x27;s review.</li><li>Testing on our own computer and phone: breaking up walls of text, and a calm view for Android.</li><li>Making it work for people who use a keyboard, a screen reader or very large text.</li></ul></div>
+<div class="group next"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="4 3.5"/></svg>Next</h3><p class="note">In this order, as things pass our tests. No dates, no promises.</p><ol><li>Calm view in the browser.</li><li>A small group of testers for the Android app.</li><li>A fair test of whether it helps people read, after an ethics review.</li><li>Other languages, if people ask.</li></ol></div>
+</div>
+<details><summary>What went wrong so far</summary><ul><li>Marks we called more useful than they were. Our first judging of the marks in the version sent to the store was too kind: one AI judge, which also wrote the rule, called about 7 in 10 useful. Two stricter AI judges, on other pages, agreed on only 13 of 80. Later, in the tests of breaking up text, two judges agreed so closely that one may have copied the other: with a judge who worked alone, 68% of marks were useful, not 81%.</li><li>A test version of the Android calm view left out a paragraph. Our tests missed it: we saw it when using it on a real phone. It was never released. Every word is now compared with the original.</li><li>Research findings with mistakes. Before the fixes, 30 of the first 623 findings checked had an error, such as a wrong number or a result called clear when it was not. Later checks found more. Each was fixed against the paper, and no person has checked them yet.</li></ul><p><a href="research/#how-good-are-the-marks">How good are the marks?, on the research page</a></p></details>
+    <!-- /progress -->
+  </section>
+
+  <details>
+    <summary>How it started</summary>
+    <p>This project didn't start with dyslexia. I asked an AI to find problems that nobody had solved, perhaps because the
+      work was never affordable before. I turned down its early ideas because they wouldn't really help anyone. Then I told
+      it to pick.</p>
+    <p>It chose silent misreading. I never asked for a dyslexia tool. That was the AI's choice.</p>
+    <p>I kept going because this could help a lot of people, and I couldn't find a tool that does it.</p>
+  </details>
+</main>
+<footer>
+  <ul>
+    <li><a href="privacy/">Privacy</a></li>
+    <li><a href="accessibility/">Accessibility</a></li>
+    <li><a href="map/">Research map</a></li>
+    <li><a href="https://github.com/adourish/misread-catcher-app/issues" rel="noopener">Tell us about a problem</a></li>
+  </ul>
+  <!-- updated -->
+<p id="version">Last updated 24 December 2026.</p>
+  <!-- /updated -->
+</footer>
+</body>
+</html>

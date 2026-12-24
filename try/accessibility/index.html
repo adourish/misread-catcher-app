@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misread Catcher: accessibility</title>
+<script>/* Follow the device's dark or light setting. */ if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "paper-light";</script>
+<link rel="stylesheet" href="../styleguide.css">
+<style>
+  body { margin: 0; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px 16px 40px; }
+  h1 { font-size: calc(var(--sg-scale-xl) * 1rem); margin: 8px 0 12px; }
+  h2 { font-size: calc(var(--sg-scale-lg) * 1rem); margin: 28px 0 8px; }
+  a { color: var(--cyan-ink); }
+  li { margin: 0 0 6px; }
+  .honest { border-left: 5px solid var(--cyan); padding: 4px 0 4px 14px; margin: 0 0 16px; font-size: 1.05rem; }
+  .level { font-weight: var(--sg-weight-bold); }
+  footer { max-width: 760px; margin: 0 auto; padding: 16px 16px 32px; color: var(--dim); border-top: var(--sg-outline-normal) solid var(--line); }
+</style>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="sg-page">
+<!-- menu -->
+<a class="skip" href="#main">Skip to the main part</a>
+<nav class="site-menu" aria-label="Misread Catcher pages"><ul>
+<li class="brand"><a href="../">Misread Catcher</a></li>
+<li><a href="../try/">Try it</a></li>
+<li><a href="../research/">Research</a></li>
+<li><a href="../graph/">Explore</a></li>
+<li><a href="../design/">Design</a></li>
+<li><a href="https://github.com/adourish/misread-catcher-app" rel="noopener">Code</a></li>
+</ul></nav>
+<!-- /menu -->
+<main id="main">
+  <h1>Accessibility</h1>
+  <p class="honest">Misread Catcher is built with accessibility in mind and aims for WCAG 2.2 level AA. It has not been
+    fully tested with screen readers, we know of some gaps, and we have not published an Accessibility Conformance
+    Report, so we do not claim to meet Section 508.</p>
+  <p>WCAG is the World Wide Web Consortium's guidelines for accessible web pages. Section 508 is the US law for what
+    federal agencies buy and build. It uses the older WCAG 2.0, levels A and AA.</p>
+
+  <h2>Using this site</h2>
+  <ul>
+    <li><b>Keyboard:</b> Tab moves from one thing to the next. The first stop is "Skip to the main part". Enter opens
+      links and folds.</li>
+    <li><b>The research graph's 3D view</b> has a plain list beside it, with the findings, topics, links, search and
+      filters.</li>
+    <li><b>Bigger text:</b> use your browser's zoom. The pages fit the screen at 200% and 400% without scrolling
+      sideways.</li>
+    <li><b>Dark or light:</b> the pages follow your device's setting.</li>
+    <li><b>Less motion:</b> if your device asks for less motion, nothing slides or spins.</li>
+  </ul>
+
+  <h2>How we check</h2>
+  <ul>
+    <li><span class="level">Checked by a program:</span> the colour contrast of every text in both themes; links
+      between pages; the keyboard path through each page, on a phone-sized and a computer-sized screen, in Chrome and
+      Edge.</li>
+    <li><span class="level">Checked by a person:</span> not yet.</li>
+    <li><span class="level">Not yet:</span> tests with screen readers (NVDA, VoiceOver, TalkBack), and an
+      Accessibility Conformance Report (a form that says, rule by rule, what the product does).</li>
+  </ul>
+
+  <h2>Gaps we know about</h2>
+  <p>On this site:</p>
+  <ul>
+    <li>On the try-it page, a message that goes away is the only notice when there is no text to mark.</li>
+    <li>On the try-it page, moving to the next step doesn't move the keyboard focus or say so.</li>
+    <li>In the research graph, papers, methods, groups of people, measures, datasets, ideas and our analyses can be
+      shown only in the 3D view, not in the plain list.</li>
+    <li>The edges of text boxes are faint, and a text box in use shows it only by a change in its edge's colour.</li>
+    <li>There is no reading-settings menu (text size, spacing, typeface) on the site yet.</li>
+  </ul>
+  <p>In the apps, which are early test versions:</p>
+  <ul>
+    <li>Browser extension, including the version waiting for the store's review: in the "Tint" style and in PDFs, key
+      words are shown by a faint tint alone.</li>
+    <li>Browser extension: a screen reader doesn't meet the marks while reading a page. They can be reached one at a
+      time with Alt+Shift+N.</li>
+    <li>Android app: TalkBack (Android's screen reader) can't hear the marks yet, some buttons have no spoken name,
+      and faded text in the focus view is too faint.</li>
+    <li>Android app: the word on the floating tab is too faint, and it doesn't grow with the phone's text size.</li>
+  </ul>
+  <p>We offer no PDF or Word files. The downloads are data files. The extension can read other people's PDFs, but it
+    can't make a PDF readable if it was made without labels for screen readers.</p>
+
+  <h2>Tell us about a barrier</h2>
+  <ul>
+    <li><a href="https://github.com/adourish/misread-catcher-app/issues" rel="noopener">Open an issue on GitHub</a>
+      (needs a free GitHub account; the issue is public).</li>
+    <li>Or press "Send feedback" on the <a href="../try/">try-it page</a>. Its form needs no account.</li>
+  </ul>
+
+  <h2>The rest of the site</h2>
+  <ul>
+    <li><a href="../">Home</a></li>
+    <li><a href="../try/">Try it</a></li>
+    <li><a href="../research/">What the research says</a>, and the <a href="../map/">research map</a></li>
+    <li><a href="../graph/">The research graph</a> and <a href="../ideas/">ideas to test</a></li>
+    <li><a href="../privacy/">Privacy</a></li>
+  </ul>
+</main>
+<footer>Last checked 24 December 2026.</footer>
+</body>
+</html>

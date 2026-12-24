@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misread Catcher: how we design for easy reading</title>
+<script>/* Follow the device's dark or light setting. */ if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "paper-light";</script>
+<link rel="stylesheet" href="../styleguide.css">
+<style>
+  body { margin: 0; }
+  main { max-width: 820px; margin: 0 auto; padding: 16px 16px 40px; }
+  h1 { font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.2; margin: 8px 0 8px; }
+  h2 { font-size: calc(var(--sg-scale-lg) * 1rem); margin: 0; display: inline; }
+  h3 { font-size: 1.05rem; margin: 22px 0 6px; }
+  a { color: var(--cyan-ink); }
+  .lead { font-size: 1.08rem; margin: 0 0 16px; }
+  details.part { border-top: var(--sg-outline-normal) solid var(--line); }
+  details.part:last-of-type { border-bottom: var(--sg-outline-normal) solid var(--line); }
+  details.part > summary { cursor: pointer; display: list-item; padding: 14px 0; min-height: var(--sg-press); }
+  details.part > summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  details.part > div { padding: 0 0 20px; }
+  li { margin: 0 0 6px; }
+  /* How sure we are: a word in a box whose outline shape says the same (solid, double, dashed). */
+  .sure { display: inline-block; font-weight: var(--sg-weight-bold); font-size: max(var(--sg-smallest), 0.85rem); padding: 0 6px; border-radius: 6px; margin: 0 0 4px; }
+  .sure.studies { border: 2px solid var(--cyan); }
+  .sure.ours { border: 4px double var(--cyan); }
+  .sure.person { border: 2px dashed var(--dim); }
+  .ex { display: grid; gap: 8px; margin: 8px 0; }
+  @media (min-width: 640px) { .ex { grid-template-columns: 1fr 1fr; } }
+  .ex > div { background: var(--panel); border: var(--sg-outline-normal) solid var(--line); border-radius: 8px; padding: 8px 12px; }
+  .ex .tag { display: block; font-weight: var(--sg-weight-heavy); font-size: max(var(--sg-smallest), 0.85rem); margin-bottom: 4px; }
+  .ex p { margin: 0 0 8px; } .ex p:last-child { margin: 0; }
+  .m-not { background: rgba(var(--cyan-rgb), .25); border-bottom: 3px dashed var(--cyan); }
+  .m-do { border-bottom: 3px solid var(--yellow); }
+  .m-uns { border-bottom: 3px dotted var(--magenta); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .faded { color: var(--dim); }
+  .bright { border-left: 5px solid var(--cyan); padding-left: 8px; font-weight: var(--sg-weight-bold); }
+  /* The live example: its colours, size and spacing come from reading.json, set by design.js. */
+  .demo-controls { display: grid; gap: 10px; margin: 8px 0 12px; }
+  .demo-controls fieldset { border: 0; padding: 0; margin: 0; }
+  .demo-controls legend { font-weight: var(--sg-weight-bold); margin-bottom: 4px; }
+  .demo-controls .sg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .demo-controls .sg-chip { min-height: var(--sg-press); }
+  #demo { border-radius: 10px; padding: 14px 16px; border: 2px solid var(--line); background: var(--rd-page); color: var(--rd-ink);
+    font-family: var(--sg-font); font-size: var(--rd-text, 18px); line-height: var(--rd-line, 1.55); }
+  #demo p { margin: 0 0 var(--rd-gap, 16px); padding: 4px 8px; border-left: 5px solid transparent; }
+  #demo p:last-of-type { margin-bottom: 8px; }
+  #demo p.dim { color: var(--rd-faded); }
+  #demo p.on { background: var(--rd-back); border-left-color: var(--rd-cyan); }
+  #demo .d-not { background: var(--rd-tint); border-bottom: 3px dashed var(--rd-cyan); }
+  #demo p.dim .d-not { background: none; }
+  #demo .d-do { border-bottom: 3px solid var(--rd-yellow); }
+  #demo .d-uns { border-bottom: 3px dotted var(--rd-magenta); }
+  #demo .count { color: var(--rd-dim); font-size: 0.85em; margin: 0; }
+  #measures { margin: 10px 0 0; }
+  #measures td, #measures th { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; }
+  #measures caption { text-align: left; font-weight: var(--sg-weight-bold); padding-bottom: 4px; }
+  .std { margin: 0 0 18px; }
+  .std h3 { margin-bottom: 2px; }
+  .std p { margin: 2px 0; }
+  .where { font-weight: var(--sg-weight-bold); }
+  footer { max-width: 820px; margin: 0 auto; padding: 16px 16px 32px; color: var(--dim); }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="sg-page">
+<!-- menu -->
+<a class="skip" href="#main">Skip to the main part</a>
+<nav class="site-menu" aria-label="Misread Catcher pages"><ul>
+<li class="brand"><a href="../">Misread Catcher</a></li>
+<li><a href="../try/">Try it</a></li>
+<li><a href="../research/">Research</a></li>
+<li><a href="../graph/">Explore</a></li>
+<li><a href="../design/" aria-current="page">Design</a></li>
+<li><a href="https://github.com/adourish/misread-catcher-app" rel="noopener">Code</a></li>
+</ul></nav>
+<!-- /menu -->
+<main id="main">
+  <h1>How we design for easy reading</h1>
+  <p class="lead">The rules we follow for every screen made for reading, how sure we are of each, and the standards we
+    aim to meet.</p>
+
+  <details class="part" id="rules">
+    <summary><h2>The rules, and how sure we are</h2></summary>
+    <div>
+      <p>Each rule says how sure we are, in one of three words, and never "proven":</p>
+      <ul>
+        <li><span class="sure studies">Tested by studies</span> Published studies tested it. Each link opens the
+          finding in our research graph, with its numbers, its readers and its limits.</li>
+        <li><span class="sure ours">Our own tests</span> We tested it on made-up texts, with AI judges. No person has
+          scored those tests.</li>
+        <li><span class="sure person">One person's experience</span> It works for one person on our team. Nobody has
+          tested it.</li>
+      </ul>
+
+      <h3>Break up walls of text</h3>
+      <span class="sure person">One person's experience</span> <span class="sure ours">Our own tests</span>
+      <p>Parts of 1 to 3 sentences, with a gap between them. Never cut inside a sentence, and never cut off a sentence
+        that leans on the one before ("This means...").</p>
+      <div class="ex">
+        <div><span class="tag">Before</span><p>The road closes at 7:30. This means the bins go out tonight. Parking
+          moves to Hill Street until Friday, and the old permits still work there.</p></div>
+        <div><span class="tag">After</span><p>The road closes at 7:30. This means the bins go out tonight.</p>
+          <p>Parking moves to Hill Street until Friday, and the old permits still work there.</p></div>
+      </div>
+      <p>Our tests put no gap inside a sentence (0 of 507), but 11% to 32% of gaps still split off a sentence that
+        leans on the one before. That figure depends mostly on the judges: in every test, a gap leans about half as
+        often as a place we left whole. We found no study of gaps like these. The nearest studies, of space between
+        paragraphs, disagree: <a href="../graph/#view=list&amp;chosen=f-rello2012-7">two blank lines liked best</a>
+        and <a href="../graph/#view=list&amp;chosen=f-rello2015-9">no difference</a>.</p>
+
+      <h3>Few marks, with shape as well as colour</h3>
+      <span class="sure studies">Tested by studies</span> <span class="sure ours">Our own tests</span>
+      <p>At most one or two marks in a part. Each kind of mark has its own line (dashed, solid or dotted), and a screen
+        reader says its words first ("Not to do:").</p>
+      <div class="ex">
+        <div><span class="tag">Before</span><p><span class="m-do">Bring</span> your <span class="m-do">form</span>,
+          <span class="m-do">arrive</span> by <span class="m-do">9</span>, and <span class="m-do">don't</span> park
+          at the <span class="m-do">front</span>.</p></div>
+        <div><span class="tag">After</span><p>Bring your form, arrive by 9, and <span class="m-not"><span class="sr">Not
+          to do: </span>don't park at the front</span>.</p></div>
+      </div>
+      <p>Readers allowed to highlight only a little remembered more
+        (<a href="../graph/#view=list&amp;chosen=f-joshi2024-1">a study of 127 adults</a>; they chose their own
+        highlights, so it is indirect). Readers often miss a small word left out or doubled
+        (<a href="../graph/#view=list&amp;chosen=f-staubmcmurray2024-1">about a third of the time</a>, in 90
+        students).</p>
+
+      <h3>Mark the whole instruction</h3>
+      <span class="sure ours">Our own tests</span>
+      <div class="ex">
+        <div><span class="tag">Before</span><p>Do <span class="m-not"><span class="sr">Not to do: </span>not</span>
+          delete the photos.</p></div>
+        <div><span class="tag">After</span><p><span class="m-not"><span class="sr">Not to do: </span>Do not delete the
+          photos</span>.</p></div>
+      </div>
+
+      <h3>Not much bold, and never bold parts of words</h3>
+      <span class="sure studies">Tested by studies</span>
+      <div class="ex">
+        <div><span class="tag">Before</span><p><b>Pl</b>ease <b>se</b>nd <b>th</b>e <b>for</b>m <b>b</b>y
+          <b>Mon</b>day.</p></div>
+        <div><span class="tag">After</span><p>Please send the form by Monday.</p></div>
+      </div>
+      <p>Bold first letters did not change reading speed
+        (<a href="../graph/#view=list&amp;chosen=f-beelders2025-1">53 adults</a>) or how often words were skipped
+        (<a href="../graph/#view=list&amp;chosen=f-parker2026-2">90 adults</a>). Neither study asked about
+        dyslexia.</p>
+
+      <h3>Never change, hide or drop words</h3>
+      <span class="sure ours">Our own tests</span>
+      <div class="ex">
+        <div><span class="tag">Before</span><p>All the important parts are marked.</p></div>
+        <div><span class="tag">After</span><p>There may be more. A part with no mark can still matter.</p></div>
+      </div>
+      <p>In our latest test the rules missed 15% to 16% of the things to do and 20% to 21% of the "do not"s. People
+        also lean on marks and advice more than they should
+        (<a href="../graph/#view=list&amp;chosen=f-kim2024-4">a study of AI answers</a>), so we never suggest that
+        everything is marked.</p>
+
+      <h3>Focus on one part at a time</h3>
+      <span class="sure person">One person's experience</span>
+      <div class="ex">
+        <div><span class="tag">Before</span><p>Every part looks the same, so it is easy to lose your place.</p></div>
+        <div><span class="tag">After</span><p class="faded">The first part fades but stays readable.</p>
+          <p class="bright">The part in focus has a bar, its own background and full-strength text.</p>
+          <p class="faded">2 of 3</p></div>
+      </div>
+      <p>Faded text is still at least 4.5 to 1 against its background, the same as any text.</p>
+
+      <h3>Nothing behind an extra step</h3>
+      <span class="sure person">One person's experience</span>
+      <div class="ex">
+        <div><span class="tag">Before</span><p>Hover here to see the deadline.</p></div>
+        <div><span class="tag">After</span><p>Send it by Monday 11 January.</p></div>
+      </div>
+      <p>No floating button covers words. On a phone it sits at the edge as a small tab that can be moved.</p>
+
+      <h3>A calm first screen</h3>
+      <span class="sure person">One person's experience</span>
+      <p>One sentence saying what the page is, one search if there is one, a few big ways in, and the rest folded.</p>
+
+      <h3>What did not help</h3>
+      <span class="sure studies">Tested by studies</span>
+      <ul>
+        <li>Bold parts of words (Bionic Reading): see above.</li>
+        <li>Special dyslexia fonts: no clear gain. Pooled across 15 studies, mostly of children, they made
+          <a href="../graph/#view=list&amp;chosen=f-azzarello2026-1">no measurable difference</a>. OpenDyslexic
+          <a href="../graph/#view=list&amp;chosen=f-franzen2021-2">did not speed reading</a> for adults with
+          dyslexia.</li>
+      </ul>
+
+      <h3>Test on a cheap old phone</h3>
+      <span class="sure ours">Our own tests</span>
+      <p>Android 9, 2 GB of memory, a small screen, at the largest text size. Testing on such a phone found real faults
+        that a new phone didn't show, one of them no marks at all. People who most need easier reading often have the
+        oldest phones.</p>
+    </div>
+  </details>
+
+  <details class="part" id="themes">
+    <summary><h2>Reading themes, sizes and spacing</h2></summary>
+    <div>
+      <p>The same five themes, three sizes and three spacings in every app. Try them here. The numbers below are
+        worked out from the colours as you switch.</p>
+      <div class="demo-controls">
+        <fieldset><legend>Theme</legend><div class="sg-chips" id="c-theme"></div></fieldset>
+        <fieldset><legend>Text size</legend><div class="sg-chips" id="c-size"></div></fieldset>
+        <fieldset><legend>Spacing</legend><div class="sg-chips" id="c-space"></div></fieldset>
+      </div>
+      <div id="demo" aria-label="Example text in the chosen theme" role="group">
+        <p class="dim">Hi everyone, the office move is on Thursday 14 January.</p>
+        <p class="on">Please <span class="d-do"><span class="sr">To do: </span>pack your things by 4 pm on
+          Wednesday</span>, and <span class="d-not"><span class="sr">Not to do: </span>do not unplug your computer
+          yourself</span>.</p>
+        <p class="dim">The parking pass <span class="d-uns"><span class="sr">Not sure: </span>may still work after
+          Friday</span>.</p>
+        <p class="count">2 of 3</p>
+      </div>
+      <table id="measures"><caption>Contrast in this theme (at least 4.5 to 1 for text, 3 to 1 for lines)</caption>
+        <tbody></tbody></table>
+      <p>The marks: <span class="m-not">Not to do</span> has a dashed line and a light fill, <span class="m-do">To
+        do</span> a solid line, and <span class="m-uns">Not sure, look twice</span> a dotted line. A screen reader
+        says those words first.</p>
+    </div>
+  </details>
+
+  <details class="part" id="standards">
+    <summary><h2>Standards we aim to meet</h2></summary>
+    <div>
+      <p><b>Misread Catcher is built with accessibility in mind and aims for WCAG 2.2 level AA. It has not been fully
+        tested with screen readers, we know of some gaps, and we have not published an Accessibility Conformance
+        Report, so we do not claim to meet Section 508.</b> The gaps are on the
+        <a href="../accessibility/">accessibility page</a>.</p>
+      <div class="std">
+        <h3>Section 508</h3>
+        <p>The US law for the technology federal agencies buy and build. It uses WCAG 2.0, levels A and AA, plus rules
+          for software and help pages. <a href="https://www.access-board.gov/ict/" rel="noopener">The Revised 508
+          Standards</a>.</p>
+        <p><span class="where">Where we stand:</span> it binds agencies, not us. We do not claim to meet it: there
+          are known gaps, nobody has tested with a screen reader, and we have no Accessibility Conformance
+          Report.</p>
+      </div>
+      <div class="std">
+        <h3>WCAG 2.2, level AA</h3>
+        <p>The World Wide Web Consortium's guidelines for accessible web pages. Our goal.
+          <a href="https://www.w3.org/TR/WCAG22/" rel="noopener">WCAG 2.2</a>.</p>
+        <p><span class="where">Where we stand:</span> checked by a program for colour contrast, the contrast of marks
+          and focus lines in every reading theme, links between pages, and keyboard paths. Not checked by a person
+          yet.</p>
+      </div>
+      <div class="std">
+        <h3>Making content usable for people with cognitive and learning disabilities</h3>
+        <p>The World Wide Web Consortium's advice: clear words, short paragraphs, white space, nothing that relies on
+          memory. <a href="https://www.w3.org/TR/coga-usable/" rel="noopener">Making Content Usable</a>.</p>
+        <p><span class="where">Where we stand:</span> our easy-reading rules follow it. We have not checked our
+          pages against it yet.</p>
+      </div>
+      <div class="std">
+        <h3>Plain language</h3>
+        <p>An international standard for writing that readers can find, understand and use.
+          <a href="https://www.iso.org/standard/78907.html" rel="noopener">ISO 24495-1:2023</a>.</p>
+        <p><span class="where">Where we stand:</span> we write in short, everyday words. The standard asks us to test
+          the words with readers; we have not yet.</p>
+      </div>
+      <div class="std">
+        <h3>Android's accessibility guidance</h3>
+        <p>Google's advice for Android apps: things to press at least 48 wide, text sizes that follow the phone, and
+          testing with TalkBack. <a href="https://developer.android.com/guide/topics/ui/accessibility"
+          rel="noopener">Android accessibility</a>.</p>
+        <p><span class="where">Where we stand:</span> not yet. The Android app is a test version on our own phone,
+          and TalkBack can't hear its marks yet.</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="part" id="cant-know">
+    <summary><h2>What our tool can never know</h2></summary>
+    <div>
+      <p>The tool uses plain rules, with no AI. It sees words, not meaning, so some things will always be missed. Every
+        kind below came up in our tests. The examples are made up.</p>
+      <ol>
+        <li><b>A fact that only matters if you think it through.</b> "Heavy denim may need a strong needle." Nobody
+          asks you to do anything, but you have to buy a needle.</li>
+        <li><b>A hint.</b> "If your sofa is free, I would be really grateful." The request is never said.</li>
+        <li><b>What it means for you.</b> "The road will be closed from 7:30." The tool can mark the closure. It can't
+          know that your car is in that road.</li>
+        <li><b>A plain list.</b> "First aid kit and any personal medicine." Without a line such as "Please bring:"
+          above it, it is only a list of things.</li>
+        <li><b>Who it is meant for.</b> "Members over 65 must fill in the blue form." It can't know if that is you. It
+          may mark things that are not for you.</li>
+        <li><b>How much it matters.</b> "Take the tablets with food" and "Take a photo of the view" look the same to a
+          rule.</li>
+        <li><b>What was agreed before.</b> "Same as last time, please." It can't look up last time.</li>
+        <li><b>What an answer leaves out.</b> If a chat answer forgets a warning, there is nothing to mark.</li>
+        <li><b>Whether it is true.</b> It marks what the text says. It can't tell a wrong instruction from a right
+          one.</li>
+        <li><b>Jokes, and people meaning the opposite.</b> "Do leave all the washing-up to me again."</li>
+        <li><b>Text in pictures,</b> and speech in videos.</li>
+      </ol>
+      <p><b>So we never say or suggest that everything important is marked.</b> A part with no mark can still
+        matter.</p>
+    </div>
+  </details>
+
+  <details class="part" id="barrier">
+    <summary><h2>Tell us about a barrier</h2></summary>
+    <div>
+      <p>If something on this site or in our tools gets in your way, please tell us:
+        <a href="https://github.com/adourish/misread-catcher-app/issues" rel="noopener">open an issue on GitHub</a>
+        (needs a free account; the issue is public), or press "Send feedback" on the <a href="../try/">try-it
+        page</a> (no account needed).</p>
+    </div>
+  </details>
+</main>
+<footer>Last checked 24 December 2026. <a href="../accessibility/">Accessibility</a> ·
+  <a href="../privacy/">Privacy</a></footer>
+<script src="design.js"></script>
+</body>
+</html>

@@ -69,41 +69,62 @@
   table.cmp th, table.cmp td, table.grid th, table.grid td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; text-align: left; }
   table.cmp td { min-width: 180px; } table.grid th[scope=col] { min-width: 90px; }
   table.grid td.none { border: 2px dashed var(--magenta); color: var(--magenta-ink); font-weight: var(--sg-weight-bold); }
+  .lead { font-size: 1.1rem; margin: 4px 0 6px; }
+  .trust { margin: 6px 0 0; }
+  details.fold { margin: 8px 0; } details.fold > summary { cursor: pointer; display: list-item; padding: 10px 0; font-weight: var(--sg-weight-bold); color: var(--cyan-ink); }   /* the browser's own open and shut triangle stays */
+  details.fold > summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }
+  details.fold.note > summary { font-size: calc(var(--sg-scale-lg) * 1rem); color: var(--ink); border-top: var(--sg-outline-normal) solid var(--line); padding-top: 8px; }
+  .doors { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); max-width: 900px; margin: 12px 0 20px; }
+  .door { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; min-height: 56px; box-sizing: border-box; justify-content: center; text-decoration: none; color: var(--ink); background: var(--panel); border: var(--sg-outline-normal) solid var(--line); border-radius: var(--sg-radius-card); }
+  .door b { color: var(--cyan-ink); font-size: 1.1rem; } .door span { color: var(--dim-on); font-size: calc(var(--sg-scale-sm) * 1rem); }
+  .door:hover b { text-decoration: underline; } .door:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  .foot { max-width: 1400px; margin: 0 auto; padding: 8px 16px 32px; color: var(--dim-on); font-size: calc(var(--sg-scale-sm) * 1rem); border-top: var(--sg-outline-normal) solid var(--line); }
+  .foot p { margin: 8px 0 0; }
+  @media (max-width: 599px) { main { padding-top: 12px; } h1 { margin: 0 0 4px; } .lead { font-size: 1rem; } .doors { gap: 8px; margin-bottom: 16px; } .door { padding: 8px 14px; } }
 </style>
+<link rel="stylesheet" href="../site.css">
 </head>
 <body class="sg-page mode-3d">
-<main>
-<p><a href="../map/">The simple map</a> · <a href="../research/">The research, in words</a></p>
+<!-- menu -->
+<a class="skip" href="#main">Skip to the main part</a>
+<nav class="site-menu" aria-label="Misread Catcher pages"><ul>
+<li class="brand"><a href="../">Misread Catcher</a></li>
+<li><a href="../try/">Try it</a></li>
+<li><a href="../research/">Research</a></li>
+<li><a href="../graph/" aria-current="page">Explore</a></li>
+<li><a href="../design/">Design</a></li>
+<li><a href="https://github.com/adourish/misread-catcher-app" rel="noopener">Code</a></li>
+</ul></nav>
+<!-- /menu -->
+<main id="main">
 <div class="intro">
 <h1>The research graph</h1>
-<p>Every finding from the papers behind Misread Catcher, sorted by topic, with how the findings connect. You can look
-at it three ways that show the same things: as cubes in 3D, as flat cards, or as a plain list. Choosing a finding in one
-view chooses it in the others.</p>
-<p class="small" id="count">Loading…</p>
-</div>
-<section class="note" id="howto">
-<h2>How to use this</h2>
-<ul>
-<li>Boxes marked “Idea to test (ours, not tested)” are our own ideas, not results, and “Our analysis (not peer reviewed)” marks results we worked out ourselves from open data. Both are hidden until you switch them on.</li>
-<li>Choose how to look: cubes in 3D, flat cards or a plain list. They show the same things.</li>
-<li>Search for a word, or open the filters. Choose a finding to see its numbers, who took part and where it is in the paper.</li>
-<li>To see how two things connect, choose one and press “Start a connection here”, then choose the other and press “Connect to here”.</li>
-<li>In the cubes with a keyboard: the arrows move from box to box, Enter opens a topic, Shift and the arrows turn the view, + and − come closer or go back, and Escape goes back.</li>
-<li>“Back to the start” always takes you back to the beginning.</li>
-</ul>
-<h2>How far to trust this</h2>
+<p class="lead">Findings from the papers behind Misread Catcher, in our own words, with how they connect and where nobody has looked yet.</p>
+<p class="trust"><b>Read by AI agents, checked by other AI agents, not by a person.</b></p>
+<details class="fold" id="trust">
+<summary>How far to trust this</summary>
 <ul id="trustfacts"><li>Loading…</li></ul>
 <p>Found a mistake? Please tell us on <a href="https://github.com/adourish/misread-catcher-app/issues" rel="noopener">the issues page</a> (you need a free GitHub account).</p>
-</section>
+</details>
+</div>
+<div class="search" role="search">
+<label class="small" for="q">Search the findings</label>
+<input id="q" type="search" autocomplete="off" placeholder="A word, a name or a year">
+</div>
+<p class="small" id="found" aria-live="polite"></p>
+<ul id="results"></ul>
+<nav class="doors" aria-label="Ways in">
+<a class="door" href="#view=list" data-door="search"><b>Search the findings</b><span>Every finding in a plain list, with filters</span></a>
+<a class="door" href="#view=flat" data-door="topics"><b>Browse by topic</b><span>The findings sorted into topics, as cards</span></a>
+<a class="door" href="../research/"><b>The short version</b><span>What the research says, in words</span></a>
+</nav>
+<section id="explore" aria-label="The findings">
+<p class="small" id="count">Loading…</p>
 <div class="bar" role="group" aria-label="How to look at it">
 <button class="sg-chip" type="button" data-mode="3d" aria-pressed="true">Cubes in 3D</button>
 <button class="sg-chip" type="button" data-mode="flat" aria-pressed="false">Flat cards</button>
 <button class="sg-chip" type="button" data-mode="list" aria-pressed="false">Plain list</button>
 <button class="sg-btn" id="start" type="button">Back to the start</button>
-</div>
-<div class="search" role="search">
-<label class="small" for="q">Search</label>
-<input id="q" type="search" autocomplete="off" placeholder="A word, a name or a year">
 </div>
 <details id="filters" class="filters">
 <summary class="sg-btn">Filters <span class="small" id="filtercount"></span></summary>
@@ -118,12 +139,8 @@ view chooses it in the others.</p>
 <label>At least this many people <input id="f-nmin" type="number" inputmode="numeric" min="1"></label>
 <label>How much of the paper we read <select id="f-read"><option value="">Any</option><option value="full">Read in full</option><option value="part">Read in part</option><option value="summary">Only the summary</option><option value="none">Not read by us</option></select></label>
 </div>
-<button class="sg-btn" id="clearfilters" type="button">Clear the filters</button>
-</details>
-<p class="small" id="found" aria-live="polite"></p>
-<ul id="results"></ul>
 <div class="bar only3d" role="group" aria-label="What the cubes show">
-<span class="small">Also show:</span>
+<span class="small">The cubes also show:</span>
 <button class="sg-chip" type="button" data-show="paper" aria-pressed="false">Papers</button>
 <button class="sg-chip" type="button" data-show="method" aria-pressed="false">Methods</button>
 <button class="sg-chip" type="button" data-show="people" aria-pressed="false">Groups of people</button>
@@ -134,6 +151,8 @@ view chooses it in the others.</p>
 <button class="sg-chip" type="button" data-show="analysis" aria-pressed="false">Our analyses</button>
 <button class="sg-chip" type="button" id="alllinks" aria-pressed="false">Show all links</button>
 </div>
+<button class="sg-btn" id="clearfilters" type="button">Clear the filters</button>
+</details>
 <p class="small only3d" id="hint">Tap a topic to see what it links to, and tap it again to open it. Drag to turn, and pinch or scroll to come closer.</p>
 <section id="connect" hidden aria-live="polite"></section>
 <section id="compare" hidden></section>
@@ -146,14 +165,26 @@ view chooses it in the others.</p>
 </div>
 <aside id="detail" aria-live="polite"><p class="small">Nothing chosen yet. Choose a topic or a finding to see it here.</p></aside>
 </div>
-<section class="note" id="gaps">
-<h2>Where we found nothing</h2>
+</section>
+<details class="fold note" id="howto">
+<summary>How to use this</summary>
+<ul>
+<li>Boxes marked “Idea to test (ours, not tested)” are our own ideas, not results, and “Our analysis (not peer reviewed)” marks results we worked out ourselves from open data. Both are hidden until you switch them on, under Filters with the cubes.</li>
+<li>Choose how to look: cubes in 3D, flat cards or a plain list. They show the same things.</li>
+<li>Search for a word, or open the filters. Choose a finding to see its numbers, who took part and where it is in the paper.</li>
+<li>To see how two things connect, choose one and press “Start a connection here”, then choose the other and press “Connect to here”.</li>
+<li>In the cubes with a keyboard: the arrows move from box to box, Enter opens a topic, Shift and the arrows turn the view, + and − come closer or go back, and Escape goes back.</li>
+<li>“Back to the start” always takes you back to the beginning.</li>
+</ul>
+</details>
+<details class="fold note" id="gaps">
+<summary>Where we found nothing</summary>
 <p>Each cell counts the findings we have for a topic in one group of people. “None found” means we found nothing,
 not that nothing exists: we read only some of the research. Press a number to see those findings.</p>
 <div id="gapgrid"><p class="small">Still loading…</p></div>
-</section>
-<section class="note" id="downloads">
-<h2>Download the data</h2>
+</details>
+<details class="fold note" id="downloads">
+<summary>Download the data</summary>
 <p>Each file says when it was made, how it was checked, that AI did the reading, and how to cite it. The spreadsheet
 (CSV) has one row per finding and opens in Excel with accents right. BibTeX and RIS hold the papers, for reference
 managers. “Connections” has one row per link, with its reason and whose reading it is; the GraphML file opens in
@@ -170,15 +201,26 @@ results.</p>
 <button class="sg-btn" type="button" data-dl="graphml">Connections for network tools (GraphML)</button>
 </div>
 <p class="small" id="dlnote" aria-live="polite"></p>
-</section>
-<section class="note">
-<h2>Please read this first</h2>
+</details>
+<details class="fold note" id="readfirst">
+<summary>Please read this first</summary>
 <p>AI agents did the reading and wrote these findings, in our own words. How strong each finding is, is our judgement,
 not the authors'. Each finding says whether a second agent or a person has checked it against the paper. Follow the
 links before relying on anything here.</p>
 <p>A topic with few findings, or an empty one, means we found little, not that nothing has been studied.</p>
-</section>
+</details>
 </main>
+<footer class="foot">
+<p id="version">Version 3, December 2026<span id="vcount"></span></p>
+<details class="fold" id="changes">
+<summary>What changed</summary>
+<ul>
+<li><b>Version 3, 23 December 2026:</b> a calmer first screen: one menu shared by every page, one search box and three ways in. The trust line is always shown; the longer notes fold away. Phones open on the topics.</li>
+<li><b>Version 2, 23 December 2026:</b> connections between two findings, More like this, search with filters, downloads, a comparison, the gaps grid, datasets, and our own ideas and analyses kept apart from results.</li>
+<li><b>Version 1, 23 December 2026:</b> the first view: topics as boxes of cubes in 3D.</li>
+</ul>
+</details>
+</footer>
 <script src="graph3d.js"></script>
 <script src="app.js"></script>
 </body>

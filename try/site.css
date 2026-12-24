@@ -1,0 +1,19 @@
+/* The menu shared by every public page (made by try/menu.py), and the parts of the calm entry page. Layout only:
+   colours come from the style guide's variables. */
+.site-menu { border-bottom: var(--sg-outline-normal) solid var(--line); background: var(--panel); }
+.site-menu ul { list-style: none; margin: 0 auto; padding: 4px 12px; max-width: 1400px; display: flex; flex-wrap: wrap; gap: 0 4px; align-items: center; }
+.site-menu a { display: inline-flex; align-items: center; min-height: var(--sg-press); padding: 0 12px; color: var(--ink); font-weight: var(--sg-weight-bold); text-decoration: none; border-bottom: 4px solid transparent; border-radius: 4px 4px 0 0; }
+.site-menu a:hover { text-decoration: underline; }
+.site-menu a:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
+/* The page you are on: a thick bar under it and a heavier weight, not colour alone; aria-current tells screen readers. */
+.site-menu a[aria-current] { border-bottom-color: var(--cyan); font-weight: var(--sg-weight-heavy); }
+.site-menu .ext a { color: var(--cyan-ink); }
+@media (max-width: 420px) { .site-menu ul { padding: 2px 4px; } .site-menu a { padding: 0 9px; } }
+/* The name at the left is the way home. On a narrow screen it takes its own line, so the five items fit on one. */
+.site-menu .brand { margin-right: auto; }
+.site-menu .brand a { font-weight: var(--sg-weight-heavy); padding-left: 4px; }
+@media (max-width: 560px) { .site-menu .brand { flex-basis: 100%; } }
+/* The skip link: hidden until the keyboard reaches it, then shown at the top left. */
+.skip { position: absolute; left: 8px; top: -100px; z-index: 10; padding: 10px 14px; background: var(--panel); color: var(--ink); font-weight: var(--sg-weight-bold); border: 3px solid var(--cyan); border-radius: 6px; }
+.skip:focus { top: 8px; }
+main:focus { outline: none; }

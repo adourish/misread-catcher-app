@@ -1,0 +1,5 @@
+{
+ "_about": "Links shared by every public page's menu. 'Get the extension' shows only when extension.live is true, so nobody meets a dead link. After a change, run: python try/menu.py",
+ "code": "https://github.com/adourish/misread-catcher-app",
+ "extension": {"url": "https://chromewebstore.google.com/detail/ghafbbbpnkniicmneinmgcijdjgnaokp", "live": false}
+}

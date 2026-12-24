@@ -19,7 +19,7 @@
   }
   for (const b of document.querySelectorAll(".steps .sg-chip")) b.onclick = () => show(b.dataset.view);
   $("check-open").onclick = () => { show("check"); $("check-go").focus(); };
-  const fromAddress = () => { if (location.hash === "#word-check") show("check"); };
+  const fromAddress = () => { if (location.hash === "#word-check") show("check"); else if (location.hash === "#view-try") show("try"); };   // the shared menu's "Try it" comes here
   addEventListener("hashchange", fromAddress); fromAddress();
 
   function say(text) {
