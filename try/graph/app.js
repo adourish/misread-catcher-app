@@ -6,7 +6,7 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var G3 = window.Graph3D, N = [], G = [], E = [], byId = {}, mode = "3d", sel = null, topic = null, ready = false;
-  var ends = [null, null], chains = [], chainOn = -1, cmp = [], matches = null;
+  var ends = [null, null], chains = [], chainOn = -1, cmp = [], matches = null, litSet = null;
   var WORD = { paper: "Paper", finding: "Finding", concept: "Subject", method: "Method", people: "Group of people", measure: "Measure", gap: "Nothing found yet", feature: "Our feature", idea: "Idea to test (ours, not tested)", analysis: "Our analysis (not peer reviewed)", dataset: "Dataset", group: "Topic" };
   var FF = ["supports", "goes-against", "fails-to-repeat", "narrows"];   // links from one finding to another: the strongest kind of chain
   var ORDER = FF.concat(["in-paper", "about", "measures", "studied-in", "uses-method", "rests-on", "goes-against-feature", "same-data", "tests-idea", "has-data", "uses-data", "described-in", "could-test", "idea-from", "idea-fills", "cites", "gap-in"]);
@@ -43,6 +43,8 @@
   }
   function crosses(e) { return FF.indexOf(e.rel) >= 0 && isModel(e.a) !== isModel(e.b); }   // a link between a model finding and a people finding
   function paperOf(f) { return linksOf(f, "in-paper", true)[0] || null; }
+  function whose(md) { return md.source === "authors" ? "the authors' claim" : "our reading"; }   // only what the data marks as the authors' is called theirs
+  function readPapers() { return N.filter(function (n) { return n.kind === "paper" && n.m.read !== "none"; }); }
   function say(e) { return G3.LINK[e.rel].say + (e.md.strength ? " (" + e.md.strength + ")" : "") + (crosses(e) ? " (model vs people)" : "") + (sameData(e) ? " (we count these two reports as one study)" : ""); }
 
   /* ---------- choosing: the one place the views meet ---------- */
@@ -55,7 +57,7 @@
   }
   window.GraphPanel = { show: function (x) { sel = x; topic = G3.openTopic(); render(); } };
   function start() {
-    $("q").value = ""; clearFilters(); ends = [null, null]; chains = []; chainOn = -1; sel = null; topic = null; cmp = [];
+    step(); clearAll(); ends = [null, null]; chains = []; chainOn = -1; sel = null; topic = null; cmp = [];
     search(); connectBox(); compareBox();
     if (ready) { G3.light(null); G3.home(); }
     render();
@@ -74,7 +76,7 @@
     if (!ready) return;
     var c = chains[chainOn];
     if (c) G3.light({ nodes: new Set(c.nodes), edges: c.edges, must: true, pills: true }, fly);
-    else if (matches) G3.light({ nodes: new Set(matches), edges: [] }, false);
+    else if (matches) G3.light({ nodes: litSet, edges: [] }, false);
     else G3.light(null);
   }
 
@@ -88,10 +90,11 @@
       d.appendChild(el("p", { text: count(x) + "." }));
       if (mode === "3d" && !x.open) d.appendChild(el("button", { type: "button", "class": "sg-btn", on: function () { G3.open(x.label); } }, ["Open this topic"]));
       var ideas = x.items.filter(function (n) { return n.kind === "concept"; });
-      if (ideas.length) { d.appendChild(el("h3", { text: "Ideas in this topic" })); d.appendChild(el("ul", { "class": "links" }, ideas.map(function (n) { return el("li", {}, [go(n)]); }))); }
+      if (ideas.length) { d.appendChild(el("h3", { text: "Subjects in this topic" })); d.appendChild(el("ul", { "class": "links" }, ideas.map(function (n) { return el("li", {}, [go(n)]); }))); }
       return;
     }
     var m = x.m, paper = paperOf(x);
+    if (litSet && litSet.has(x)) d.appendChild(el("button", { type: "button", "class": "sg-btn back", on: function () { var b = document.querySelector("#results .go[aria-current]") || $("found"); b.focus({ preventScroll: true }); b.scrollIntoView({ block: "center" }); } }, ["Back to the results"]));
     d.appendChild(el("p", { "class": "kind", text: word(x) + (x.g && !x.g.extra ? " · " + x.g.label : "") }));
     d.appendChild(el("h2", { text: x.label }));
     if (m.text) d.appendChild(el("p", { text: m.text }));
@@ -138,7 +141,6 @@
       if (m.via) row("Why it is here", m.via);
       if (m.url) row("Link", el("a", { href: m.url, rel: "noopener", text: "Open the paper" }));
       row("Reference", m.cite);
-      (m.differ || []).forEach(function (df) { row("The paper disagrees with itself", df.what + " (" + df.here + "; " + df.there + ")"); });
     } else if (x.kind === "idea") {
       row("Status", m.status || "ours, not tested");
       row("After a check", m.verdict === "holds" ? "the idea holds as first written" : m.verdict === "reworded" ? "the idea was reworded" : m.verdict);
@@ -175,7 +177,7 @@
         if (sameData(e)) bits.push(SAME);
         if (md.which) bits.push(md.which);
         if (md.strength) bits.push("strength: " + md.strength);
-        if (md.source) bits.push(md.source === "ours" ? "our reading" : "the authors' claim");
+        if (md.source || md.reason) bits.push(whose(md));
         if (md.cannotShow) bits.push("cannot show: " + md.cannotShow);
         if (md.checked) bits.push(CHECKED[md.checked] || md.checked);
         return el("li", {}, [go(o, o.label, o.kind !== "finding" ? "(" + kindWord(o) + ")" : ""), md.reason || bits.length ? el("span", { "class": "why", text: [md.reason, bits.join(", ")].filter(Boolean).join(" — ") }) : null]);
@@ -191,7 +193,7 @@
     ["about", "measures", "uses-method", "studied-in"].forEach(function (rel) { mine[rel] = linksOf(f, rel, true); });
     mine.about.forEach(function (c) {
       var main = c === f.mainConcept;
-      linksOf(c, "about", false).forEach(function (o) { add(o, main && o.mainConcept === c ? 3 : 1, (main && o.mainConcept === c ? "same main idea: " : "also about ") + c.label); });
+      linksOf(c, "about", false).forEach(function (o) { add(o, main && o.mainConcept === c ? 3 : 1, (main && o.mainConcept === c ? "same main subject: " : "also about ") + c.label); });
     });
     mine.measures.forEach(function (ms) { linksOf(ms, "measures", false).forEach(function (o) { add(o, 2, "same measure: " + ms.label); }); });
     mine["uses-method"].forEach(function (mt) { linksOf(mt, "uses-method", false).forEach(function (o) { add(o, 1, "same method: " + mt.label); }); });
@@ -296,7 +298,7 @@
         el("p", { "class": "how", text: kindOf(ch) + " (" + ch.edges.length + (ch.edges.length === 1 ? " step)" : " steps)") }),
         el("button", { type: "button", "class": "sg-chip", "aria-pressed": String(ci === chainOn), on: function () { chainOn = ci; lightUp(true); connectBox(); } }, [ci === chainOn ? "Lit up in the cubes" : "Light it up in the cubes"]),
         el("ol", { "class": "steps" }, ch.edges.map(function (e) {
-          return el("li", {}, [go(e.a), " " + say(e) + " ", go(e.b), e.md.reason ? el("span", { "class": "why", text: e.md.reason + (e.md.source ? " (" + (e.md.source === "ours" ? "our reading" : "the authors' claim") + ")" : "") }) : null]);
+          return el("li", {}, [go(e.a), " " + say(e) + " ", go(e.b), e.md.reason ? el("span", { "class": "why", text: e.md.reason + " (" + whose(e.md) + ")" }) : null]);
         }))]);
     };
     if (real.length) {
@@ -348,16 +350,18 @@
     });
     box.appendChild(el("div", { "class": "scroll", tabindex: "0", role: "region", "aria-label": "The gaps grid, which scrolls sideways" }, [el("table", { "class": "grid" }, [el("thead", {}, [head]), el("tbody", {}, body)])]));
     var noted = N.filter(function (n) { return n.kind === "gap"; });
-    if (noted.length) { box.appendChild(el("h3", { text: "Gaps we noted while reading" })); box.appendChild(el("ul", { "class": "links" }, noted.map(function (n) { return el("li", {}, [go(n, n.label), el("span", { "class": "why", text: n.m.text || "" })]); }))); }
+    if (noted.length) { box.appendChild(el("h3", { text: "Where these " + readPapers().length + " papers had no finding (worked out by a program)" })); box.appendChild(el("ul", { "class": "links" }, noted.map(function (n) { return el("li", {}, [go(n, n.label), el("span", { "class": "why", text: n.m.text || "" })]); }))); }
   }
 
   function trust() {   // how far to trust it, in numbers from the file itself
     var c = G3.meta().checked || {}, t = $("trustfacts"); t.textContent = "";
     var li = function (s) { t.appendChild(el("li", { text: s })); };
-    li("AI agents read the papers and wrote every finding, in our own words.");
+    li("Every finding is in our own words, not the authors'.");
     if (c.findings) li("A second AI agent checked " + (c.byAgent || 0) + " of the " + c.findings + " findings against the paper. It found " + (c.errors || "an unknown number") + " wrong (a wrong number, group, direction or claim) and " + (c.smallSlips || 0) + " with small slips. All were fixed, but a check like this does not catch everything.");
-    li(c.byPerson ? c.byPerson + " findings have been checked by a person." : "No person has checked the findings yet.");
-    li("How strong a finding is, is our judgement, not the authors'. Read the paper before relying on a finding.");
+    if (c.byPerson) li(c.byPerson + " findings have been checked by a person.");   // that no person has is said once, just above
+    li("Each finding says whether a second agent or a person has checked it against the paper.");
+    li("How strong a finding is, is our judgement, not the authors'. Follow the link to the paper before relying on a finding.");
+    li("A topic with few findings, or an empty one, means we found little, not that nothing has been studied.");
     var rounds = Array.isArray(G3.meta().trust) ? G3.meta().trust : TRUST;   // the data's own wording when it has it
     rounds.forEach(function (r) {
       var item = el("li", {}, [el("b", { text: r.head + (r.text ? ": " : "") }), document.createTextNode(r.text || "")]);
@@ -394,10 +398,10 @@
       f.appendChild(el("h2", { text: "Topics" }));
       f.appendChild(el("div", { "class": "cards" }, G.filter(function (g) { return !g.extra; }).map(function (g) {
         var ideas = g.items.filter(function (n) { return n.kind === "concept"; }).map(function (n) { return n.label; });
-        var lit = matches ? g.items.filter(function (n) { return matches.indexOf(n) >= 0; }).length : 0;
+        var lit = matches ? g.items.filter(function (n) { return litSet.has(n); }).length : 0;
         return el("div", { "class": "card" + (g === sel ? " on" : "") }, [
           el("button", { type: "button", "class": "topicbtn", "data-id": g.id, on: function () { choose(g); } }, [g.label]),
-          el("p", { "class": "small", text: count(g) + (lit ? ", " + lit + " match the search" : "") + (ideas.length ? ". Ideas: " + ideas.slice(0, 4).join(", ") + (ideas.length > 4 ? ", and more" : "") : "") })]);
+          el("p", { "class": "small", text: count(g) + (lit ? ", " + lit + " match the search" : "") + (ideas.length ? ". Subjects: " + ideas.slice(0, 4).join(", ") + (ideas.length > 4 ? ", and more" : "") : "") })]);
       })));
       return;
     }
@@ -413,7 +417,7 @@
       var rest = head ? list.filter(function (n) { return n !== head; }) : list;
       cards.push(el("div", { "class": "card" + (list.indexOf(sel) >= 0 ? " on" : "") }, [
         el("h3", {}, [head ? go(head, head.label) : (WORD[k] || k) + "s"]),
-        el("ul", {}, rest.map(function (n) { return el("li", {}, [go(n, n.label, n.kind === "finding" ? [n.m.strength, n.m.year, matches && matches.indexOf(n) >= 0 ? "matches" : ""].filter(Boolean).join(", ") : "")]); }))]));
+        el("ul", {}, rest.map(function (n) { return el("li", {}, [go(n, n.label, n.kind === "finding" ? [n.m.strength, n.m.year, litSet && litSet.has(n) ? "matches" : ""].filter(Boolean).join(", ") : "")]); }))]));
     });
     f.appendChild(el("div", { "class": "cards" }, cards));
   }
@@ -431,44 +435,459 @@
     document.querySelectorAll("#list .go, #results .go").forEach(function (b) { if (b.dataset.id === idOf(sel)) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
   }
 
-  /* ---------- search with filters ---------- */
-  var hay = new Map(), FIL = ["topic", "method", "people", "language", "from", "to", "strength", "nmin", "read"];
-  function filters() { var f = {}; FIL.forEach(function (k) { var v = $("f-" + k).value.trim(); if (/^(from|to|nmin)$/.test(k)) v = v.replace(/\D/g, ""); if (v) f[k] = v; }); return f; }   // number boxes are text boxes with a number keypad: keep only the digits
-  function clearFilters() { FIL.forEach(function (k) { $("f-" + k).value = ""; }); }
-  function setFilters(f) { clearFilters(); Object.keys(f).forEach(function (k) { $("f-" + k).value = f[k]; }); $("filters").open = true; search(); $("q").scrollIntoView({ block: "start" }); }
-  function fill() {   // the choices in each filter, from the data
-    var opt = function (id, items) { var s = $("f-" + id); items.forEach(function (it) { s.appendChild(el("option", { value: it[0], text: it[1] })); }); };
-    opt("topic", G.filter(function (g) { return !g.extra; }).map(function (g) { return [g.id, g.label]; }));
-    opt("method", N.filter(function (n) { return n.kind === "method"; }).map(function (n) { return [n.id, n.label]; }));
-    opt("people", N.filter(function (n) { return n.kind === "people"; }).map(function (n) { return [n.id, n.label]; }));
-    var langs = {}; N.forEach(function (n) { if (n.kind === "finding" && n.m.language) langs[n.m.language] = 1; });
-    opt("language", Object.keys(langs).sort().map(function (l) { return [l, l]; }));
+  /* ---------- the search: its rules (graph.py in the reading-research-graph skill holds a copy, and check_page.py
+     fails if the two differ) ---------- */
+  var RULES = {
+    // Words that mean nearly the same. A word with "?" in front starts the group when asked for, but is not looked for
+    // on behalf of the others.
+    same: [["font", "typeface"], ["text to speech", "tts", "?read aloud", "voice", "listening", "audio", "narration"], ["skim", "scan"],
+      ["swapped", "transposed", "transposition", "switched"], ["highlight", "marks", "emphasis"], ["bold", "boldface"], ["bionic", "bold first letters", "bold starts"],
+      ["dyslexia", "dyslexic", "reading difficulties", "reading disability"], ["adhd", "attention deficit"], ["child", "kid", "pupil"], ["adult", "grown up"],
+      ["student", "undergraduate"], ["miss", "overlook", "unnoticed", "not notice", "fail to notice"], ["repeated", "repetition", "doubled", "duplicate"],
+      ["omitted", "omission", "left out"], ["ai", "artificial intelligence", "language model", "chatbot", "llm", "chatgpt", "gpt"], ["comprehension", "understanding"],
+      ["negation", "negative", "negated"], ["double negation", "double negative", "two nots", "two negations"], ["misspelling", "misspelled", "typo", "spelling mistake", "spelling error", "spelling slip"],
+      ["mistake", "error", "slip"], ["proofread", "spot the mistake", "find mistakes"], ["colour", "color"], ["overlay", "colour filter", "coloured filter", "tinted", "blue filter"],
+      ["reread", "re read", "look back", "regression"], ["eye tracking", "eye tracker", "eyetracking", "eye movement", "gaze"], ["skipping", "skipped over"], ["summary", "summarise", "summarize"],
+      ["medicine", "medication", "drug"], ["mind wandering", "daydream", "zoning out"], ["phone", "mobile", "smartphone"], ["spelling checker", "spell check", "spellcheck", "autocorrect"],
+      ["second language", "non native", "bilingual", "foreign language"], ["easy read", "plain language", "plain english"], ["reading speed", "reading rate", "reading time", "words per minute"]],
+    small: "a an the of for in on to and or is are was were be been do does did can could should how what which who whose why when where with about by from this that it its there their if as at than any some help helps",   // left out of a search unless quoted
+    common: "people person reader readers study studies research paper word words text texts",   // in almost everything: they change the order, never the count
+    // Tags, worked out from fields the data already has. A tag is on when any one part fits.
+    tags: [
+      { id: "dyslexia", label: "Dyslexia", condition: ["dyslexia", "both"] },
+      { id: "adhd", label: "ADHD", condition: ["adhd", "both"] },
+      { id: "children", label: "Children", age: ["children"] },
+      { id: "marks", label: "Marks and highlighting", concept: ["c-text-emphasis", "c-reader-highlighting", "c-highlight-limit", "c-bionic-reading", "c-colour-coding"] },
+      { id: "missed", label: "Missed words", concept: ["c-missed-mistakes", "c-forced-fixation", "c-word-skipping"] },
+      { id: "noeffect", label: "Found no clear effect", noEffect: true },
+      { id: "disagree", label: "Studies disagree", disagree: true },
+      { id: "adults", label: "Adults", age: ["adults"] },
+      { id: "eye", label: "Eye tracking", method: ["m-eye-tracking", "m-webcam-eye-tracking", "m-gaze-contingent-display"] },
+      { id: "fonts", label: "Fonts", concept: ["c-fonts", "c-font-size", "c-dyslexia-simulation"] },
+      { id: "listening", label: "Listening", concept: ["c-text-to-speech", "c-pictures-and-voice"] },
+      { id: "skimming", label: "Skimming", concept: ["c-skimming", "c-word-fading"] },
+      { id: "swapped", label: "Swapped words or letters", concept: ["c-transposed-words", "c-letter-position"] },
+      { id: "ai", label: "AI answers and tools", concept: ["c-ai-reliance", "c-ai-reliance-interventions", "c-ai-reading-tools"] },
+      { id: "models", label: "AI models, not people", age: ["not a person"] },
+      { id: "opendata", label: "Has open data", data: ["open"] }],
+    // "Found no clear effect": the finding's own short name says so, or its strength is "none" and its sentence says so
+    noEffectName: "\\bno (clear |reliable |extra |instant |real |overall |detectable |measurable |group |word-class |significant |cue |tested |sign of )*(difference|effect|gain|change|benefit|advantage|help|link|improvement|spill-over|gap|gaps)|\\bno (faster|better|font type helped|sign the)|made no|did not (?!match|repeat)|not (significant|improved)|neither|same (reading )?(speed|scores|understanding)|unchanged|changed nothing",
+    noEffectText: "no (clear |reliable |significant |detectable |measurable |group )*(difference|effect|benefit|gain)|did not (differ|change|reach|make)|not (statistically |reliably )?(significant|different)|made no|about (equally|the same)|not reliable|gave the same",
+    // How a study was done: by its methods, or by the words in its description. A study can be in more than one.
+    design: [
+      { id: "review", label: "Review of earlier studies", method: ["m-literature-review", "m-meta-analysis"] },
+      { id: "training", label: "Training study", method: ["m-training-study"] },
+      { id: "model", label: "Test of an AI model or program", method: ["m-model-benchmark", "m-model-probing", "m-machine-learning", "m-program-test"] },
+      { id: "within", label: "Each person tried every version", words: "within[- ](subject|person|participant)|repeated measures" },
+      { id: "between", label: "Groups of people compared", words: "between[- ](subject|group|person|participant)|group comparison|\\bgroups?\\b.{0,20}\\b(vs|versus|x)\\b" },
+      { id: "chance", label: "People put into groups by chance", words: "random(ly)? (assign|allocat|put|placed|split)|assigned at random|randomi[sz]ed (controlled )?(trial|experiment|study)" },
+      { id: "survey", label: "Questions or interviews", words: "survey|questionnaire|interview|self-report" },
+      { id: "records", label: "Collected texts or records", method: ["m-corpus-analysis", "m-usage-logs"], words: "corpus|natural reading" }],
+    languages: ["English", "Spanish", "French", "Hebrew", "Italian", "Danish", "German", "Swedish", "Dutch", "Chinese", "Croatian", "Portuguese", "Polish", "Czech", "Russian"],
+    copies: "\\bCC[- ]?(BY|0)|creative commons|apache license|\\bMIT\\b"
+  };
+  var SMALL = {}, COMMON = {}, LIKE = {};   // LIKE: first word of a term -> the terms that start with it, longest first
+
+  function plain(s) { s = String(s); return (/[^\x00-\x7f]/.test(s) ? s.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : s).toLowerCase().replace(/[\u2018\u2019`\u00b4]/g, "'").replace(/([a-z])'(?=[a-z])/g, "$1"); }
+  var stems = new Map(), shown = new Map();   // word -> its stem, and stem -> a word to show for it
+  function stem(w) {   // one form for highlight, highlights, highlighted and highlighting. Plain rules, not a dictionary
+    var s = stems.get(w); if (s !== undefined) return s;
+    s = w === "children" ? "child" : w === "analyses" ? "analysis" : w;
+    if (s.length > 3 && !/\d/.test(s)) {
+      if (/ies$/.test(s) && s.length > 4) s = s.slice(0, -3) + "y"; else if (/(ss|sh|ch|x|zz)es$/.test(s)) s = s.slice(0, -2); else if (/s$/.test(s) && !/(ss|us|is)$/.test(s)) s = s.slice(0, -1);
+      var cut = /ied$/.test(s) && s.length > 4 ? -1 : /eed$/.test(s) ? 0 : /ed$/.test(s) ? 2 : /ing$/.test(s) ? 3 : 0;
+      if (cut === -1) s = s.slice(0, -3) + "y";
+      else if (cut) {
+        var r = s.slice(0, -cut);
+        if (r.length >= 3 && /[aeiouy]/.test(r)) {
+          if (r.length > 3 && /([^aeiouylsz])\1$/.test(r)) r = r.slice(0, -1);
+          else if (r.length === 3 && /^[^aeiou][aeiouy][^aeiouwxy]$/.test(r)) r += "e";
+          s = r;
+        }
+      }
+      if (s.length > 4 && /e$/.test(s)) s = s.slice(0, -1);
+    }
+    stems.set(w, s); return s;
   }
-  function search() {
-    var q = $("q").value.trim().toLowerCase(), f = filters(), r = $("results"), out = $("found"); r.textContent = "";
-    var any = Object.keys(f).length;
-    if (q.length < 2 && !any) { matches = null; out.textContent = ""; $("filtercount").textContent = ""; lightUp(); render(); return; }
-    var terms = q.length >= 2 ? q.split(/\s+/) : [];
-    var pool = any ? N.filter(function (n) { return n.kind === "finding" || (f.read && n.kind === "paper" && Object.keys(f).length === 1); }) : G.concat(N);
-    matches = pool.filter(function (x) {
-      var h = hay.get(x); if (!terms.every(function (t) { return h.indexOf(t) >= 0; })) return false;
-      if (x.kind !== "finding") return x.kind !== "paper" || !f.read || x.m.read === f.read;
-      var m = x.m, p = paperOf(x);
-      if (f.topic && x.g.id !== f.topic) return false;
-      if (f.method && linksOf(x, "uses-method", true).every(function (o) { return o.id !== f.method; })) return false;
-      if (f.people && linksOf(x, "studied-in", true).every(function (o) { return o.id !== f.people; })) return false;
-      if (f.language && m.language !== f.language) return false;
-      if (f.from && !(m.year >= +f.from)) return false;
-      if (f.to && !(m.year <= +f.to)) return false;
-      if (f.strength && m.strength !== f.strength) return false;
-      if (f.nmin && (isModel(x) || !(m.n >= +f.nmin))) return false;
-      if (f.read && (!p || p.m.read !== f.read)) return false;
-      return true;
+  function words(s) { return plain(s).match(/[a-z0-9]+/g) || []; }
+  function stemsOf(s) { return words(s).map(function (w) { var t = stem(w), old = shown.get(t); if (old === undefined || w.length < old.length) shown.set(t, w); return t; }); }
+  RULES.same.forEach(function (g, i) { g.forEach(function (t) { var s = stemsOf(t); (LIKE[s[0]] = LIKE[s[0]] || []).push({ s: s, g: i, text: t.replace("?", "") }); }); });
+  Object.keys(LIKE).forEach(function (k) { LIKE[k].sort(function (a, b) { return b.s.length - a.s.length; }); });
+  RULES.small.split(" ").forEach(function (w) { SMALL[w] = 1; }); RULES.common.split(" ").forEach(function (w) { COMMON[w] = 1; });
+
+  /* The index: for each box, its main fields with a weight each, and its small print (who took part in words, how it was
+     done, limits, numbers). The small print is apart because a word there can mean the opposite: "dyslexia was not asked about". */
+  var DOCS = [], CORE = new Map(), FINE = new Map(), coreDone = 0, fineDone = 0, NOBODY = /\([^)]*\)|\bwithout .*$|, no condition$/g;
+  function put(map, i, fields) {
+    var got = new Map();
+    fields.forEach(function (f) { new Set(f[0]).forEach(function (s) { var g = got.get(s); if (!g) got.set(s, [f[1], f[1]]); else { g[0] = Math.max(g[0], f[1]); g[1] += f[1]; } }); });
+    got.forEach(function (g, s) { var p = map.get(s); if (!p) map.set(s, p = { d: [], w: [] }); p.d.push(i); p.w.push(g[0] + 0.25 * (g[1] - g[0])); });
+  }
+  function slug(n) { return n.id.replace(/^[a-z]+-/, "").replace(/-/g, " "); }   // an id often holds the technical name: "parafoveal preview"
+  function buildDocs() { DOCS = N.concat(G).map(function (n, i) { return { n: n, i: i, f: [], fine: "", finding: n.kind === "finding" }; }); DOCS.forEach(facetsOf); }
+  // Reading every word takes a while on a phone, so it is done in small steps once the page is up: the main fields first,
+  // then the small print. A search that comes sooner finishes only what it needs.
+  function indexCore(ms) { var t = performance.now(); while (coreDone < DOCS.length && (!ms || performance.now() - t < ms)) indexDoc(DOCS[coreDone++]); return coreDone === DOCS.length; }
+  function indexFine(ms) { var t = performance.now(); indexCore(ms); while (coreDone === DOCS.length && fineDone < DOCS.length && (!ms || performance.now() - t < ms)) fineDoc(DOCS[fineDone++]); return fineDone === DOCS.length; }
+  function indexQuietly() { if (!indexFine(30)) setTimeout(indexQuietly, 10); else if (found && found.waiting) { found.waiting = false; found.extra = extraOf(found); notes(); quotes(); } }
+  var pieces = new Map();   // names of subjects, methods and papers come back again and again: read each once
+  function read(v) { v = String(v); if (v.length > 400) return stemsOf(v); var s = pieces.get(v); if (!s) pieces.set(v, s = stemsOf(v)); return s; }
+  function indexDoc(d) {
+    var n = d.n, m = n.m || {}, F = [], p = d.finding ? paperOf(n) : null;
+    var add = function (v, w) { if (v == null || v === "") return; var s = read(v); if (s.length) F.push([s, w]); };
+    if (d.finding) {
+      var about = linksOf(n, "about", true), meas = Array.from(new Set(linksOf(n, "measures", true))), how = linksOf(n, "uses-method", true);
+      add(n.label, 8); add(m.text, 5); if (n.mainConcept) add(n.mainConcept.label, 6);
+      about.forEach(function (c) { if (c !== n.mainConcept) add(c.label, 4); });
+      linksOf(n, "studied-in", true).forEach(function (g) { add(g.label.replace(NOBODY, ""), 4); });   // "Children without dyslexia" must not answer to "dyslexia"
+      how.forEach(function (x) { add(x.label, 3); }); meas.forEach(function (x) { add(x.label, 2); });
+      about.concat(how, meas).forEach(function (x) { add(slug(x), 2); });
+      add(n.g && n.g.label, 2); add(m.language, 3);
+      if (p) { add(p.label, 6); add(p.m.title, 3); add(p.m.authors, 3); }
+    } else {
+      add(n.label, 8); add(m.text, 5); add(m.title, 5); add(m.authors, 5); add(m.year, 5); add(n.g && n.g.label, 2);
+      if (n.kind === "group") add("topic", 2); else { add(slug(n), 2); add(word(n), 2); }
+    }
+    put(CORE, d.i, F); d.f = F.map(function (f) { return [" " + f[0].join(" ") + " ", f[1]]; });
+  }
+  function fineDoc(d) {
+    var n = d.n, m = n.m, p = d.finding ? paperOf(n) : null; if (n.kind === "group") return;
+    var s = stemsOf([m.who, m.n, m.design, m.limits, m.numbers, m.section, m.checkNote, m.shortestFixation, m.skipping, m.comprehension, m.groups, m.terms, m.licence, m.language, m.venue, m.via, m.toTest, m.guess, m.needs, m.readNote, m.dataNote, p && p.m.venue].filter(function (v) { return v != null && v !== ""; }).join(" | "));
+    d.fine = " " + s.join(" ") + " "; put(FINE, d.i, [[s, 0.5]]);
+  }
+
+  /* what the filters and tags know about each finding */
+  var RX = { copies: new RegExp(RULES.copies, "i"), name: new RegExp(RULES.noEffectName, "i"), text: new RegExp(RULES.noEffectText, "i") }; RULES.design.forEach(function (d) { if (d.words) RX[d.id] = new RegExp(d.words, "i"); });
+  var DIMS = ["topic", "method", "people", "language", "strength", "read", "design", "age", "measure", "data", "against", "checked"], LIMS = ["from", "to", "nmin"], FIL = DIMS.concat(LIMS);
+  function facetsOf(d) {
+    var n = d.n, m = n.m; if (!d.finding) return;
+    var ids = function (rel) { return Array.from(new Set(linksOf(n, rel, true).map(idOf))); }, p = paperOf(n), people = linksOf(n, "studied-in", true), how = ids("uses-method"), about = ids("about");
+    var any = function (a, b) { return !!b && a.some(function (x) { return b.indexOf(x) >= 0; }); };
+    var sets = p ? p.links.filter(function (e) { return (e.rel === "has-data" || e.rel === "uses-data") && e.a === p; }).map(function (e) { return e.b.m; }) : [], data = [];
+    if (p && p.m.data === "public" || sets.some(function (s) { return s.access === "open"; })) data.push("open");
+    if (sets.some(function (s) { return s.access === "open" && RX.copies.test(s.licence || ""); })) data.push("copies");
+    if (!data.length && (p && p.m.data === "on request" || sets.some(function (s) { return s.access === "on request"; }))) data.push("request");
+    if (!data.length) data.push("none");
+    var ages = Array.from(new Set(people.map(function (g) { return g.m.age; }).filter(Boolean))), cond = people.map(function (g) { return g.m.condition; });
+    var clash = n.links.some(function (e) { return (e.rel === "goes-against" || e.rel === "fails-to-repeat") && !sameData(e); });
+    var lang = RULES.languages.filter(function (l) { return (m.language || "").indexOf(l) >= 0; });
+    var design = RULES.design.filter(function (r) { return any(how, r.method) || r.words && RX[r.id].test(m.design || ""); }).map(function (r) { return r.id; });
+    d.v = { topic: n.g ? [n.g.id] : [], method: how, people: ids("studied-in"), language: (lang.length ? lang : ["other"]).concat(m.language && lang.indexOf(m.language) < 0 ? [m.language] : []), strength: [m.strength || ""], read: [p ? p.m.read : ""],
+      design: design.length ? design : ["other"], age: ages, measure: ids("measures"), data: data, against: [clash ? "yes" : "no"], checked: [m.checked || "no"] };
+    var none = RX.name.test(n.label) || m.strength === "none" && RX.text.test(m.text || "");
+    d.t = RULES.tags.filter(function (t) { return any(about, t.concept) || any(how, t.method) || any(cond, t.condition) || any(ages, t.age) || any(data, t.data) || t.noEffect && none || t.disagree && clash; }).map(idOf);
+    d.people = isModel(n) ? 0 : m.n || 0; d.year = m.year || 0;
+    d.even = ({ strong: 0.6, some: 0.3 }[m.strength] || 0) + Math.log10(1 + d.people) / 10;   // settles a tie: stronger, then more people
+  }
+
+  /* one search box's words, as a list of parts: each has the other ways to say it, and where it stands in the box */
+  function slips(a, b, most) {   // how many typing slips apart two words are (a letter added, dropped, changed or swapped with the next)
+    if (Math.abs(a.length - b.length) > most) return 99;
+    var p2 = null, p = [], i, j; for (j = 0; j <= b.length; j++) p.push(j);
+    for (i = 1; i <= a.length; i++) {
+      var c = [i], best = i;
+      for (j = 1; j <= b.length; j++) {
+        var v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+        c.push(v); if (v < best) best = v;
+      }
+      if (best > most) return 99; p2 = p; p = c;
+    }
+    return p[b.length];
+  }
+  function inData(s) { if (CORE.has(s)) return true; indexFine(); return FINE.has(s); }
+  function many(s) { var p = CORE.get(s); return p ? p.d.length : 0; }
+  function near(w, least) {
+    if (!least) indexFine();   // the closest word in the data (in at least so many boxes), or null
+    var s = stem(w), most = least ? 1 : w.length >= 8 ? 2 : w.length >= 4 && !/\d/.test(w) ? 1 : 0, best = null, bd = 99, bn = -1;
+    if (!most) return null;
+    // the first letters must agree, give or take one: it keeps this quick on a phone
+    var look = function (t, n) { if (t.length < 3 || t[0] !== s[0] && t[0] !== s[1] && t[1] !== s[0] || /\d/.test(t) || least && (n < least || t === s)) return; var x = slips(s, t, most); if (x < bd || x === bd && (n > bn || n === bn && t < best)) { best = t; bd = x; bn = n; } };
+    CORE.forEach(function (p, t) { look(t, p.d.length); }); FINE.forEach(function (p, t) { if (!CORE.has(t)) look(t, 0); }); Object.keys(LIKE).forEach(function (t) { if (!inData(t)) look(t, 0); });
+    return bd <= most ? best : null;
+  }
+  function groupAt(list, i) {   // the longest term of a group of like words that starts at word i
+    var opts = LIKE[list[i].s] || [];
+    for (var k = 0; k < opts.length; k++) if (opts[k].s.every(function (s, j) { return list[i + j] && list[i + j].s === s; })) return opts[k];
+    return null;
+  }
+  function likeWords(hit, first) {   // the group's words, the asked-for one first at full weight
+    var alts = [{ s: hit.s, f: first }];
+    RULES.same[hit.g].forEach(function (t) { if (t[0] === "?") return; var s = stemsOf(t); if (s.join(" ") !== hit.s.join(" ")) alts.push({ s: s, f: 0.6 * first, like: t }); });
+    return alts;
+  }
+  function single(tok) {   // one word: as it is, or words that start with it, or the closest word
+    if (CORE.has(tok.s)) {   // a rare word one slip from a common one is probably a slip ("dislexia" is in one title): look for both
+      var rare = tok.s.length >= 6 && !/\d/.test(tok.s) && many(tok.s) <= 2 && near(tok.w, 20), alts = [{ s: [tok.s], f: 1 }];
+      if (!rare) return { alts: alts }; var h = groupAt([{ s: rare }], 0);
+      return { alts: alts.concat(h ? likeWords(h, 0.8) : [{ s: [rare], f: 0.8 }]), both: shown.get(rare) || rare };
+    }
+    var starts = [], w = tok.w;
+    if (w.length >= 3) CORE.forEach(function (p, t) { if (t.indexOf(w) === 0 || t.indexOf(tok.s) === 0 && tok.s.length >= 3) starts.push(t); });
+    if (starts.length) return { alts: starts.sort(function (a, b) { return a.length - b.length || (a < b ? -1 : 1); }).slice(0, 30).map(function (t) { return { s: [t], f: 0.7 }; }) };
+    if (inData(tok.s)) return { alts: [{ s: [tok.s], f: 1 }] };   // only in the small print
+    var c = near(w); if (!c) return { alts: [{ s: [tok.s], f: 1 }], unknown: true };
+    var g = groupAt([{ s: c }], 0); return { alts: g ? likeWords(g, 0.8) : [{ s: [c], f: 0.8 }], closest: shown.get(c) || c };
+  }
+  function joined(a, b) {   // two words the data writes as one: "open dyslexic" is "OpenDyslexic"
+    var s = b && a.w.length > 2 && b.w.length > 2 ? stem(a.w + b.w) : ""; return CORE.has(s) ? s : "";
+  }
+  function parse(q) {
+    indexCore();
+    var src = q.replace(/[\u201c\u201d\u201e]/g, '"'), re = /([-\u2212\u2013]?)"([^"]*)(?:"|$)|(\S+)/g, m, parts = [], run = [];
+    var flush = function () {   // plain words next to each other: like words first, then one at a time
+      for (var i = 0; i < run.length;) {
+        var g = groupAt(run, i), one = !g && joined(run[i], run[i + 1]), n = g ? g.s.length : one ? 2 : 1, a = run[i], z = run[i + n - 1], part = { from: a.from, to: z.to, text: q.slice(a.from, z.to), words: run.slice(i, i + n) };
+        if (g) part.alts = likeWords(g, 1);
+        else if (one) part.alts = [{ s: [one], f: 1 }, { s: [a.s, z.s], f: 1 }];
+        else if (SMALL[a.w]) part.small = true;
+        else { Object.assign(part, single(a)); if (COMMON[a.w]) part.common = true; if (a.last && a.w.length < 3 && part.unknown) part.small = true; }   // still being typed
+        parts.push(part); i += n;
+      }
+      run = [];
+    };
+    while ((m = re.exec(src))) {
+      var from = m.index, to = re.lastIndex, quoted = m[3] === undefined, t = quoted ? m[2] : m[3], minus = quoted ? !!m[1] : /^[-\u2212\u2013]./.test(t), ws = words(minus && !quoted ? t.slice(1) : t);
+      if (!ws.length) continue;
+      if (!quoted && !minus) { ws.forEach(function (w) { run.push({ w: w, s: stem(w), from: from, to: to, last: to === q.length }); }); continue; }
+      flush();
+      var list = ws.map(function (w) { return { w: w, s: stem(w) }; }), g = !quoted && groupAt(list, 0);
+      parts.push({ from: from, to: to, text: q.slice(from, to), words: list, minus: minus, quoted: quoted, alts: g && g.s.length === list.length ? likeWords(g, 1) : quoted || list.length > 1 ? [{ s: list.map(function (x) { return x.s; }), f: 1 }] : single(list[0]).alts });
+    }
+    flush();
+    var need = parts.filter(function (p) { return !p.small && !p.common && !p.minus; });
+    if (!need.length && !parts.some(function (p) { return p.minus; })) parts.forEach(function (p) { if (p.small && p.words[0].w.length > 1 || p.common) { p.small = p.common = false; if (!p.alts) p.alts = [{ s: [p.words[0].s], f: 1 }]; } });   // only small words: then they count
+    return parts.filter(function (p) { return !p.small; });
+  }
+  function weigh(part, fine) {   // how well each box fits one part: 0 is not at all
+    var out = new Float64Array(DOCS.length);
+    var one = function (map, s, f) {
+      var lists = s.map(function (x) { return map.get(x); }); if (lists.some(function (l) { return !l; })) return;
+      if (s.length === 1) { lists[0].d.forEach(function (i, k) { var v = lists[0].w[k] * f; if (v > out[i]) out[i] = v; }); return; }
+      var least = lists.reduce(function (a, b) { return b.d.length < a.d.length ? b : a; }), find = " " + s.join(" ") + " ";
+      least.d.forEach(function (i) {
+        var d = DOCS[i], top = 0, sum = 0;
+        if (map === FINE) { if (d.fine.indexOf(find) >= 0) top = sum = 0.5; } else d.f.forEach(function (x) { if (x[0].indexOf(find) >= 0) { top = Math.max(top, x[1]); sum += x[1]; } });
+        var v = (top + 0.25 * (sum - top)) * f; if (v > out[i]) out[i] = v;
+      });
+    };
+    part.alts.forEach(function (a) { one(CORE, a.s, a.f); });
+    if (fine) { var got = out.slice(); part.alts.forEach(function (a) { one(FINE, a.s, a.f); }); got.forEach(function (v, i) { if (v) out[i] = v; }); }
+    return out;
+  }
+  function blocks(d, st) {   // which chosen filters and tags this finding does not fit
+    var out = [];
+    DIMS.forEach(function (k) { if (st.f[k] && d.v[k].indexOf(st.f[k]) < 0) out.push("f-" + k); });
+    if (st.f.from && !(d.year >= +st.f.from)) out.push("f-from"); if (st.f.to && !(d.year <= +st.f.to)) out.push("f-to"); if (st.f.nmin && !(d.people >= +st.f.nmin && d.people)) out.push("f-nmin");
+    st.tags.forEach(function (t) { if (d.t.indexOf(t) < 0) out.push("t-" + t); });
+    return out;
+  }
+  // st: { q, f: {filter: value}, tags: [], sort, small }. Gives the findings in order, the other boxes, the counts for each
+  // choice, and for an empty answer, what each word or filter is keeping out.
+  function find(st) {
+    var parts = st.q.trim().length >= 2 ? parse(st.q) : [], nf = Object.keys(st.f).length, need = parts.filter(function (p) { return !p.common && !p.minus; }), minus = parts.filter(function (p) { return p.minus; });
+    var on = nf + st.tags.length > 0, all = !parts.length && !on, papers = st.f.read && nf === 1 && !st.tags.length;
+    var go = function (fine) {
+      var W = need.map(function (p) { return weigh(p, fine); }), X = minus.map(function (p) { return weigh(p, false); }), C = parts.filter(function (p) { return p.common; }).map(function (p) { return weigh(p, false); });
+      var close = []; for (var k = 0; k + 1 < parts.length; k++) if (!parts[k].minus && !parts[k + 1].minus) close.push(" " + parts[k].words.concat(parts[k + 1].words).map(function (x) { return x.s; }).join(" ") + " ");   // two words side by side in the box and in the finding
+      var R = { hits: [], others: [], count: {}, tags: {}, cause: {}, parts: parts, fine: fine };
+      var bump = function (o, x) { o[x] = (o[x] || 0) + 1; };
+      DOCS.forEach(function (d) {
+        var no = []; W.forEach(function (w, i) { if (!w[d.i]) no.push(need[i]); }); X.forEach(function (x, i) { if (x[d.i]) no.push(minus[i]); });
+        if (!d.finding) {
+          if (no.length || all || on && !(papers && d.n.kind === "paper" && d.n.m.read === st.f.read)) return;
+        } else {
+          if (no.length > 1) return;
+          var b = blocks(d, st);
+          if (no.length + b.length === 1) bump(R.cause, no.length ? parts.indexOf(no[0]) : b[0]);
+          if (no.length) return;
+          DIMS.forEach(function (k) { if (!b.length || b.length === 1 && b[0] === "f-" + k) d.v[k].forEach(function (v) { bump(R.count, k + "=" + v); }); });
+          if (b.length) return;
+          d.t.forEach(function (t) { bump(R.tags, t); });
+        }
+        var s = 0; W.concat(C).forEach(function (w) { s += w[d.i]; });
+        close.forEach(function (c) { if (d.f.some(function (x) { return x[1] >= 5 && x[0].indexOf(c) >= 0; })) s += 3; });
+        (d.finding ? R.hits : R.others).push({ d: d, s: Math.round(s * 1000) / 1000 + (d.even || 0) });
+      });
+      return R;
+    };
+    if (st.small) indexFine();
+    var r = go(!!st.small && need.length > 0); r.st = st;
+    if (!r.fine && need.length) {
+      if (r.hits.length) { if (fineDone === DOCS.length) r.extra = extraOf(r); else r.waiting = true; }
+      else { indexFine(); var more = go(true); if (more.hits.length) { r = more; r.auto = true; } }
+    }
+    var by = { newest: function (x) { return x.d.year; }, people: function (x) { return x.d.people; }, strongest: function (x) { return ["none", "weak", "some", "strong"].indexOf(x.d.n.m.strength); } }[st.sort];
+    var order = function (a, b) { return b.s - a.s || a.d.i - b.d.i; };
+    r.hits.sort(function (a, b) { return by && by(b) - by(a) || order(a, b); }); r.others.sort(order);
+    return r;
+  }
+  function extraOf(r) {   // how many more findings have the words only in the small print
+    var W = [], X = []; r.parts.forEach(function (p) { if (p.minus) X.push(weigh(p, false)); else if (!p.common) W.push(weigh(p, true)); });
+    return DOCS.filter(function (d) { return d.finding && W.every(function (w) { return w[d.i]; }) && !X.some(function (x) { return x[d.i]; }) && !blocks(d, r.st).length; }).length - r.hits.length;
+  }
+  window.GraphSearch = { rules: RULES, ids: function (q, more) { return find(Object.assign({ q: q, f: {}, tags: [], sort: "best" }, more || {})).hits.map(function (h) { return h.d.n.id; }); }, notes: function (q) { return parse(q).map(function (p) { return p.closest || p.both || ""; }); } };   // for the checks
+
+  /* ---------- the search on the page: tags, filters, chips and results ---------- */
+  var tags = [], small = false, found = null, shownN = 0, PAGE = 20, NAMES = {}, plural = function (n, w) { return n + " " + w + (n === 1 ? "" : "s"); };
+  var LABEL = { topic: "Topic", method: "Method", people: "Group", language: "Language", strength: "How strong", read: "How much we read", design: "How it was done", age: "Age", measure: "Measured", data: "Data", against: "Goes against it", checked: "Checked", from: "From the year", to: "To the year", nmin: "People, at least" };
+  function filters() { var f = {}; FIL.forEach(function (k) { var v = $("f-" + k).value.trim(); if (LIMS.indexOf(k) >= 0) v = v.replace(/\D/g, ""); if (v) f[k] = v; }); return f; }   // number boxes are text boxes with a number keypad: keep only the digits
+  function clearFilters() { FIL.forEach(function (k) { $("f-" + k).value = ""; }); }
+  function clearAll() { clearFilters(); tags = []; small = false; $("q").value = ""; $("sort").value = "best"; }
+  function setFilters(f) { step(); clearAll(); Object.keys(f).forEach(function (k) { $("f-" + k).value = f[k]; }); search(); $("q").scrollIntoView({ block: "start" }); }
+  function tagName(id) { return RULES.tags.filter(function (t) { return t.id === id; })[0].label; }
+  function fill() {   // the choices in each filter, and the tags, from the data
+    var total = {}; DOCS.forEach(function (d) { if (d.finding) { DIMS.forEach(function (k) { d.v[k].forEach(function (v) { var x = k + "=" + v; total[x] = (total[x] || 0) + 1; }); }); d.t.forEach(function (t) { total["t=" + t] = (total["t=" + t] || 0) + 1; }); } });
+    var opt = function (id, items) { var s = $("f-" + id); items.forEach(function (it) { NAMES[id + "=" + it[0]] = it[1]; s.appendChild(el("option", { value: it[0], text: it[1] })); }); };
+    var boxes = function (kind) { return N.filter(function (n) { return n.kind === kind; }).map(function (n) { return [n.id, n.label]; }); };
+    var used = function (id, items) { return items.filter(function (it) { return total[id + "=" + it[0]]; }); };
+    opt("topic", G.filter(function (g) { return !g.extra; }).map(function (g) { return [g.id, g.label]; }));
+    opt("method", boxes("method")); opt("people", boxes("people"));
+    opt("language", used("language", RULES.languages.slice().sort().map(function (l) { return [l, l]; }).concat([["other", "Other or not stated"]])));
+    opt("strength", [["strong", "Strong"], ["some", "Some"], ["weak", "Weak"], ["none", "None"]]);
+    opt("read", [["full", "Read in full"], ["part", "Read in part"], ["summary", "Only the summary"], ["none", "Not read by us"]]);
+    opt("design", used("design", RULES.design.map(function (r) { return [r.id, r.label]; }).concat([["other", "We could not sort it"]])));
+    opt("age", used("age", [["children", "Children"], ["teens", "Teenagers"], ["adults", "Adults"], ["mixed", "Mixed ages"], ["not a person", "AI models, not people"]]));
+    opt("measure", used("measure", boxes("measure")).sort(function (a, b) { return a[1] < b[1] ? -1 : 1; }));
+    opt("data", used("data", [["open", "Open to everyone"], ["copies", "Open, and allows copies"], ["request", "On request"], ["none", "None that we know of"]]));
+    opt("against", [["yes", "Yes, something does"], ["no", "Nothing here does"]]);
+    opt("checked", [["agent", "By a second AI agent"], ["person", "By a person"], ["no", "Not checked yet"]]);
+    var row = $("tags"), n = 0;
+    RULES.tags.forEach(function (t) {
+      if (!total["t=" + t.id]) return;
+      row.appendChild(el("button", { type: "button", "class": "sg-chip" + (n >= 5 ? " later" : n >= 3 ? " wide" : ""), "data-tag": t.id, "aria-pressed": "false", on: function () { step(); toggleTag(t.id); } }, [t.label, el("small")])); n++;
     });
-    out.textContent = matches.length ? matches.length + " found" + (mode === "3d" ? ", lit up in the cubes" : "") + (matches.length > 25 ? ". The first 25 are listed here; the downloads can take them all." : ".") : "Nothing found. That means nothing in our data matches, not that no study exists.";
-    $("filtercount").textContent = any ? any + (any === 1 ? " filter on" : " filters on") : "";
-    matches.slice(0, 25).forEach(function (x) { r.appendChild(el("li", {}, [go(x, x.label, "(" + kindWord(x) + (x.g ? ", " + x.g.label : "") + ")")])); });
-    lightUp(); render();
+    $("moretags").hidden = n <= 3;
+  }
+  function toggleTag(id) { var i = tags.indexOf(id); if (i >= 0) tags.splice(i, 1); else tags.push(id); search(); }
+  function counts() {   // how many findings each tag and choice would leave
+    document.querySelectorAll("#tags [data-tag]").forEach(function (b) {
+      var n = found.tags[b.dataset.tag] || 0, on = tags.indexOf(b.dataset.tag) >= 0;
+      b.setAttribute("aria-pressed", String(on)); b.classList.toggle("none", !n); b.classList.toggle("keep", on); b.lastChild.textContent = n || "none";
+    });
+    if ($("filters").open) choices();
+  }
+  function choices() {   // only while the filters are open: there are a few hundred
+    DIMS.forEach(function (k) { Array.prototype.forEach.call($("f-" + k).options, function (o) { if (o.value) { var n = found.count[k + "=" + o.value] || 0, t = NAMES[k + "=" + o.value] + (n ? " (" + n + ")" : " (none)"); if (o.text !== t) o.text = t; } }); });
+    var n = found.read; if (n) Array.prototype.forEach.call($("f-read").options, function (o) { if (o.value && !found.count["read=" + o.value] && n[o.value]) o.text = NAMES["read=" + o.value] + " (" + plural(n[o.value], "paper") + ")"; });
+  }
+  function chips(f) {   // what is chosen, each with a way to take it off
+    var box = $("chosen"), had = box.contains(document.activeElement); box.textContent = "";
+    var chip = function (name, off) { box.appendChild(el("button", { type: "button", "class": "sg-chip", on: function () { step(); off(); search(); var b = $("chosen").querySelector("button"); (b && !$("chosen").hidden ? b : $("q")).focus({ preventScroll: true }); } }, [el("span", { "class": "sg-vh", text: "Take off: " }), name + " ", el("span", { "aria-hidden": "true", text: "✕" })])); };
+    tags.forEach(function (t) { chip(tagName(t), function () { tags = tags.filter(function (x) { return x !== t; }); }); });
+    Object.keys(f).forEach(function (k) { chip(LABEL[k] + ": " + (NAMES[k + "=" + f[k]] || f[k]), function () { $("f-" + k).value = ""; }); });
+    if (small) chip("Small print too", function () { small = false; });
+    box.hidden = !box.firstChild && !$("q").value.trim();
+    if (!box.hidden) box.appendChild(el("button", { type: "button", "class": "sg-btn", id: "clearall", on: function () { step(); clearAll(); search(); $("q").focus({ preventScroll: true }); } }, ["Clear all"]));
+    if (had && !box.contains(document.activeElement) && document.activeElement === document.body) $("q").focus({ preventScroll: true });
+  }
+  function searching() { return $("q").value.trim().length >= 2 || tags.length > 0 || Object.keys(filters()).length > 0; }
+  function search() {
+    var f = filters(), nf = Object.keys(f).length, on = searching(), out = $("found");
+    found = find({ q: $("q").value, f: f, tags: tags.slice(), sort: $("sort").value, small: small });
+    if (!found.read) { found.read = {}; N.forEach(function (n) { if (n.kind === "paper" && n.m.read) found.read[n.m.read] = (found.read[n.m.read] || 0) + 1; }); if (on && !(nf === 1 && f.read) || tags.length) found.read = null; }
+    document.body.classList.toggle("searching", on); $("hits").hidden = !on; $("tocubes").hidden = !on || !found.hits.length; $("sortbox").hidden = !on || found.hits.length < 2;
+    $("filtercount").textContent = nf ? "(" + nf + " on)" : "";
+    counts(); chips(f); $("results").textContent = ""; shownN = 0;
+    if (!on) { found.hits = []; matches = litSet = null; out.textContent = ""; $("close").textContent = ""; $("nothing").hidden = true; lightUp(); after(); return; }
+    matches = found.hits.concat(found.others).map(function (h) { return h.d.n; }); litSet = new Set(matches);
+    var n = found.hits.length, k = found.others.length;
+    var said = n ? "Found " + plural(n, "finding") + "." + (n > PAGE ? " Showing the first " + PAGE + "." : "") : k ? "Found no findings, but " + (k === 1 ? "1 other thing matches." : k + " other things match.") : "Nothing found.";
+    if (out.textContent !== said) out.textContent = said;
+    notes(); quotes(); nothing(f); more(); others(); lightUp(); after();
+  }
+  function after() { if (mode === "flat") flat(); mark(); save(); }   // the panel does not depend on the search, so it is left alone while typing
+  function notes() {   // in plain words: when it looked for something close, not only the words typed
+    var c = $("close"), P = found.parts, bits = []; c.textContent = "";
+    P.forEach(function (p) {
+      if (p.both) bits.push("“" + p.text + "” is rare here, so this looked for “" + p.both + "” too.");
+      if (p.closest) bits.push("Nothing here has “" + p.text + "”, so this looked for “" + p.closest + "”.");
+      else if (p.unknown && !p.common) bits.push("Nothing here has “" + p.text + "” or anything close to it.");
+    });
+    var like = []; P.forEach(function (p) { if (!p.minus) (p.alts || []).forEach(function (a) { if (a.like && a.s.every(function (s) { return CORE.has(s); })) like.push(a.like); }); });
+    if (like.length) bits.push("Also looked for words that mean nearly the same: " + like.slice(0, 4).join(", ") + (like.length > 4 ? " and more" : "") + ".");
+    var common = P.filter(function (p) { return p.common; }).map(function (p) { return "“" + p.text + "”"; }); if (common.length) bits.push(common.join(" and ") + (common.length > 1 ? " are" : " is") + " in almost everything, so " + (common.length > 1 ? "they only change" : "it only changes") + " the order.");
+    if (found.auto) bits.push("Only the small print has this: who took part, how it was done, the limits or the numbers. Read each one with care.");
+    c.textContent = bits.join(" ");
+    if (found.extra > 0 && !small) { c.appendChild(document.createTextNode(" ")); c.appendChild(el("button", { type: "button", "class": "go", on: function () { step(); small = true; search(); $("found").focus({ preventScroll: true }); } }, ["Look in the small print too (" + found.extra + " more)"])); }
+  }
+  function quotes() {   // words in quotes find only those words, so say what the same words find without them
+    var q = $("q").value, free = q.replace(/["\u201c\u201d\u201e]/g, ""); if (free === q || found.hits.length >= 10) return;
+    var n = find({ q: free, f: filters(), tags: tags, sort: "best" }).hits.length; if (n <= found.hits.length) return;
+    $("close").appendChild(document.createTextNode(" Quotes find only those very words. ")); $("close").appendChild(el("button", { type: "button", "class": "go", on: function () { step(); $("q").value = free; search(); $("found").focus({ preventScroll: true }); } }, ["Search without the quotes (" + plural(n, "finding") + ")"]));
+  }
+  function nothing(f) {   // an empty answer: which word or filter is the cause, and a way to take it out
+    var box = $("nothing"); box.textContent = ""; box.hidden = found.hits.length > 0; if (box.hidden) return;
+    var P = found.parts, c = found.cause, tries = [];
+    P.forEach(function (p, i) { if (c[i]) tries.push([c[i], (p.minus ? "Stop leaving out “" : "Take out “") + p.text.replace(/^[-\u2212\u2013]/, "") + "”", function () { var q = $("q").value; $("q").value = (q.slice(0, p.from) + " " + q.slice(p.to)).replace(/\s+/g, " ").trim(); }]); });
+    tags.forEach(function (t) { if (c["t-" + t]) tries.push([c["t-" + t], "Take off the tag “" + tagName(t) + "”", function () { tags = tags.filter(function (x) { return x !== t; }); }]); });
+    Object.keys(f).forEach(function (k) { if (c["f-" + k]) tries.push([c["f-" + k], "Take off “" + LABEL[k] + ": " + (NAMES[k + "=" + f[k]] || f[k]) + "”", function () { $("f-" + k).value = ""; }]); });
+    tries.sort(function (a, b) { return b[0] - a[0]; });
+    if (tries.length) box.appendChild(el("p", { text: tries.length === 1 ? "One thing is keeping the findings out:" : "Take out any one of these to see findings:" }));
+    else if (P.length + tags.length + Object.keys(f).length > 1) {
+      box.appendChild(el("p", { text: "No single word or filter is the cause: they don't fit together. Try fewer." }));
+      if (P.length && tags.length + Object.keys(f).length) tries.push([0, "Keep the words, take off the tags and filters", function () { tags = []; clearFilters(); }]);
+    } else box.appendChild(el("p", { text: "Try another word for the same thing, or a shorter one." }));
+    box.appendChild(el("div", { "class": "acts" }, tries.slice(0, 6).map(function (t) { return el("button", { type: "button", "class": "sg-btn", on: function () { step(); t[2](); search(); $("found").focus({ preventScroll: true }); } }, [t[1] + (t[0] ? " (" + plural(t[0], "finding") + ")" : "")]); })));
+    box.appendChild(el("p", { "class": "small", text: "None here means none in this file. It never means nobody has studied it: we read only some of the research." }));
+  }
+  function wordsIn(text) {   // the words in a text that the search matched, as [from, to] places
+    var re = /[\p{L}\p{M}\p{N}]+(?:['\u2019][\p{L}\p{M}]+)*/gu, m, at = [], out = [], alts = [];
+    while ((m = re.exec(text))) { var from = m.index, to = re.lastIndex; words(m[0]).forEach(function (w) { at.push([stem(w), from, to]); }); }
+    found.parts.forEach(function (p) { if (!p.minus) alts = alts.concat(p.alts); });
+    for (var i = 0; i < at.length; i++) alts.forEach(function (a) { if (a.s.every(function (s, j) { return at[i + j] && at[i + j][0] === s; })) out.push([at[i][1], at[i + a.s.length - 1][2]]); });
+    out.sort(function (a, b) { return a[0] - b[0] || b[1] - a[1]; });
+    return out.reduce(function (r, x) { var l = r[r.length - 1]; if (l && x[0] < l[1]) l[1] = Math.max(l[1], x[1]); else r.push(x); return r; }, []);
+  }
+  function marked(text) {   // the text with its matching words marked, as pieces for el()
+    var out = [], pos = 0; wordsIn(text).forEach(function (x) { if (x[0] > pos) out.push(text.slice(pos, x[0])); out.push(el("mark", { text: text.slice(x[0], x[1]) })); pos = x[1]; });
+    if (pos < text.length) out.push(text.slice(pos)); return out;
+  }
+  function elsewhere(n, seen) {   // where a word matched when it is not in the sentence shown
+    var out = [], m = n.m, p = paperOf(n), rest = found.parts.filter(function (x) { return !x.minus && !x.common; });
+    var has = function (part, text) { var t = " " + stemsOf(text || "").join(" ") + " "; return part.alts.some(function (a) { return t.indexOf(" " + a.s.join(" ") + " ") >= 0; }); };
+    rest.forEach(function (part) {
+      if (has(part, seen)) return;
+      var places = [["Subject", linksOf(n, "about", true)], ["Group", linksOf(n, "studied-in", true)], ["Method", linksOf(n, "uses-method", true)], ["Measured", linksOf(n, "measures", true)]];
+      for (var i = 0; i < places.length; i++) for (var j = 0; j < places[i][1].length; j++) { var o = places[i][1][j]; if (has(part, i === 1 ? o.label.replace(NOBODY, "") : o.label + " " + slug(o))) { out.push(places[i][0] + ": " + o.label); return; } }
+      if (has(part, m.language)) return out.push("Language: " + m.language);
+      if (p && has(part, p.m.title + " | " + p.m.authors)) return out.push("Paper: " + p.m.title);
+      if (has(part, n.g && n.g.label)) return out.push("Topic: " + n.g.label);
+      [["Who took part", m.who], ["How it was done", m.design], ["Limits", m.limits], ["Numbers", m.numbers], ["Check note", m.checkNote]].some(function (x) {
+        if (!has(part, x[1])) return false;
+        var w = wordsIn(x[1])[0], a = w ? Math.max(0, w[0] - 60) : 0, z = w ? Math.min(x[1].length, w[1] + 60) : 120;
+        out.push(x[0] + ": " + (a ? "…" : "") + x[1].slice(a, z) + (z < x[1].length ? "…" : "")); return true;
+      });
+    });
+    return out.filter(function (v, i, a) { return a.indexOf(v) === i; });
+  }
+  function result(n) {
+    var m = n.m, p = paperOf(n), d = DOCS[n.at], who = isModel(n) ? "AI models, not people" : m.n ? m.n + " people" : "Number of people not given";
+    var name = go(n); name.textContent = ""; marked(n.label).forEach(function (x) { name.appendChild(typeof x === "string" ? document.createTextNode(x) : x); });
+    name.addEventListener("click", step, true); name.addEventListener("click", showPanel);   // a step of its own, so Back closes it
+    var also = elsewhere(n, n.label + " | " + m.text + " | " + (p ? p.label : ""));
+    return el("li", {}, [el("h3", {}, [name]), el("p", {}, marked(m.text || "")),
+      el("p", { "class": "small" }, marked(p ? p.label : "").concat([" · " + who + " · Evidence: " + (m.strength || "not said") + " (our judgement)"])),
+      also.length ? el("p", { "class": "small" }, ["Also matches in "].concat(marked(also.join("; ")))) : null,
+      d.t.length ? el("div", { "class": "tags", role: "group", "aria-label": "Tags on this finding" }, d.t.map(function (t) {
+        return el("button", { type: "button", "class": "sg-chip", "aria-pressed": String(tags.indexOf(t) >= 0), on: function () { step(); toggleTag(t); $("found").focus({ preventScroll: true }); $("chosen").scrollIntoView({ block: "start" }); } }, [tagName(t)]);
+      })) : null]);
+  }
+  function more() {   // the next 20
+    var r = $("results"), next = found.hits.slice(shownN, shownN + PAGE); next.forEach(function (h) { r.appendChild(result(h.d.n)); }); shownN += next.length;
+    var left = found.hits.length - shownN; $("more").hidden = !left; $("more").textContent = "Show " + Math.min(PAGE, left) + " more (" + left + " left)";
+    return r.children[shownN - next.length];
+  }
+  function others() {   // topics, papers, gaps and the rest, apart from the findings
+    var o = $("others"), n = found.others.length, ul = o.querySelector("ul"); ul.textContent = ""; o.hidden = !n; o.open = n > 0 && !found.hits.length; if (!n) return;
+    o.querySelector("summary").textContent = "Not findings, but they match too: topics, papers, gaps and more (" + n + ")";
+    var draw = function () { if (ul.firstChild) return; found.others.slice(0, 50).forEach(function (h) { var x = h.d.n; ul.appendChild(el("li", {}, [go(x, x.label, "(" + kindWord(x) + (x.kind === "paper" && x.m.year ? ", " + x.m.year : "") + ")")])); }); if (n > 50) ul.appendChild(el("li", { "class": "small", text: "And " + (n - 50) + " more. Add a word to narrow it." })); };
+    o.ontoggle = function () { if (o.open) draw(); }; if (o.open) draw();
+  }
+  function calm() { return matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"; }
+  function showPanel() {   // on a narrow screen the panel is far below the results: go there, with a way back
+    if (innerWidth >= 1000) return; var h = $("detail").querySelector("h2"); if (!h) return;
+    h.tabIndex = -1; h.focus({ preventScroll: true }); $("detail").scrollIntoView({ block: "start" });   // at once: gliding past the whole list would be a long blur
   }
 
   /* ---------- downloads, made in the page ---------- */
@@ -481,7 +900,7 @@
       checked: c.findings ? c.findings + " findings; " + (c.byAgent || 0) + " checked against the paper by a second AI agent and " + (c.byPerson || 0) + " by a person; " + (c.errors || "?") + " found wrong and " + (c.smallSlips || 0) + " with small slips, all fixed. " + (c.note || "") : "How it was checked: see the page.",
       cite: "Misread Catcher research graph (built " + (M.built || "unknown") + "). " + where + ". Downloaded " + today() + ".",
       licence: M.licence || "",
-      scope: $("scope").value === "search" && matches ? "Only what the search showed: " + ($("q").value.trim() ? "words “" + $("q").value.trim() + "”" : "") + (Object.keys(filters()).length ? " filters " + JSON.stringify(filters()) : "") + "." : "Everything in the graph."
+      scope: $("scope").value === "search" && matches ? "Only what the search showed: " + ($("q").value.trim() ? "words “" + $("q").value.trim() + "”" : "") + (tags.length ? " tags " + tags.map(tagName).join(", ") : "") + (Object.keys(filters()).length ? " filters " + JSON.stringify(filters()) : "") + "." : "Everything in the graph."
     };
   }
   function picked() {   // the findings and papers to put in a file
@@ -495,7 +914,6 @@
     var all = $("scope").value !== "search" || !matches, keep = new Set(all ? N : matches.filter(function (n) { return n.kind !== "group"; }));
     return { boxes: Array.from(keep), links: E.filter(function (e) { return keep.has(e.a) && keep.has(e.b); }) };
   }
-  var WHOSE = { ours: "our reading", authors: "the authors' claim" };
   function save_(name, text, type) {
     var a = el("a", { href: URL.createObjectURL(new Blob([text], { type: type })), download: name });
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -513,7 +931,7 @@
     },
     csv: function () {   // one row per finding; a byte order mark and Windows line ends, so Excel shows accents right
       var P = picked(), A = about(), names = function (f, rel) { return linksOf(f, rel, true).map(function (o) { return o.label; }).join("; "); };
-      var cols = ["finding id", "finding", "in one sentence", "numbers", "measures", "authors", "year", "title", "doi", "paper link", "section", "page", "link to the section", "who took part", "number of people", "language", "how it was done", "limits", "strength (our judgement)", "checked", "what the check found", "topic", "main idea", "methods", "groups of people", "how much of the paper we read", "is the paper's data available"];
+      var cols = ["finding id", "finding", "in one sentence", "numbers", "measures", "authors", "year", "title", "doi", "paper link", "section", "page", "link to the section", "who took part", "number of people", "language", "how it was done", "limits", "strength (our judgement)", "checked", "what the check found", "topic", "main subject", "methods", "groups of people", "how much of the paper we read", "is the paper's data available"];
       var notes = [A.made, A.read, A.checked, A.cite, A.scope, A.licence];   // the notes go in the last columns of every row, so the column names stay on the first line
       cols = cols.concat(["file made", "who did the reading", "how it was checked", "how to cite", "what is in this file", "licence"]);
       var lines = [cols.map(csvCell).join(",")];
@@ -536,7 +954,7 @@
       var S = linkSet(), A = about(), notes = [A.made, A.read, A.checked, A.cite, A.scope, A.licence];
       var cols = ["from id", "from", "from kind", "to id", "to", "to kind", "kind of link", "relation", "strength", "reason", "whose reading", "checked", "file made", "who did the reading", "how it was checked", "how to cite", "what is in this file", "licence"];
       var lines = [cols.map(csvCell).join(",")];
-      S.links.forEach(function (e) { lines.push([e.a.id, e.a.label, word(e.a), e.b.id, e.b.label, word(e.b), G3.LINK[e.rel] ? G3.LINK[e.rel].say : e.rel, e.rel, e.md.strength, e.md.reason, WHOSE[e.md.source] || e.md.source, CHECKED[e.md.checked] || e.md.checked].concat(notes).map(csvCell).join(",")); });
+      S.links.forEach(function (e) { lines.push([e.a.id, e.a.label, word(e.a), e.b.id, e.b.label, word(e.b), G3.LINK[e.rel] ? G3.LINK[e.rel].say : e.rel, e.rel, e.md.strength, e.md.reason, whose(e.md), CHECKED[e.md.checked] || e.md.checked].concat(notes).map(csvCell).join(",")); });
       return "\ufeff" + lines.join("\r\n") + "\r\n";
     },
     graphml: function () {   // the boxes and links for Gephi, Cytoscape, yEd and igraph
@@ -544,7 +962,7 @@
       var x = function (v) { return String(v == null ? "" : v).replace(/[^\u0009\u000a\u000d\u0020-\ud7ff\ue000-\ufffd]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
       var GK = [["made", A.made], ["readBy", A.read], ["checked", A.checked], ["cite", A.cite], ["scope", A.scope], ["licence", A.licence]];
       var NK = [["label", function (n) { return n.label; }], ["kind", word], ["topic", function (n) { return n.g ? n.g.label : ""; }], ["text", function (n) { return n.m.text; }], ["year", function (n) { return n.m.year; }], ["strength", function (n) { return n.m.strength; }]];
-      var EK = [["kind", function (e) { return G3.LINK[e.rel] ? G3.LINK[e.rel].say : e.rel; }], ["relation", function (e) { return e.rel; }], ["strength", function (e) { return e.md.strength; }], ["reason", function (e) { return e.md.reason; }], ["whose", function (e) { return WHOSE[e.md.source] || e.md.source; }], ["checked", function (e) { return CHECKED[e.md.checked] || e.md.checked; }]];
+      var EK = [["kind", function (e) { return G3.LINK[e.rel] ? G3.LINK[e.rel].say : e.rel; }], ["relation", function (e) { return e.rel; }], ["strength", function (e) { return e.md.strength; }], ["reason", function (e) { return e.md.reason; }], ["whose", function (e) { return whose(e.md); }], ["checked", function (e) { return CHECKED[e.md.checked] || e.md.checked; }]];
       var out = ['<?xml version="1.0" encoding="UTF-8"?>', '<graphml xmlns="http://graphml.graphdrawing.org/xmlns">'];
       GK.forEach(function (k) { out.push('  <key id="g_' + k[0] + '" for="graph" attr.name="' + k[0] + '" attr.type="string"/>'); });
       NK.forEach(function (k) { out.push('  <key id="n_' + k[0] + '" for="node" attr.name="' + k[0] + '" attr.type="string"/>'); });
@@ -578,22 +996,29 @@
 
   /* ---------- the address: a copied link opens the same view ---------- */
   var restored = false;   // the address is read once, at the start; until then nothing may write over it
+  var pushNext = false, typing = false;
+  function step() { pushNext = true; typing = false; }   // the next change to the address is a new step, so Back undoes it
   function save() {
     if (!restored) return;
     var p = new URLSearchParams(location.search), h = new URLSearchParams(), f = filters();
     if (mode !== startMode()) h.set("view", mode);
     if (sel) h.set("chosen", sel.id); else if (topic) h.set("topic", topic.id);
     if ($("q").value.trim()) h.set("search", $("q").value.trim());
+    if (tags.length) h.set("tags", tags.join(",")); if ($("sort").value !== "best") h.set("sort", $("sort").value); if (small) h.set("small", "1");
     Object.keys(f).forEach(function (k) { h.set("f-" + k, f[k]); });
     if (ends[0]) h.set("from", ends[0].id); if (ends[1]) h.set("to", ends[1].id);
     if (cmp.length) h.set("compare", cmp.map(idOf).join(","));
-    history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : "") + (h.toString() ? "#" + h : ""));
+    var to = location.pathname + (p.toString() ? "?" + p : "") + (h.toString() ? "#" + h : "");
+    if (to === location.pathname + location.search + location.hash) return;   // nothing changed: a step stays waiting
+    history[pushNext ? "pushState" : "replaceState"](null, "", to); pushNext = false;
   }
   function startMode() {   // a phone opens on the topics as flat cards: the cubes' names can't all fit on a small screen. Cubes are one press away
     return innerWidth < 600 ? "flat" : "3d";
   }
   function version() {   // the line at the foot of the page: its numbers come from the data
-    var papers = N.filter(function (n) { return n.kind === "paper" && n.m.read !== "none"; }).length, findings = N.filter(function (n) { return n.kind === "finding"; }).length;
+    var papers = readPapers().length, models = N.filter(isModel), from = new Set(models.map(paperOf)).size; $("npapers").textContent = papers;
+    $("nmodels").textContent = models.length ? plural(models.length, "finding") + ", from " + plural(from, "paper") + ", " + (models.length === 1 ? "is" : "are") + " about AI models, not people." : "";
+    var findings = N.filter(function (n) { return n.kind === "finding"; }).length;
     $("vcount").textContent = ": " + papers + " papers, " + findings + " findings";
   }
   function door(b) {   // the three ways in: two of them open a view of the findings, here on the page
@@ -605,9 +1030,14 @@
   }
   function restore() {
     var h = new URLSearchParams(location.hash.slice(1)), v = h.get("view");
-    restored = false;
-    FIL.forEach(function (k) { if (h.get("f-" + k)) { $("f-" + k).value = h.get("f-" + k); $("filters").open = true; } });
+    restored = pushNext = typing = false; clearAll(); sel = topic = null; ends = [null, null]; chains = []; chainOn = -1; connectBox();
+    FIL.forEach(function (k) {
+      var v = h.get("f-" + k), s = $("f-" + k); if (!v) return; s.value = v;
+      if (k === "language" && s.value !== v && found0(v)) { NAMES["language=" + v] = v; s.appendChild(el("option", { value: v, text: v })); s.value = v; }   // an older link can name a language in the paper's own longer words
+    });
     if (h.get("search")) $("q").value = h.get("search");
+    tags = (h.get("tags") || "").split(",").filter(function (t, i, a) { return a.indexOf(t) === i && RULES.tags.some(function (x) { return x.id === t; }); }); small = h.get("small") === "1";
+    $("sort").value = h.get("sort") || "best"; if (!$("sort").value) $("sort").value = "best";
     cmp = (h.get("compare") || "").split(",").map(function (id) { return byId[id]; }).filter(function (f) { return f && f.kind === "finding"; }).slice(0, 6);
     var x = byId[h.get("chosen")] || byId[h.get("topic")] || null;
     setMode(v === "flat" || v === "list" || v === "3d" ? v : startMode());
@@ -617,6 +1047,8 @@
     restored = true; save();
   }
 
+  function found0(l) { return DOCS.some(function (d) { return d.finding && d.v.language.indexOf(l) >= 0; }); }
+
   function render() { panel(); topicList(); if (mode === "flat") flat(); mark(); save(); }
 
   function init() {   // once the data is in; it may already be in when this script runs, so both ways are covered
@@ -624,25 +1056,32 @@
     N = G3.nodes(); G = G3.groups(); E = G3.edges(); ready = true;
     N.forEach(function (n) {
       byId[n.id] = n;
-      var linked = n.links.map(function (e) { return other(e, n); }).filter(function (o) { return o.kind !== "finding" && o.kind !== "paper"; }).map(function (o) { return o.label; });
-      var m = n.m, p = n.kind === "finding" ? paperOf(n) : null;
-      hay.set(n, [n.label, m.text, m.shortestFixation, m.skipping, m.comprehension, m.groups, m.terms, m.licence, m.dataNote, m.toTest, m.guess, m.needs, m.readNote, m.numbers, m.who, m.n, m.language, m.design, m.limits, m.section, m.checkNote, m.authors, m.year, m.title, m.venue, m.via, p && p.label, n.g && n.g.label, word(n)].concat(linked).filter(function (v) { return v != null && v !== ""; }).join(" ").toLowerCase());
     });
-    G.forEach(function (g) { byId[g.id] = g; hay.set(g, (g.label + " topic").toLowerCase()); });
-    fill(); list(); gaps(); trust(); version(); restore(); render();
+    G.forEach(function (g) { byId[g.id] = g; });
+    buildDocs(); N.forEach(function (n, i) { n.at = i; });
+    fill(); list(); gaps(); trust(); version(); restore(); render(); if (sel && sel.kind !== "group") showPanel();   // a shared link to one finding opens at that finding on a phone too
+    setTimeout(indexQuietly, 200);   // ready before the first word is typed
   }
   if (G3.isReady()) init(); else document.addEventListener("graphready", init);
   document.querySelectorAll("[data-mode]").forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
   $("start").addEventListener("click", start);
   document.querySelectorAll("[data-door]").forEach(door);
-  var timer = 0; $("q").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(search, 150); });
-  $("q").addEventListener("keydown", function (ev) { if (ev.key === "Enter") { var b = document.querySelector("#results .go"); if (b) b.click(); } });
-  FIL.forEach(function (k) { $("f-" + k).addEventListener("change", search); });
-  $("clearfilters").addEventListener("click", function () { clearFilters(); search(); });
+  var timer = 0;
+  $("q").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { if (!typing) { step(); typing = true; } search(); }, 200); });
+  $("q").addEventListener("keydown", function (ev) { if (ev.key === "Enter" && ready) { clearTimeout(timer); if (!typing) step(); search(); if (searching()) { $("found").focus({ preventScroll: true }); $("chosen").scrollIntoView({ block: "start", behavior: calm() }); } } });   // Enter goes to the results, and puts the phone's keyboard away
+  $("q").addEventListener("blur", function () { typing = false; });
+  FIL.forEach(function (k) { $("f-" + k).addEventListener("change", function () { step(); search(); }); });
+  $("filters").addEventListener("toggle", function () { if (this.open && found) choices(); });
+  $("moretags").addEventListener("click", function () { var on = $("tags").classList.toggle("all"); this.setAttribute("aria-expanded", String(on)); this.textContent = on ? "Fewer tags" : "More tags"; });
+  $("tocubes").addEventListener("click", function () { $("g3").focus({ preventScroll: true }); $("g3wrap").scrollIntoView({ block: "center", behavior: calm() }); });
+  $("sort").addEventListener("change", function () { step(); search(); });
+  $("clearfilters").addEventListener("click", function () { step(); clearFilters(); search(); });
+  $("more").addEventListener("click", function () { var li = more(); if (li) li.querySelector(".go").focus(); });
+  window.addEventListener("popstate", function () { if (ready && (!location.hash || location.hash.indexOf("=") > 0)) { restore(); render(); } });   // Back and Forward
   document.querySelectorAll("[data-dl]").forEach(function (b) { b.addEventListener("click", function () { download(b.dataset.dl); }); });
   $("alllinks").addEventListener("click", function () { var on = this.getAttribute("aria-pressed") !== "true"; this.setAttribute("aria-pressed", String(on)); G3.allLinks(on); });
   document.addEventListener("keydown", function (ev) {
-    if (ev.key !== "Escape" || ev.target === $("q") && $("q").value) return;
+    if (ev.key !== "Escape" || ev.target === $("q") && $("q").value || ev.target.tagName === "SELECT") return;
     if (sel && sel.kind !== "group") choose(null); else start();
   });
 })();

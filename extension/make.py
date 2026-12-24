@@ -43,6 +43,17 @@ def main():
     with open(os.path.join(src, "swap-words.txt"), encoding="utf-8") as g, open(os.path.join(lib, "swap-words.js"), "w", encoding="utf-8") as f:
         f.write("/* Made by make.py from src/swap-words.txt. */\nself.MC_SWAP_WORDS = %s;\n" % json.dumps(g.read()))
     shutil.copy(os.path.join(src, "keywords.js"), os.path.join(lib, "keywords.js"))   # what to do, when, how much, who
+    shutil.copy(os.path.join(src, "rules-2.js"), os.path.join(lib, "rules-2.js"))   # better rules for what to do
+    shutil.copy(os.path.join(src, "usual-marks.js"), os.path.join(lib, "usual-marks.js"))
+    shutil.copy(os.path.join(src, "asks.js"), os.path.join(lib, "asks.js"))       # more ways of asking, and more limits
+    shutil.copy(os.path.join(src, "chunks.js"), os.path.join(lib, "chunks.js"))   # where to break up a long paragraph
+    shutil.copy(os.path.join(src, "gaps.js"), os.path.join(lib, "gaps.js"))       # and how to show it without changing the page
+    shutil.copy(os.path.join(src, "calm-read.js"), os.path.join(lib, "calm-read.js"))   # one message, word for word, for the calm view
+    # The reader's own pairs and the opposites they can turn on (src/my-pairs.js, src/look-finder.js); off at first
+    shutil.copy(os.path.join(src, "my-pairs.js"), os.path.join(lib, "my-pairs.js"))
+    shutil.copy(os.path.join(src, "look-finder.js"), os.path.join(lib, "look-finder.js"))
+    with open(os.path.join(src, "opposite-words.txt"), encoding="utf-8") as g, open(os.path.join(lib, "opposite-words.js"), "w", encoding="utf-8") as f:
+        f.write("/* Made by make.py from src/opposite-words.txt. */\nself.MC_OPPOSITE_WORDS = %s;\n" % json.dumps(g.read()))
     print("%d words on the list." % len([l for l in words.splitlines() if " " in l]))
     print("Ready: load the folder %s in chrome://extensions or edge://extensions (Developer mode, Load unpacked)." % HERE)
 

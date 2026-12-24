@@ -66,7 +66,10 @@ def main():
                 b.on("pageerror", lambda e: errs.append(str(e)) if "chrome-extension://" in (e.stack or "") else None)
                 b.add_init_script(WATCH); t0 = time.time(); b.goto(url, wait_until="load", timeout=45000)
                 try:
-                    b.wait_for_function("CSS.highlights.has('misread-catcher') && CSS.highlights.get('misread-catcher').size>0", timeout=15000); first_mark = time.time() - t0
+                    first_mark = None   # asked again and again from here: some sites' rules block wait_for_function
+                    while first_mark is None and time.time() - t0 < 20:
+                        if b.evaluate("CSS.highlights.has('misread-catcher') && CSS.highlights.get('misread-catcher').size>0"): first_mark = time.time() - t0
+                        else: b.wait_for_timeout(100)
                 except Exception:
                     first_mark = None
                 b.wait_for_timeout(6000)

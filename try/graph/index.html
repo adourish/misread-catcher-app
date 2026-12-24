@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Misread Catcher: the research graph</title>
-<meta name="description" content="Every finding from the papers behind Misread Catcher, how they connect, and where nobody has looked yet.">
+<meta name="description" content="Findings from 100 papers, in our own words, with how they connect and where we found nothing.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../styleguide.css">
 <script>if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "paper-light";</script>
@@ -19,10 +19,30 @@
   .bar .sg-chip, .bar .sg-btn { min-height: var(--sg-press); }
   .small { color: var(--dim-on); font-size: calc(var(--sg-scale-sm) * 1rem); }
   .search { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; max-width: 640px; }
-  .search input { flex: 1 1 220px; min-height: var(--sg-press); font: inherit; padding: 6px 12px; color: var(--ink); background: var(--panel); border: var(--sg-outline-normal) solid var(--line); border-radius: 10px; }
+  .search input { flex: 1 1 200px; min-width: 0; min-height: 44px; font: inherit; padding: 6px 12px; color: var(--ink); background: var(--panel); border: var(--sg-outline-normal) solid var(--line); border-radius: 10px; }
   .search input:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
-  #results { list-style: none; padding: 0; margin: 4px 0 12px; max-width: 760px; }
-  #results li { margin: 2px 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; max-width: 1000px; }
+  .tags .sg-chip, #results .sg-chip, #nothing .sg-btn, #more { min-height: 44px; min-width: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+  .sg-chip small { color: var(--dim-on); }
+  .sg-chip.none { border-style: dashed; }   /* would leave nothing: the word "none" says so too */
+  .tags:not(.all) .later:not(.keep) { display: none; }
+  @media (max-width: 599px) { .tags:not(.all) .wide:not(.keep) { display: none; } }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; margin: 6px 0; } .tools .sg-btn, .chosen .sg-btn { min-height: 44px; } .tools .filters { margin: 0; min-width: 0; max-width: 100%; } .fgrid select, .fgrid input { width: 100%; box-sizing: border-box; } .tools .filters[open] { flex: 1 1 100%; } .filters summary { box-sizing: border-box; line-height: 1.3; }
+  .chosen { align-items: center; }
+  .foundbar { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; justify-content: space-between; max-width: 760px; }
+  .foundbar .go, #close .go, #others .go { min-height: 44px; } .foundbar p { margin: 4px 0; font-weight: var(--sg-weight-bold); } .foundbar p:focus { outline: none; } .foundbar p:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+  #sort { font: inherit; min-height: 44px; color: var(--ink); background: var(--panel); border: var(--sg-outline-normal) solid var(--dim); border-radius: 10px; padding: 4px 8px; max-width: 100%; }
+  #found:empty, #close:empty { margin: 0; }
+  #close { margin: 4px 0; max-width: 760px; }
+  #nothing { background: var(--panel); border: var(--sg-outline-normal) dashed var(--line); border-radius: var(--sg-radius-card); padding: 8px 16px 12px; margin: 8px 0 16px; max-width: 760px; box-sizing: border-box; } #nothing p { margin: 6px 0; }
+  .searching .doors { display: none; }
+  #hits { margin-bottom: 24px; }
+  #results { list-style: none; padding: 0; margin: 0 0 12px; max-width: 760px; }
+  #results > li { padding: 10px 14px 12px; margin: 0 0 12px; background: var(--panel); border: var(--sg-outline-normal) solid var(--line); border-radius: var(--sg-radius-card); overflow-wrap: anywhere; }
+  #results h3 { margin: 0; font-size: calc(var(--sg-scale-md, 1) * 1.05rem); } #results p { margin: 2px 0 6px; } #results .go { min-height: 44px; }
+  #results .tags { margin: 6px 0 0; }
+  mark { background: none; color: inherit; font-weight: var(--sg-weight-bold); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 3px; }   /* a line and weight, so colour is never the signal */
+  .back { min-height: 44px; margin-bottom: 8px; } @media (min-width: 1000px) { .back { display: none; } }
   .layout { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr) 360px; } #detail { position: sticky; top: 12px; align-self: start; max-height: calc(100vh - 24px); overflow: auto; } }
   #g3wrap { position: relative; min-width: 0; }
@@ -54,9 +74,9 @@
   .note { max-width: 760px; }
   #gaps, #downloads { max-width: none; }
   .filters { margin: 4px 0 8px; } .filters summary { min-height: var(--sg-press); list-style: none; display: inline-flex; align-items: center; gap: 8px; } .filters summary::-webkit-details-marker { display: none; }
-  .fgrid { display: grid; gap: 10px 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin: 10px 0; max-width: 1000px; }
-  .fgrid label { display: flex; flex-direction: column; font-size: calc(var(--sg-scale-sm) * 1rem); color: var(--dim-on); font-weight: var(--sg-weight-bold); }
-  .fgrid select, .fgrid input, #scope { font: inherit; min-height: var(--sg-press); color: var(--ink); background: var(--panel); border: var(--sg-outline-normal) solid var(--line); border-radius: 10px; padding: 4px 8px; max-width: 100%; }
+  .fgrid { display: grid; gap: 10px 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); margin: 10px 0; max-width: 1000px; }
+  .fgrid label { min-width: 0; display: flex; flex-direction: column; font-size: calc(var(--sg-scale-sm) * 1rem); color: var(--dim-on); font-weight: var(--sg-weight-bold); }
+  .fgrid select, .fgrid input, #scope { font: inherit; min-height: 44px; color: var(--ink); background: var(--panel); border: var(--sg-outline-normal) solid var(--dim); border-radius: 10px; padding: 4px 8px; max-width: 100%; }
   .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; } .acts .sg-btn, .acts .sg-chip { min-height: var(--sg-press); }
   #connect, #compare { background: var(--panel); border: var(--sg-outline-normal) solid var(--line); border-radius: var(--sg-radius-card); padding: 12px 16px; margin: 10px 0 16px; }
   #connect h2, #compare h2 { margin: 0 0 6px; }
@@ -70,7 +90,7 @@
   table.cmp td { min-width: 180px; } table.grid th[scope=col] { min-width: 90px; }
   table.grid td.none { border: 2px dashed var(--magenta); color: var(--magenta-ink); font-weight: var(--sg-weight-bold); }
   .lead { font-size: 1.1rem; margin: 4px 0 6px; }
-  .trust { margin: 6px 0 0; }
+  .trust { margin: 6px 0 0; } .models { margin: 0; }
   details.fold { margin: 8px 0; } details.fold > summary { cursor: pointer; display: list-item; padding: 10px 0; font-weight: var(--sg-weight-bold); color: var(--cyan-ink); }   /* the browser's own open and shut triangle stays */
   details.fold > summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }
   details.fold.note > summary { font-size: calc(var(--sg-scale-lg) * 1rem); color: var(--ink); border-top: var(--sg-outline-normal) solid var(--line); padding-top: 8px; }
@@ -80,7 +100,7 @@
   .door:hover b { text-decoration: underline; } .door:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
   .foot { max-width: 1400px; margin: 0 auto; padding: 8px 16px 32px; color: var(--dim-on); font-size: calc(var(--sg-scale-sm) * 1rem); border-top: var(--sg-outline-normal) solid var(--line); }
   .foot p { margin: 8px 0 0; }
-  @media (max-width: 599px) { main { padding-top: 12px; } h1 { margin: 0 0 4px; } .lead { font-size: 1rem; } .doors { gap: 8px; margin-bottom: 16px; } .door { padding: 8px 14px; } }
+  @media (max-width: 599px) { main { padding-top: 12px; } h1 { margin: 0 0 4px; } .lead { font-size: 1rem; } .doors { gap: 6px; margin: 4px 0 16px; } .door { padding: 4px 14px; min-height: 44px; } .door span { display: none; } .trust { margin-top: 2px; } #trust { margin: 2px 0; } }   /* the first screen of a small phone still holds the search, the tags and all three ways in */
 </style>
 <link rel="stylesheet" href="../site.css">
 <script src="../reading.js"></script>
@@ -104,7 +124,8 @@
 <main id="main">
 <div class="intro">
 <h1>The research graph</h1>
-<p class="lead">Findings from the papers behind Misread Catcher, in our own words, with how they connect and where nobody has looked yet.</p>
+<p class="lead">Findings from <span id="npapers">100</span> papers, in our own words, with how they connect and where we found nothing.</p>
+<p class="small models" id="nmodels"></p>
 <p class="trust"><b>Read by AI agents, checked by other AI agents, not by a person.</b></p>
 <details class="fold" id="trust">
 <summary>How far to trust this</summary>
@@ -114,23 +135,12 @@
 </div>
 <div class="search" role="search">
 <label class="small" for="q">Search the findings</label>
-<input id="q" type="search" autocomplete="off" placeholder="A word, a name or a year">
+<input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="A word, a name or a year" aria-describedby="qhelp">
+<p class="sg-vh" id="qhelp">Results change as you type. Put words in quotes to keep them together. Put a minus before a word to leave it out.</p>
 </div>
-<p class="small" id="found" aria-live="polite"></p>
-<ul id="results"></ul>
-<nav class="doors" aria-label="Ways in">
-<a class="door" href="#view=list" data-door="search"><b>Search the findings</b><span>Every finding in a plain list, with filters</span></a>
-<a class="door" href="#view=flat" data-door="topics"><b>Browse by topic</b><span>The findings sorted into topics, as cards</span></a>
-<a class="door" href="../research/"><b>The short version</b><span>What the research says, in words</span></a>
-</nav>
-<section id="explore" aria-label="The findings">
-<p class="small" id="count">Loading…</p>
-<div class="bar" role="group" aria-label="How to look at it">
-<button class="sg-chip" type="button" data-mode="3d" aria-pressed="true">Cubes in 3D</button>
-<button class="sg-chip" type="button" data-mode="flat" aria-pressed="false">Flat cards</button>
-<button class="sg-chip" type="button" data-mode="list" aria-pressed="false">Plain list</button>
-<button class="sg-btn" id="start" type="button">Back to the start</button>
-</div>
+<div class="tags" id="tags" role="group" aria-label="Tags: choose one or more"></div>
+<div class="tools">
+<button class="sg-btn" id="moretags" type="button" aria-expanded="false" aria-controls="tags" hidden>More tags</button>
 <details id="filters" class="filters">
 <summary class="sg-btn">Filters <span class="small" id="filtercount"></span></summary>
 <div class="fgrid">
@@ -140,10 +150,17 @@
 <label>Language <select id="f-language"><option value="">Any</option></select></label>
 <label>From the year <input id="f-from" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></label>
 <label>To the year <input id="f-to" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></label>
-<label>How strong (our judgement) <select id="f-strength"><option value="">Any</option><option value="strong">Strong</option><option value="some">Some</option><option value="weak">Weak</option><option value="none">None</option></select></label>
+<label>How strong (our judgement) <select id="f-strength"><option value="">Any</option></select></label>
 <label>At least this many people <input id="f-nmin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off"></label>
-<label>How much of the paper we read <select id="f-read"><option value="">Any</option><option value="full">Read in full</option><option value="part">Read in part</option><option value="summary">Only the summary</option><option value="none">Not read by us</option></select></label>
+<label>How much of the paper we read <select id="f-read"><option value="">Any</option></select></label>
+<label>How the study was done <select id="f-design"><option value="">Any</option></select></label>
+<label>Age group <select id="f-age"><option value="">Any</option></select></label>
+<label>What was measured <select id="f-measure"><option value="">Any</option></select></label>
+<label>The study's data <select id="f-data"><option value="">Any</option></select></label>
+<label>Does anything here go against it? <select id="f-against"><option value="">Any</option></select></label>
+<label>Checked against the paper <select id="f-checked"><option value="">Any</option></select></label>
 </div>
+<p class="small">The number after each choice is how many findings you would see with it. “None” means it would leave nothing.</p>
 <div class="bar only3d" role="group" aria-label="What the cubes show">
 <span class="small">The cubes also show:</span>
 <button class="sg-chip" type="button" data-show="paper" aria-pressed="false">Papers</button>
@@ -158,11 +175,38 @@
 </div>
 <button class="sg-btn" id="clearfilters" type="button">Clear the filters</button>
 </details>
-<p class="small only3d" id="hint">Tap a topic to see what it links to, and tap it again to open it. Drag to turn, and pinch or scroll to come closer.</p>
+</div>
+<div class="tags chosen" id="chosen" role="group" aria-label="What you chose" hidden></div>
+<div class="foundbar" id="foundbar">
+<p id="found" role="status" tabindex="-1"></p>
+<button type="button" class="go only3d" id="tocubes" hidden>See them lit up in the cubes</button>
+<label class="small" id="sortbox" hidden>Order <select id="sort"><option value="best">Best match</option><option value="newest">Newest</option><option value="people">Most people</option><option value="strongest">Strongest</option></select></label>
+</div>
+<p class="small" id="close" role="status"></p>
+<div id="nothing" hidden></div>
+<nav class="doors" aria-label="Ways in">
+<a class="door" href="#view=list" data-door="search"><b>Search the findings</b><span>Every finding in a plain list, with filters</span></a>
+<a class="door" href="#view=flat" data-door="topics"><b>Browse by topic</b><span>The findings sorted into topics, as cards</span></a>
+<a class="door" href="../research/"><b>The short version</b><span>What the research says, in words</span></a>
+</nav>
+<section id="explore" aria-label="The findings">
 <section id="connect" hidden aria-live="polite"></section>
 <section id="compare" hidden></section>
 <div class="layout">
 <div>
+<div id="hits" hidden>
+<ol id="results" aria-label="Findings"></ol>
+<button class="sg-btn" id="more" type="button" hidden>Show more</button>
+<details class="fold" id="others" hidden><summary></summary><ul class="links"></ul></details>
+</div>
+<p class="small" id="count">Loading…</p>
+<div class="bar" role="group" aria-label="How to look at it">
+<button class="sg-chip" type="button" data-mode="3d" aria-pressed="true">Cubes in 3D</button>
+<button class="sg-chip" type="button" data-mode="flat" aria-pressed="false">Flat cards</button>
+<button class="sg-chip" type="button" data-mode="list" aria-pressed="false">Plain list</button>
+<button class="sg-btn" id="start" type="button">Back to the start</button>
+</div>
+<p class="small only3d" id="hint">Tap a topic to see what it links to, and tap it again to open it. Drag to turn, and pinch or scroll to come closer.</p>
 <div id="g3wrap"><canvas id="g3" role="img" tabindex="0" data-src="graph.json" aria-label="The research graph as cubes in 3D. The same things are in the flat cards and the plain list."></canvas></div>
 <div id="topiclist" class="only3d"></div>
 <div id="flat"></div>
@@ -176,7 +220,9 @@
 <ul>
 <li>Boxes marked “Idea to test (ours, not tested)” are our own ideas, not results, and “Our analysis (not peer reviewed)” marks results we worked out ourselves from open data. Both are hidden until you switch them on, under Filters with the cubes.</li>
 <li>Choose how to look: cubes in 3D, flat cards or a plain list. They show the same things.</li>
-<li>Search for a word, or open the filters. Choose a finding to see its numbers, who took part and where it is in the paper.</li>
+<li>Search for a word, tap a tag, or open the filters. They work together. Words in quotes are kept together ("repeated word"), and a minus leaves a word out (eye tracking -children).</li>
+<li>The search also looks for word endings, common other words and small typing slips, and says when it did. The tags are worked out by fixed rules from the data, so a few may be wrong.</li>
+<li>Choose a finding to see its numbers, who took part and where it is in the paper.</li>
 <li>To see how two things connect, choose one and press “Start a connection here”, then choose the other and press “Connect to here”.</li>
 <li>In the cubes with a keyboard: the arrows move from box to box, Enter opens a topic, Shift and the arrows turn the view, + and − come closer or go back, and Escape goes back.</li>
 <li>“Back to the start” always takes you back to the beginning.</li>
@@ -208,24 +254,19 @@ results.</p>
 </div>
 <p class="small" id="dlnote" aria-live="polite"></p>
 </details>
-<details class="fold note" id="readfirst">
-<summary>Please read this first</summary>
-<p>AI agents did the reading and wrote these findings, in our own words. How strong each finding is, is our judgement,
-not the authors'. Each finding says whether a second agent or a person has checked it against the paper. Follow the
-links before relying on anything here.</p>
-<p>A topic with few findings, or an empty one, means we found little, not that nothing has been studied.</p>
-</details>
 </main>
 <footer class="foot">
-<p id="version">Version 3, December 2026<span id="vcount"></span></p>
+<p id="version">Version 4, December 2026<span id="vcount"></span></p>
 <details class="fold" id="changes">
 <summary>What changed</summary>
 <ul>
+<li><b>Version 4, 24 December 2026:</b> a better search: tags to tap, a search that forgives endings, other words and typing slips, more filters with counts, and results you can read and share. The warning on how far to trust this is now in one place.</li>
 <li><b>Version 3, 23 December 2026:</b> a calmer first screen: one menu shared by every page, one search box and three ways in. The trust line is always shown; the longer notes fold away. Phones open on the topics.</li>
 <li><b>Version 2, 23 December 2026:</b> connections between two findings, More like this, search with filters, downloads, a comparison, the gaps grid, datasets, and our own ideas and analyses kept apart from results.</li>
 <li><b>Version 1, 23 December 2026:</b> the first view: topics as boxes of cubes in 3D.</li>
 </ul>
 </details>
+<p><a href="../credits/">Credits</a> · <a href="../about/">About this project</a></p>
 </footer>
 <script src="graph3d.js"></script>
 <script src="app.js"></script>

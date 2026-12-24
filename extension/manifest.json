@@ -2,11 +2,12 @@
   "manifest_version": 3,
   "name": "Misread Catcher",
   "short_name": "Misread Catcher",
-  "version": "1.2.1",
+  "version": "1.6.1",
   "description": "Marks words you could misread without noticing, plus key details like dates. Made with dyslexia in mind. Nothing is collected.",
   "minimum_chrome_version": "105",
   "permissions": [
-    "storage"
+    "storage",
+    "contextMenus"
   ],
   "background": {
     "service_worker": "background.js"
@@ -23,8 +24,19 @@
         "lib/swap-finder.js",
         "lib/swap-words.js",
         "lib/keywords.js",
+        "lib/rules-2.js",
+        "lib/usual-marks.js",
+        "lib/asks.js",
+        "lib/chunks.js",
+        "lib/gaps.js",
+        "lib/my-pairs.js",
+        "lib/look-finder.js",
+        "lib/opposite-words.js",
         "levels.js",
-        "content.js"
+        "content.js",
+        "lib/calm-read.js",
+        "calm-themes.js",
+        "calm.js"
       ],
       "run_at": "document_idle",
       "css": [
@@ -41,6 +53,12 @@
     }
   },
   "commands": {
+    "calm-view": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "Open the calm view: the message or article you are reading, with everything else gone"
+    },
     "next-mark": {
       "suggested_key": {
         "default": "Alt+Shift+N"
@@ -52,6 +70,12 @@
         "default": "Alt+Shift+P"
       },
       "description": "Go to the previous marked word"
+    },
+    "answer-mark": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      },
+      "description": "Answer the open mark: Caught me, I had it right or Bad mark (when feedback is on)"
     }
   },
   "icons": {
@@ -59,5 +83,9 @@
     "32": "icons/icon-32.png",
     "48": "icons/icon-48.png",
     "128": "icons/icon-128.png"
+  },
+  "options_ui": {
+    "page": "feedback.html",
+    "open_in_tab": true
   }
 }

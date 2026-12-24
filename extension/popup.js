@@ -5,7 +5,7 @@ const dark = matchMedia("(prefers-color-scheme: dark)");
 const theme = () => { document.documentElement.dataset.theme = dark.matches ? "midnight" : "paper-light"; };
 theme(); dark.addEventListener("change", theme);
 
-const START = { on: true, level: self.MC_START_LEVEL, off: [], style: self.MC_START_STYLE, keys: true };
+const START = { on: true, level: self.MC_START_LEVEL, off: [], style: self.MC_START_STYLE, keys: true, chunks: true, one: false, unsure: false };
 let s = { ...START }, site = "", tabId = null;
 
 // The level rows, from the one settings list (levels.js).
@@ -23,11 +23,12 @@ self.MC_STYLES.forEach(l => {
 
 function paint() {
   const siteOn = !s.off.includes(site);
-  $("all").setAttribute("aria-pressed", String(s.on)); $("all").textContent = s.on ? "On" : "Off";
-  $("site").setAttribute("aria-pressed", String(siteOn)); $("site").textContent = siteOn ? "On" : "Off";
+  $("all").setAttribute("aria-checked", String(s.on)); $("all").textContent = s.on ? "On" : "Off";
+  $("site").setAttribute("aria-checked", String(siteOn)); $("site").textContent = siteOn ? "On" : "Off";
   $("site").disabled = !site || !s.on;
   $("site-name").textContent = site ? "On " + site : "On this site";
-  $("keys").setAttribute("aria-pressed", String(s.keys)); $("keys").textContent = s.keys ? "On" : "Off"; $("keys").disabled = !s.on;
+  $("keys").setAttribute("aria-checked", String(s.keys)); $("keys").textContent = s.keys ? "On" : "Off"; $("keys").disabled = !s.on;
+  for (const k of ["chunks", "one", "unsure"]) { $(k).setAttribute("aria-checked", String(!!s[k])); $(k).textContent = s[k] ? "On" : "Off"; $(k).disabled = !s.on || k !== "chunks" && !s.chunks; }
   document.querySelectorAll("input[name=style]").forEach(r => { r.checked = r.value === s.style; r.disabled = !s.on; });
   document.querySelectorAll("input[name=level]").forEach(r => { r.checked = r.value === s.level; r.disabled = !s.on; });
 }
@@ -37,7 +38,7 @@ function status() {
   glance();
   chrome.tabs.sendMessage(tabId, { type: "state" }).then(r => {
     if (!r) throw 0;
-    $("pdf-open").hidden = !r.pdf; $("site-row").hidden = !!(r.pdf || r.reader);
+    $("pdf-open").hidden = !r.pdf; $("calm").hidden = $("calm-says").hidden = !!(r.pdf || r.reader); $("site-row").hidden = !!(r.pdf || r.reader);
     if (r.pdf) { $("now").textContent = "This is a PDF. Press Open with marks to see its marked words."; $("pdf-open").onclick = () => reader("?tab=" + tabId + "&file=" + encodeURIComponent(r.address)); return; }
     const where = r.reader ? " in this PDF." : " on this page.";
     $("now").textContent = !r.on ? "Not marking words" + where : r.marked === 1 ? "1 word marked" + where : r.marked + " words marked" + where;
@@ -66,9 +67,14 @@ function reader(which) {   // a new tab beside this one, so the original stays o
   chrome.tabs.query({ active: true, currentWindow: true }).then(([tab]) =>
     chrome.tabs.create({ url: "pdf/reader.html" + which, index: tab ? tab.index + 1 : undefined })).then(() => close());
 }
+$("calm").onclick = () => chrome.tabs.sendMessage(tabId, { type: "calm-view" }).then(r => { if (r && r.ok) close(); else throw 0; }).catch(() => { $("calm-says").textContent = "There is no long text here for the calm view."; $("calm-says").setAttribute("role", "status"); });
 $("pdf-choose").onclick = () => reader("");
+$("more").onclick = () => chrome.runtime.openOptionsPage().then(() => close());
 
 $("keys").onclick = () => save({ keys: !s.keys });
+$("chunks").onclick = () => save({ chunks: !s.chunks });
+$("one").onclick = () => save({ one: !s.one });
+$("unsure").onclick = () => save({ unsure: !s.unsure });
 document.querySelectorAll("input[name=style]").forEach(r => r.addEventListener("change", () => save({ style: r.value })));
 $("all").onclick = () => save({ on: !s.on });
 $("site").onclick = () => save({ off: s.off.includes(site) ? s.off.filter(h => h !== site) : s.off.concat(site) });

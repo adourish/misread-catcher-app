@@ -21,6 +21,8 @@
   .help { color: var(--dim); font-size: calc(var(--sg-scale-sm) * 1rem); margin: 12px 0 0; }
   kbd { font: inherit; font-weight: var(--sg-weight-bold); }
   .sample { background: rgba(18, 138, 153, .22); border-bottom: 2px dashed #128a99; }
+  .sg-btn[role="switch"][aria-checked="true"] { background: rgba(var(--cyan-rgb), .2); box-shadow: inset 0 0 0 2px var(--cyan); } .sg-btn[role="switch"][aria-checked="true"]::before { content: "\2713" / ""; }
+  details { margin: 12px 0 0; } summary { font-weight: var(--sg-weight-heavy); min-height: var(--sg-press); padding: 8px 0; cursor: pointer; } details ul { padding-inline-start: 1.2em; margin: 0; } details li { margin: 6px 0; }
   #glance h2 { font-size: 1rem; margin: 0 0 4px; }
   #glance h3 { font-size: calc(var(--sg-scale-sm) * 1rem); margin: 8px 0 4px; }
   #glance div { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -33,11 +35,16 @@
   <h1>Misread Catcher</h1>
   <p class="now" id="now" role="status">Looking at this page...</p>
   <section id="glance" aria-label="At a glance" hidden></section>
+  <p class="pdf"><button class="sg-btn main" id="calm" type="button" aria-describedby="calm-says">Open in calm view</button></p>
+  <p class="help" id="calm-says">One message or article at a time, with everything else gone. It takes the words you have selected, if there are any. Keys: <kbd>Alt+Shift+C</kbd></p>
   <p class="pdf"><button class="sg-btn main" id="pdf-open" type="button" hidden>Open with marks</button>
     <button class="sg-btn" id="pdf-choose" type="button">Choose a PDF file</button></p>
-  <div class="row"><span id="all-name">Mark words</span><button class="sg-btn" id="all" type="button" aria-pressed="true" aria-labelledby="all-name all">On</button></div>
-  <div class="row" id="site-row"><span id="site-name">On this site</span><button class="sg-btn" id="site" type="button" aria-pressed="true" aria-labelledby="site-name site">On</button></div>
-  <div class="row"><span id="keys-name">Show keywords</span><button class="sg-btn" id="keys" type="button" aria-pressed="true" aria-labelledby="keys-name keys">On</button></div>
+  <div class="row"><span id="all-name">Mark words</span><button class="sg-btn" id="all" type="button" role="switch" aria-checked="true" aria-labelledby="all-name">On</button></div>
+  <div class="row" id="site-row"><span id="site-name">On this site</span><button class="sg-btn" id="site" type="button" role="switch" aria-checked="true" aria-labelledby="site-name">On</button></div>
+  <div class="row"><span id="keys-name">Show keywords</span><button class="sg-btn" id="keys" type="button" role="switch" aria-checked="true" aria-labelledby="keys-name">On</button></div>
+  <div class="row"><span id="chunks-name">Break up long text</span><button class="sg-btn" id="chunks" type="button" role="switch" aria-checked="true" aria-labelledby="chunks-name">On</button></div>
+  <div class="row"><span id="one-name">Only one mark in each piece</span><button class="sg-btn" id="one" type="button" role="switch" aria-checked="false" aria-labelledby="one-name">Off</button></div>
+  <div class="row"><span id="unsure-name">Mark where an AI isn't sure</span><button class="sg-btn" id="unsure" type="button" role="switch" aria-checked="false" aria-labelledby="unsure-name">Off</button></div>
   <fieldset id="styles">
     <legend>Mark style</legend>
     <!-- rows made from levels.js -->
@@ -48,9 +55,27 @@
   </fieldset>
   <p class="help">A marked word looks like <span class="sample">this</span>. Point at it or tap it to see what it could be
     read as. From the keyboard: <kbd>Alt+Shift+N</kbd> for the next marked word, <kbd>Alt+Shift+P</kbd> for the one before.</p>
-  <p class="help">Keywords are what to do, when, how much and who. They are found by simple rules, so some are missed. PDFs always use the tint.</p>
+  <p class="help">Break up long text shows a long paragraph in short pieces, with at most two marks in each, or one if you
+    choose that. The list at the top has everything that was found. No word is changed. Some important
+    things are missed, so a piece with no mark can still matter.</p>
+  <p class="help">Keywords are what to do, when, how much and who. They are found by simple rules, so some are missed. PDFs always use the tint, with a thin line.</p>
   <p class="help">It marks words whose look-alike turns the sentence round, such as "unsafe" read as "safe".</p>
+  <details id="access">
+    <summary>Accessibility and keys</summary>
+    <ul class="help">
+      <li><kbd>Alt+Shift+C</kbd> opens the calm view, and closes it. In it, <kbd>Down</kbd> and <kbd>Up</kbd> go from part to part, and <kbd>Esc</kbd> closes.</li>
+      <li><kbd>Alt+Shift+N</kbd> goes to the next marked word and reads it out. <kbd>Alt+Shift+P</kbd> goes to the one before.</li>
+      <li><kbd>Alt+Shift+M</kbd> answers a mark, when feedback is on.</li>
+      <li>You can change the keys at <b>chrome://extensions/shortcuts</b> or <b>edge://extensions/shortcuts</b>.</li>
+    </ul>
+    <p class="help"><b>With a screen reader:</b> the calm view says "To do:" and "Not to do:" before the words. On a normal page, a screen reader does not hear the marks as it
+      reads. Use the keys above, or the list "At a glance" at the top.</p>
+    <p class="help"><b>Every mark</b> has a line, bold letters or both, never colour alone. The calm view has five themes, three text sizes, three spacings and six typefaces.</p>
+    <p class="help"><b>What doesn't work yet:</b> marks are hard to see on a mid-grey page. A PDF that was made without its text can't be read out. We have not tested
+      with every screen reader.</p>
+  </details>
   <p class="help">Nothing is sent anywhere. Settings stay in this browser.</p>
+  <p class="pdf"><button class="sg-btn" id="more" type="button">Feedback and word pairs</button></p>
   <p class="help"><a id="word-check" href="https://adourish.github.io/misread-catcher/#word-check" target="_blank" rel="noopener">Try the 2-minute word check</a><br>
     <a id="research" href="https://adourish.github.io/misread-catcher/research/" target="_blank" rel="noopener">The research behind it</a></p>
 </main>

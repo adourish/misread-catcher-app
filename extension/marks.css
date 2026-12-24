@@ -19,10 +19,30 @@
 ::highlight(misread-catcher-bold) {
   text-shadow: .022em 0 0 currentColor, -.022em 0 0 currentColor;
 }
-/* Keywords in the style with no bold, and in PDFs: a paler tint and no underline. */
+/* Keywords in the style with no bold, and in PDFs: a paler tint and a thin line, so the tint is never the only sign. */
 ::highlight(misread-catcher-key) {
   background-color: rgba(18, 138, 153, .12);
+  text-decoration: underline solid #128a99 1px;
 }
+/* Long text broken up (one mark a chunk): each kind has its own line as well as its own colour. */
+::highlight(misread-catcher-not) {
+  background-color: rgba(18, 138, 153, .22);
+  text-decoration: underline dashed #128a99 3px;
+}
+::highlight(misread-catcher-do) {
+  background-color: rgba(224, 176, 0, .24);
+  text-decoration: underline solid #b08800 3px;
+}
+::highlight(misread-catcher-unsure) {
+  background-color: rgba(192, 32, 160, .10);
+  text-decoration: underline dotted #b8308f 3px;
+}
+/* The same without a tint, for the Bold style. */
+::highlight(misread-catcher-not-line) { text-decoration: underline dashed #128a99 3px; }
+::highlight(misread-catcher-do-line) { text-decoration: underline solid #b08800 3px; }
+::highlight(misread-catcher-unsure-line) { text-decoration: underline dotted #b8308f 3px; }
+/* Calmer bold: only where an answer has a lot of it. The words and their tags stay. */
+@media screen { [data-misread-calm] { font-weight: inherit !important; } }
 ::highlight(misread-catcher-focus) {
   background-color: rgba(18, 138, 153, .45);
   text-decoration: underline solid #128a99 3px;

@@ -39,7 +39,7 @@
  ],
  "next_note": "In this order, as things pass our tests. No dates, no promises.",
  "next": [
-  "Calm view in the browser: in testing now, not released.",
+  "Calm view in the browser: from a test version to the store.",
   "A small group of testers for the Android app.",
   "A fair test of whether it helps people read, led by a researcher, after an ethics review. Neither is arranged yet.",
   "Other languages, if people ask."
@@ -62,7 +62,7 @@
    "live": "Ready: get it from the Chrome Web Store.",
    "link": "Get the browser extension",
    "now": {"text": "Install it from a download today", "href": "get/#install"},
-   "today": "Today it marks words that are easy to misread or miss, such as \"not\", and can show key words in bold."
+   "today": "The newest test version breaks up long text, marks what's easy to miss, and has a calm view."
   },
   {
    "key": "android",

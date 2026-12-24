@@ -64,6 +64,8 @@ def main():
         ctx = p.chromium.launch_persistent_context(tempfile.mkdtemp(), channel=channel, headless=False, args=args,
                                                    ignore_default_args=["--disable-extensions"])
         first = ctx.pages[0]
+        outside = []   # every request that leaves this computer: there must be none
+        ctx.on("request", lambda q: outside.append(q.url) if not q.url.startswith((site, "chrome-extension://", "data:", "blob:", "about:", "devtools:", "edge://", "chrome://")) else None)
         if channel == "chrome":   # Chrome only loads an unpacked extension by hand, or this way
             ctx.browser.new_browser_cdp_session().send("Extensions.loadUnpacked", {"path": ext})
         for _ in range(50):
@@ -78,9 +80,10 @@ def main():
         def count(): return pg.evaluate("(%s).length" % H)
         man = sw.evaluate("chrome.runtime.getManifest()")
         ok("named Misread Catcher, with no test-build wording", man["name"] == "Misread Catcher" and "test" not in json.dumps(man).lower(), man["name"])
-        ok("asks for storage only", man.get("permissions") == ["storage"] and not man.get("host_permissions") and not man.get("optional_permissions"), man.get("permissions"))
+        ok("asks for storage and the right-click menu only", man.get("permissions") == ["storage", "contextMenus"] and not man.get("host_permissions") and not man.get("optional_permissions"), man.get("permissions"))
         ok("has an icon at every size", set(man.get("icons", {})) >= {"16", "32", "48", "128"}, man.get("icons"))
 
+        store({"chunks": False})   # these checks are for the marks with long text left whole; tools/check_wall.py checks it broken up
         pg = ctx.new_page(); errors = []
         pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         pg.goto(site + "page.html"); before = pg.evaluate("document.body.innerHTML"); t0 = time.time()
@@ -132,7 +135,7 @@ def main():
         SAID = "n=>{const h=CSS.highlights.get('misread-catcher'+n);return h?[...h].map(r=>r.toString().replace(/\\s+/g,' ')):[]}"
         pg.evaluate("()=>{const p=document.createElement('p');p.id='k1';p.innerHTML='Please send the <i>form</i> to Dr. Lee by Friday\\n   5 pm. The fee is $40. Do not use the unsafe stairs.';document.getElementById('later').appendChild(p)}"); time.sleep(1.5)
         kept = pg.evaluate("document.body.innerHTML"); bold = pg.evaluate(SAID, "-bold")
-        ok("keywords and risky letters are bold", {"send the form", "Dr. Lee", "by Friday 5 pm", "$40", "not use", "un"} <= set(bold), bold)
+        ok("keywords and risky letters are bold", {"send the form to Dr. Lee", "Dr. Lee", "by Friday 5 pm", "$40", "not use", "un"} <= set(bold), bold)
         ok("the tint takes in the keyword beside it", "Do " in pg.evaluate(SAID, "-beside") and " use" in pg.evaluate(SAID, "-beside"), pg.evaluate(SAID, "-beside"))
         store({"style": "Bold"}); ok("Bold: no tint, still underlined and bold", not count_of(pg, SAID, "") and count_of(pg, SAID, "-line") and count_of(pg, SAID, "-bold"))
         store({"style": "Tint"}); ok("Tint: no bold, keywords get a pale tint", count_of(pg, SAID, "") and count_of(pg, SAID, "-key") and not count_of(pg, SAID, "-bold"))
@@ -144,7 +147,7 @@ def main():
         STATE = "chrome.tabs.query({}).then(async t=>{for(const x of t){const r=await chrome.tabs.sendMessage(x.id,{type:'state'}).catch(()=>0);if(r&&r.marked)return r.marked}})"
         pg.evaluate("()=>{const d=document.createElement('div');d.innerHTML='<p id=\"g1\">Each family must bring one dish to share.</p><div id=\"sent\">10:32 AM (2 hours ago)</div>';document.getElementById('later').appendChild(d)}"); time.sleep(1.5)
         b3 = pg.evaluate(SAID, "-bold")
-        ok("an ask for a group is bold (each family must bring)", "bring one dish" in b3, b3)
+        ok("an ask for a group is bold (each family must bring)", "bring one dish to share" in b3, b3)
         ok("a send time standing alone is not a keyword", not any("10:32" in x for x in b3), b3)
         before = sw.evaluate(STATE)
         pg.evaluate("()=>{const d=document.createElement('div');d.id='hidden-list';d.style.display='none';d.innerHTML='<p>Do not open the unsafe gate without a key.</p>'.repeat(20);document.getElementById('later').appendChild(d)}"); time.sleep(1.5)
@@ -156,7 +159,7 @@ def main():
         pop.add_init_script("chrome.tabs.query=()=>Promise.resolve([{id:%d,index:0}])" % (tab or -1))
         pop.goto(home + "popup.html"); time.sleep(.8)
         ok("the settings window opens with no errors and counts the marks", not perr and "marked" in pop.inner_text("body"), (perr, pop.inner_text("body")[:80]))
-        ok("At a glance lists what to do", pop.is_visible("#glance") and "send the form" in pop.inner_text("#glance"), pop.inner_text("#glance")[:200])
+        ok("At a glance lists what to do", pop.is_visible("#glance") and "use the main gate" in pop.inner_text("#glance"), pop.inner_text("#glance")[:400])
         pop.click("#glance button:has-text('$40')"); time.sleep(.5)
         ok("pressing one goes to it on the page", pg.evaluate(SAID, "-focus") == ["$40"], pg.evaluate(SAID, "-focus"))
         pop.click("input[value=Tint]"); time.sleep(1.5); ok("the settings window changes the style", not count_of(pg, SAID, "-bold")); pop.click("input[value='Bold and tint']"); time.sleep(1.5)
@@ -166,6 +169,82 @@ def main():
         ok("the settings window links to the 2-minute word check in a new tab",
            pop.get_attribute("#word-check", "href") == "https://adourish.github.io/misread-catcher/#word-check" and pop.get_attribute("#word-check", "target") == "_blank",
            pop.get_attribute("#word-check", "href"))
+
+        # ---- feedback on marks (off at first), the reader's own pairs, and moving settings ----
+        def box_node(words):   # a button in the closed box, found the way a screen reader finds it
+            doc = cdp.send("DOM.getDocument", {"depth": -1, "pierce": True})["root"]; hit = []
+            def walk(n, up=None):
+                if n.get("nodeType") == 3 and n.get("nodeValue") == words and up and up.get("nodeName") == "BUTTON": hit.append(up["nodeId"])
+                for k in ("children", "shadowRoots"):
+                    for c in n.get(k, []): walk(c, n)
+            walk(doc); return hit[0] if hit else None
+        def press_in_box(words):
+            n = box_node(words)
+            if not n: return False
+            q = cdp.send("DOM.getBoxModel", {"nodeId": n})["model"]["content"]; x, y = (q[0] + q[4]) / 2, (q[1] + q[5]) / 2
+            pg.mouse.move(x, y, steps=4); time.sleep(.2); pg.mouse.click(x, y); time.sleep(.8); return True
+        TALLY = "new Promise(r=>chrome.storage.local.get({tally:{},removed:[],added:[]},r))"
+        def to_tab(msg): sw.evaluate("m=>chrome.tabs.query({}).then(t=>Promise.all(t.map(x=>chrome.tabs.sendMessage(x.id,m).catch(()=>0))))", msg); time.sleep(.8)
+        pg.bring_to_front()   # a tab behind others gets no animation frames, so pointing at a word would do nothing
+        pg.evaluate("scrollTo(0, 0)"); time.sleep(.3)   # the At a glance check scrolled the page
+        store({"style": "Bold and tint"}); pg.mouse.move(0, 0); time.sleep(.3)
+        point("p1", "unsafe"); t = shadow_text()
+        ok("feedback is off at first: the box has no answer buttons", "Could be read as" in t and "Caught me" not in t, t[-160:])
+        store({"feedback": True}); point("p1", "unsafe"); t = shadow_text()
+        ok("with feedback on, the box offers Caught me, I had it right, Bad mark and Stop marking this pair",
+           all(w in t for w in ("Caught me", "I had it right", "Bad mark", "Stop marking this pair")), t[-200:])
+        ok("pressing Caught me with the pointer saves it", press_in_box("Caught me") and "Saved: Caught me" in shadow_text(), shadow_text()[-120:])
+        pg.keyboard.press("Escape"); to_tab({"type": "next-mark"}); to_tab({"type": "next-mark"}); to_tab({"type": "answer-mark"}); pg.keyboard.press("Tab"); pg.keyboard.press("Enter"); time.sleep(.8)
+        ok("from the keyboard: Alt+Shift+M, then Tab and Enter, answers I had it right", "Saved: I had it right" in shadow_text(), shadow_text()[-120:])
+        pg.keyboard.press("Escape")
+        st = sw.evaluate(TALLY); tl = st["tally"]
+        ok("the counts are kept for each pair", tl.get("unsafe safe", {}).get("caught") == 1 and sum(v.get("right", 0) for v in tl.values()) == 1 and tl["unsafe safe"].get("shown", 0) >= 1, tl)
+        ok("the counts hold no sentence, page or address", not any(w in json.dumps(st) for w in ("water", "north", "127.0.0.1", "Marks test", "http")), json.dumps(st)[:200])
+        to_tab({"type": "missed", "text": "stairs are steep"}); tl = sw.evaluate(TALLY)["tally"]
+        ok('"You missed this one" keeps the one word only', tl.get("stairs ?", {}).get("missed") == 1 and not any("steep" in k for k in tl), tl)
+        point("p1", "unsafe"); press_in_box("Stop marking this pair"); time.sleep(1.5)
+        now = set(pg.evaluate(WORDS)); st = sw.evaluate(TALLY)
+        ok("Stop marking this pair takes it off the page and onto Pairs I removed", "unsafe @p1" not in now and "can't @p1" in now and st["removed"] == ["unsafe safe"], (sorted(now), st["removed"]))
+
+        fb = ctx.new_page(); ferr = []; fb.on("pageerror", lambda e: ferr.append(str(e))); fb.on("console", lambda m: ferr.append(m.text) if m.type == "error" else None)
+        fb.add_init_script("window.__opened=[];window.open=(u)=>{__opened.push(String(u));return null}")
+        fb.goto(home + "feedback.html"); time.sleep(.8); body = fb.inner_text("body")
+        ok("the feedback page opens with no errors and shows the totals", not ferr and "Caught me" in body and "unsafe / safe" in fb.inner_text("#form-pairs"), (ferr, body[:200]))
+        fb.fill("#printed", "dose"); fb.fill("#taken", "does"); fb.click("#add"); time.sleep(.5)
+        fb.fill("#printed", "two words"); fb.fill("#taken", "x"); fb.click("#add"); time.sleep(.3)
+        ok("My pairs: a pair is added, and a wrong one is refused with a reason", sw.evaluate(TALLY)["added"] == [["dose", "does"]] and "one word" in fb.inner_text("#add-say"), (sw.evaluate(TALLY)["added"], fb.inner_text("#add-say")))
+        pg.evaluate("()=>{const p=document.createElement('p');p.id='mine1';p.textContent='Take the dose with water.';document.getElementById('later').appendChild(p)}"); time.sleep(1.5)
+        ok("the reader's own pair is marked on the page", "dose @mine1" in set(pg.evaluate(WORDS)), sorted(pg.evaluate(WORDS)))
+        fb.click("#removed button:has-text('Put back')"); time.sleep(1.5)
+        ok("Put back marks the pair again", "unsafe @p1" in set(pg.evaluate(WORDS)) and sw.evaluate(TALLY)["removed"] == [], sw.evaluate(TALLY)["removed"])
+        fb.click("#send"); opened = fb.evaluate("__opened")
+        u = opened[0] if opened else ""
+        ok("Send feedback opens the Google form with the totals and the ticked pair", u.startswith("https://docs.google.com/forms/") and "unsafe" in u and "caught+me+1" in u.lower(), u)
+        ok("the form gets no sentence, page, missed word or own pair", not any(w in u for w in ("water", "stairs", "dose", "127.0.0.1")), u)
+        with fb.expect_download() as d: fb.click("#export")
+        f1 = json.load(open(d.value.path(), encoding="utf-8"))
+        fb.check("#own")
+        with fb.expect_download() as d: fb.click("#export")
+        f2 = json.load(open(d.value.path(), encoding="utf-8"))
+        ok("the feedback file has no own words unless ticked, then has them", f1.get("kind") == "misread-catcher-feedback" and "stairs" not in json.dumps(f1) and "dose" not in json.dumps(f1)
+           and "stairs" in json.dumps(f2) and "dose" in json.dumps(f2), (json.dumps(f1)[:160], json.dumps(f2)[:160]))
+        store({"off": ["example.org"]})
+        with fb.expect_download() as d: fb.click("#export-settings")
+        sf = json.load(open(d.value.path(), encoding="utf-8"))
+        ok("Export settings: pairs but no counts, and no sites unless ticked", sf.get("kind") == "misread-catcher-settings" and sf.get("added") == [["dose", "does"]] and "off" not in sf and "tally" not in json.dumps(sf) and "caught" not in json.dumps(sf), sf)
+        store({"off": []})
+        bad = os.path.join(folder, "bad.json"); open(bad, "w").write('{"kind":"misread-catcher-feedback","format":1}')
+        fb.set_input_files("#file", bad); time.sleep(.6)
+        ok("importing the wrong file changes nothing and says why", "feedback file" in fb.inner_text("#import-say") and fb.is_hidden("#import"), fb.inner_text("#import-say"))
+        good = os.path.join(folder, "misread-catcher-settings.json"); json.dump(dict(sf, level="Catch more", added=[["dose", "does"], ["form", "from"]]), open(good, "w"))
+        fb.set_input_files("#file", good); time.sleep(.6); fb.check("input[value=replace]"); time.sleep(.3); ch = fb.inner_text("#changes")
+        ok("Import shows what will change before anything is saved", "How many to mark" in ch and "form read as from" in ch and sw.evaluate("new Promise(r=>chrome.storage.local.get({level:''},r))")["level"] == "Fewer marks", ch)
+        fb.click("#bring"); time.sleep(.6); v = sw.evaluate("new Promise(r=>chrome.storage.local.get({level:'',added:[]},r))")
+        ok("Bring them in saves the file's settings", v["level"] == "Catch more" and ["form", "from"] in v["added"], v)
+        ok("the feedback page has no errors", not ferr, ferr)
+        fb.close()
+        store({"feedback": False, "level": "Fewer marks", "added": [], "removed": [], "tally": {}})
+        ok("nothing left this computer: no request went to any other site", not outside, outside[:5])
 
         lg = ctx.new_page()
         lg.add_init_script("window.__long=[];new PerformanceObserver(l=>l.getEntries().forEach(e=>__long.push(e.duration))).observe({type:'longtask',buffered:true})")

@@ -1,6 +1,6 @@
 {
  "_about": "What the extension's calm view showed (made by make_examples.py --view). Don't edit by hand.",
- "version": "1.6.0",
+ "version": "1.6.1",
  "exam": [
   {
    "kind": "p",

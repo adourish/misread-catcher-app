@@ -5,6 +5,7 @@ round ("unsafe" read as "safe", "cannot" read as "can"). Point at a mark, tap it
 could be read as.
 
 **Status:** version 1.2.1 was sent to the Chrome Web Store for review on 23 December 2026, not yet to Edge's store.
+This branch is version 1.3.0, a trial. The store and privacy lines to change first are in `store/FEEDBACK-WORDING.md`.
 Nothing is uploaded without the maker: the store
 text, privacy page, pictures and the maker's steps are in `store/` (`store/PUBLISH.md`). `package.py` makes the
 zip, and `tools/check_all.py` runs every check in Chrome and Edge.
@@ -40,6 +41,22 @@ After a new finder or word list, run `make.py` again and press the reload button
 - **Seeing the look-alike:** point at a mark, or tap it on a touch screen. From the keyboard, **Alt+Shift+N** goes to
   the next marked word and shows it, **Alt+Shift+P** the one before, and **Escape** closes the box. A screen reader
   reads it out. The keys can be changed in `edge://extensions/shortcuts` or `chrome://extensions/shortcuts`.
+
+## The calm view (a trial, version 1.6.0)
+
+One message or article at a time, over the page, with everything else gone. The page is not changed, and is where it was when you close.
+
+- **Open it:** the button in the settings window, **Alt+Shift+C**, or right-click and choose **Open in calm view**. It takes the
+  words you have selected. With none selected, it takes the message under the pointer (right-click) or the longest text on the screen.
+- **Focus:** click a part, or use the Down and Up keys. The other parts fade. The foot says "4 of 12".
+- **Aa:** theme, text size, spacing, letters, and marks (none, one or two in each part). Kept in this browser.
+- **Listen:** reads the part in focus with a voice on this computer. Voices that send the words to a server are never used.
+- **"All the words are here"** shows only after every word was compared with the page. If something is missing, it says so.
+- **Not read:** the page's buttons and menus. A picture or a formula is named, not shown.
+- **Not for PDFs.** Nothing read is saved or sent.
+
+How it works: `calm.js`, `src/calm-read.js` and `calm-themes.js` (made from the style guide by `tools/make_calm_themes.py`).
+Checks: `tools/check_calm.py`.
 
 ## Reading a PDF
 

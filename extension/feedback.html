@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Misread Catcher: feedback and word pairs</title>
+<link rel="stylesheet" href="styleguide.css">
+<style>
+  main { max-width: 680px; margin: 0 auto; padding: 16px 18px 40px; }
+  h1 { margin: 0 0 4px; }
+  h2 { font-size: calc(var(--sg-scale-lg) * 1rem); margin: 28px 0 6px; }
+  .help, .dim { color: var(--dim); }
+  .help { margin: 4px 0 10px; }
+  [hidden] { display: none !important; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: var(--sg-press); }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row span { font-weight: var(--sg-weight-bold); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  table { border-collapse: collapse; }
+  td, th { text-align: start; padding: 4px 16px 4px 0; }
+  ul.list { list-style: none; padding: 0; margin: 6px 0; }
+  ul.list li { display: flex; align-items: center; gap: 10px; min-height: var(--sg-press); border-top: 1px solid var(--line); }
+  ul.list li:first-child { border-top: 0; }
+  ul.list li .w { flex: 1; }
+  label.tick { display: flex; gap: 8px; align-items: baseline; min-height: var(--sg-press); cursor: pointer; }
+  .add { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+  .add label { display: flex; flex-direction: column; gap: 2px; }
+  .add input { font: inherit; padding: 6px 8px; min-height: var(--sg-press); box-sizing: border-box; }
+  pre { white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow: auto; padding: 8px; border: 1px solid var(--line); }
+  .say { font-weight: var(--sg-weight-bold); min-height: 1.4em; margin: 6px 0; }
+</style>
+</head>
+<body class="sg-page">
+<main>
+  <h1>Feedback and word pairs</h1>
+  <p class="help">Everything here stays in this browser. Nothing is sent unless you press a button that says so.</p>
+
+  <h2>Answers on marks</h2>
+  <div class="row"><span id="feedback-name">Answer buttons on marks</span><button class="sg-btn" id="feedback" type="button" aria-pressed="false" aria-labelledby="feedback-name feedback">Off</button></div>
+  <p class="help">When this is on, the box on a marked word has buttons: Caught me, I had it right, Bad mark, and Stop marking this pair.
+    From the keyboard, press <kbd>Alt+Shift+M</kbd> while a mark's box is open. To tell it about a word it didn't mark,
+    right-click the word and choose "Misread Catcher: you missed this one". It keeps only counts for each pair of words:
+    never the sentence, the page, the web address or the time.</p>
+
+  <h2>My counts</h2>
+  <table><tbody id="totals"></tbody></table>
+  <p class="help">People mostly answer on marks they already wonder about, so these counts show which marks are wrong more than whether marks help.</p>
+  <div class="acts"><button class="sg-btn" id="clear" type="button">Delete all counts</button></div>
+  <p class="say" id="clear-say" role="status"></p>
+
+  <h2>Send feedback</h2>
+  <p class="help">Opens a Google form with your totals filled in. You check it and press Submit there; nobody needs to sign in.
+    Tick the pairs that tripped you up to send them too: only the two words go, never the sentence or the page.</p>
+  <ul class="list" id="form-pairs"></ul>
+  <p class="dim" id="form-none">No pairs yet: pairs you answer "Caught me" on show here.</p>
+  <div class="acts"><button class="sg-btn main" id="send" type="button">Open the Google form</button></div>
+  <p class="say" id="send-say" role="status"></p>
+
+  <h2>Export my feedback</h2>
+  <p class="help">Saves a file (JSON) with the counts for each pair. It stays with you unless you choose to pass it on.</p>
+  <label class="tick"><input type="checkbox" id="own"> <span>Also include my own pairs and the words I said were missed (these come from you or your pages)</span></label>
+  <details><summary>See exactly what the file holds</summary><pre id="preview"></pre></details>
+  <div class="acts"><button class="sg-btn" id="export" type="button">Export feedback file</button></div>
+
+  <h2>Opposites</h2>
+  <div class="row"><span id="opp-name">Also mark opposites, such as minimum and maximum</span><button class="sg-btn" id="opposites" type="button" aria-pressed="false" aria-labelledby="opp-name opposites">Off</button></div>
+
+  <h2>My pairs</h2>
+  <p class="help">A word you tend to misread, and what you read it as. It is marked everywhere it appears.</p>
+  <div class="add">
+    <label>Printed word <input id="printed" autocomplete="off" spellcheck="false" maxlength="30"></label>
+    <label>Read as <input id="taken" autocomplete="off" spellcheck="false" maxlength="30"></label>
+    <button class="sg-btn" id="add" type="button">Add pair</button>
+  </div>
+  <p class="say" id="add-say" role="status"></p>
+  <ul class="list" id="mine"></ul>
+  <p class="dim" id="mine-none">No pairs of your own yet.</p>
+
+  <h2>Pairs I removed</h2>
+  <ul class="list" id="removed"></ul>
+  <p class="dim" id="removed-none">None. "Stop marking this pair" on a mark puts it here.</p>
+
+  <h2>Move my settings to another device</h2>
+  <p class="help">Saves misread-catcher-settings.json: your mark settings, opposites, your pairs and the pairs you removed. No answers or counts.</p>
+  <label class="tick"><input type="checkbox" id="sites"> <span>Also include the sites where marks are off (this lists sites you visit)</span></label>
+  <div class="acts">
+    <button class="sg-btn" id="export-settings" type="button">Export settings</button>
+    <button class="sg-btn" id="import-settings" type="button">Import settings</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+  <section id="import" hidden aria-label="Import settings">
+    <fieldset><legend>How to bring them in</legend>
+      <label class="tick"><input type="radio" name="how" value="add" checked> <span>Add to mine: keep my switches, add the file's pairs and sites</span></label>
+      <label class="tick"><input type="radio" name="how" value="replace"> <span>Replace mine: use the file's settings and pairs</span></label>
+    </fieldset>
+    <p><b>What will change:</b></p>
+    <ul id="changes"></ul>
+    <div class="acts"><button class="sg-btn main" id="bring" type="button">Bring them in</button><button class="sg-btn" id="cancel" type="button">Cancel</button></div>
+  </section>
+  <p class="say" id="import-say" role="status"></p>
+</main>
+<script src="levels.js"></script>
+<script src="lib/my-pairs.js"></script>
+<script src="form.js"></script>
+<script src="feedback.js"></script>
+</body>
+</html>

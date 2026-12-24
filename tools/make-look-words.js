@@ -39,6 +39,7 @@ for (const l of rd("lib-tables/pairs.txt").split("\n")) { const [x, y, n] = l.sp
 const suits = (m, a, b) => { const A = m.get(a) || new Map(); return [...(m.get(b) || [])].filter(([x, n]) => 10 * n >= (A.get(x) || 0)).map(([x]) => x).sort().join(" "); };
 const lines = pairs.sort((p, q) => p[0] < q[0] ? -1 : p[0] > q[0] ? 1 : count.get(q[1]) - count.get(p[1])).map(([a, b, k]) => `${a} ${b} ${k} | ${suits(before, a, b)} | ${suits(after, a, b)}`);
 fs.writeFileSync(path.join(root, "src/look-words.txt"), lines.join("\n") + "\n");
+fs.writeFileSync(path.join(root, "src/opposite-words.txt"), lines.filter(l => / part \|/.test(l)).join("\n") + "\n");   // a choice in settings
 const by = {}; for (const p of pairs) by[p[2]] = (by[p[2]] || 0) + 1;
 console.log(total + " pairs judged worth marking, " + unlike + " of them used too differently, " + pairs.length + " used:", by, new Set(pairs.map(p => p[0])).size + " words,", Math.round(fs.statSync(path.join(root, "src/look-words.txt")).size / 1024) + " KB");
 if (missing.size) console.log("not in the word table:", [...missing].join("; "));

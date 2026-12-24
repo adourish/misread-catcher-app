@@ -117,7 +117,7 @@ def main():
         with ctx.expect_page() as made: pop.click("#pdf-open")
         pg = made.value; settle(); ok("Open with marks opens the PDF in the tab", words("count") == "7 words marked", words("count") + words("start-text"))
         first.goto(site + "page.html"); pg.reload(); settle(); ok("a tab that has moved on says so", "shows something else" in words("start-text"), words("start-text"))
-        rights = pg.evaluate("chrome.runtime.getManifest().permissions"); ok("no right but storage", rights == ["storage"], rights)
+        rights = pg.evaluate("chrome.runtime.getManifest().permissions"); ok("no right but storage and the right-click menu", rights == ["storage", "contextMenus"], rights)
         ok("nothing asked of the internet", not web, web); ok("no errors", not errors, errors)
         ctx.close()
     srv.shutdown()
