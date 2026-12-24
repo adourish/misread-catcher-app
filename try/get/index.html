@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misread Catcher: get the tools</title>
+<script>/* Follow the device's dark or light setting. */ if (matchMedia("(prefers-color-scheme: light)").matches) document.documentElement.dataset.theme = "paper-light";</script>
+<link rel="stylesheet" href="../styleguide.css">
+<style>
+  body { margin: 0; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px 16px 40px; }
+  h1 { font-size: calc(var(--sg-scale-xl) * 1rem); margin: 8px 0 12px; }
+  h2 { font-size: calc(var(--sg-scale-lg) * 1rem); margin: 28px 0 8px; }
+  a { color: var(--cyan-ink); }
+  li { margin: 0 0 6px; }
+  .honest { border-left: 5px solid var(--cyan); padding: 4px 0 4px 14px; margin: 0 0 16px; font-size: 1.05rem; }
+  .level { font-weight: var(--sg-weight-bold); }
+  footer { max-width: 760px; margin: 0 auto; padding: 16px 16px 32px; color: var(--dim); border-top: var(--sg-outline-normal) solid var(--line); }
+  pre { background: var(--panel); border: var(--sg-outline-normal) solid var(--plain-line); border-left: 5px solid var(--cyan); padding: 12px; margin: 0 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  h1, code { overflow-wrap: anywhere; }
+  main > ol > li { margin-bottom: 12px; }
+  .tool { margin: 0 0 14px; box-sizing: border-box; } .tool h2 { margin-top: 0; } .big > li { margin-bottom: 12px; } code { overflow-wrap: anywhere; } .dim { color: var(--dim); }
+</style>
+<link rel="stylesheet" href="../site.css">
+<script src="../reading.js"></script>
+</head>
+<body class="sg-page">
+<!-- menu -->
+<a class="skip" href="#main">Skip to the main part</a>
+<nav class="site-menu" aria-label="Misread Catcher pages"><ul>
+<li class="brand"><a href="../">Misread Catcher</a></li>
+<li class="reading"><button type="button" id="reading-open" aria-expanded="false" aria-controls="reading-panel">Reading</button></li>
+<li><a href="../get/" aria-current="page">Get the tools</a></li>
+<li><a href="../design/">Design</a></li>
+<li><a href="../research/">Research</a></li>
+<li><a href="../graph/">Explore</a></li>
+<li><a href="../data/">Data</a></li>
+<li><a href="../help/">How to</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="https://github.com/adourish/misread-catcher-app" rel="noopener">Code</a></li>
+</ul></nav>
+<!-- /menu -->
+<main id="main">
+  <!-- Get the tools. When a store has one: change its card here, and "live" in site-links.json for the other pages. -->
+  <h1>Get the tools</h1>
+    <p>Both are early versions. They're free, they have no AI inside, and they send nothing.</p>
+
+    <div class="sg-card tool">
+      <h2>Browser extension</h2>
+      <p>For Chrome and Edge on a computer. It marks words you could misread or skip, on any web page and in PDFs.</p>
+      <p><b>From the Chrome store: coming soon.</b> We're waiting for the store's review.</p>
+      <p><b>From a download: ready now.</b> It takes about 3 minutes. The steps are below.</p>
+      <p><a class="sg-btn main" href="download/misread-catcher-1.2.1.zip" download>Download the extension</a></p>
+      <p class="dim">Version 1.2.1, a ZIP file, 2.4 MB. The calm view is still being tested, so it isn't in this one yet.</p>
+    </div>
+
+    <div class="sg-card tool">
+      <h2>Android app</h2>
+      <p>For Android phones. It opens long text from other apps in a calm view, in short parts.</p>
+      <p><b>Coming later.</b> We're still testing it on our own phone, so there's nothing to download yet.</p>
+    </div>
+
+    <h2 id="install">How to install the extension from a download</h2>
+    <p>You need a computer. This isn't for phones. A school or work computer may not allow it.</p>
+    <ol class="big">
+      <li><b>Download it</b> with the button above.</li>
+      <li><b>Unzip it.</b> On Windows, right-click the file and choose "Extract All". On a Mac, double-click it.</li>
+      <li><b>Put the folder somewhere it can stay</b>, such as Documents. If you delete it, the extension stops working.</li>
+      <li><b>Open the extensions page.</b> Type this in the address bar at the top and press Enter:
+        <ul><li>Chrome: <code>chrome://extensions</code></li><li>Edge: <code>edge://extensions</code></li></ul></li>
+      <li><b>Turn on "Developer mode".</b> It's a switch on that page.</li>
+      <li><b>Press "Load unpacked"</b> and choose the folder you unzipped. It's the one with a file called
+        <code>manifest.json</code> inside.</li>
+      <li><b>Reload any page that was already open.</b> You should now see marks on some words.</li>
+    </ol>
+    <p>To find its settings, press the puzzle-piece button near the address bar and choose Misread Catcher.</p>
+
+    <h2>Good to know</h2>
+    <ul>
+      <li><b>It asks to read the pages you visit.</b> It needs that to find words to mark. The words stay on your computer.
+        <a href="../privacy/">Privacy</a>.</li>
+      <li><b>It has no automatic updates.</b> When the store version is ready, remove this one and get that one.</li>
+      <li><b>"Developer mode" lets you add extensions that didn't come from a store.</b> Only do that for ones you trust.
+        You can <a href="https://github.com/adourish/misread-catcher-app/tree/main/extension" rel="noopener">read all of our code</a>.</li>
+      <li><b>To remove it:</b> open the extensions page again and press "Remove".</li>
+    </ul>
+
+    <h2>If something goes wrong</h2>
+    <ul>
+      <li><b>"Manifest file is missing":</b> you chose the wrong folder. Open the folder and look for another one inside.</li>
+      <li><b>No marks:</b> reload the page. Some pages, such as the browser's own, are off limits.</li>
+      <li><b>Still stuck?</b> <a href="https://github.com/adourish/misread-catcher-app/issues/new/choose" rel="noopener">Tell us on GitHub</a>.</li>
+    </ul>
+
+  <p><b>Want to see it first?</b> <a href="../design/">See how it looks, before and after</a>.</p>
+</main>
+<footer>Last checked 24 December 2026.</footer>
+</body>
+</html>

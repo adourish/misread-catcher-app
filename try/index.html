@@ -57,18 +57,19 @@
 <nav class="site-menu" aria-label="Misread Catcher pages"><ul>
 <li class="brand"><a href="../">Misread Catcher</a></li>
 <li class="reading"><button type="button" id="reading-open" aria-expanded="false" aria-controls="reading-panel">Reading</button></li>
-<li><a href="../try/" aria-current="page">Try it</a></li>
+<li><a href="../get/">Get the tools</a></li>
+<li><a href="../design/">Design</a></li>
 <li><a href="../research/">Research</a></li>
 <li><a href="../graph/">Explore</a></li>
-<li><a href="../design/">Design</a></li>
 <li><a href="../data/">Data</a></li>
-<li><a href="../help/">Help</a></li>
+<li><a href="../help/">How to</a></li>
 <li><a href="../about/">About</a></li>
 <li><a href="https://github.com/adourish/misread-catcher-app" rel="noopener">Code</a></li>
 </ul></nav>
 <!-- /menu -->
 <main id="main">
   <h1>Misread Catcher: try it</h1>
+  <p><a href="../design/">See how it looks</a>, or <a href="../get/">get the tools</a>.</p>
   <p>Some words are easy to misread without noticing, because the wrong word still makes sense: "unsafe" read as
     "safe", or "untidy" read as "tidy". The misread catcher marks those words, so you look twice.
     <a href="../research/">The research behind it</a></p>
@@ -87,7 +88,6 @@
     <button class="sg-chip" type="button" data-view="try" aria-pressed="true">1. Try the marks</button>
     <button class="sg-chip" type="button" data-view="check" aria-pressed="false">2. Word check</button>
     <button class="sg-chip" type="button" data-view="send" aria-pressed="false">3. Send feedback</button>
-    <button class="sg-chip" type="button" data-view="get" aria-pressed="false">Get the tools</button>
   </nav>
 
   <!-- 1. Try the marks on your own text -->
@@ -188,59 +188,6 @@
       <p>Copies the same totals, to paste wherever you like.</p>
       <div class="sg-note problem" id="send-problem" role="alert"></div>
     </div>
-  </section>
-
-  <!-- Get the tools. When a store has one: change its card here, and "live" in site-links.json for the other pages. -->
-  <section id="view-get" hidden>
-    <h2>Get the tools</h2>
-    <p>Both are early versions. They're free, they have no AI inside, and they send nothing.</p>
-
-    <div class="sg-card tool">
-      <h3>Browser extension</h3>
-      <p>For Chrome and Edge on a computer. It marks words you could misread or skip, on any web page and in PDFs.</p>
-      <p><b>From the Chrome store: coming soon.</b> We're waiting for the store's review.</p>
-      <p><b>From a download: ready now.</b> It takes about 3 minutes. The steps are below.</p>
-      <p><a class="sg-btn main" href="download/misread-catcher-1.2.1.zip" download>Download the extension</a></p>
-      <p class="dim">Version 1.2.1, a ZIP file, 2.4 MB. The calm view is still being tested, so it isn't in this one yet.</p>
-    </div>
-
-    <div class="sg-card tool">
-      <h3>Android app</h3>
-      <p>For Android phones. It opens long text from other apps in a calm view, in short parts.</p>
-      <p><b>Coming later.</b> We're still testing it on our own phone, so there's nothing to download yet.</p>
-    </div>
-
-    <h3 id="install">How to install the extension from a download</h3>
-    <p>You need a computer. This isn't for phones. A school or work computer may not allow it.</p>
-    <ol class="big">
-      <li><b>Download it</b> with the button above.</li>
-      <li><b>Unzip it.</b> On Windows, right-click the file and choose "Extract All". On a Mac, double-click it.</li>
-      <li><b>Put the folder somewhere it can stay</b>, such as Documents. If you delete it, the extension stops working.</li>
-      <li><b>Open the extensions page.</b> Type this in the address bar at the top and press Enter:
-        <ul><li>Chrome: <code>chrome://extensions</code></li><li>Edge: <code>edge://extensions</code></li></ul></li>
-      <li><b>Turn on "Developer mode".</b> It's a switch on that page.</li>
-      <li><b>Press "Load unpacked"</b> and choose the folder you unzipped. It's the one with a file called
-        <code>manifest.json</code> inside.</li>
-      <li><b>Reload any page that was already open.</b> You should now see marks on some words.</li>
-    </ol>
-    <p>To find its settings, press the puzzle-piece button near the address bar and choose Misread Catcher.</p>
-
-    <h3>Good to know</h3>
-    <ul>
-      <li><b>It asks to read the pages you visit.</b> It needs that to find words to mark. The words stay on your computer.
-        <a href="../privacy/">Privacy</a>.</li>
-      <li><b>It has no automatic updates.</b> When the store version is ready, remove this one and get that one.</li>
-      <li><b>"Developer mode" lets you add extensions that didn't come from a store.</b> Only do that for ones you trust.
-        You can <a href="https://github.com/adourish/misread-catcher-app/tree/main/extension" rel="noopener">read all of our code</a>.</li>
-      <li><b>To remove it:</b> open the extensions page again and press "Remove".</li>
-    </ul>
-
-    <h3>If something goes wrong</h3>
-    <ul>
-      <li><b>"Manifest file is missing":</b> you chose the wrong folder. Open the folder and look for another one inside.</li>
-      <li><b>No marks:</b> reload the page. Some pages, such as the browser's own, are off limits.</li>
-      <li><b>Still stuck?</b> <a href="https://github.com/adourish/misread-catcher-app/issues/new/choose" rel="noopener">Tell us on GitHub</a>.</li>
-    </ul>
   </section>
 </main>
 <footer>

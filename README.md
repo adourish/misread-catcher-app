@@ -90,6 +90,7 @@ It started on 22 December 2026, so it is very new. The website's
 
 - **Browser extension** (Chrome and Edge): alpha. Version 1.2.1 is waiting for the Chrome Web Store's review.
 - **Android app:** alpha, on our own phone only.
+- **[Get the tools](https://adourish.github.io/misread-catcher/get/):** install the browser extension from a download.
 - **[Try-it page](https://adourish.github.io/misread-catcher/try/):** public. Paste your own text and see the marks, or
   try the [2-minute word check](https://adourish.github.io/misread-catcher/try/#word-check).
 - **Word side panel:** built, not yet tried in Word itself.
