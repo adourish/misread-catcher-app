@@ -1,0 +1,18 @@
+/* The before-and-after examples on the Design page (made by try/make_examples.py). */
+.uses .scene > p { max-width: 46rem; }
+.uses .more > summary { cursor: pointer; font-weight: var(--sg-weight-bold); min-height: var(--sg-press); padding: 10px 0; }
+.uses .more > summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.uses .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; align-items: start; margin: 0 0 12px; }
+.uses .ba h3 { margin: 8px 0; font-size: 1rem; }
+@media (max-width: 800px) { .uses .ba { grid-template-columns: 1fr; } }
+.uses .text { background: var(--panel); border: var(--sg-outline-normal) solid var(--plain-line); border-radius: var(--sg-radius-card); padding: 14px 16px; position: relative; }
+.uses .plain p { margin: 0 0 8px; line-height: 1.4; }
+.uses .calm p { margin: 0 0 1.2em; line-height: 1.75; }
+.uses .text p:last-child { margin-bottom: 0; }
+.uses .text .h { font-weight: var(--sg-weight-heavy); }
+.uses .do, .uses .not, .uses .unsure { box-decoration-break: clone; -webkit-box-decoration-break: clone; padding-bottom: 1px; }
+.uses .do { border-bottom: 3px solid var(--yellow); }
+.uses .not { border-bottom: 3px dashed var(--cyan); }
+.uses .unsure { border-bottom: 3px dotted var(--magenta); }
+.uses .small { color: var(--dim); }
+.uses > h2, .rules-h { display: block; margin: 20px 0 8px; font-size: 1.35rem; }

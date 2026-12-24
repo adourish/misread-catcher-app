@@ -70,13 +70,13 @@
   openFromAddress(); addEventListener("hashchange", openFromAddress);
 })();
 
-/* "Open them all" / "Close them all". A link to one part (design/#standards) opens that part. */
+/* "Open these five" / "Close these five". A link to one part (design/#standards) opens that part. */
 (function () {
   "use strict";
   var b = document.getElementById("openall"), parts = Array.prototype.slice.call(document.querySelectorAll("details.part"));
-  function word() { b.textContent = parts.every(function (d) { return d.open; }) ? "Close them all" : "Open them all"; }
+  function word() { b.textContent = parts.every(function (d) { return d.open; }) ? "Close these five" : "Open these five"; }
   b.addEventListener("click", function () { var on = !parts.every(function (d) { return d.open; }); parts.forEach(function (d) { d.open = on; }); word(); });
   parts.forEach(function (d) { d.addEventListener("toggle", word); });
-  function go() { var d = document.getElementById(location.hash.slice(1)); if (d && d.matches("details.part")) { d.open = true; d.scrollIntoView(); } }
+  function go() { var d = document.getElementById(location.hash.slice(1)); if (d && d.matches("details.part, details.scene")) { d.open = true; d.scrollIntoView(); } }
   addEventListener("hashchange", go); go(); word();
 })();
