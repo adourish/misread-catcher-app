@@ -1,0 +1,442 @@
+[
+ {
+  "id": "f-islam2009-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Recall, precision trade-off and best F1 all match; hedges present.",
+  "suggest": ""
+ },
+ {
+  "id": "f-islam2009-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "0.763 is about three quarters; more wrong corrections matches lower precision.",
+  "suggest": ""
+ },
+ {
+  "id": "f-islam2009-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Claim attributed to authors; no figures claimed beyond what is stored; weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-jayes2022-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Means, main effect and positive links-by-position interaction support both clauses.",
+  "suggest": ""
+ },
+ {
+  "id": "f-jayes2022-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Direction and 'a little' match a 0.13-0.16 gap; sign issue is in the paper, flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-jayes2022-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Stored estimates show the length benefit shrinking lower down, not a reversal where short beats long.",
+  "suggest": "Say the length advantage shrank lower down, not that short sentences won."
+ },
+ {
+  "id": "f-jayes2022-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Pattern matches the signs of the two- and three-way interactions; weak fits a figure-read interaction.",
+  "suggest": ""
+ },
+ {
+  "id": "f-jayes2022-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Times roughly halve and skipping rises; large within-subject effects despite order confound.",
+  "suggest": ""
+ },
+ {
+  "id": "f-jayes2022-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Claim matches; stored estimate 0.10 with SE 0.07 contradicts t = 4.83 inside the finding.",
+  "suggest": "Flag which of estimate, SE or t is the misprint if known."
+ },
+ {
+  "id": "f-jayes2022-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Claim matches; printed p < .001 contradicts the recomputed p ≈ .003, still significant.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2023-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "7.6% vs 1.7% is about 4.5 times; preregistered within-subject design supports strong.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2023-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "68.3% is about two in three; 'not clearly' fairly hedges p = .052.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2023-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Early measures null, late measures significant; post-target total time matches.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2023-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "13 of 46 ms is about a third; other effects shrink by about half; all stayed significant.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2023-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'No reliable evidence' fairly states null interactions; weak fits a null despite a numeric trend.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2023-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "11.3% vs 3.8% is three times; 57.8% supports 'most often the twin'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2023-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Footnote figures match; weak fits a footnote-only pilot.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Early nulls and late costs match; 378 minus 350 is the stated 28 ms.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All three early measures show large, significant preview benefits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2024-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Benefits are near identical, but 'did not use up spare attention' states a null as proven.",
+  "suggest": "Say 'showed no sign of using up spare attention'."
+ },
+ {
+  "id": "f-johnson2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Describes observed non-differences; limits already note the null is not proof.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Total time, regressions and early-measure nulls all match.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2024-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Properly hedged as slight, non-significant and possibly chance; strength none fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-joshi2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Capped group beat both others with corrected p values; heavy limits already listed and 'some' reflects them.",
+  "suggest": ""
+ },
+ {
+  "id": "f-joshi2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "118.5 vs 263.7 and 4.8 vs 13.7 match; 'about the same' mirrors the paper's 'similar'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-joshi2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Attributed to the authors' descriptive heat-map look; weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-joshi2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Counts match; chart-only position claims are disclosed; weak fits untested totals.",
+  "suggest": ""
+ },
+ {
+  "id": "f-joshi2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Not significantly faster' fairly hedges the 8.9 vs 12.3 minute gap with no printed test.",
+  "suggest": ""
+ },
+ {
+  "id": "f-joshi2024-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Chart-only ratings and the 11 of 42 count match; above-neutral effort claim is chart-read but weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-joshi2024-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Counts 18, 16 and 7 of 42 match; self-report, single coder, weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kaushal2022-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "93.70 vs 48.36 is far above chance; largest model scored highest, though ordering is not strictly by size.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kaushal2022-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "F1 76 to 81 across scripts matches; 'some' fits the easier test and high Arabic variance.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kaushal2022-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Letter ranges, position gap and frequency slope all match.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kaushal2022-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "52 to 61 vs 93.70 supports 'far worse'; ending letters s and y highest as claimed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kaushal2022-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Peak at probability 0.05 then decline matches 'up to a point'; weak fits toy setting.",
+  "suggest": ""
+ },
+ {
+  "id": "f-keelor2020-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Direction matches; text and table give different SDs, and recomputed p is about .05 not .04.",
+  "suggest": "Note which SD pair the analysis used, if known."
+ },
+ {
+  "id": "f-keelor2020-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Identical means support the claim; SD printed as 0.70 and 0.48 for the same scores, and the ANOVA df is wrong.",
+  "suggest": ""
+ },
+ {
+  "id": "f-keelor2020-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All stated comparisons match; one sits at p = .05 but strength weak and limits cover it.",
+  "suggest": ""
+ },
+ {
+  "id": "f-keelor2020-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Both correlations and their directions match; weak fits ten children and many tests.",
+  "suggest": ""
+ },
+ {
+  "id": "f-keulers2007-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Claim flags the unblinding and stays as soft as the summary-only evidence.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2018-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Interaction, text-condition gap and null spoken comparisons all match the stored tests.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2018-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = .01 gain and p = .07 'not significant' both stated fairly; weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2018-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Null stated as non-significant, not as equal learning; strength none fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2018-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Claim matches; effect size printed as .70 next to V = .07 is an internal inconsistency, flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2018-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "F = 11.44, p = .004 supports the group difference; weak fits one hand-coded slide.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Between-group p < .05 for first person and non-significant general wording both stated; reversal noted in limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All four contrasts match, and the text carries the key 50%-accurate-AI caveat.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "72.8% vs 63.9% at p < .01; general wording correctly called non-significant.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The 3-point and nearly 12-point drops and the gains on wrong answers match; weak fits an untested exploratory split.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All four within-group effects at p < .01 and the between-group pattern match; strong is defensible.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "TrustIntention contrast and three nulls match; Table 1 ambiguity is disclosed in limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Within-group shifts, the one non-significant UseInternet result and the click-report gap all match.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Significant only for general wording, no between-group difference; weak fits one of two tests.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-9",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "102 of 186 is 'most'; the two attribution contrasts match; weak fits untested coding.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-10",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Hedge-group comparisons are asserted, but the finding says those values are chart-only and not stored.",
+  "suggest": "Attribute the hedge-group pattern to the authors' figure, not stated fact."
+ }
+]

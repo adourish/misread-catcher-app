@@ -1,0 +1,594 @@
+[
+ {
+  "id": "f-prinzweiss2023-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text matches 1.54 vs 0.82, p < .001. Limits already say the headings matched the question type.",
+  "suggest": ""
+ },
+ {
+  "id": "f-prinzweiss2023-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Text is fair. Label says 'did not help', but limits say a medium gap (d = 0.52) could have been missed.",
+  "suggest": "Label: 'No clear memory gain from headings'."
+ },
+ {
+  "id": "f-prinzweiss2023-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Bias 0.42 without headings vs -0.10 with; text matches. One study of 51.",
+  "suggest": ""
+ },
+ {
+  "id": "f-prinzweiss2023-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Did not change' is firmer than non-significant gaps in small groups (.60 vs .33; 41 to 45 people).",
+  "suggest": "Say 'no significant change was found'."
+ },
+ {
+  "id": "f-prinzweiss2023-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Matches p = .027 and p = .067. Weak fits the low scale reliability (alpha .38).",
+  "suggest": ""
+ },
+ {
+  "id": "f-prinzweiss2023-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Ratings 4.08 for overview, 1.56 disruptive, 2.08 skipped fit the text. Self-report from 25, no comparison.",
+  "suggest": ""
+ },
+ {
+  "id": "f-reich2024-1",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "0.84, 0.76 and 0.79 with no test; 'about equally well' is firmer than untested gaps allow.",
+  "suggest": "Say 'broadly similar, native readers a little higher; no test reported'."
+ },
+ {
+  "id": "f-reich2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "Order matches the numbers, but no test is printed, the time unit is missing and the dyslexia group was older.",
+  "suggest": "Lower strength to weak."
+ },
+ {
+  "id": "f-reich2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Chart values and 'not significant' are both stated fairly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-reich2024-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text says all five measures; the stored numbers cover only two, read off a chart, with no test.",
+  "suggest": "Say 'on the two measures we could read, and by the authors' account on all five'."
+ },
+ {
+  "id": "f-reich2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Order matches. Native vs non-native backward jumps (6.26 vs 6.18) are within the error margins.",
+  "suggest": "Add that native and non-native backward jumps were about equal."
+ },
+ {
+  "id": "f-reich2024-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Best fit for every group' rests on gaps within the standard errors. Label reads as if other groups fit worse than native; numbers show the opposite.",
+  "suggest": "Say 'tended to fit better'; reword label to 'Training on mixed groups fits better'."
+ },
+ {
+  "id": "f-reich2024-7",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "69.04 vs 68.80 vs 66.17 lie within the standard errors; 'best overall score' needs a hedge.",
+  "suggest": "Say 'the highest score by a small margin, within the error'."
+ },
+ {
+  "id": "f-rello2012-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "0.23 vs 0.20 s, p < 0.038; 'slightly longer' is fair.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2012-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "0.288 vs 0.200 s, p < 0.001, and 14 of 22 chose 26 points. The table and text mismatch is disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2012-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "misleading",
+  "note": "Longest vs shortest gap is not significant (p < 0.109), yet text states it flatly. 'Foreground/background' note contradicts 'black text on yellow'.",
+  "suggest": "Add 'not significant'; fix the pair-name note to background/text order."
+ },
+ {
+  "id": "f-rello2012-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Slightly better with some grey' fits the means, with no test. What the 100% background means stays unclear, though disclosed.",
+  "suggest": "State plainly that the 100% background shade is uncertain."
+ },
+ {
+  "id": "f-rello2012-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text follows the means and the 75% choice share. Label is stronger than the line-spacing result; no tests.",
+  "suggest": "Label: 'Wider letter spacing, shorter eye stops'."
+ },
+ {
+  "id": "f-rello2012-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text is exact (88 characters shortest, middle widths chosen). Label implies a trend that the means do not show.",
+  "suggest": "Label: 'Widest column had shortest eye stops'."
+ },
+ {
+  "id": "f-rello2012-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "14 of 22 chose 2 lines, and it had the shortest stops; no test. Percentage mismatch is disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2012-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text lists the authors' recommendations as recommendations. Limits say they were never tested.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Overall test p < 0.001, three significant pairs, hedge included. Label says 'italics' though only Arial Italic is shown.",
+  "suggest": "Label: 'Arial Italic slowest'."
+ },
+ {
+  "id": "f-rello2013-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Means and the 16 of 66 pairs match the text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "0.27 vs 0.25 s at p = 0.040; reading time p = 0.09. Text is hedged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "0.24 vs 0.26 s, p = 0.008; reading time not significant. Label 'same time' is firmer than the text.",
+  "suggest": "Label: 'Sans serif: shorter stops, no clear time gain'."
+ },
+ {
+  "id": "f-rello2013-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "0.22 vs 0.26 s, p < 0.001; one font only, as the limits say.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Did not help or hurt' rests only on no significant pairs; no test of its own.",
+  "suggest": "Say 'showed no significant gain or loss'."
+ },
+ {
+  "id": "f-rello2013-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Text matches. Garamond's 2.57 (SD 1.15) is identical to OpenDyslexic's, which may be a copying slip.",
+  "suggest": "Check Garamond's mean and SD against the paper's table."
+ },
+ {
+  "id": "f-rello2013-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "r = -0.13 with no p value; 'almost unrelated' is fair.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013-9",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "misleading",
+  "note": "Serif 3.05 vs sans 3.46 sits oddly with p = 0.999; that may be a one-sided test hiding a real gap.",
+  "suggest": "Say 'the tests printed show no difference, but the means and p values do not fit'."
+ },
+ {
+  "id": "f-rello2013a-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "31.86 vs 18.32 s and 0.23 vs 0.17 s, both p < 0.001. Inflated test counts are disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013a-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = 0.035 with dyslexia, p = 0.077 without; text and limits are fair.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013a-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "0.22 vs 0.25 s, p = 0.038; controls 0.17 vs 0.18, not significant.",
+  "suggest": "Say controls 'showed no significant change'."
+ },
+ {
+  "id": "f-rello2013a-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Did not change' is firm for 95% vs 87.5% with few questions and scores near the top.",
+  "suggest": "Say 'no significant change was found'."
+ },
+ {
+  "id": "f-rello2013a-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "13.74 vs 21.23 s, p = 0.006; controls p = 0.058. Text matches.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013a-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text reports the conflict between the paper's text and table honestly. Direction stays uncertain.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013a-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "82.74% vs 89.88%, p = 0.063; text is fair. Label 'about equally' is a little firm.",
+  "suggest": "Label: 'No significant group gap in understanding'."
+ },
+ {
+  "id": "f-rello2013b-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text flags that p < 0.054 is above 0.05. Well hedged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013b-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Both p values well above 0.05; text says 'no significant difference'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013b-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'The same' is too firm: 97.22% vs 90.87% and 0.23 vs 0.22 s differ, just not significantly.",
+  "suggest": "Say 'no significant difference'."
+ },
+ {
+  "id": "f-rello2013b-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "0.20 vs 0.23 s, p < 0.046, in 16 people. Weak is right.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013b-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Not significant, and fractions scored higher in both groups, as the text says.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013b-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Numbers hold p values only, no ratings, so 'easier' cannot be checked here. Limits repeat points about the reading texts.",
+  "suggest": "Add the mean ratings; trim limits to the survey."
+ },
+ {
+  "id": "f-rello2014-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All three group gaps are significant. The comprehension gap (p = 0.040) is the weakest part.",
+  "suggest": "Note the comprehension figures are in doubt, as the third finding says."
+ },
+ {
+  "id": "f-rello2014-2",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Did not change' is firm: 59.98 vs 53.71 s with dyslexia, one text each. Two different tests share p = 0.688.",
+  "suggest": "Say 'no significant change'; check the repeated p value."
+ },
+ {
+  "id": "f-rello2014-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Text states the gain flatly, but limits say the figures are in doubt and the two texts may differ in difficulty.",
+  "suggest": "Say 'scored higher in this study, though the figures are in doubt'."
+ },
+ {
+  "id": "f-rello2014-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "Ratings of 3.0 and 2.8 for reading sit at the middle of the scale, not 'helped a little'. Self-ratings after one use.",
+  "suggest": "Say 'neutral on reading, mildly positive on remembering'; lower strength to weak."
+ },
+ {
+  "id": "f-rello2015-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "Gap is consistent, but all eight experiments used the same 89 people, one measure, one study.",
+  "suggest": "Lower strength to some."
+ },
+ {
+  "id": "f-rello2015-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text follows each test, including the borderline 18 point result (p = 0.054).",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2015-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "26 point most chosen in both groups (50% and 59%); nobody chose 14 point.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2015-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Pooled effect p = 0.037, none within either group. Text says so.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2015-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "65% without dyslexia chose normal spacing (p < 0.001); the dyslexia group was split (p = 0.567).",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2015-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All p values above 0.24; 'no measurable difference' is a fair hedge.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2015-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Preference tests are significant in both groups; 60% vs 94% chose black text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2015-8",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Among the longest stops' reads meaning into differences the tests call noise; only two fixation values are stored.",
+  "suggest": "Drop 'among the longest stops', or add 'not a significant difference'."
+ },
+ {
+  "id": "f-rello2015-9",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All eye-stop p values above 0.65; only the 44-character choice was significant.",
+  "suggest": "Say 'no measurable difference' in place of 'no difference'."
+ },
+ {
+  "id": "f-rello2015-10",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Five of eight settings checks out against the percentages. Text is well hedged; label is firmer than the text.",
+  "suggest": "Label: 'Authors say dyslexia group more sensitive (untested)'."
+ },
+ {
+  "id": "f-riverocontreras-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "First-pass and going-back times dropped significantly; total time by subjects only, as stated.",
+  "suggest": ""
+ },
+ {
+  "id": "f-riverocontreras-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Text matches. F2 = 431.55 looks out of scale next to F1 = 10.42; may be a typing slip.",
+  "suggest": "Check the F2 value against the paper."
+ },
+ {
+  "id": "f-riverocontreras-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "By-subject tests not significant, by-item tests significant; 'not clearly' is a fair hedge.",
+  "suggest": ""
+ },
+ {
+  "id": "f-riverocontreras-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Group gaps significant; no interaction. 'No sign' is hedged, and limits note small groups.",
+  "suggest": ""
+ },
+ {
+  "id": "f-riverocontreras-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Interactions significant, and only the low groups showed the effect. Authors call this underpowered.",
+  "suggest": ""
+ },
+ {
+  "id": "f-riverocontreras-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Text matches. d = 0.78 does not fit t(39) = 2.43 or means 2.24 vs 2.51.",
+  "suggest": "Check the effect size for the picture rating."
+ },
+ {
+  "id": "f-rossierbisaillon2025-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "257.2 vs 262.8 words right and 128.4 vs 106.5 s; both significant. Small groups are noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rossierbisaillon2025-2",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Far bigger' is strong; the extra length cost showed only for rare to medium words, not common ones.",
+  "suggest": "Say 'bigger for rare and medium-frequency words, not for common words'."
+ },
+ {
+  "id": "f-rossierbisaillon2025-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "0.90 vs 0.83 significant; counts near identical. The sign of g does not match the sign of t for looking back.",
+  "suggest": "Say 'no significant difference'; check the effect-size signs."
+ },
+ {
+  "id": "f-rossierbisaillon2025-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Interaction supports the text. 'Length mattered for both groups' has no number of its own here; misprint is disclosed.",
+  "suggest": "Add the word-length effect figure."
+ },
+ {
+  "id": "f-rossierbisaillon2025-5",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Less so with dyslexia' rests on p = 0.059 and p = 0.05. A z of 3.595 does not give p < 0.0001.",
+  "suggest": "Say 'possibly less so with dyslexia (borderline)'."
+ },
+ {
+  "id": "f-rossierbisaillon2025-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "A null result from 10 and 14 people with wide intervals; limits say so.",
+  "suggest": "Lower strength to weak."
+ },
+ {
+  "id": "f-rossierbisaillon2025-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Control slope -26.66 significant, dyslexia -8.09 not; 'little or no' is a fair hedge.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rossierbisaillon2025-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "7.92 vs 6.35 characters significant; time gap p = 0.069. Signs of t differ between related tests.",
+  "suggest": "Check the sign convention and the printed interval."
+ },
+ {
+  "id": "f-rossierbisaillon2025-9",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Both tests significant with large effects, though only given as bounds, with no group means.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rossierbisaillon2025-10",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Text fits. Irregular-word speed (p = 0.067) is left out; the misfit p for regular-word speed is disclosed.",
+  "suggest": "Add 'nor on irregular-word speed'."
+ },
+ {
+  "id": "f-rossierbisaillon2025-11",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Each slope in the text matches the numbers. The key slope is p = 0.049, with no correction.",
+  "suggest": ""
+ }
+]

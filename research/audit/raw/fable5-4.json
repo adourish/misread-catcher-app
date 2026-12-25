@@ -1,0 +1,482 @@
+[
+ {
+  "id": "f-garciaferrero2023-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text matches the 'always true' pattern: high on true columns, near-zero on false, ~50 overall.",
+  "suggest": ""
+ },
+ {
+  "id": "f-garciaferrero2023-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Failure on true negated sentences (6.2, 2.6, 2.0) matches; text names the models it holds for.",
+  "suggest": ""
+ },
+ {
+  "id": "f-garciaferrero2023-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "94.1 and 95.7 overall, 97-98 on negated, support 'over 90%'; template caveat kept at 'some'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-garciaferrero2023-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Did poorly on other kinds' is too blanket: verbal-trained scored 79.5-81.9 on other types.",
+  "suggest": "Say 'mostly did poorly; transfer from verbal negation was partial'."
+ },
+ {
+  "id": "f-garciaferrero2023-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Chance-level (50) transfer from antonymy supports the claim; partial transfer (70-76) elsewhere is acknowledged by focus.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gibson2013-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "One-edit literal rates 42.7-72.5% vs two-edit 85.9-93.4% match 'often corrected' vs 'mostly literal'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gibson2013-2",
+  "claim_vs_numbers": "wrong",
+  "strength_verdict": "too_high",
+  "error": "misleading",
+  "note": "Numbers show MORE literal answers with insertion (66.1% vs 46.0%); text claims less, reversing the direction.",
+  "suggest": "Reverse direction or resolve which figure is insertion; lower strength to some."
+ },
+ {
+  "id": "f-gibson2013-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Pooled 56.1% vs 42.7% supports the claim; mixed by-alternation results are disclosed; 'some' fits between-groups design.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gibson2013-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "56.1% vs 72.5%, all sub-comparisons significant, matches; confound (mixed types) disclosed and strength capped.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gibson2013-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Over 95% literal on plausible items matches; hedged as a bound and manipulation check.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gibson2013-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Figures match as listed; assignment assumption and non-significant Exp 1 passive result are disclosed; weak is right.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gibson2013-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Claim only repeats the authors' words; no numbers available; weak is right.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2009-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "7.03 vs 11.43/11.30, p < .001, wrong below both: matches; design caveats fit 'some'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2009-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Gaps of 5.7 (easier) vs 3.1 (harder) and interaction p = .019 support the claim.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2009-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "11.30 vs 11.43 not significant; 'did not clearly raise' is the right hedge for a null.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2009-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Gamma -.36 vs .37 with all pairs differing supports the reversal claim; 'tended' hedges well.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2009-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Gamma -.16 is weak but 'tended' hedges it; confidence-scale direction and Table 3 value are uncertain, as disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2009-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = .074 main effect matches 'did not clearly rate lower'; interaction noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2010-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "F = 0.32, p = .73 supports 'no clear difference'; cross-study comparison caveat kept at weak.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2010-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "5.80 vs 5.70, not significant; claim properly hedged; weak fits n = 30.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2010-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "6.57 above both, p = .03; small gain and inconsistency with 2009 disclosed; weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2010-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "No significant correlation under wrong highlighting in either table matches the claim; low power disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2011-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Only well-placed vs wrong significant; claim states exactly that; 'reduced not eliminated' caveat kept.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2011-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Only well-placed vs wrong significant on understanding; predictions and confidence ns: matches.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2011-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All three tests non-significant; claim is the right null statement; weak fits missing values.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gittelman1983-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "Claim mirrors the summary's words, but only the abstract was read, no reading-test numbers at all.",
+  "suggest": "Lower strength to weak until the full paper is checked."
+ },
+ {
+  "id": "f-glasser2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "0.937 vs 0.971, p < .001, with the ceiling hedge stated; 'some' fits thesis status.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Word advantage p < .001, interaction p = .778 matches; text prints chi-square 0.79 vs table 0.079.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Follow-up odds ratios at each score level match the claim exactly, including the low-score exception.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Claim matches the model result; dyslexic-group table means rank other-letter slowest, a disclosed tension.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Score effects p < .001 and swapped below changed in both groups: matches.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Both error types significant, table means consistent; high-score exception for changed letters stated in the claim.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Rests on a three-way interaction with ns two-way; claim hedges and attributes the reading to the author; weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-8",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Interactions significant but no follow-up reached p < .05 (p = .07-.09); 'found more easily' stated as fact.",
+  "suggest": "Say 'tended to find', noting follow-ups were not significant."
+ },
+ {
+  "id": "f-glasser2024-9",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "About 10% slower, p < .001 for both error types; matches, with timing caveat disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-10",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = .024 vs p = .082 matches 'significant vs only a trend'; weak fits the small, noisy gap.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-11",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All compensator-vs-typical contrasts non-significant; circular selection disclosed and strength capped at weak.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-12",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "21.4% vs 54.6% vs 90.6% and the p = .05 sentence-task result match the claim.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-13",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "r about -0.20 to -0.28, all significant; 'slightly' is the right hedge for small correlations.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-14",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Only compensators vs non-compensators differed, matching the claim; printed unit and Tukey difference don't fit the means.",
+  "suggest": ""
+ },
+ {
+  "id": "f-goodman2022-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "5.26 mean and 9 of 19 'most useful' match; claim says opinions only.",
+  "suggest": ""
+ },
+ {
+  "id": "f-goodman2022-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Counts (13, 11, 12 of 19) match 'common complaint'; stated as mentions, not error rates.",
+  "suggest": ""
+ },
+ {
+  "id": "f-goodman2022-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'No detectable difference' is the right wording for ns tests on 9 vs 10 people; strength 'none' fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-goodman2022-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Ratings around 5.2-5.6 of 7 match 'fairly high'; claim itself states no gain was measured.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gregg2016-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Frequency effect significant in all three experiments, context effects ns: matches; replicated standard effect supports strong.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gregg2016-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Gap shrinks from .12-.13 to .05, interaction p < .05; inference caveat stated; t = -2.21 printed with p < .01 looks off.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gregg2016-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Interaction significant on looks back and total time; the ns rereading measure is disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gregg2016-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Three-way ns and fewer looks back after mismatching endings match; null-result caveat disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gregg2016-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "6.0% vs under 1%, z = 4.41 matches; context caveat on the 6% is stated.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gregg2016-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": ".04/.05/.09 and the rare-only test support it; ns full-model interaction disclosed; 'seem to' hedges.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gregg2016-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Interaction ns and far fewer looks back match; low power acknowledged; weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gregg2016-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Effects hold in the n = 31 subset and with letter similarity; z = -2.61 printed with p < .001 is inconsistent, as flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gu2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "7.9 vs 9.3 min, Tukey p = .029 matches; human-in-the-loop caveat stated.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gu2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Slider p = .047, static ns: matches; weak fits 4 questions per version.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gu2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Tukey p = .021 supports the claim; the overall F's printed p = .02 vs recomputed .03 is a small source slip.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gu2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = .045 with comparable fade share supports it; the unreported share is disclosed; weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gu2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "8m07s vs 9m15s is about a minute; WF-TSM ns: matches.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gu2024-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Ratings favour GP-TSM on the listed items with p < .05; self-report caveat disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gu2024-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "15 of 18 saw a difference, all 15 preferred it; claim says untested on performance.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gu2024-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "12 of 18 for the main theme plus named single comments: matches; weak fits self-report.",
+  "suggest": ""
+ }
+]

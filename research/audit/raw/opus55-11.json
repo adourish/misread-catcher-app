@@ -1,0 +1,506 @@
+[
+ {
+  "id": "f-smithspark2017-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "minor",
+  "note": "Direction matches 11/26 vs 21/25. But the printed chi-square (4.25) does not fit the chart counts (about 9.5). One yes/no task, unsupervised.",
+  "suggest": "Lower strength to weak until the test and chart mismatch is resolved."
+ },
+ {
+  "id": "f-smithspark2017-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "16/24 vs 22/23, Fisher p = .023, matches the text. 47/51 is 92%. Self-report caveat is stated.",
+  "suggest": ""
+ },
+ {
+  "id": "f-smithspark2017-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Non-significant gaps do not show the groups cared 'equally' or rule these out; the limits say this but the text does not.",
+  "suggest": "Say 'did not differ clearly', and 'unlikely to explain' instead of 'do not explain'."
+ },
+ {
+  "id": "f-smithspark2017-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "5.39 vs 6.35, p = .085, stated fairly as not significant. The label 'about as often' slightly understates a 15% gap.",
+  "suggest": "Label could be 'Thought about task slightly less often (not significant)'."
+ },
+ {
+  "id": "f-stark2022-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "58/174 is about a third, 69/169 about 40%, 38/45 below the median; all consistent. The groups differ in many ways besides font.",
+  "suggest": ""
+ },
+ {
+  "id": "f-stark2022-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "347 vs 185 is about 1.9 times, fair as 'about twice'. Type-size confound is disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-stark2022-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "284 vs 233 ms matches the text and the 50 ms stated in the limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-stark2022-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "296 vs 184 per text supports 'many more'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-stark2022-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "1.11 vs 1.30 degrees; 'smallest effect' is consistent with delta 1.26 being the lowest.",
+  "suggest": ""
+ },
+ {
+  "id": "f-stark2022-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = .056 and BF 1.17 fit 'no clear difference'. The text does not mention that the simulation group scored higher.",
+  "suggest": "Could add that the simulation group scored higher (90 vs 82)."
+ },
+ {
+  "id": "f-stark2022-7",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Coding differed (p = .042, interval excludes zero), so 'did not differ clearly' on two tests overstates it. The simulation group scored higher on Coding.",
+  "suggest": "Say Symbol Search did not differ; Coding slightly favoured the simulation group."
+ },
+ {
+  "id": "f-stark2022-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The summary figures match findings 1-5. 'Made reading harder' compares two groups, not the font's effect on the same readers; the limits cover this.",
+  "suggest": ""
+ },
+ {
+  "id": "f-staub2018-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "45.8%, 67.5% and 90.2% match 'fewer than half', 'two thirds' and 'nine in ten'. 459 = 51 × 9.",
+  "suggest": ""
+ },
+ {
+  "id": "f-staub2018-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "65.6% vs 34-45%, so about a third missed. The trial shares add to 100%.",
+  "suggest": ""
+ },
+ {
+  "id": "f-staub2018-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "About 90% in every looking pattern, and the interaction p = .019 supports 'unlike the doubled the'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-staub2018-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "71.2% vs about 64%, p = .023; 'a little more often' is fair.",
+  "suggest": ""
+ },
+ {
+  "id": "f-staub2018-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Gaps of 1.5 to 4 points with no test; 'barely changed' is fair and descriptive.",
+  "suggest": ""
+ },
+ {
+  "id": "f-staub2018-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "r = .264, p = .06 and the non-significant links with comprehension are stated fairly. The reading-time trend (r = .26, p = .07) is not mentioned.",
+  "suggest": ""
+ },
+ {
+  "id": "f-staub2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "The figures fit (165 = 82 + 83; 24/165 = 14.5%). But it is online and exploratory, the authors call it a first estimate, and 37 who clicked nowhere were dropped.",
+  "suggest": "Lower strength to some."
+ },
+ {
+  "id": "f-staub2024-2",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The 'mainly in professional articles' claim rests on an interaction whose interval includes zero (-1.30 to 0.05).",
+  "suggest": "Drop 'mainly in the professional articles', or say 'possibly more so in'."
+ },
+ {
+  "id": "f-staub2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "19.13 vs 8.95 is about twice. The punctuation and capitals claim has no support in the stored numbers.",
+  "suggest": "Mark the punctuation remark as the authors' observation."
+ },
+ {
+  "id": "f-staub2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "2.32 vs 1.83 with a wide interval spanning zero. The weighted mean matches the 2.07 in finding 1.",
+  "suggest": ""
+ },
+ {
+  "id": "f-staub2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "r = .12 (not significant), .19 and .30 fit 'no clear link' and 'small links'. 102 + 47 + 16 = 165.",
+  "suggest": ""
+ },
+ {
+  "id": "f-staubmcmurray2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "37.3% and 36.4% match 100 minus the rejection rates. 6480 = 90 × 72.",
+  "suggest": ""
+ },
+ {
+  "id": "f-staubmcmurray2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "r = .25 by person and .42 by item supports 'stronger across sentences'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-staubmcmurray2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Reading-time links r = .22 and .32, and accuracy with omission r = .32, match the text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-staubmcmurray2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Directions match. 'More so for left-out words' holds for raw predictability (-.42 vs -.26) but not the log version (-.43 vs -.38).",
+  "suggest": "Soften 'more so for left-out words' or note the log version is similar."
+ },
+ {
+  "id": "f-staubmcmurray2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Doubled word: first-pass slowdown (0.15). Left-out word: total time only (0.23, first pass 0.02). Matches the text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-staubmcmurray2024-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Doubled-word end times are shorter. Left-out word: first pass shorter, go-past longer, total unchanged. 'Apparently' hedges the interpretation.",
+  "suggest": ""
+ },
+ {
+  "id": "f-staubmcmurray2024-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "No slowdown is supported, but it is a null on self-sorted trials with weak Bayes factors (0.35 to 1.46).",
+  "suggest": "Lower strength to some."
+ },
+ {
+  "id": "f-staubmcmurray2024-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Omission first pass -0.10 and repetition go-past/total -0.05/-0.06 match the text. Many measures tested; effects are small.",
+  "suggest": ""
+ },
+ {
+  "id": "f-staubmcmurray2024-9",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Sentence time 0.00 and -0.06, response time +0.06 for repetition only; the authors' warning is noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-staubmcmurray2024-10",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Clearly framed as the authors' conclusion. 63% matches 62.7% and 63.6%.",
+  "suggest": ""
+ },
+ {
+  "id": "f-sumner2009-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The least-squares changes (+5.6, +9.8, +8.1) are larger than the raw start-to-end gaps (+4.6, +7.7, +6.1), which could confuse readers.",
+  "suggest": "Say the least-squares changes are model-adjusted and differ from the raw differences."
+ },
+ {
+  "id": "f-sumner2009-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Decoding was not significant (p = .08), yet the text says scores rose on 'the same reading tests'. The LS and raw gaps differ (decoding 3.9 vs 5.9).",
+  "suggest": "Say 'on most of the same reading tests'."
+ },
+ {
+  "id": "f-sumner2009-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "-20.2 vs -17.7, p = .503; r of about .3 with comprehension only. Matches the text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-sumner2009-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "4/56 = 7.1% and the counts match. 'No serious unwanted effects' is not backed by a figure in the numbers.",
+  "suggest": "Add the source of 'no serious unwanted effects' to the numbers."
+ },
+ {
+  "id": "f-tamm2017-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "g .23 and .32 fit 'a little higher'. The reading-only result is borderline and vanishes in the exploratory check; the limits note this.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tamm2017-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "g .39 with p = .0004 and .004 supports 'clearly higher'. The order of the pre-test means is not labelled.",
+  "suggest": "Label which group each pre-test mean belongs to."
+ },
+ {
+  "id": "f-tamm2017-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "g .36 to 1.06 against reading alone; no significant combined-vs-ADHD gaps. Matches the text, and the rater-bias caveat is stated.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tamm2017-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Decoding g .41 and .47 kept; word reading F = 1.10 not significant; ADHD ratings still better. Matches the text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tamm2017-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The ADHD group's final medicines add to 57 (58 with lisdexamfetamine), not the 59 stated. The combined group adds to 55 correctly.",
+  "suggest": "Account for the missing ADHD-group children in the medicine counts."
+ },
+ {
+  "id": "f-tamm2017-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "22.5% is about a fifth and 14.1% got no treatment. '15 children' is 20% of 74, close to 22.5% of respondents.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tamm2017-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Accurately says side effects were monitored but not counted; the register figures are kept separate.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tamm2017-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The post-test decoding F(2,203) does not fit the reduced sample (other rows have df 150-158). Flagged in the limits as a likely typo.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tamm2017-9",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "End scores of 75-80 against an average of 100, and no untreated group. Matches the authors' statement.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tannock2018-1",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "too_high",
+  "error": "minor",
+  "note": "Summary only, no figures, about 11 children per cell. The label 'added nothing' conflicts with the review's improved speech-sound test.",
+  "suggest": "Say 'no clear benefit on reading'; lower strength to weak."
+ },
+ {
+  "id": "f-tarrasch2016-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "3.0-point drop, t and d consistent, 10/12 chi-square 5.33. 18.5% is presumably a mean of each person's ratio rather than 3/12.7.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tarrasch2016-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Real words p = .03 against non-words p = .18, a similar-sized drop; 'not clear' is fair. The label is slightly strong.",
+  "suggest": "Label: 'Clear gain for real words only'."
+ },
+ {
+  "id": "f-tarrasch2016-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Only surface errors reached p < .05 (no correction); the within-word swap drop at p = .08 is disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tarrasch2016-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = .04 vs .30, with the tiny groups hedged. The limits correctly note this was not a tested difference between groups.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tarrasch2016-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "No type reached p < .05; the sounding-out p = .06 is noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tarrasch2016-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "d 1.29 and 0.80 overall, 2.17 with ADHD. No control group, and a practice effect is possible; the limits note this.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tarrasch2016-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The signs agree with how change is defined (before minus after); correlations at r = .71 with fewer than 12 people are unstable.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tarrasch2016-8",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "Unmatched, non-random group of 16. 'Practice alone does not explain' is too firm, and search time did improve with repetition.",
+  "suggest": "Say 'suggests practice alone is unlikely to explain'; lower strength to weak."
+ },
+ {
+  "id": "f-tarrasch2016-9",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "d .98 and 1.09 fit 'much more'; d .5-.6 fits 'medium'; anxiety p = .10 is correctly called unchanged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tarrasch2016-10",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Faster on all three tasks, more accurate on two (p = .035 and .05, borderline), and the skill scores did not change. Matches the text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tarrasch2016-11",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All the correlation signs agree with the before-minus-after definitions. The number of people is not printed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-truong2023-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Hit rates rise with size (0.083 to 0.195). The trend mixes model families, and InstructGPT is no larger than GPT-3.",
+  "suggest": ""
+ },
+ {
+  "id": "f-truong2023-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The direction comes from the chart only; 'far more' cannot be checked against the stored figures.",
+  "suggest": "Say 'more (read from chart)'."
+ },
+ {
+  "id": "f-truong2023-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Base models score about 0.49-0.50; the instruction-tuned scores are correctly kept out of 'base'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-truong2023-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "GPT-J is at or below chance on all tests; GPT-3 is slightly above on most and below on SNLI-neg. Fair.",
+  "suggest": ""
+ },
+ {
+  "id": "f-truong2023-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "InstructGPT beats GPT-3 on four of five tests and is worse on MoNLI; the cloze caveat is consistent with finding 1.",
+  "suggest": ""
+ }
+]

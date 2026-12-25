@@ -1,0 +1,442 @@
+[
+ {
+  "id": "f-rydeljohnston2025-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text tracks the stored figures, including similar comprehension; limits carry the preprint caveat.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rydeljohnston2025-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'About 100 ms, a little more' matches 98.99 vs 108.87 and ratio 1.08; narrow CIs flagged in limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rydeljohnston2025-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'About a third larger' matches ratio 1.34, though ms values give ~1.49; paper's direction inconsistency already flagged.",
+  "suggest": "Note ms gap implies ~1.49, not 1.34."
+ },
+ {
+  "id": "f-rydeljohnston2025-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'More than twice' matches ratio 2.32 and 10.65 vs 24.98; largest of the three features is correct.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rydeljohnston2025-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Split 63.21 + 34.07 = 97.28; two-thirds/one-third matches 65%/35%.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rydeljohnston2025-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "32% removed, 13.67/30.66 = 45% from surprisal; parts sum correctly; what-if caveat kept.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rydeljohnston2025-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Ratios 0.75, 0.80, 1.04 support the text; 'about equally' is a fair reading of 1.04.",
+  "suggest": ""
+ },
+ {
+  "id": "f-scappini2015-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text restates a words-only result with no printed figures; 'none' fits that.",
+  "suggest": ""
+ },
+ {
+  "id": "f-scappini2015-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Hedged as the authors' reading; windows picked by eye is flagged; 'none' fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-scappini2015-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Text matches what is stored; F(1,12) with 15 participants is an unexplained mismatch, flagged in limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-scappini2015-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Small to moderate share' fits R2 .15-.30; t = 20.5 beside R2 .18 with n = 15 is impossible as printed, flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-scappini2015-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text mirrors the visual-inspection result and hedges it; 'none' fits no statistics.",
+  "suggest": ""
+ },
+ {
+  "id": "f-schneegass2022-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "24.24 vs 18.6 s and the error tests support the claim; within-subject design carries 'some'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-schneegass2022-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Null claim matches non-significant tests; chi-square printed 'p < 0.05' yet called not significant is a flagged contradiction.",
+  "suggest": ""
+ },
+ {
+  "id": "f-schneegass2022-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "6.13 vs 2.07-3.47 with Friedman p < .001 supports 'far more helpful'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-schneegass2022-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Counts match; post-hoc p values printed as 'p > 0.05' while called significant, flagged in limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-schneegass2022-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Null speed result and rare errors match; 'none' fits imputed, noisy field data.",
+  "suggest": ""
+ },
+ {
+  "id": "f-schneegass2022-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Ratings 5.59 vs 2.18 and 15-of-17 support the text; no between-cue test, so 'weak' fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-schotter2017-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "236 vs 212 and 223 vs 238 with the crossover |t| = 5.00 match the claim.",
+  "suggest": ""
+ },
+ {
+  "id": "f-schotter2017-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "96% correct and 91% vs 53% match; descriptive only, so 'weak' fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-schotter2017-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "~70% supports 'usually'; but key figure is approximate, per-cell rates chart-only, n = 22 — 'strong' outruns the stored evidence.",
+  "suggest": "Lower strength to some."
+ },
+ {
+  "id": "f-schotter2017-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "Percentages match; but no counts or tests, like finding 2 which is rated weak.",
+  "suggest": "Lower strength to weak."
+ },
+ {
+  "id": "f-schotter2017-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'About as often' rests on a null (p = .84), which limits flag; text and table disagree on the z value.",
+  "suggest": ""
+ },
+ {
+  "id": "f-serranocarot2026-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Correlations match, low y on single-line included; abstract's r = 0.805 absent from the body is a flagged discrepancy.",
+  "suggest": ""
+ },
+ {
+  "id": "f-serranocarot2026-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Signed means and large SDs support 'close on average, scattered widely'; y bias direction stated as given.",
+  "suggest": ""
+ },
+ {
+  "id": "f-serranocarot2026-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Webcam CIs cross zero, EyeLink's don't; 'none' fits a null, and limits note it is not evidence of no effect.",
+  "suggest": ""
+ },
+ {
+  "id": "f-serranocarot2026-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Stored slopes exclude zero across experiments and the interaction shows the weaker webcam effect.",
+  "suggest": ""
+ },
+ {
+  "id": "f-serranocarot2026-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Webcam CrIs exclude zero, EyeLink's hover at zero; 'numerically larger' is correctly hedged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-serranocarot2026-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "CrIs exclude zero for all four measures; FFD/TVT Bayes factors near or below 1 sit in tension, flagged in limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-serranocarot2026-7",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Fewer fixations and higher skipping are shown, but no stored numbers back 'longer fixations'.",
+  "suggest": "Add duration figures or drop 'longer'."
+ },
+ {
+  "id": "f-serranocarot2026-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "CIs crossing zero support the claim; Exp. 3 sign flip and raw means against the usual direction are flagged but unresolved.",
+  "suggest": ""
+ },
+ {
+  "id": "f-serranocarot2026-9",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "60/60 and ≥130 subjects match the text; chart readings marked approximate.",
+  "suggest": ""
+ },
+ {
+  "id": "f-shaywitz2014-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "Claim is well hedged, but abstract-only, no comparison group, and a likely duplicate sample match 'none' (as in shaywitz2017-5).",
+  "suggest": "Lower strength to none."
+ },
+ {
+  "id": "f-shaywitz2017-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Three p < 0.02 contrasts match; extensive sponsor, post-hoc and multiplicity limits justify 'weak'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-shaywitz2017-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Null summary matches Table 2; effect size 0.033 beside a ~3-point gap is an unexplained oddity, flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-shaywitz2017-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "One of 26 scores, elision only, matches the numbers; limits correctly undercut the paper's own summary.",
+  "suggest": ""
+ },
+ {
+  "id": "f-shaywitz2017-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Hedged as the authors' report; unprinted correlations are flagged; 'some' fits an RCT symptom result.",
+  "suggest": ""
+ },
+ {
+  "id": "f-shaywitz2017-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Falls and rises match Table 2; 'none' fits a 22-child before-and-after with no comparison group.",
+  "suggest": ""
+ },
+ {
+  "id": "f-shaywitz2017-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "7.5% vs 2.2% and completion counts check out; sourcing from the 2013 report is stated.",
+  "suggest": ""
+ },
+ {
+  "id": "f-sherigar2023-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "12 studies, NOS 6-8, none under the high-risk cutoff; text matches.",
+  "suggest": ""
+ },
+ {
+  "id": "f-sherigar2023-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Pooled 15.36 pp supports 'much more often'; Figure 3 caption vs Table 5 disagreement is flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-sherigar2023-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Unsettled, barely clears zero' matches CI [-54.63, -0.12]; Fig. 2 vs Table 4 Loe significance conflict flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-sherigar2023-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Single-study means match; Results vs Discussion disagreement on accuracy is flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-sherigar2023-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Null prosaccade figures match 'about the same'; small-sample caveat is in limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-sherigar2023-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "Claim is hedged as 'the review reports', but one unidentified study with no figures is closer to 'none' than 'weak'.",
+  "suggest": "Lower strength to none."
+ },
+ {
+  "id": "f-sherigar2023-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Three studies plus one, reported without figures and hedged as the review's statement; 'weak' fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-sherigar2023-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Verdict matches the pooled figures; the review's 'less precise and slower' vs its own results tension is flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-silva2016-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Group-difference t-test supports 'significant', with the marginal interaction disclosed; identical t = 5.28 for two effects is flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-silva2016-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Null in both groups matches; the finding correctly says the task is uninformative.",
+  "suggest": ""
+ },
+ {
+  "id": "f-silva2016-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "'Equally' rests on a null group difference (p > .50, 17 per group); the matching null in finding 2 is rated weak.",
+  "suggest": "Lower strength to weak; say 'no clear group difference'."
+ },
+ {
+  "id": "f-silva2016-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "242 vs 187 ms with F = 16.4 in naming, null in search; text matches.",
+  "suggest": ""
+ },
+ {
+  "id": "f-silva2016-5",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Positive correlations match, but 'was unrelated' states a null as fact with n = 34.",
+  "suggest": "Say 'showed no clear link' instead of 'unrelated'."
+ },
+ {
+  "id": "f-silvers1997-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "24.3 vs 33.2/33.6 with F = 67.53 and Scheffe tests support the claim.",
+  "suggest": ""
+ },
+ {
+  "id": "f-silvers1997-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Means support the claim; the F statistic duplicated from Experiment 1 with ill-fitting df is flagged and reworked.",
+  "suggest": ""
+ },
+ {
+  "id": "f-silvers1997-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Did not clearly raise' is properly hedged for two consistent nulls; ceiling caveat is in limits.",
+  "suggest": ""
+ }
+]

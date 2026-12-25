@@ -1,0 +1,450 @@
+[
+ {
+  "id": "f-albu2021-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Polarity effect clear; interaction p = 0.54 supports 'did not shrink' as a null. Beta and t signs are opposite for both polarity and context.",
+  "suggest": "Flag the beta/t sign mismatch as printed; say 'no sign that the marker shrank'"
+ },
+ {
+  "id": "f-albu2021-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Polarity significant; interaction p = .155 is a fair null; signs consistent.",
+  "suggest": ""
+ },
+ {
+  "id": "f-albu2021-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Matches numbers. 'who' says 162 English-native, limits say 167 recruited; probably both true but unexplained.",
+  "suggest": "Say 167 recruited, 162 native English speakers, 61 kept"
+ },
+ {
+  "id": "f-albu2021-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The context direction (slower after a denial marker) is not shown: beta is negative and printed t = -.43 clashes with chi-square 29.24.",
+  "suggest": "Hedge the context direction or give the source for it"
+ },
+ {
+  "id": "f-albu2021-5",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Numbers show a significant interaction ('facilitation'), not that the cost 'went away'. 'Matches earlier studies' is not in the evidence. Polarity beta/t clash with chi-square.",
+  "suggest": "'the extra cost of negation shrank'; drop or source 'matches earlier studies'"
+ },
+ {
+  "id": "f-albu2021-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Limits say negatives only slowed less in denial stories; 'gained' and label 'did help' overstate. Printed beta/t inconsistent, as acknowledged.",
+  "suggest": "'negative sentences were slowed less by the denial context'"
+ },
+ {
+  "id": "f-alkhamissi2025-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "d = 0.8 vs 0.1 supports the text; garbled p-value powers are noted in limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-alkhamissi2025-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Small sets significant in both datasets; patchy at mid sizes, gone at 0.5 to 1% mostly. Text hedges fairly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-alkhamissi2025-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Mattered in every model' is not backed here; the language result is reported as a ten-model average.",
+  "suggest": "'unlike the language units, whose effect was large on average'"
+ },
+ {
+  "id": "f-altgassen2014-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "About 14% vs 40%, eta squared .17; 'far fewer' fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-altgassen2014-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_low",
+  "error": "none",
+  "note": "52% vs 50% supports 'about equally'. A planned null with 25 per group is weak evidence, not none; f-altgassen2014-3 uses weak for a similar null.",
+  "suggest": "Raise strength to weak"
+ },
+ {
+  "id": "f-altgassen2014-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "A null result with very little clock checking can't rule out the clock as the explanation.",
+  "suggest": "'clock checking did not differ, so it gives no sign of explaining the gap'"
+ },
+ {
+  "id": "f-altgassen2014-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Did not differ' is too firm; efficiency .24 vs .64 is a big gap that was simply not significant.",
+  "suggest": "'showed no significant difference'"
+ },
+ {
+  "id": "f-altgassen2014-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Both differences significant, moderate effects, good rater agreement; exploratory status is noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-altgassen2014-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "r = .40 and .49 significant, time-based r not; weak suits uncorrected correlations.",
+  "suggest": ""
+ },
+ {
+  "id": "f-ashby2012-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Large, consistent within-person effect by participants and items, so strong is fair despite n = 24.",
+  "suggest": ""
+ },
+ {
+  "id": "f-ashby2012-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "59 vs 16 wpm is about 3.7 times; interaction significant both ways.",
+  "suggest": ""
+ },
+ {
+  "id": "f-ashby2012-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "30 ms and 18 ms match the table; all tests significant.",
+  "suggest": ""
+ },
+ {
+  "id": "f-ashby2012-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Silent clear; aloud significant by items only, as the limits say.",
+  "suggest": ""
+ },
+ {
+  "id": "f-ashby2012-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Drop of .09 silent vs .06 aloud; interaction significant both ways.",
+  "suggest": ""
+ },
+ {
+  "id": "f-ashby2012-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "'Mainly because' is causal; only fixation count showed the three-way effect. Groups of 12 split after the fact on the very condition being compared.",
+  "suggest": "'alongside fewer stops'; lower strength to weak"
+ },
+ {
+  "id": "f-ashby2012-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Values and the by-participants-only caveat match.",
+  "suggest": ""
+ },
+ {
+  "id": "f-azzarello2026-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "g = -0.04, CI spans zero. Stated 91 effects clash with the 81 degrees of freedom; the limits flag this.",
+  "suggest": ""
+ },
+ {
+  "id": "f-azzarello2026-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "I squared 73% and prediction interval -0.87 to 0.79 support the text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-azzarello2026-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "All intervals span zero in both versions; the text-versus-table mismatch is acknowledged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-azzarello2026-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Both outcomes near zero; accuracy interval differs between text and table, as acknowledged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-azzarello2026-5",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Showed a small benefit' is too firm when the age test was p = .67 and the table note calls every subgroup non-significant.",
+  "suggest": "'one subgroup hinted at a small benefit'"
+ },
+ {
+  "id": "f-azzarello2026-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "All moderators non-significant. QM(6) and the '-0.14 to 0.00' range don't fit; both are noted in limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-azzarello2026-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Adjusted g = -0.20 matches. 81+33 is not 115, and 81 is not 91; both are noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-azzarello2026-8",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "'Furthest from zero' can't be checked from three of sixteen rows. The single-study g has no interval.",
+  "suggest": "'two of the larger results came from studies of 11 and 3'; lower strength to weak"
+ },
+ {
+  "id": "f-baeza-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "Gaps are consistent, but the paper is unpublished, the means pool error conditions, and ages differ in Errors II (21 vs 27).",
+  "suggest": "Lower strength to some"
+ },
+ {
+  "id": "f-baeza-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Matches post hoc results; the null in the dyslexia group is fairly hedged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-baeza-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "For readers with dyslexia only one comparison was tested; 'longest' for them rests on the chart.",
+  "suggest": "'clearly longest for readers without dyslexia; longer than one text for dyslexia'"
+ },
+ {
+  "id": "f-baeza-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Hedged correctly with p = 0.080 and the non-significant group tests.",
+  "suggest": ""
+ },
+ {
+  "id": "f-baeza-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Tests support jumbled-short best in both groups; the text confound is in limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-baeza-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Comprehensibility lower when told, in both groups; order confound noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-baeza-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Text hedges. Printed chi-squares contradict 'no effect'; this is the paper's conflict, flagged in limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bechler2025-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Group and interaction effects large and significant; chart values fit.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bechler2025-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Simple effects make sound-alike lowest and look-alike below unrelated.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bechler2025-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Which endings differ rests on the discussion, with no tests. The chart gap for fitting (about 90 ms) is similar to the others.",
+  "suggest": "'the authors say most clearly on ...'"
+ },
+ {
+  "id": "f-bechler2025-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Negative-versus-positive direction comes only from the figure; the numbers give just p-values from one site.",
+  "suggest": "'differed over the front (direction from the figure)'"
+ },
+ {
+  "id": "f-bechler2025-5",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Did not' means 'no difference reported'; the absence was not tested against the other group.",
+  "suggest": "'no such difference was reported for readers with dyslexia'"
+ },
+ {
+  "id": "f-bechler2025-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The group main effect is exactly p = .050; the site effects come from many comparisons.",
+  "suggest": "'tended to peak later'"
+ },
+ {
+  "id": "f-bechler2025-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "60 vs 117 words is about half; reasoning tests not significant.",
+  "suggest": ""
+ },
+ {
+  "id": "f-beelders2025-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "131.1 vs 130.8, p = 0.9. The age bands '36-46' and '45-60' overlap.",
+  "suggest": "'about the same speed'"
+ },
+ {
+  "id": "f-beelders2025-2",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "'Did not change' is too firm for a null with no means or effect size.",
+  "suggest": "'no significant difference'; lower strength to weak"
+ },
+ {
+  "id": "f-beelders2025-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "4.5 ms gap, p = 0.3; the hedge is fair.",
+  "suggest": ""
+ },
+ {
+  "id": "f-beelders2025-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Matches the chart description; weak fits a descriptive result with no test.",
+  "suggest": ""
+ },
+ {
+  "id": "f-beelders2025-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Heatmaps of a few words only; weak is fair.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bental2008-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p-values support it; one dose, from the summary only, so weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bentley2026-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "9.1% is about one in eleven; length interval spans zero.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bentley2026-2",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "High-frequency doubles were missed slightly more (11.3% vs 8.4%); the frequency interval barely includes zero.",
+  "suggest": "'not reliably more often'"
+ },
+ {
+  "id": "f-bentley2026-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "53% vs 10%, a large credible effect; confound noted in limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bentley2026-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "41.1% and 43.6%; word-class interval spans zero.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bentley2026-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "31% to 45% missed; predictability interval includes zero.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bentley2026-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "25.3% vs 13.7% is about 1.85 times; interaction interval excludes zero. The label 'only ... vanish' overstates, as 13.7% were still missed.",
+  "suggest": "Label: 'Very common words vanish more'"
+ }
+]

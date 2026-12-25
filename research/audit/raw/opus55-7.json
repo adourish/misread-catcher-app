@@ -1,0 +1,490 @@
+[
+ {
+  "id": "f-kirkby2022-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "4,252/2,872 ≈ 1.48, so 'half as long again' fits; large effect. Saccade unit conflict (characters vs degrees) is flagged but unresolved.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kirkby2022-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Both forward and look-back fixations longer, t 2.80 and 3.83; target-word measures agree.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kirkby2022-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Look-backs 3.96 vs 2.35 (about 70% more), z = 6.20; forward fixations z = 3.71.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kirkby2022-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Real-vs-swapped gap 25 ms (dyslexia) vs 7 ms (without) on first fixation; interaction t 2.30 to 3.18.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kirkby2022-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Skilled readers 18 to 25 ms advantage; dyslexia group means flat, simple effect t = -0.60; interactions significant.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kirkby2022-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Stated as fact, but no group test is printed and the interaction is not significant; it rests on the authors' statement.",
+  "suggest": "Say 'the authors report' and 'may be delayed rather than missing'."
+ },
+ {
+  "id": "f-kirkby2022-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_low",
+  "error": "none",
+  "note": "95.8% vs 96.8% supports 'about equally'; the ceiling limits it, but the evidence is not nothing.",
+  "suggest": "Raise strength to weak."
+ },
+ {
+  "id": "f-kirkby2022-8",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Swapped preview also has the right letters, yet the dyslexia group got no benefit over substituted (272 vs 269); for skilled readers, real vs swapped is only marginal.",
+  "suggest": "Say 'when the preview was the real word rather than a changed one'."
+ },
+ {
+  "id": "f-klender2019-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "A null result from 27 pairs matched after the fact, with the option-count confound, is thin support.",
+  "suggest": "Lower to weak."
+ },
+ {
+  "id": "f-klender2019-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Remember p = .039 with 16 pairs, uncorrected; other levels not significant; already weak.",
+  "suggest": ""
+ },
+ {
+  "id": "f-klender2019-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The text matches Table 9, but the label 'Positives separate students better' ignores the reversal at the higher levels.",
+  "suggest": "Relabel: 'Which wording separates students depends on level'."
+ },
+ {
+  "id": "f-klender2019-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "27/240 = 11.25%; Bloom counts add up to 240.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kortekaas2018-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The counts and percentages agree (4/34 = 11.8%, 25/34 = 73.5%).",
+  "suggest": ""
+ },
+ {
+  "id": "f-kortekaas2018-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "d = .47 is fairly called medium, but 5 small studies from one research group, with fail-safe n below the cut-off, is weak.",
+  "suggest": "Lower to weak."
+ },
+ {
+  "id": "f-kortekaas2018-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Risk difference 6.2%, interval crosses zero, p = .089; correctly framed as not clear.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kortekaas2018-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Maths 3.0% and 7.8% with intervals clear of zero; spelling 3 studies with only 2 usable fits 'too few'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kortekaas2018-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Correctly given as the authors' view, with symptom sizes not pooled here.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kortekaas2018-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Methods and discussion disagree on whether the mediator was tested for productivity; otherwise all p > .09 and maths only.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kortekaas2018-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Cut-offs check out (5k+10 = 155, 95, 55, 35); every fail-safe n falls below its cut-off.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kortekaas2018-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Matches the conflict statement.",
+  "suggest": ""
+ },
+ {
+  "id": "f-larmene2018-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Usually' fits six of seven experiments; nothing pooled, lab tasks, one reversal noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-larmene2018-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "3 of 9 faster, 4 no change, 2 slower matches the text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-larmene2018-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Not significant; it is unclear whether the hospitals actually used Tall Man, so weak is right.",
+  "suggest": ""
+ },
+ {
+  "id": "f-larmene2018-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Every marking had lower error than lowercase in both groups; bold plus Tall Man lowest in both. The p-value is overall, not per pair.",
+  "suggest": ""
+ },
+ {
+  "id": "f-larmene2018-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "1.42 vs 1.90 s and 4.6 vs 5.6 fixations; one small study.",
+  "suggest": ""
+ },
+ {
+  "id": "f-larmene2018-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "One study found no reduction; the questionnaire study did not test for a reduction at all.",
+  "suggest": "Note that Shannon 2009 did not measure error rates."
+ },
+ {
+  "id": "f-larmene2018-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "95.1% vs 85.9%, p < .0001; a single study.",
+  "suggest": ""
+ },
+ {
+  "id": "f-lee2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "17 to 33 ms, t 4.19 to 10.38; the means agree with the model estimates.",
+  "suggest": ""
+ },
+ {
+  "id": "f-lee2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "5 to 10 ms; borderline p-values are acknowledged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-lee2024-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "'Looks settled' goes beyond null results in a narrow, skilled sample tested with many models.",
+  "suggest": "Drop 'looks settled'; lower to weak."
+ },
+ {
+  "id": "f-lee2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The table estimates are positive while the text says faster; the coding explanation is a guess, though it is flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-lee2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Six tests load on the component; the other four stand apart; one component, 40.7% of variance.",
+  "suggest": ""
+ },
+ {
+  "id": "f-levy2009-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "at + ambiguous is highest (about 0.21); interaction significant by participants and by items.",
+  "suggest": ""
+ },
+ {
+  "id": "f-levy2009-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "About 475 ms vs about 400 to 410 ms; interaction p < .05 by participants and by items.",
+  "suggest": ""
+ },
+ {
+  "id": "f-levy2009-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Hedged as borderline; text p = .087 vs caption 'significant' is a source conflict.",
+  "suggest": ""
+ },
+ {
+  "id": "f-levy2009-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Stated without a hedge, though text and caption disagree on significance; the p-values mirror finding 3, so the caption may have swapped them.",
+  "suggest": "Say 'tended to answer least accurately'."
+ },
+ {
+  "id": "f-levy2009-5",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Only marginal by items (p < .1); toward gap small (360 vs 343).",
+  "suggest": "Say 'tended to take longer'."
+ },
+ {
+  "id": "f-luke2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All four response-time effects p < .001; accuracy lower on two sets.",
+  "suggest": ""
+ },
+ {
+  "id": "f-luke2024-2",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Same extent' and 'no less' rest on a low-powered null; the slowing appeared only for low-frequency words.",
+  "suggest": "Say 'no group difference found'; add 'only for less common words'."
+ },
+ {
+  "id": "f-luke2024-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Equally' rests on a non-significant interaction.",
+  "suggest": "Say 'with no clear group difference'."
+ },
+ {
+  "id": "f-luke2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Response-time interaction t = 4.36; accuracy interaction p = .039, borderline but significant.",
+  "suggest": ""
+ },
+ {
+  "id": "f-luke2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Matches the described interaction; the label 'wary' is interpretation.",
+  "suggest": "Relabel without 'wary'."
+ },
+ {
+  "id": "f-luke2024-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Six scales lower at p < .001; matrix reasoning p = .12.",
+  "suggest": ""
+ },
+ {
+  "id": "f-man2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "t 14.7 to 18.6 across measures.",
+  "suggest": ""
+ },
+ {
+  "id": "f-man2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All contrasts t above 12.",
+  "suggest": ""
+ },
+ {
+  "id": "f-man2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Small, reliable cost; the contrast was not pre-registered and is noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-man2024-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Made no difference' is categorical; the authors flag low power for interactions.",
+  "suggest": "Say 'showed no clear link'."
+ },
+ {
+  "id": "f-man2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p non-significant, BF10 6.7 to 19; 'leaned' is fair.",
+  "suggest": ""
+ },
+ {
+  "id": "f-man2024-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Fixation probability 0.94 to 0.96; accuracy 93.8%.",
+  "suggest": ""
+ },
+ {
+  "id": "f-mason2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Means near equal; model contrasts not significant; reliability low.",
+  "suggest": ""
+ },
+ {
+  "id": "f-mason2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Slope only clear of zero for ready-highlighted; one interaction among several tested.",
+  "suggest": ""
+ },
+ {
+  "id": "f-mason2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Drop -1.03 for ready-highlighted only; the degrees-of-freedom problem is flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-mason2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "A ratio of 0.64 means 56% more, not 36% more; 549.97/763.78 = 0.72, not 0.68. Flagged in limits.",
+  "suggest": "Give the gap from the means, or say 'about a third less time'."
+ },
+ {
+  "id": "f-mason2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Literal p = .003, transfer p = .022, inferential not significant; correlational.",
+  "suggest": ""
+ },
+ {
+  "id": "f-mason2024-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "These are group means (SD 19.7); the label 'Everyone' implies every person underrated.",
+  "suggest": "Say 'On average, students in all groups'."
+ },
+ {
+  "id": "f-moussaoui2025-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Group effect z = 4.36; the recruitment confound is acknowledged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-moussaoui2025-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Interaction p = .007 to .04; 6.96 + 5.82 = 12.78 checks out.",
+  "suggest": ""
+ },
+ {
+  "id": "f-moussaoui2025-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "ADHD p = .027, controls p = .09, worded correctly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-moussaoui2025-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'No benefit' rests on a null with 7 items per format.",
+  "suggest": "Say 'no clear benefit'."
+ },
+ {
+  "id": "f-moussaoui2025-5",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Did not differ' rests on small, unreported subgroups; medication trend p = .058.",
+  "suggest": "Say 'no difference was found'."
+ },
+ {
+  "id": "f-moussaoui2025-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Correlations match; Table 1 lists a CISS score for controls, who supposedly were not given the survey.",
+  "suggest": ""
+ }
+]

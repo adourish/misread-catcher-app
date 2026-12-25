@@ -1,0 +1,102 @@
+{
+ "f-rello2014-4": {
+  "find": "Both groups said bold key words helped a little with reading and somewhat with remembering, and would like to find them in texts; the groups did not differ.",
+  "replace": "Both groups were about neutral on whether bold key words helped with reading and mildly positive about remembering, and would like to find them in texts; the groups did not differ.",
+  "note": "middle-of-scale ratings are neutral on reading, not 'helped a little'"
+ },
+ "f-albu2021-6": {
+  "find": "negative sentences again gained from the denial context, so the help does not come only from repeating words.",
+  "replace": "negative sentences were again slowed less by the denial context, so the help does not come only from repeating words.",
+  "note": "denial stories were slower overall; negatives only slowed less, not 'gained'"
+ },
+ "f-baeza-3": {
+  "find": "Text in which half the words had their middle letters jumbled took longest to read when those words were long, for readers with and without dyslexia.",
+  "replace": "Text in which half the words had their middle letters jumbled took longest to read when those words were long for readers without dyslexia, and longer than the less-jumbled text for readers with dyslexia.",
+  "note": "'longest' for the dyslexia group rested on one comparison and a chart"
+ },
+ "f-ferguson2008-4": {
+  "find": "Readers spent a little longer on the words right after a negated sentence",
+  "replace": "Readers tended to spend a little longer on the words right after a negated sentence",
+  "note": "significant by items only; by participants not significant"
+ },
+ "f-garciaferrero2023-4": {
+  "find": "and one trained with only some kinds of negation did poorly on other kinds.",
+  "replace": "and one trained with only some kinds of negation often did poorly on other kinds, though training on verbal negation carried over better.",
+  "note": "verbal negation carried over fairly well, so 'did poorly' was too broad"
+ },
+ "f-glasser2024-8": {
+  "find": "people with high questionnaire scores found errors in common words more easily, while people with low scores found errors in rare words more easily.",
+  "replace": "people with high questionnaire scores tended to find errors in common words more easily, while people with low scores tended to find errors in rare words more easily, though the follow-up tests were not significant.",
+  "note": "stated as fact, but no follow-up test reached significance"
+ },
+ "f-hendren2018-3": {
+  "find": "The review gives shared risk as a strong explanation:",
+  "replace": "The review gives shared risk as a proposed explanation:",
+  "note": "no effect sizes behind 'strong'; each gene explains little"
+ },
+ "f-holmqvist2017-9": {
+  "find": "Looking at individual eye paths, readers with dyslexia jumped between lines and back and forth through the text, while controls moved through it in order and took in the picture early.",
+  "replace": "Looking at individual eye paths, in the examples the authors chose, the reader with dyslexia jumped between lines and back and forth through the text, while the control reader moved through it in order and took in the picture early.",
+  "note": "a group claim rested on one hand-picked example per group"
+ },
+ "f-jayes2022-3": {
+  "find": "near the top long sentences won, but near the bottom short sentences were rated higher.",
+  "replace": "near the top long sentences won, and the advantage of long sentences shrank lower down, with the fitted lines suggesting it reversed near the bottom.",
+  "note": "the numbers show the length advantage shrinking, not a shown reversal"
+ },
+ "f-johnson2024-3": {
+  "find": "so the neighbour word did not use up the reader's spare attention.",
+  "replace": "so there was no sign that the neighbour word used up the reader's spare attention.",
+  "note": "a null result stated as a firm conclusion"
+ },
+ "f-kim2024-10": {
+  "find": "the groups whose AI sometimes hedged got more of the AI's wrong answers right than the no-hedge group, with a bigger gain for the first-person wording,",
+  "replace": "in the authors' figure, the groups whose AI sometimes hedged appeared to get more of the AI's wrong answers right than the no-hedge group, with a bigger gain for the first-person wording,",
+  "note": "the hedge-group values are read off a chart, not stored numbers"
+ },
+ "f-luke2024-2": {
+  "find": "Words that sound like another word slowed both groups to the same extent, so the dyslexia group relied on sound no less than controls.",
+  "replace": "Words that sound like another word slowed both groups, with no reliable group difference, so there was no sign that the dyslexia group relied on sound less than controls.",
+  "note": "'same extent' and 'no less' turned a low-power null into a positive claim"
+ },
+ "f-luke2024-3": {
+  "find": "slowed and tripped up both groups equally.",
+  "replace": "slowed and tripped up both groups, with no reliable group difference.",
+  "note": "'equally' rested on a non-significant interaction"
+ },
+ "f-pedler2010-2": {
+  "find": "with each pair usually going mostly one way.",
+  "replace": "with each pair often more common in one direction than the other.",
+  "note": "top pairs such as there/their ran both ways, so not 'mostly one way'"
+ },
+ "f-premeti2025-7": {
+  "find": "Only for readers with dyslexia, and only in the meaningful text, did longer words draw more backward fixations.",
+  "replace": "Most clearly for readers with dyslexia, and in the meaningful text, longer words drew more backward fixations, though the difference between groups was not tested directly.",
+  "note": "'only' was not tested; controls showed a weaker relation too"
+ },
+ "f-rello2013-6": {
+  "find": "did not help or hurt reading compared with ordinary fonts.",
+  "replace": "showed no clear advantage over ordinary fonts for reading, and one ordinary font gave shorter eye-stops than the italic.",
+  "note": "'did not hurt' clashed with an ordinary font beating the italic"
+ },
+ "f-rello2013b-3": {
+  "find": "Rounded numbers and numbers with decimals gave the same eye-stop times and question scores in both groups.",
+  "replace": "Rounded numbers and numbers with decimals gave no significant difference in eye-stop times or question scores in either group.",
+  "note": "'the same' was too firm for a non-significant gap"
+ },
+ "f-smithspark2017-3": {
+  "find": "The two groups said they cared equally about doing the task and were equally at ease with their phones, so these do not explain the gap.",
+  "replace": "The two groups reported caring about the task and being at ease with their phones to a similar degree, with no clear difference, so these are unlikely to explain the gap.",
+  "note": "null results do not show sameness or rule the factors out"
+ },
+ "f-vanek2024-8": {
+  "find": "looks to the place of the opposite (false) picture never rose above looks to the true picture's place at any point once the sentence began, and looks did not split between the pictures during the preview.",
+  "replace": "in the plotted curves, looks to the place of the opposite (false) picture did not visibly rise above looks to the true picture's place once the sentence began, and looks did not visibly split between the pictures during the preview.",
+  "note": "'never at any point' is absolute but rests on reading curves with no test"
+ },
+ "f-vanek2024b-9": {
+  "find": "looks to the place of the opposite (false) picture never rose above looks to the true picture's place, and looks did not differ between conditions during the picture preview.",
+  "replace": "in the plotted curves, looks to the place of the opposite (false) picture did not visibly rise above looks to the true picture's place, and looks did not visibly differ between conditions during the picture preview.",
+  "note": "'never rose above' is absolute but rests on curves with no printed test"
+ }
+}

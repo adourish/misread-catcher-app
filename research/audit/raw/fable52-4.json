@@ -1,0 +1,482 @@
+[
+ {
+  "id": "f-garciaferrero2023-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All four models fit the 'always true' pattern; Pythia and Falcon are less extreme (83 to 91%) than 'nearly every' suggests.",
+  "suggest": ""
+ },
+ {
+  "id": "f-garciaferrero2023-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "True negated sentences score 2.0 to 6.2%, as claimed. WizardLM scored only 53.6 on plain true sentences, so 'judged plain sentences well' does not fit it.",
+  "suggest": "Say WizardLM was near chance on plain true sentences."
+ },
+ {
+  "id": "f-garciaferrero2023-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Both models are over 90% overall and on negated sentences. The design field says 'zero-shot' and also fine-tuned.",
+  "suggest": "Drop 'zero-shot' from the design; mention Flan-T5 coherence was only 51.8."
+ },
+ {
+  "id": "f-garciaferrero2023-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Training on verbal negation carried over fairly well (79.5 and 81.9), so 'did poorly on other kinds' is too broad. Design says 'zero-shot' and fine-tuned.",
+  "suggest": "Say 'often did poorly; verbal negation carried over better (about 80%)'."
+ },
+ {
+  "id": "f-garciaferrero2023-5",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Synonymy training gave 70 and 76 on the antonymy patterns, which is partial carry-over, not none. Design says 'zero-shot' and fine-tuned.",
+  "suggest": "Say 'carried over poorly' instead of 'did not carry over'."
+ },
+ {
+  "id": "f-gibson2013-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Literal readings were 86 to 93% at two edits against 43 to 73% at one edit, in three experiments.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gibson2013-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "misleading",
+  "note": "The numbers label ('alternative involved an insertion' 66.1%) can be read as the reverse of the text. Limits admit the assignment is unsure.",
+  "suggest": "Reword the numbers label to say which sentence lost or gained a word; lower to some."
+ },
+ {
+  "id": "f-gibson2013-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "56.1% against 42.7% matches the claim. The parts average to the pooled figures. Mixed results and separate groups fit 'some'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gibson2013-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Direction matches (56.1% to 72.5%). The pooled beta 0.58 is below all three part betas, which looks odd. 'Many' is about a quarter.",
+  "suggest": "Say 'more of the sentences'; check the pooled beta."
+ },
+ {
+  "id": "f-gibson2013-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Over 95% literal in every plausible condition supports 'almost always'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gibson2013-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The figures match, but the rare-form explanation is stated as fact. Frequency was not modelled, and the first active/passive test is not significant.",
+  "suggest": "Say 'may have corrected rare forms more readily'."
+ },
+ {
+  "id": "f-gibson2013-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The claim only repeats the authors' words, and no numbers are held. Weak is right.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2009-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Wrong highlighting 7.03 against 11.43 and 11.30. The means agree with the easier and harder cell means.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2009-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The gap to no highlighting is 5.7 points in easier texts and 3.1 in harder ones, as claimed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2009-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "11.30 against 11.43, not significant. The hedge 'did not clearly' is fair.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2009-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "misleading",
+  "note": "The means and SDs imply F near 46 and eta .35, not 27.17 and .24. The test figures look swapped with finding 5.",
+  "suggest": "Check Table 2 against Table 3; 'all three differ' may belong to the other finding."
+ },
+ {
+  "id": "f-gier2009-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "misleading",
+  "note": "The means and SDs imply F near 27 and eta .24, not 46.71 and .35. The test figures look swapped with finding 4.",
+  "suggest": "Check Table 3 against Table 2, and the pairwise statement."
+ },
+ {
+  "id": "f-gier2009-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = .074 with no means printed. 'Did not clearly' is a fair hedge.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2010-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "5.70 against 5.77, p = .73. 'No clear difference' matches.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2010-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "5.70 against 5.80, not significant. Hedged properly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2010-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "6.57 against 5.80 and 5.70, p = .03. The gain is small, in 30 people, so weak is right.",
+  "suggest": "Could add 'by under one question in 12'."
+ },
+ {
+  "id": "f-gier2010-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All six wrong-highlighting correlations are not significant. The label hints this is special to wrong highlights, but most others were unclear too.",
+  "suggest": "Label: 'Own judgement often poor, with or without wrong highlights'."
+ },
+ {
+  "id": "f-gier2011-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Only well placed against wrong is significant. The F value fits the means. '30 texts of each kind' probably means 30 people.",
+  "suggest": "Fix the 'who' wording to '30 people per kind'."
+ },
+ {
+  "id": "f-gier2011-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "73.76 against 63.24 is significant, the other pairs are not. The F value fits the means.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gier2011-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All three tests are not significant, and the claim is hedged with 'did not clearly'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gittelman1983-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "The text follows the summary's words. No reading numbers, arm sizes or dropouts could be checked. 'No ADHD' is a modern term for 1983.",
+  "suggest": "Lower to weak until the full paper is read."
+ },
+ {
+  "id": "f-glasser2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "0.937 against 0.971. The odds figure and the overall mean check out.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Odds 2.46 for words, interaction p = .778. The chi-square misprint is already flagged; 0.079 fits the p value.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The text follows the model contrasts at low, mean and high scores. Rests on only 12 pairs per change type.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Swapped letters slowest' is stated flat, but in the dyslexic group's means other-letter changes were slower (1.90 against 1.82).",
+  "suggest": "Say 'slowest in the model, not in every group's averages'."
+ },
+ {
+  "id": "f-glasser2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The direction and odds check out. Overall 0.867 does not fit the group figures, which give about 0.871.",
+  "suggest": "Check the overall figure against Table 9."
+ },
+ {
+  "id": "f-glasser2024-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Predictable sentences score lower in all the averages, and the odds sums are right. The text is hedged for high scorers.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-7",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "At high scores the odds ratios are still below 1 (0.75 to 0.82, one at p = .089). 'Faded away' is too strong.",
+  "suggest": "Say 'was no longer significant' instead of 'faded away'."
+ },
+ {
+  "id": "f-glasser2024-8",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Stated as fact, but no follow-up test reached p < .05 (.09 and .07), and swapped letters showed no difference.",
+  "suggest": "Say 'tended to', for changed-letter errors only."
+ },
+ {
+  "id": "f-glasser2024-9",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "About 10% longer for both error types. The table means are consistent with each other.",
+  "suggest": ""
+ },
+ {
+  "id": "f-glasser2024-10",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The text matches (p = .024 and .082). A change of 0.024 log10 units is about 5.7%, nearer 6% than the 5% given.",
+  "suggest": "Change 'about 5%' to 'about 6%'."
+ },
+ {
+  "id": "f-glasser2024-11",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The subgroup figures match the claim, and the text says how the subgroup was picked. Circular choice is covered by 'weak'.",
+  "suggest": "Could say 'not reliably different from' instead of 'as well as'."
+ },
+ {
+  "id": "f-glasser2024-12",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Clear on word pairs (21.4% against 54.6%). On the sentence task the gap is at p = .05 exactly.",
+  "suggest": "Add 'only just, on the sentence task'."
+ },
+ {
+  "id": "f-glasser2024-13",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Correlations of about .2 to .28 fit 'slightly'. The label word 'tracks' is a little strong.",
+  "suggest": "Label: 'Score weakly linked to comprehension and vocabulary'."
+ },
+ {
+  "id": "f-glasser2024-14",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The text is fair. The label says 'fastest' though the gap to typical readers is not significant. The Tukey figure mismatch is already disclosed.",
+  "suggest": "Label: 'Compensators faster than other dyslexic readers'."
+ },
+ {
+  "id": "f-goodman2022-1",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Ratings of 5.26, 5.11 and 5.05 are nearly tied and untested, among 19 people. 'Agreed' counts 4, the midpoint of 7.",
+  "suggest": "Say 'rated about the same; Rewrite most often picked as best'."
+ },
+ {
+  "id": "f-goodman2022-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "13 and 12 of 19 support 'common' and 'many'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-goodman2022-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'No detectable difference' is the right hedge for groups of 9 and 10. Strength 'none' fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-goodman2022-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Means of 5.2 to 5.6 out of 7 fit 'fairly high', and the text says no gain was measured.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gregg2016-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "A gap of 26 to 37 ms in three experiments, all p < .001, with no effect of later context.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gregg2016-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The gap shrinks from about .12 to .05, and the claim is hedged as the authors' reading. t = -2.21 does not fit p < .01.",
+  "suggest": "Note that the p for rereading time is likely < .05."
+ },
+ {
+  "id": "f-gregg2016-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The gap shrinks from about .15 to .10, interaction p < .01. One rereading measure is not significant, as disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gregg2016-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Did not make it any stronger' rests on a non-significant three-way test across different people and sentences.",
+  "suggest": "Say 'showed no sign of making the pattern stronger'."
+ },
+ {
+  "id": "f-gregg2016-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "minor",
+  "note": "One experiment of 36, the coder knew the word, and the set-up pushed errors up. 1,725 trials is well under 36 x 60.",
+  "suggest": "Lower to some; say why about a fifth of trials are missing."
+ },
+ {
+  "id": "f-gregg2016-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "A follow-up on rare words only, with small error counts. In the full model context was not significant (p > .3).",
+  "suggest": "Lower to weak."
+ },
+ {
+  "id": "f-gregg2016-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "No interaction (z = .25) and fewer looks back. The label word 'hides' is an interpretation; the text is fair.",
+  "suggest": "Label: 'Reading aloud: no eye sign of misreading'."
+ },
+ {
+  "id": "f-gregg2016-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The p slip for z = -2.61 is disclosed. Also, rereading b = -0.36 with SE 0.15 gives about -2.4, not -2.68.",
+  "suggest": "Recheck the rereading-time figures against the paper."
+ },
+ {
+  "id": "f-gu2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "7.9 against 9.3 minutes, p = .029. Only 18 people, but the second study found a similar speed gain.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gu2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Slider p = .047; static fade not significant. The text is hedged. The label is flatter than the text.",
+  "suggest": "Label: 'Static fade did not clearly raise scores'."
+ },
+ {
+  "id": "f-gu2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "minor",
+  "note": "One study of 18 with 4 questions, no means or effect size, and a p value that does not fit its F (disclosed).",
+  "suggest": "Lower to weak."
+ },
+ {
+  "id": "f-gu2024-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = .045 in 18 people, and the faded share is not reported. 'So which words are faded matters' is too firm.",
+  "suggest": "Say 'which suggests the choice of words may matter'."
+ },
+ {
+  "id": "f-gu2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The gap is about 68 seconds, as claimed. F(2, 10.6) = 6.72 gives p near .013, not .0026. Times sit close to the 10-minute limit.",
+  "suggest": "Check the overall p value; note the time limit caps plain-text times."
+ },
+ {
+  "id": "f-gu2024-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The ratings point the stated way. A p value is given only for future use; the other items show just '4 of 9'.",
+  "suggest": "Could add that tests for single items are not printed."
+ },
+ {
+  "id": "f-gu2024-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "15 of 18 saw a difference and all 15 preferred the grammatical version. The text says performance was not tested.",
+  "suggest": ""
+ },
+ {
+  "id": "f-gu2024-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "12 of 18 is 'most'. The stored count is for 'read more efficiently', a little broader than 'skip grey words and get the gist'.",
+  "suggest": "Use the wording 'helped them read more efficiently'."
+ }
+]

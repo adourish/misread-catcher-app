@@ -1,0 +1,594 @@
+[
+ {
+  "id": "f-prinzweiss2023-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text matches 1.54 vs 0.82, p < .001; limits note the heading-question match confound.",
+  "suggest": ""
+ },
+ {
+  "id": "f-prinzweiss2023-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Slightly better, not significant' fits p = .069; d = 0.52 and power limit are flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-prinzweiss2023-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Bias figures and group test match the claim; limits note bias gap comes from scores.",
+  "suggest": ""
+ },
+ {
+  "id": "f-prinzweiss2023-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All null tests match; reduced n for gamma is disclosed in limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-prinzweiss2023-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Germane p = .027 and extraneous ns match text; low alpha justifies weak.",
+  "suggest": ""
+ },
+ {
+  "id": "f-prinzweiss2023-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Ratings (4.08 overview, 1.56 disruption, 2.08 skipping) support the claim; weak fits self-report.",
+  "suggest": ""
+ },
+ {
+  "id": "f-reich2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'About equally' is a fair hedge for 0.84/0.76/0.79 with no test; weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-reich2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Ordering matches all count measures; tiny SEs support 'some' despite no printed test.",
+  "suggest": ""
+ },
+ {
+  "id": "f-reich2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Chart-only, non-significant pattern stated as such; strength none fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-reich2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Claim covers five measures but numbers show two, chart-only; limits disclose this. Weak fits.",
+  "suggest": "Could say 'the paper reports' for the three unshown measures."
+ },
+ {
+  "id": "f-reich2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Saccade means (2.75/2.38/2.35; 6.26/6.18/4.59) match the text exactly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-reich2024-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Table 2 shows all-three best for every group; SE overlap disclosed; weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-reich2024-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "69.04 best, 61.31 below plain 66.17; QA caveat included; weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2012-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Slightly longer' fits 0.23 vs 0.20 s, p < 0.038; weak fits one indirect measure.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2012-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Claim matches 0.288 vs 0.200/0.209, p < 0.001; text and Table 1 disagree on the 26-point mean.",
+  "suggest": "Keep the 0.200 vs 0.209 flag next to the headline figure."
+ },
+ {
+  "id": "f-rello2012-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Direction and non-significance stated; text vs Table 1 count mismatch for mucky-green pairs is a flagged slip.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2012-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Claim hedges the paper's own ambiguity about what '100% background' means; grey advantage matches means.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2012-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Means support the letter-spacing trend; the quoted correlations measure preference vs fixation, so numbers and limits pull apart.",
+  "suggest": "Drop the correlations from numbers or label them preference-based there."
+ },
+ {
+  "id": "f-rello2012-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "88 characters shortest (0.215 s), middle widths chosen by 14 of 22; non-steady trend disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2012-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Two lines shortest and most chosen matches; 63.64% vs 65.91% is a flagged paper misprint.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2012-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "minor",
+  "note": "Accurately reports recommendations, but limits say untested and partly contradicting the eye data; 'black text' sits oddly beside the 10% grey guideline.",
+  "suggest": "Lower strength to none; untested author advice."
+ },
+ {
+  "id": "f-rello2013-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Friedman p < 0.001, Arial fastest, Arial Italic slowest, three significant pairs: all match.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Courier 0.22 vs Arial Italic 0.28 and 16/66 pairs match the text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = 0.040 stops vs p = 0.09 time stated correctly; narrow pass disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Slightly shorter stops, same time' matches p = 0.008 vs p = 0.20.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p < 0.001 stops, ns time; the one-font confound is disclosed, weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Did not help or hurt' sits awkwardly with Courier beating OpenDyslexic Italic (p = 0.001) and no direct test.",
+  "suggest": "Say 'showed no clear advantage over ordinary fonts'."
+ },
+ {
+  "id": "f-rello2013-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Ratings, Friedman test and pairwise results all match the claim.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "r = -0.13 supports 'almost unrelated'; missing p disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013-9",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Null tests match; the finding carries the paper's misprints (33.14, italic mean) but flags them.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013a-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Both group effects p < 0.001 match; df inflation disclosed, 'some' fair.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013a-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = 0.035 vs 0.077 stated correctly; same-direction control trend disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013a-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = 0.038 dyslexia, p = 0.307 controls match the claim.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013a-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Both ns tests and ceiling caveat match a null claim at strength none.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013a-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = 0.006 time, ns fixation and ns control all stated correctly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013a-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The claim's whole point is the text-vs-Table direction clash, stated plainly; direction left uncertain.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013a-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'A little lower, not significant' matches p = 0.063.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013b-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Correctly flags the authors' p < 0.054 as above 0.05; weak fits a trend.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013b-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Both ns comparisons match a null at strength none.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013b-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Gave the same scores' overstates a ns gap of 97.22% vs 90.87% in small groups.",
+  "suggest": "Say 'did not differ significantly' instead of 'the same'."
+ },
+ {
+  "id": "f-rello2013b-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p < 0.046 dyslexia, ns controls; one-number-vs-two confound disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013b-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Both ns, and the fractions-higher aside matches the table values.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2013b-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All survey tests match, including the readability-only SD difference (p = 0.007).",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2014-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All three group effects (p < 0.001, p < 0.001, p = 0.040) match.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2014-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All four bold-vs-plain tests ns, matching the null claim; weak fits one text per condition.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2014-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "p = 0.022 vs ns matches, but the plain-text means are flagged as arithmetically impossible, leaving the figures in doubt.",
+  "suggest": "Keep the doubt flag with the headline percentages."
+ },
+ {
+  "id": "f-rello2014-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Helped a little with reading' overstates a neutral mean of 3.0 on a 1-5 scale.",
+  "suggest": "Say readers were neutral on reading help, mildly positive on remembering."
+ },
+ {
+  "id": "f-rello2015-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All eight main effects p < 0.001 in the same direction; internal replication supports 'strong' for the group gap.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2015-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Pooled and within-group contrasts, including the borderline 18 pt, match the text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2015-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "26 pt most chosen in both groups, 14 pt by nobody; chi-squares match.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2015-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Pooled contrast yes, within-group no: matches. The paper's interaction claim (p = 0.665) and '1%' misprint are flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2015-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Control preference p < 0.001 vs dyslexia p = 0.567 split matches the claim.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2015-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All grey tests clearly null; 'no proof of none' caveat included, 'some' fair for n=89 within-subject.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2015-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Full-contrast preferences and the 60% vs 93.88% gap match the text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2015-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Null main effect and preferences, plus the black-on-yellow irony, match Table 2.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2015-9",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All null effects and the controls' 44-character preference (p = 0.002) match.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rello2015-10",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Carefully attributed to the authors, with the 5-of-8 count correct; the paper's own grouping clashes with Table 2 and is flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-riverocontreras-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Gaze, regression-path and subjects-only total-time results all match the hedged claim.",
+  "suggest": ""
+ },
+ {
+  "id": "f-riverocontreras-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Frequency effects on word and sentence measures match; eta squared supports the wording.",
+  "suggest": ""
+ },
+ {
+  "id": "f-riverocontreras-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Not clearly' is the right hedge where subject tests are ns but item tests pass.",
+  "suggest": ""
+ },
+ {
+  "id": "f-riverocontreras-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Group slowdowns significant, no interactions; power caveat for the null interaction disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-riverocontreras-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Median-split interactions match; authors' own underpowered warning carried, weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-riverocontreras-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All three rating results (p < .05, ns, p < .05) match the claim.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rossierbisaillon2025-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Accuracy and time gaps both significant with large g; matches the claim.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rossierbisaillon2025-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Per-word time and the length-by-frequency slope contrasts support the claim.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rossierbisaillon2025-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "0.90 vs 0.83 fixated, ns fixation count and lookbacks match the three-part claim.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rossierbisaillon2025-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Interaction (p = 0.001) and control OR carry the claim; the paper's copied-numbers slip is disclosed and avoided.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rossierbisaillon2025-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Length and frequency slopes match; authors' 'tentative' framing carried, weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rossierbisaillon2025-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "Null group averages with CIs spanning -0.67 to 0.90 in 24 people cannot support 'some'.",
+  "suggest": "Lower strength to weak; wide CIs on a small-sample null."
+ },
+ {
+  "id": "f-rossierbisaillon2025-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Group-by-frequency effect and slope contrast match 'little or no help' for dyslexia.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rossierbisaillon2025-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Spatial span significant, time gap ns, as claimed; the implausible CI for the spatial g is flagged as a likely typo.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rossierbisaillon2025-9",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Bound statistics (t > 3.28, g > 1.28) support higher variability in both spans.",
+  "suggest": ""
+ },
+ {
+  "id": "f-rossierbisaillon2025-10",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Pattern of significant and null subtests matches; the numbers and limits disagree on which test the misprinted p = 0.004 belongs to.",
+  "suggest": "Clarify in numbers which speed test the doubtful p value labels."
+ },
+ {
+  "id": "f-rossierbisaillon2025-11",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Slope-by-slope figures match; p = 0.049 fragility and uncorrected follow-ups disclosed, weak fits.",
+  "suggest": ""
+ }
+]

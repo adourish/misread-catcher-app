@@ -1,0 +1,690 @@
+[
+ {
+  "id": "f-harris2016-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Slightly' fits 85.0 vs 81.2; significant across people, only marginal across items, and the limits say so.",
+  "suggest": ""
+ },
+ {
+  "id": "f-harris2016-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Significant across people and items; cell means and example item point the same way.",
+  "suggest": ""
+ },
+ {
+  "id": "f-harris2016-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Stated flatly, but the interaction failed across items (p > 0.10).",
+  "suggest": "Add 'across participants only'."
+ },
+ {
+  "id": "f-harris2016-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "'Vanished' rests on a null (p = 0.1) and a comparison between groups; predictability was only marginal across items.",
+  "suggest": "Say 'was no longer significant'; lower strength to weak."
+ },
+ {
+  "id": "f-harris2016-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "71 vs 83 supports 'far fewer'; the items hedge is given; 63 minus 14 is 49.",
+  "suggest": ""
+ },
+ {
+  "id": "f-harris2016-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Unrelated' is inferred from unreported non-significant correlations; many tests were tried, one weak r = 0.27.",
+  "suggest": "Say 'showed no significant link with'."
+ },
+ {
+  "id": "f-harris2016-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "misleading",
+  "note": "Label says good spellers catch more, but the printed correlations are negative; the text flags this, the label does not.",
+  "suggest": "Relabel 'Spelling linked to omissions, direction unclear'."
+ },
+ {
+  "id": "f-harris2021-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Well hedged. The 22 ms in the text vs the 17.71 table estimate differ slightly.",
+  "suggest": "Note text and table estimates differ."
+ },
+ {
+  "id": "f-harris2021-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "83 ms and 11 ms match the Table 3 means; hedges on correction and p = .05 are present.",
+  "suggest": ""
+ },
+ {
+  "id": "f-harris2021-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Looks-back percentages match the text; second-pass means conflict with the text in the source, as the limits note.",
+  "suggest": ""
+ },
+ {
+  "id": "f-harris2021-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Many consistent effects; the limits flag repeated items and weakening when cloze values were added.",
+  "suggest": ""
+ },
+ {
+  "id": "f-harris2021-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Mu marginal, sigma down, tau up, all matched; the interpretation is credited to the authors.",
+  "suggest": ""
+ },
+ {
+  "id": "f-harris2021-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Numbers support every part; the t value for first pass differs between text and table.",
+  "suggest": ""
+ },
+ {
+  "id": "f-harris2021-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Matches mu and tau, but leaves out that spillover mu and sigma rose.",
+  "suggest": "Mention spillover mu and sigma went up."
+ },
+ {
+  "id": "f-harris2021-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "A null with no statistics, rightly rated weak; the 'would be expected' part is reasoning, not data.",
+  "suggest": "Say 'no sign that…'."
+ },
+ {
+  "id": "f-hawelka2010-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "406/215 and 1.9/0.9 are about double; large t values. The groups were picked for slow reading, which is noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hawelka2010-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Percentages add to 100 in each group; the single-fixation difference is not significant, as stated.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hawelka2010-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Differences run 53 to 64 ms, slightly beyond the stated '50 to 60'.",
+  "suggest": "Say 'about 50 to 65 ms'."
+ },
+ {
+  "id": "f-hawelka2010-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "A non-significant gap is stated as 'no more'; typical readers also mostly moved forward (58%).",
+  "suggest": "Say 'not significantly more'; 'more often forward than typical readers'."
+ },
+ {
+  "id": "f-hawelka2010-5",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Typical readers overshot short words and undershot long ones; 'aimed at the middle' oversimplifies.",
+  "suggest": "Say 'typical readers landed near the middle of 6-7 letter words'."
+ },
+ {
+  "id": "f-hawelka2010-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Strong three-way interactions; the confound and small cells are flagged in the limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hawelka2010-7",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "too_high",
+  "error": "minor",
+  "note": "A null read off a figure with no test; rises at 8-9 letters weaken 'did not grow'; 'recognised whole' is an interpretation.",
+  "suggest": "Say 'no steady rise with length'; lower strength to weak."
+ },
+ {
+  "id": "f-hawelka2010-8",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Tracked' rests on r = .83, probably pooled across groups; n = 33 is given though the paper does not state it.",
+  "suggest": "Add 'probably across both groups pooled'."
+ },
+ {
+  "id": "f-hawelka2010-9",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "157 and 190 per minute convert to about 382 and 316 ms, not 395 and 325; the single-fixation gap was 63, not 60.",
+  "suggest": "Flag that the conversion does not match the rates."
+ },
+ {
+  "id": "f-hawelka2010-10",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Small-group null; 'does not explain' is too firm.",
+  "suggest": "Say 'gave no sign that slow seeing explains'."
+ },
+ {
+  "id": "f-hawelka2010-11",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Naming gaps significant, IQ not lower; looking back is acknowledged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hawelka2010-12",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Read off a figure, credited to the authors, rated weak.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hendren2018-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "A second-hand range, reported faithfully with its source.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hendren2018-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Faithful second-hand figure, with a warning about comparing the two directions.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hendren2018-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Strong explanation' has no effect sizes behind it; the limits say each gene explains little.",
+  "suggest": "Say 'a likely explanation'."
+ },
+ {
+  "id": "f-hendren2018-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Opinion is reported as the review's view, with no figures claimed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hendren2018-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Matches the review's summary; the limits explain that 'no added value' is not proof.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hendren2018-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Faithful; the limits rightly say 0.13 and 0.60 cannot be tied to outcomes.",
+  "suggest": ""
+ },
+ {
+  "id": "f-holmqvist2017-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Overall p = .026; non-significance within each group is stated; 46 × 6 = 276.",
+  "suggest": ""
+ },
+ {
+  "id": "f-holmqvist2017-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = .001; the weighted mean of 85.5% checks out.",
+  "suggest": ""
+ },
+ {
+  "id": "f-holmqvist2017-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Nulls reported fairly; 63.77% after-reading vs 85.51% text-question figures could confuse readers.",
+  "suggest": "Say the two percentages are different tests."
+ },
+ {
+  "id": "f-holmqvist2017-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Descriptive percentages check out; 'even less' was not tested; the model row is duplicated, as flagged.",
+  "suggest": "Add 'no group test'."
+ },
+ {
+  "id": "f-holmqvist2017-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = .004 with 24 people; weak is fair.",
+  "suggest": ""
+ },
+ {
+  "id": "f-holmqvist2017-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Positive estimate matches the direction; close raw means are acknowledged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-holmqvist2017-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Supported; text and table means differ, as flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-holmqvist2017-8",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Ranking holds, but 'same pull' was not tested; 'neutral' vs 'realistic' labelling differs.",
+  "suggest": "Say 'both groups looked most at the complex picture'."
+ },
+ {
+  "id": "f-holmqvist2017-9",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "A general claim about groups from one hand-picked example each.",
+  "suggest": "Say 'in the authors' typical examples'."
+ },
+ {
+  "id": "f-honarmand2025-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "91 to 62 matches −32%; p << 0.01 in the text vs p < 0.012 in the caption.",
+  "suggest": ""
+ },
+ {
+  "id": "f-honarmand2025-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Drops of 21/21/13% are roughly alike; ROAR stayed above the cut-off.",
+  "suggest": ""
+ },
+ {
+  "id": "f-honarmand2025-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Borderline null hedged as 'not clearly'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-honarmand2025-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Matches the chart; the seed count differs (10 vs 20), as flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-honarmand2025-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "No statistics; 86.75 vs 86 for PixTral.",
+  "suggest": ""
+ },
+ {
+  "id": "f-honarmand2025-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Chart-only result; the limit at small subsets is stated.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hossain2023-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "3.0 to 7.3 is more than double; split-half .90; r = .42.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hossain2023-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "A very large, consistent effect in both modes.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hossain2023-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Both analyses reported; the mixed evidence is noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hossain2023-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The confidence part doesn't name the mode, its unit is unclear, and its Bayes factor is only 2.25.",
+  "suggest": "Name the mode; hedge the confidence result."
+ },
+ {
+  "id": "f-hossain2023-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Matches; the median slip is flagged; F(1,70) df looks odd for 37 people.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hossain2023-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Came from' is causal; these are correlations across 37 people.",
+  "suggest": "Say 'went with' instead of 'came from'."
+ },
+ {
+  "id": "f-hossain2023-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Matches; df 35 implies 36 people, not 37, as flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hossain2023-8",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Stated flatly, but the overall effect and interaction were not significant; Bayes factor 2.77.",
+  "suggest": "Add 'in a planned test of swapped trials only'."
+ },
+ {
+  "id": "f-hossain2023-9",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Alike' rests on a non-significant interaction; looking back was not controlled.",
+  "suggest": "Say 'with no clear difference between types'."
+ },
+ {
+  "id": "f-hossain2023-10",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Not significantly' is a fair hedge.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hossain2023-11",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text says 'ungrammatical', but the result is for swapped sentences; control sentences went the other way.",
+  "suggest": "Change 'ungrammatical' to 'swapped'."
+ },
+ {
+  "id": "f-hosseinpour2026-1",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'At least a little hard' counts 'Easy' ratings as hard; no test for the overall gap.",
+  "suggest": "Say 'rated less than very easy'."
+ },
+ {
+  "id": "f-hosseinpour2026-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Odds ratios recompute correctly and are the smallest of all features.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hosseinpour2026-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Odds ratios recompute from the percentages; they are the largest by odds ratio.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hosseinpour2026-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Odds ratios check out and are smaller than the top three.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hosseinpour2026-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "0.81 to 0.88 is an 8.6% relative gain, not 8.8%.",
+  "suggest": ""
+ },
+ {
+  "id": "f-hosseinpour2026-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Much more useful' was not tested; the silent-letter weight share is the same in both groups (2.1 vs 2.0).",
+  "suggest": "Say 'a larger share of gain'; note weight share is equal."
+ },
+ {
+  "id": "f-huang2021-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "A null from few missed trials, reported second-hand in a review.",
+  "suggest": "Lower strength to weak."
+ },
+ {
+  "id": "f-huang2021-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Correlations restated correctly; framed as the review's conclusion.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "18% noticed vs 17% false alarms on correct sentences fits; small exploratory study.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "12-16% vs 3% supports 'far more'; two experiments.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Faithful second-hand summary.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "About 20% matches 'one in five'; marked preliminary.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021-9",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Framed as the review's argument; the authors' bias is noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021-10",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "A proposal, clearly labelled as untested.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021b-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "13.3 vs 6.7/6.3 is about double; the confidence intervals exclude zero.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021b-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "14.4 vs 7.7; Table 9 accuracies average to the stated error rate.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021b-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Open-open interval excludes zero; closed-open interval just includes it, hence 'hint'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021b-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'No reliable difference' fits the intervals that include zero.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021b-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Sign matches the coding; the length and frequency confound is noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021b-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "11 vs 16% and 0.50 share match.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021b-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Replicates Experiment 1 with an interval excluding zero.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021b-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Much like' is a fair hedge; word 3 exceptions are flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021b-9",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "With informed priors, missed swaps differed slightly from correct sentences; the text says only 'looked like'.",
+  "suggest": "Add 'mostly' or 'under default priors'."
+ },
+ {
+  "id": "f-huang2021b-10",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "r = .37 supports it; the post-hoc removal is flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021b-11",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "r = .34; the earlier p = .07 is correctly called just short.",
+  "suggest": ""
+ },
+ {
+  "id": "f-huang2021b-12",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Ratios run 1.9 to 3.0; gaze duration is under two times; no direct test.",
+  "suggest": "Say 'about two to three times'."
+ },
+ {
+  "id": "f-huang2021b-13",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Matches; n is given as 50, though the Experiment 2 contrast uses 63.",
+  "suggest": ""
+ }
+]

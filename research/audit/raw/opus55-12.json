@@ -1,0 +1,426 @@
+[
+ {
+  "id": "f-tsuji2025-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Every model drops below 1.0 at one typo. Size trend holds within families, though Qwen 3B and 7B tie at 0.92.",
+  "suggest": "Say 'larger models within a family generally held up better'."
+ },
+ {
+  "id": "f-tsuji2025-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Gemma typo-neuron switch-off beats random on both inputs. Other models give no random rows to compare.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tsuji2025-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Read off a chart only, one run. The text does not go beyond the stored description.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tsuji2025-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Typo heads beat random only in 2B. The 27B typo-head drop (0.69) is larger in absolute terms than 2B's (0.81).",
+  "suggest": "Say 'only in Gemma 2 2B did typo heads matter more than random heads'."
+ },
+ {
+  "id": "f-vanbergen2025-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "2.7 checks both ways (22.6/8.4, 21.5/7.9). Unclear whether the rates use 5,646 or 3,554 children.",
+  "suggest": "Say which count the rates come from."
+ },
+ {
+  "id": "f-vanbergen2025-2",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Identical-twin differences stayed significant at age 10 (-0.15, inattention -0.17). That leftover link weakens 'shared genes, not causing'.",
+  "suggest": "Add 'though a small link remained within identical twins'."
+ },
+ {
+  "id": "f-vanek2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Means and d support it. The beta and t signs clash, but the finding flags this openly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Means, test and d all point the same way.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Differences match the onsets (1772, 1396). Neither interval contains zero.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "376 ms checks, and its interval includes zero. The null is hedged fairly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "564 and 552 check against the onsets. The borderline result is described correctly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "English gap (12 ms) is smaller than Croatian (376 ms) as expected, just untested. 'Not borne out' overstates this.",
+  "suggest": "Say 'could not be confirmed' instead of 'was not borne out'."
+ },
+ {
+  "id": "f-vanek2024-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Large effects in both languages. Croatian beta (0.34) and t (-7.64) signs clash, unflagged here.",
+  "suggest": "Flag the sign mismatch, as in f-vanek2024-1."
+ },
+ {
+  "id": "f-vanek2024-8",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Never at any point' is absolute, yet it rests only on curves with no test.",
+  "suggest": "Say 'did not visibly rise above'."
+ },
+ {
+  "id": "f-vanek2024b-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Means and test support it. The sample is slightly under the authors' own power target.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024b-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Supported. The same-or-different-people doubt is flagged in the limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024b-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Differences match the onsets within rounding (1,289 against 1,290; 1,682 against 1,684).",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024b-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The printed interval excludes both the mean and zero. The finding flags this and hedges.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024b-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The printed differences don't match the onsets (296 equals nobody minus affirmation; 18 should be 140). Flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024b-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Onsets give 1,225 ms for sentence negation, but 1,085 is printed (692 against 673 for 'nobody'). Unflagged.",
+  "suggest": "Note that the printed differences don't match the onset means."
+ },
+ {
+  "id": "f-vanek2024b-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "One of three uncorrected correlations is significant, and the text says so.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024b-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Strong tests in both languages. This is the easy case, as the limits say.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024b-9",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Never rose above' comes from curves alone. No preview-window statistics are printed.",
+  "suggest": "Say 'did not visibly rise above'."
+ },
+ {
+  "id": "f-warde2005-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "minor",
+  "note": "Ratios of 7.3 and 8.2 and the totals all check. But this is 40 people at one site, not random, with unexplained degrees of freedom (39 analysed).",
+  "suggest": "Lower to 'some'."
+ },
+ {
+  "id": "f-warde2005-2",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "A low-power null is stated flatly as 'did not change'.",
+  "suggest": "Say 'made no detectable difference'."
+ },
+ {
+  "id": "f-warde2005-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "83 to 92% supports 'great majority'. F(1,370) is a slip for F(1,37).",
+  "suggest": "Correct to F(1,37); say 'did not clearly differ'."
+ },
+ {
+  "id": "f-warde2005-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = .026 above the alpha of .01 is reported correctly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-warde2005-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The group effect supports it. The interaction 'F = 108' with p = .305 must be 1.08, and this is unflagged.",
+  "suggest": "Mark F = 108 as probably 1.08."
+ },
+ {
+  "id": "f-warde2005-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Not reliably different' is a fair way to word the null.",
+  "suggest": ""
+ },
+ {
+  "id": "f-weyandt2018-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Fairly hedged. The placebo and medicine SDs are both 8.61, possibly a copy slip.",
+  "suggest": "Check the medicine SD."
+ },
+ {
+  "id": "f-weyandt2018-2",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Both results are uncorrected one-tailed tests. The digit result is about p = .10 two-tailed, yet both are stated as effects.",
+  "suggest": "Say 'possibly steadier' and 'possibly fewer digits; neither survives correction'."
+ },
+ {
+  "id": "f-weyandt2018-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Large, consistent effects with clear limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wietecha2013-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "A small null with a low starting point and a paying sponsor. Other nulls in this set are rated lower.",
+  "suggest": "Lower to 'weak' or 'none' to match the other nulls."
+ },
+ {
+  "id": "f-wietecha2013-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The parent result is solid. The teacher inattention result is uncorrected, but the text keeps it narrow.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wietecha2013-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The percentages check (108/120, 71/89, 6/120). The ADHD-only children in the medicine arm are flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wilson2026-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Matches the review's own statement, and the wording 'itself' covers the supported gains.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wilson2026-2",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "48% below half, median 51%, and the tool has no cut-off. 'Mostly low' overstates this.",
+  "suggest": "Say 'mixed, often low quality'."
+ },
+ {
+  "id": "f-wilson2026-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Several studies give 13 to 14 years. 'Many' is fair, though Yaneva excluded only 5%.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wilson2026-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Higher scores with support' has no matching figure here. The 18 against 19 study count is flagged.",
+  "suggest": "Give the source of 'higher scores' or drop it."
+ },
+ {
+  "id": "f-wilson2026-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "9 + 12 = 21 checks. 'Often' fits 9 of 21.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wilson2026-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "13 of 29 is under half, and 3 described co-production from start to finish.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wu2023-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Clear effect, and the reading of it is credited to the authors.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wu2023-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Front and centre significant, back not. This matches 'mainly'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wu2023-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Supported. The P300 label is credited to the authors.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wu2023-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Over the right side' appears nowhere in the numbers given.",
+  "suggest": "Add the location to the numbers or drop it."
+ },
+ {
+  "id": "f-wu2023-5",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "A non-significant interaction is stated as 'did not change'. The limits admit this.",
+  "suggest": "Say 'no detectable change'."
+ },
+ {
+  "id": "f-wu2023-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Follow-up p-values near .05 with no correction. 'Weak' fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wu2023-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "0.32 points checks, and the simple effects match.",
+  "suggest": ""
+ },
+ {
+  "id": "f-zhao2025-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "The text hedges well, but the label says 'better'. 148 people against 128 degrees of freedom is flagged.",
+  "suggest": "Relabel: 'AI-marked text: small, untested lead on detail retrieval'."
+ },
+ {
+  "id": "f-zhao2025-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The percentages check, and the null is stated fairly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-zhao2025-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "148 minus 8 outliers is 140, not the 138 given.",
+  "suggest": "Check the reading-time count."
+ },
+ {
+  "id": "f-zhao2025-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "F(1,95) fits 97 people, and the text makes clear these are opinions only.",
+  "suggest": ""
+ },
+ {
+  "id": "f-zhao2025-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "Unplanned subgroups of unknown size, charts only, no tests at all.",
+  "suggest": "Lower to 'none'."
+ }
+]

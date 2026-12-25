@@ -1,0 +1,426 @@
+[
+ {
+  "id": "f-tsuji2025-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Drops and size trend match the figures; Qwen 3B/7B tie does not break the trend.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tsuji2025-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Typo-neuron ablation beats random on both clean and typo inputs in every quoted row.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tsuji2025-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Chart-only description, no contradicting values; weak strength fits a one-run figure reading.",
+  "suggest": ""
+ },
+ {
+  "id": "f-tsuji2025-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Negative head scores and the 2B-only ablation effect match the tables; weak fits the messy larger-model results.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanbergen2025-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "2.7 ratio and 77.3% match; table note (5,646) and method (3,554) give different denominators, flagged.",
+  "suggest": "Keep the denominator caveat visible in the text."
+ },
+ {
+  "id": "f-vanbergen2025-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Fits shared genes' is properly hedged; the residual identical-twin link is disclosed in limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Means and d support the claim; printed beta and t signs disagree, flagged, direction clear from means.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All three conditions favour factual; signs consistent; claim matches.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Differences (1772, 1396) match the onsets exactly; both intervals exclude zero.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Null stated with 'significantly'; CI contains zero; weak is right for an underpowered null.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "564 ms is about half a second; the borderline 'nobody' result is reported as such.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "12 ms difference matches the onsets; cross-language caveat is carried in text and limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Croatian beta positive but t negative, and limits flag a mean/effect-size mismatch; direction still clear.",
+  "suggest": "Note the Croatian beta/t sign clash as done for finding 1."
+ },
+ {
+  "id": "f-vanek2024-8",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Never rose above at any point' is absolute, but numbers give no test, only curve reading.",
+  "suggest": "Say 'in the plotted curves, looks... never rose above'."
+ },
+ {
+  "id": "f-vanek2024b-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Means, beta and t all point the same way; claim matches.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024b-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Numbers support the claim; the same-or-different-people ambiguity is openly flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024b-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Differences match onsets within rounding; both intervals exclude zero.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024b-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Printed CI excludes both zero and the mean, contradicting 'not significant'; finding flags and explains it.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024b-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Printed differences (18, 296, 314) do not match the onsets; flagged as misprints; null conclusion unaffected.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024b-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Claim limited to sentence negation, where the CI excludes zero; borderline 'nobody' not claimed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024b-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Only negation correlation significant; text says exactly that; multiple-test caveat kept.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024b-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Integration-window betas and means support the claim in both languages.",
+  "suggest": ""
+ },
+ {
+  "id": "f-vanek2024b-9",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Never rose above' rests on curves with no printed test; interpretation is attributed but the absolute wording lacks a hedge.",
+  "suggest": "Hedge as 'in the plotted curves'."
+ },
+ {
+  "id": "f-warde2005-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "minor",
+  "note": "7-8x matches means and totals; but 40 convenience-sampled people, one site, unexplained df(1,37) vs n=40.",
+  "suggest": "Lower strength to some."
+ },
+ {
+  "id": "f-warde2005-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All structure effects near zero; 'did not change' matches; strength none fits a low-power null.",
+  "suggest": "'No difference was found' is slightly safer wording."
+ },
+ {
+  "id": "f-warde2005-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "83-92% supports 'great majority'; F(1,370) conflicts with df(1,37) elsewhere in the finding, flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-warde2005-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Direction and the not-significant-at-.01 hedge both match p=.026.",
+  "suggest": ""
+ },
+ {
+  "id": "f-warde2005-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Main claim matches p=.001; printed interaction F=108 with p=.305 is self-contradictory (likely 1.08).",
+  "suggest": "Note F=108 is probably 1.08."
+ },
+ {
+  "id": "f-warde2005-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Hedged null matches F=1.54, p=.222; the '=222' misprint is flagged and obvious.",
+  "suggest": ""
+ },
+ {
+  "id": "f-weyandt2018-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Small d, non-significant p, and the power figures all back the hedged null.",
+  "suggest": ""
+ },
+ {
+  "id": "f-weyandt2018-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Directions match the placebo-vs-medicine means; the generous one-tailed digit p is caveated.",
+  "suggest": ""
+ },
+ {
+  "id": "f-weyandt2018-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Claim matches F tests and effect sizes; correctly says readings are chart-only.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wietecha2013-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Parent and teacher nulls match; one self-rated score did differ, disclosed in numbers but not in the text.",
+  "suggest": "Add the self-rating exception to the text."
+ },
+ {
+  "id": "f-wietecha2013-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Both adjusted and unadjusted parent results and the teacher inattention-only pattern match the text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wietecha2013-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "90.0% vs 79.8% matches nine-in-ten vs eight-in-ten; listed effects match Table 3.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wilson2026-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Attributable to Easy Read itself' correctly carves out the supported-gains study.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wilson2026-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Median 51% and 48% below 50% support 'half at or below about half marks'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wilson2026-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Where measured, many' is a fair summary of the quoted readability results.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wilson2026-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Claim matches; the study count is given as 18 and 19 in two places, flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wilson2026-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "9 of 21 named no guidance; 'often' and 'many different ones' fit the counts.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wilson2026-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "13 of 29 is fewer than half; three start-to-finish matches.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wu2023-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Effect matches F and p; the 'less familiar' reading is attributed to the authors.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wu2023-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Mainly front and centre' matches the significant anterior/central and non-significant posterior effects.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wu2023-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Both windows significant; the surprise-wave reading is attributed, with the window caveat kept.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wu2023-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Cluster p-values support the drop; the right-side detail is not contradicted; threshold typo flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wu2023-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All interactions F<1; strength none correctly treats the null as not proof of absence.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wu2023-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Interaction and follow-ups match; uncorrected near-.05 p-values fit weak; 'p > 1' flagged as typo.",
+  "suggest": ""
+ },
+ {
+  "id": "f-wu2023-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'A little more important' fits the 0.32-point gap; congruent-only pattern matches.",
+  "suggest": ""
+ },
+ {
+  "id": "f-zhao2025-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Claim carries the right caveats; stated n=148 conflicts with df=128, flagged inside the finding.",
+  "suggest": ""
+ },
+ {
+  "id": "f-zhao2025-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "p=.739 supports the null; same n=148 vs df=128 mismatch, flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-zhao2025-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Claims well hedged; 'removing 8 outliers' from 148 gives 140, not the stated n=138, unflagged.",
+  "suggest": "Reconcile the outlier count with n=138."
+ },
+ {
+  "id": "f-zhao2025-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Text matches the significant and non-significant ratings; possible swapped table labels flagged, which could reassign groups.",
+  "suggest": ""
+ },
+ {
+  "id": "f-zhao2025-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "Claim is attributed and hedged, but chart-only post-hoc subgroups with no tests carry almost no evidential weight.",
+  "suggest": "Lower strength to none."
+ }
+]

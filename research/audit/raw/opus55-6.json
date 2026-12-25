@@ -1,0 +1,442 @@
+[
+ {
+  "id": "f-islam2009-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Recall 0.890 vs 0.544, lower precision and best F1 all match. The 8.3-point figure equals the precision gap.",
+  "suggest": ""
+ },
+ {
+  "id": "f-islam2009-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "0.763 is about three quarters. The 12.2-point precision gap matches. The F1 edge is small, and the limits say so.",
+  "suggest": ""
+ },
+ {
+  "id": "f-islam2009-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text matches the single unquantified sentence. Weak fits a claim with no figures.",
+  "suggest": ""
+ },
+ {
+  "id": "f-jayes2022-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Means and the positive link-by-position estimate (position counts lines down the page) support a bigger gap lower down.",
+  "suggest": ""
+ },
+ {
+  "id": "f-jayes2022-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "3.23 vs 3.10 is fairly called a little less. Unequal groups are noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-jayes2022-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "A negative length-by-position term shows the length effect weakens lower down. It does not show short sentences actually winning near the bottom.",
+  "suggest": "Say the length advantage shrank lower down the page, unless the paper shows a reversal."
+ },
+ {
+  "id": "f-jayes2022-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Estimates fit the description. Weak suits a three-way interaction read off figures.",
+  "suggest": ""
+ },
+ {
+  "id": "f-jayes2022-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "About half is right (57% first pass, 51% total). But skimming always came second, so practice and tiredness are mixed in.",
+  "suggest": "Lower strength to some because order was not counterbalanced."
+ },
+ {
+  "id": "f-jayes2022-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "misleading",
+  "note": "Last-word interaction is t = +2.07, while the total-time one is negative. That suggests a stronger, not weaker, importance effect on the last word when skimming.",
+  "suggest": "Check the sign coding. Drop 'time on the last word' unless confirmed."
+ },
+ {
+  "id": "f-jayes2022-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Text fits. Numbers print p < .001 for F(1,31) = 10.38, which the limits correct to about .003.",
+  "suggest": "Show the p value as about .003 in the numbers, with a note."
+ },
+ {
+  "id": "f-johnson2023-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "7.6/1.7 is about 4.5 times. One test at p = .007 with a wide SE, in sentence frames built to favour misreading.",
+  "suggest": "Consider lowering to some."
+ },
+ {
+  "id": "f-johnson2023-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "68.3% is about two in three whole-word errors. The label's 'mostly' is loose: the twin was 46% of all errors.",
+  "suggest": "Label: 'Wrong words were mostly the twin'."
+ },
+ {
+  "id": "f-johnson2023-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Early measures are null and late measures are all p < .001, as stated.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2023-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The leftover effect ranges from about 28% to 62% of the original. Total time fell to about a quarter (46 to 13 ms), below the stated range.",
+  "suggest": "Say 'roughly a quarter to a half'."
+ },
+ {
+  "id": "f-johnson2023-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Interactions p = .89 and .90, and the ratios against controls are similar. The claim is fairly hedged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2023-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "11.3 vs 3.8 is about three times, and 57.8% were the twin.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2023-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Matches the footnote figures. Weak suits a thinly reported pilot.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "Not pre-registered and random intercepts only, which makes results look surer than they are. The swapped-letter subset was only a trend on raw times.",
+  "suggest": "Lower strength to some."
+ },
+ {
+  "id": "f-johnson2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All early measures t > 8. A well-known effect.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2024-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Did not use up spare attention' turns a null result into a conclusion.",
+  "suggest": "Say 'showed no sign of using up the reader's spare attention'."
+ },
+ {
+  "id": "f-johnson2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All p > .12. The null is stated plainly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Total time and regressions both p < .001. Early measures null.",
+  "suggest": ""
+ },
+ {
+  "id": "f-johnson2024-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Non-significant trend, described as such.",
+  "suggest": ""
+ },
+ {
+  "id": "f-joshi2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Means give a 2.2-point gap over no limit, but the discussion figure is 2.12. Pilot overlap weakens the comparison with no limit.",
+  "suggest": "Note the 2.12 vs 2.2 difference."
+ },
+ {
+  "id": "f-joshi2024-2",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Words ÷ highlights shows 24.4 is the capped group, so capped readers made about 27% more highlights. That is not 'about the same', and the limits wrongly call the split unknown.",
+  "suggest": "Say capped readers made somewhat more highlights (24 vs 19, untested)."
+ },
+ {
+  "id": "f-joshi2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'5 to 10 readers per story and condition' clashes with one story having no capped readers.",
+  "suggest": "Say '0 to 10 readers per story'."
+ },
+ {
+  "id": "f-joshi2024-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Seldom ran into the limit' sits oddly beside 'often used up their words halfway'. 46 hits among 42 readers is not clearly seldom.",
+  "suggest": "Say the limit stopped 3% of highlighting actions (46 times)."
+ },
+ {
+  "id": "f-joshi2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Means and 'no significant differences' match. Null hedged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-joshi2024-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Effort above neutral 4' is not backed by the numbers, which say there are no means, only charts.",
+  "suggest": "Mark it as read from Figure 10, or drop it."
+ },
+ {
+  "id": "f-joshi2024-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Percentages are correct (18, 16 and 7 of 42).",
+  "suggest": ""
+ },
+ {
+  "id": "f-kaushal2022-1",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Larger models best' is loose. RoBERTa-base beats the similar-sized GPT-2, and LXMERT is lowest.",
+  "suggest": "Say 'GPT-J, the largest, carried it best'."
+ },
+ {
+  "id": "f-kaushal2022-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "F1 range 76 to 81 is correct. The easier no-lemma setup is noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kaushal2022-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Ranges, position recall and the frequency beta match. Hedged well.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kaushal2022-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "52 to 61 vs 93.7. The best letters s, y and e fit the 'word endings' reading.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kaushal2022-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Peak at 0.05, drop by 0.5. The gain is small and the strength is weak.",
+  "suggest": ""
+ },
+ {
+  "id": "f-keelor2020-1",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "p is borderline (about .05) with 10 children. SDs differ between the text and the table.",
+  "suggest": "Add 'slightly' and 'borderline significance'."
+ },
+ {
+  "id": "f-keelor2020-2",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Made no difference' overstates a null from 10 children near ceiling. SD 0.70 vs 0.48.",
+  "suggest": "Say 'no difference was found'."
+ },
+ {
+  "id": "f-keelor2020-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "15 uncorrected tests, one at p = .05. 'Each scored higher' sounds firmer than that.",
+  "suggest": "Add 'in uncorrected tests'."
+ },
+ {
+  "id": "f-keelor2020-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Correlation signs and p values fit n = 10. The label's 'gained' suggests a benefit; it is a correlation.",
+  "suggest": "Label: 'Faster processors scored higher with plain voice'."
+ },
+ {
+  "id": "f-keulers2007-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text keeps to the summary. Unblinded, with no figures.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2018-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Interaction and simple effects match the means.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2018-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = .01 and .07 reported correctly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2018-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Null stated as non-significant. A stray quote mark in the limits.",
+  "suggest": "Fix the stray quote mark in the limits."
+ },
+ {
+  "id": "f-kim2018-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Effect size .70 next to V = .07 is flagged. t(100) = 2.44 gives about p = .016, not .01.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2018-5",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The direction (typical readers moved their eyes more) is not shown in the stored numbers. The group means are in an unreadable figure.",
+  "suggest": "Say 'the groups differed', or confirm the direction from the paper's text."
+ },
+ {
+  "id": "f-kim2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Between-group and within-group results stated correctly, with the reversal noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All four comparisons match. The 50%-accurate AI is stated.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "72.8 vs 63.9 at p < .01. General-wording group correctly not significant.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Point figures (3 and 11.7) are right. Untested and exploratory, which weak reflects.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "Self-rated, one short online session, model estimates, and only one between-group effect. Strong is out of line with the study's other findings.",
+  "suggest": "Lower strength to some."
+ },
+ {
+  "id": "f-kim2024-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Matches the text. The table's ambiguity and the low alpha are flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Model LinkClick (2.7–7.2%) and raw (30.6–34.9%) differ hugely without explanation. That could confuse readers.",
+  "suggest": "Explain or drop the model link-click estimates."
+ },
+ {
+  "id": "f-kim2024-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "One of two within-group tests significant, as stated.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-9",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "102/186 is most. Percentages match. Untested.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kim2024-10",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The claims about the hedge groups rest on chart values this finding says it did not read. It also repeats finding 4.",
+  "suggest": "Merge into f-kim2024-4, or add the figure values."
+ }
+]

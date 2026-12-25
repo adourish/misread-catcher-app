@@ -1,0 +1,490 @@
+[
+ {
+  "id": "f-kirkby2022-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "minor",
+  "note": "4,252 vs 2,872 ms is 1.48 times, so the text fits. One study of 25 and 26 people. 1,937 trials is not 31.66% of 51 x 90.",
+  "suggest": "Lower strength to some; check the removed-trial count."
+ },
+ {
+  "id": "f-kirkby2022-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Text matches both fixation gaps. 1,937 removed trials does not equal 31.66% of 51 x 90 trials.",
+  "suggest": "Check the removed-trial count."
+ },
+ {
+  "id": "f-kirkby2022-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "minor",
+  "note": "Counts match (3.96 vs 2.35 look-backs). One small between-group study with a third of trials removed. Trial count slip as in finding 1.",
+  "suggest": "Lower strength to some; check the removed-trial count."
+ },
+ {
+  "id": "f-kirkby2022-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Gap is 25 ms with dyslexia vs 7 ms without, and the interaction is significant. Same trial count slip in limits.",
+  "suggest": "Check the removed-trial count."
+ },
+ {
+  "id": "f-kirkby2022-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Numbers match. 'Look-alike letters swapped in' can be confused with the swapped condition. Same trial count slip.",
+  "suggest": "Say 'replaced by look-alike letters'; check the removed-trial count."
+ },
+ {
+  "id": "f-kirkby2022-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Delayed rather than missing' is firmer than the evidence: no separate test printed for the dyslexia group. Same trial count slip.",
+  "suggest": "Say 'may be delayed rather than missing, by the authors' account'."
+ },
+ {
+  "id": "f-kirkby2022-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "95.83% vs 96.82% fits 'about equally well'. Near-ceiling null, so no strength is fair. Same trial count slip.",
+  "suggest": "Check the removed-trial count."
+ },
+ {
+  "id": "f-kirkby2022-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Means and interaction support a preview benefit in both groups; limits state the dyslexia benefit has no separate test.",
+  "suggest": ""
+ },
+ {
+  "id": "f-klender2019-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "78.59 vs 74.48, p = .385 fits the text. A null from 27 pairs, with four vs five options mixed in.",
+  "suggest": "Lower strength to weak."
+ },
+ {
+  "id": "f-klender2019-2",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'No difference' at Understand rests on 4 pairs with an 8.75-point gap; the Remember result is p = .039 uncorrected.",
+  "suggest": "Say 'no significant difference, with very few pairs'."
+ },
+ {
+  "id": "f-klender2019-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "12 of 20 lower-level and 5 of 7 higher-level pairs fit 'usually'; pair counts add up to 27.",
+  "suggest": ""
+ },
+ {
+  "id": "f-klender2019-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "27 of 240 is 11.3%; the Bloom counts add up to 240.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kortekaas2018-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Study and child counts match; the percentages fit 34 studies.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kortekaas2018-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "d = .47 is just under the usual medium mark; five studies from one research group, 100 children.",
+  "suggest": "Consider 'small to medium' and naming the single research group in the text."
+ },
+ {
+  "id": "f-kortekaas2018-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "6.2 points with an interval from -0.9 to 13.4; the text hedges correctly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kortekaas2018-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "3.0 and 7.8 points match; spelling shown as 3 studies, 2 with usable data, which is consistent.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kortekaas2018-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text is framed as the authors' view and limits say no symptom number was pooled.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kortekaas2018-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All p > .09 and the text says 'clearly' and limits it to maths; the paper's own mismatch on productivity is noted.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kortekaas2018-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Fail-safe numbers 59, 66, 0, 34 all fall below cut-offs 155, 95, 55, 35, as the text says.",
+  "suggest": ""
+ },
+ {
+  "id": "f-kortekaas2018-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text matches the conflict statement: two authors with payments, two with none.",
+  "suggest": ""
+ },
+ {
+  "id": "f-larmene2018-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Six of seven experiments fits 'usually'. Limits end with a dangling '(see differs)' and an unresolved disagreement about the exception.",
+  "suggest": "Remove or explain '(see differs)'."
+ },
+ {
+  "id": "f-larmene2018-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "3, 4 and 2 of 9 studies match the text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-larmene2018-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Rates were lower with Tall Man (0.50-0.75 vs 0.64-1.44) but not significant; 'no drop' is too flat.",
+  "suggest": "Say 'no statistically reliable drop'."
+ },
+ {
+  "id": "f-larmene2018-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Lowercase is highest and bold plus Tall Man lowest in both student groups.",
+  "suggest": ""
+ },
+ {
+  "id": "f-larmene2018-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "1.42 vs 1.90 s and 4.6 vs 5.6 fixations match the text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-larmene2018-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "One of the two is a questionnaire where doctors still reported errors; that is not a test of fewer errors.",
+  "suggest": "Say 'two studies looked at colour coding; one tested it and found no drop'."
+ },
+ {
+  "id": "f-larmene2018-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "95.1% vs 85.9% matches; one study, one table line.",
+  "suggest": ""
+ },
+ {
+  "id": "f-lee2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All four measures p < .001 and means agree with model estimates; 100 people, within-person design.",
+  "suggest": ""
+ },
+ {
+  "id": "f-lee2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Costs of 5 to 10 ms fit 'a few milliseconds'; borderline p values are named in limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-lee2024-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "'Looks settled' goes beyond null results in a narrow skill range with many models tested.",
+  "suggest": "Say 'no reliable link was found in this skilled sample'; lower strength to weak."
+ },
+ {
+  "id": "f-lee2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Estimates are positive while the text says shorter times; limits flag this as a coding question.",
+  "suggest": "Keep the flag; confirm the sign against the paper."
+ },
+ {
+  "id": "f-lee2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "One component at 40.7% with the six named tests fits; 'stood apart' means only weak loading.",
+  "suggest": "Consider 'contributed little' instead of 'stood apart'."
+ },
+ {
+  "id": "f-levy2009-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "About 0.21 in the clash condition vs 0.095 to 0.14 elsewhere; interaction significant both ways.",
+  "suggest": ""
+ },
+ {
+  "id": "f-levy2009-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "About 475 ms vs 400-410 ms; interaction significant by participants and items.",
+  "suggest": ""
+ },
+ {
+  "id": "f-levy2009-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Text hedges as borderline. The text-vs-caption p values are the mirror image of finding 4, so one may be mis-assigned.",
+  "suggest": "Check which measure has P = 0.087 in the paper."
+ },
+ {
+  "id": "f-levy2009-4",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "No hedge although the two sources disagree on significance; p values mirror finding 3, so one may be mis-assigned.",
+  "suggest": "Add 'though significance is unclear'; check which measure has P = 0.087."
+ },
+ {
+  "id": "f-levy2009-5",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Effect is only marginal by items (P < 0.1) and the text has no hedge.",
+  "suggest": "Say 'tended to take longer'."
+ },
+ {
+  "id": "f-luke2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Four speed effects all p < .001 and two accuracy effects match; 95 people.",
+  "suggest": ""
+ },
+ {
+  "id": "f-luke2024-2",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Same extent' and 'no less' turn a low-power null into a positive claim; the effect held only for rare words.",
+  "suggest": "Say 'no group difference was detected' and add 'for less common words'."
+ },
+ {
+  "id": "f-luke2024-3",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "too_high",
+  "error": "minor",
+  "note": "'Equally' rests on a null, with speed interaction only p > .086. '123 pairs' does not fit a 444-item total.",
+  "suggest": "Say 'no reliable group difference'; lower to weak; check 123 items vs pairs."
+ },
+ {
+  "id": "f-luke2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Both interactions point the stated way; the p = .039 accuracy result is flagged in limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-luke2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text matches the interaction. The label word 'wary' is an interpretation, not a result.",
+  "suggest": "Use a plainer label, such as 'Look-alikes lowered accuracy in controls only'."
+ },
+ {
+  "id": "f-luke2024-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Six language scores lower, all p < .001; matrix reasoning p = 0.12.",
+  "suggest": ""
+ },
+ {
+  "id": "f-man2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Three measures, t from 14.7 to 18.6, pre-registered, within-person.",
+  "suggest": ""
+ },
+ {
+  "id": "f-man2024-2",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "The numbers compare the real word with the average of the two non-words, not each kind separately.",
+  "suggest": "Say 'non-words on average took longer than the real word'."
+ },
+ {
+  "id": "f-man2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Small but clear cost on three measures; contrast was added after seeing the data, as limits say.",
+  "suggest": ""
+ },
+ {
+  "id": "f-man2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All p > .29 and Bayes factors below 1/3 for the named contrast; power caveat is in limits.",
+  "suggest": "Consider 'no detectable difference'."
+ },
+ {
+  "id": "f-man2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Text states the mixed picture: p values not significant, Bayes factors 6.7 to 19.3.",
+  "suggest": ""
+ },
+ {
+  "id": "f-man2024-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Fixation rates 0.94 to 0.96 and 93.8% accuracy fit 'nearly'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-mason2024-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Means within 0.11 of each other and intervals span zero; randomised, 170 people.",
+  "suggest": ""
+ },
+ {
+  "id": "f-mason2024-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Slopes match. The p values vs plain reading (0.228, 1.00) look in the wrong order for the slope gaps.",
+  "suggest": "Check which comparison has p = 0.228."
+ },
+ {
+  "id": "f-mason2024-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Drop of about 1 point only in the ready-highlighted group. The degrees-of-freedom slip is already flagged.",
+  "suggest": ""
+ },
+ {
+  "id": "f-mason2024-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Text is safe. '36% and 32% more' does not fit the means (about 57% and 39% more); n is blank.",
+  "suggest": "Drop or reword the '36% and 32% more' line; fill in n."
+ },
+ {
+  "id": "f-mason2024-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "A link within one group of 68, wide intervals, and a measure that rewards marking everything.",
+  "suggest": "Lower strength to weak."
+ },
+ {
+  "id": "f-mason2024-6",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Mean -21 with SD 19.69 means some students overrated; the label says 'Everyone'.",
+  "suggest": "Say 'on average' in label and text."
+ },
+ {
+  "id": "f-moussaoui2025-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Group gap and recruitment caveat both stated. Subtypes add up to 37 of 38.",
+  "suggest": "Note one subtype is missing."
+ },
+ {
+  "id": "f-moussaoui2025-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Interaction holds after correction; 6.96 and 5.82 fit the table means.",
+  "suggest": ""
+ },
+ {
+  "id": "f-moussaoui2025-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "p = 0.027 for the gain and p = 0.09 for the trend, both worded fairly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-moussaoui2025-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Paced scores were no higher than full-page (0.68 vs 0.72, 0.64 vs 0.65); null, so no strength fits.",
+  "suggest": "Consider 'no detectable benefit'."
+ },
+ {
+  "id": "f-moussaoui2025-5",
+  "claim_vs_numbers": "overreach",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Did not differ' is flat for small subgroup nulls. Chi-square 0.005 does not give p = 0.818.",
+  "suggest": "Say 'no reliable differences were found'; check the 0.005 / 0.818 pair."
+ },
+ {
+  "id": "f-moussaoui2025-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Correlations and p values fit 34 people; the benefit link is near zero.",
+  "suggest": ""
+ }
+]

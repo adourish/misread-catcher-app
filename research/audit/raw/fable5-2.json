@@ -1,0 +1,530 @@
+[
+ {
+  "id": "f-bo2025-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Text matches numbers with fair hedges; Figure 4 group sums average ~49.6%, above the stated 46.1% overall.",
+  "suggest": "Note the figure's base may differ from the 46.1% overall figure."
+ },
+ {
+  "id": "f-bo2025-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "ARR p=.04 supports the claim; RSR p=.05 and RLR p=.2 match 'neither part significant on its own'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bo2025-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "RSR gains significant, RLR drops and ARR not; text hedges each correctly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bo2025-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "No significant ARR at any cut-off matches; RLR/RSR directions for Implicit Answer and Highlighting match the figures.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bo2025-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Smaller weight of advice at p=.03 and p=.005 matches the hedged claim.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bo2025-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Pooled p=.02 and the Disclaimer-only p=.04 result match; weak fits chart-only values and small cells.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bo2025-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Rated plain advice best' is fully shown only for helpfulness; the rest is hedged and matches the correlations.",
+  "suggest": "Say 'best on helpfulness; Highlighting lower on all three'."
+ },
+ {
+  "id": "f-bo2025-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Claim stays within chart marks and says so; paper's Conclusion conflicts with the LSAT mark, disclosed inside the finding.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bonifacci2022-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Condition p=.021, flat interaction p=.830, group trend p=.052 all match the hedged text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bonifacci2022-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Significant interaction p=.005 supports 'mainly from dyslexia group'; chart values flagged as approximate.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bonifacci2022-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Null on all three questionnaires matches; weak fits a null with 20 per group.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bonifacci2022-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Speeds and interaction match; the built-in equal pace is stated in text and limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bonifacci2022-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All reported group differences and non-differences match the F and p values.",
+  "suggest": ""
+ },
+ {
+  "id": "f-bonifacci2022-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "r=-.381 matches; 'not seen with voice' follows the p<.01 counting rule; weak fits exploratory pooling.",
+  "suggest": ""
+ },
+ {
+  "id": "f-boucher2022-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "BLEU drop 36 to ~2 and the single search anecdote match 'much worse' plus one case.",
+  "suggest": ""
+ },
+ {
+  "id": "f-boucher2022-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Flat ~93% and ~92% across budgets matches 'not affected'; the mechanism is hedged as the authors' guess.",
+  "suggest": ""
+ },
+ {
+  "id": "f-boucher2022-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Chart drops and the 'up to 75%' figure match the claim and direction.",
+  "suggest": ""
+ },
+ {
+  "id": "f-boucher2022-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "100% prevention for three attack types, weakened homoglyphs, 6.2% BLEU cost all match.",
+  "suggest": ""
+ },
+ {
+  "id": "f-breznitz2013-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Interaction p<.001 with flat three-way matches 'only time-limited, both groups'; means agree.",
+  "suggest": ""
+ },
+ {
+  "id": "f-breznitz2013-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Interaction, flat three-way and group effect match; weak fits pace being built into the training.",
+  "suggest": ""
+ },
+ {
+  "id": "f-breznitz2013-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "87 vs 89 with no direct test matches the hedged 'about as well'; weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-breznitz2013-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Interactions match the claim; the finding itself documents table p/F/df values that do not fit together.",
+  "suggest": ""
+ },
+ {
+  "id": "f-breznitz2013-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "minor",
+  "note": "Claim rests on authors' statement with no means; quoted F and eta-squared pairs are inconsistent, disclosed.",
+  "suggest": "Lower strength to weak."
+ },
+ {
+  "id": "f-breznitz2013-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All listed differences and non-differences match their F and p values.",
+  "suggest": ""
+ },
+ {
+  "id": "f-breznitz2013-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "t values and r=-.598 match; causal reading avoided; odd t(1,79) format disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-burgoyne2023-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "88.6 vs 83.3, p=.059 matches 'if anything more, gap not clear-cut'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-burgoyne2023-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Non-significant 3.6-point gap with n=48 matches the null claim; weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-burgoyne2023-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Pattern described matches the means; all tests non-significant as stated; weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-burgoyne2023-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Two of three data sets, not Session 1' matches the three tests exactly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-burgoyne2023-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All three comparisons significant as claimed; the word-length confound is carried into limits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-burgoyne2023-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Two of six just short' matches p=.064 and p=.058; causal caution kept.",
+  "suggest": ""
+ },
+ {
+  "id": "f-burgoyne2023-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "r=.26 and r=.41 in both sessions match; limits flag it as the lone ability link.",
+  "suggest": ""
+ },
+ {
+  "id": "f-burgoyne2023-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "All listed correlations are small and non-significant; weak fits a null from modest samples.",
+  "suggest": ""
+ },
+ {
+  "id": "f-burgoyne2023-9",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Matches stored tests; the Session 2 reversal claim has no supporting numbers stored, though hedged.",
+  "suggest": "Add Session 2 fixation figures or drop that clause."
+ },
+ {
+  "id": "f-burgoyne2023-10",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Both sessions' splits match; weak fits uncorrected sub-analyses pointing opposite ways.",
+  "suggest": ""
+ },
+ {
+  "id": "f-burgoyne2023-11",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Means and tests match; n=98 explained; ceiling and unfair comparison group disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-burgoyne2023-12",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "r=.37, p=.009 matches 'tended to'; noise source disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-chiavaroli2017-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Facility and discrimination near-equal, 29% vs 19% poor items; matches; weak fits one untested exam.",
+  "suggest": ""
+ },
+ {
+  "id": "f-chiavaroli2017-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "57.1% vs 72.0% facility and 0.58 vs 0.85 consistency match both claims.",
+  "suggest": ""
+ },
+ {
+  "id": "f-chiavaroli2017-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Discrimination 0.07/0.06 and the single top-student anecdote match; inference labelled as the author's.",
+  "suggest": ""
+ },
+ {
+  "id": "f-chiavaroli2017-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Key at -0.27 and option B at 0.27 match the reversed-discrimination claim.",
+  "suggest": ""
+ },
+ {
+  "id": "f-chiavaroli2017-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Indices 0.01, 0.10, -.04 fit 'near-zero or negative'; selection bias disclosed; weak fits.",
+  "suggest": ""
+ },
+ {
+  "id": "f-de2026-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Ordering and 'up to' multipliers match the estimates, all p<.001; within-subject with preset alpha supports strong.",
+  "suggest": ""
+ },
+ {
+  "id": "f-de2026-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Duration ordering and 'up to' sizes match the table estimates at p<.001.",
+  "suggest": ""
+ },
+ {
+  "id": "f-de2026-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Shorter saccades, shortest for non-rounded, matches; unreadable signs disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-de2026-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Medians and interactions match, including rounded p=.019 above the .01 bar; order confound kept in view.",
+  "suggest": ""
+ },
+ {
+  "id": "f-de2026-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "266 vs 241 ms and null counts/jumps match 'a little longer, nothing else overall'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-de2026-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Direction matches; the paper's 26%/2.3% text conflicts with Table 3's 24.5%/2.2%, disclosed inside the finding.",
+  "suggest": ""
+ },
+ {
+  "id": "f-de2026-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Percentages and estimates match; the right-to-left explanation is hedged as the authors' reading.",
+  "suggest": ""
+ },
+ {
+  "id": "f-de2026-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "'Roughly one in ten' fits 11-12%; printed percentages do not match the raw counts, disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-dediosflores2019-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Figure bounds and all three contrasts match the ordering claimed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-dediosflores2019-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "t=2.21 and 2.19 with a null B-C contrast match 'just as slow as double negation'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-dediosflores2019-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Claims match the contrasts; two printed coefficients carry signs that conflict with their t values, disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-dediosflores2019-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "96/96/91 and the z tests match; the A-vs-B z=0.95 does not equal b/SE, disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-dediosflores2019-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Means 5.66/3.63/2.89 match 'close to the double negative, far below single'; B-C gap is significant but small.",
+  "suggest": ""
+ },
+ {
+  "id": "f-dejong2009-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "minor",
+  "note": "Claim states both the paper's null and the register's p=.005 result; the conflict is explained, not hidden.",
+  "suggest": ""
+ },
+ {
+  "id": "f-dejong2009-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "'Only the combined group' matches the paper's p values and interaction; the register's different scoring is disclosed.",
+  "suggest": ""
+ },
+ {
+  "id": "f-dejong2009-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Lower ADHD ratings on medicine (p<.013) match; the no-reading-gain caveat is in the text.",
+  "suggest": ""
+ },
+ {
+  "id": "f-deco2026-1",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Significant drops in both languages match; 'some' fits few questions and a years-earlier comparison group.",
+  "suggest": ""
+ },
+ {
+  "id": "f-deco2026-2",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "Halved skipping matches, but groups come from different studies, set-ups, and blinks count as skips.",
+  "suggest": "Lower strength to some."
+ },
+ {
+  "id": "f-deco2026-3",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "0.21 vs 0.10 and 0.24 vs 0.15 match 'twice' and '1.6 times'; no test, said plainly.",
+  "suggest": ""
+ },
+ {
+  "id": "f-deco2026-4",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "All measures except first fixation significant, as claimed; but it is a cross-study comparison on different set-ups.",
+  "suggest": "Lower strength to some."
+ },
+ {
+  "id": "f-deco2026-5",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "too_high",
+  "error": "none",
+  "note": "A null equivalence claim from 19 people, possibly one-sided p values; limits say so.",
+  "suggest": "Lower strength to weak."
+ },
+ {
+  "id": "f-deco2026-6",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Within-person contrasts all significant at p<.01 or better; counterbalanced design supports strong.",
+  "suggest": ""
+ },
+ {
+  "id": "f-deco2026-7",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Reliabilities 0.54-0.84 match 'fairly stable, most of all later measures'.",
+  "suggest": ""
+ },
+ {
+  "id": "f-deco2026-8",
+  "claim_vs_numbers": "ok",
+  "strength_verdict": "ok",
+  "error": "none",
+  "note": "Spelling deficits and the 73-words below-5th-percentile score match; English LexTALE null not overclaimed.",
+  "suggest": ""
+ }
+]
